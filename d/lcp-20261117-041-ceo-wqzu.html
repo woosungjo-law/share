@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문제 직원을 내보내기 전에 과정부터 챙긴다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">CEO 의사결정 브리핑 · 원문 전체 통역</div>
+    <h1>문제 직원을 내보내기 전에 과정부터 챙긴다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> <b>해고의 비용은 결정이 아니라 과정에서 갈립니다.</b> <b>근로기준법 제23조의 이유와 제27조의 서면, 두 축이 함께 서지 않으면 해고는 무너집니다.</b> <b>감정적 해고는 둘 중 하나를 빠뜨린 해고입니다.</b>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>사건의 시작: 참고 참았던 직원을 자르고 싶은 날</h2>
+    <div class="analogy">
+      <b>실적 부진과 잦은 지각, 고객 민원이 쌓여 \\"당장 내보내고 싶다\\"는 마음이 드는 상황</b>을 떠올려 보십시오. <b>분노의 크기와 이유의 무게는 다릅니다.</b> 중소기업을 운영하는 김대표는 <b>마케팅팀 박과장 때문에 골머리를 앓고 있었습니다.</b> <b>박과장은 지난 6개월간 실적이 눈에 띄게 부진했고, 회의 시간에는 스마트폰만 만지작거리는 등 근무 태도도 엉망이었습니다.</b> <b>잦은 지각은 물론, 고객들로부터 불친절하다는 민원까지 여러 차례 접수되었습니다.</b> <b>김대표는 당장이라도 내보내고 싶었습니다.</b> <b>그러나 대표는 결정을 서두르기 전에 두 가지를 물어야 했습니다. 해고할 만한 이유가 자료로 서 있는지, 그리고 그 결정을 어떻게 알려야 효력이 있는지.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 보는 핵심: 이유와 서면이 해고의 비용을 정한다</h2>
+    <p><b>근로기준법 제23조 제1항은 사용자는 근로자에게 정당한 이유 없이 해고 등을 하지 못한다고 규정하여 해고를 엄격히 제한하고 있습니다.</b> <b>김대표가 볼 것은 분노의 크기가 아니라 이유의 무게입니다.</b> <b>6개월간의 실적 기록, 지각 횟수와 경고 여부, 고객 민원의 누적 경위가 정당한 이유를 이룰 수 있는지를 따집니다.</b> <b>목표 대비 결과와 개선 기회를 줬는지, 면담과 경고가 있었는지가 이유의 뼈대입니다.</b> <b>이유가 자료로 서지 않으면 해고는 시작할 수 없습니다.</b></p>
+    <p><b>근로기준법 제27조는 해고 사유와 시기를 반드시 서면으로 통지하도록 규정하고 있으며, 이는 해고의 효력 요건입니다.</b> <b>김대표가 가장 새겨들어야 할 지점이 여기입니다.</b> <b>이유가 충분해도 말로만 하면 효력이 없습니다.</b> <b>해고 사유와 시기가 적힌 서면이 근로자에게 도달해야 합니다.</b> <b>서면 없는 해고는 이유로 다투기도 전에 무너지고, 그 뒤에는 분쟁 비용과 복귀 리스크가 남습니다.</b> <b>과정 하나를 빠뜨린 대가가 대표의 시간을 가져갑니다.</b></p>
+    <p><b>김대표가 경영자로서 할 일은 두 축을 함께 세우는 것입니다.</b> <b>첫째 축은 이유의 축입니다.</b> <b>근로기준법 제23조에 비춰 실적 부진과 근무 태도, 지각과 민원을 자료와 연결합니다.</b> <b>둘째 축은 통지의 축입니다.</b> <b>근로기준법 제27조에 따라 해고 사유와 시기를 서면으로 준비합니다.</b> <b>이유가 있어도 서면이 없으면 무너지고, 서면을 갖춰도 이유가 없으면 무너집니다.</b> <b>감정적 해고는 둘 중 하나를 빠뜨린 해고이며, 그 비용은 회사가 치릅니다.</b></p>
+    <p><b>대표가 결재 전에 물을 질문은 두 개입니다. 이유의 표가 있는가, 서면의 초안이 있는가.</b> <b>근로기준법 제23조의 이유 표에는 6개월 실적과 지각 기록, 민원 누적과 개선 기회 부여가 날짜와 함께 있어야 합니다.</b> <b>근로기준법 제27조의 서면 초안에는 해고 사유와 해고 시기가 한 장에 있어야 합니다.</b> <b>두 장이 함께 올라오지 않으면 결재를 미룹니다.</b> <b>서두른 해고 한 번이 남기는 분쟁 비용과 복귀 리스크를 생각하면, 하루 늦은 결재가 훨씬 쌉니다.</b> <b>고객 민원이 여러 차례라면 그 접수 경위도 표에 얹게 합니다.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외: 대표가 볼 지점</h2>
+    <p><b>첫째, 이유의 자료를 쌓게 합니다.</b> <b>근로기준법 제23조에 비춰 실적 추이와 지각 기록, 민원 내용을 날짜와 함께 정리합니다.</b></p>
+    <p><b>둘째, 개선 기회를 줬는지 보게 합니다.</b> <b>면담과 경고, 목표 부여와 결과 확인의 경위를 기록합니다.</b></p>
+    <p><b>셋째, 해고 사유를 문장으로 다듬게 합니다.</b> <b>막연한 표현이 아니라 자료와 연결되는 문장으로 만듭니다.</b></p>
+    <p><b>넷째, 해고 시기를 정하게 합니다.</b> <b>서면에 적을 시기를 확정하고 사유와 어긋나지 않게 맞춥니다.</b></p>
+    <p><b>다섯째, 서면으로 통지하게 합니다.</b> <b>해고 사유와 시기를 적은 서면을 도달하게 하며, 이는 효력 요건임을 새깁니다.</b></p>
+    <p><b>여섯째, 결정을 서두르지 않습니다.</b> <b>이유 자료와 서면 초안이 함께 올라온 뒤에 결재합니다.</b></p>
+    <div class="callout">
+      <b>주의.</b> <b>이유가 충분해도 말로만 하면 효력이 없습니다.</b> <b>근로기준법 제27조의 서면은 다투기 전에 갖춰야 하는 요건입니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서, 대표가 정할 것: 분노가 아니라 순서를 결재한다</h2>
+    <div class="checklist">
+      <p style="margin-bottom:16px;"><b>해고의 비용은 결정이 아니라 과정에서 갈립니다.</b></p>
+      <ol>
+        <li><b>① 이유 자료</b> — <b>근로기준법 제23조에 따라 정당한 이유의 자료가 쌓였는지 본다.</b></li>
+        <li><b>② 개선 기회</b> — <b>면담과 경고, 개선 기회 부여 경위를 확인한다.</b></li>
+        <li><b>③ 사유 문장</b> — <b>자료와 연결되는 문장으로 사유를 다듬는다.</b></li>
+        <li><b>④ 해고 시기</b> — <b>사유와 어긋나지 않게 시기를 확정한다.</b></li>
+        <li><b>⑤ 서면 준비</b> — <b>근로기준법 제27조에 따라 사유와 시기의 서면을 준비한다.</b></li>
+        <li><b>⑥ 도달 기록</b> — <b>서면의 도달이 기록되는지 확인한다.</b></li>
+        <li><b>⑦ 민원 정리</b> — <b>고객 민원 접수 경위를 표에 얹는다.</b></li>
+        <li><b>⑧ 결재</b> — <b>자료와 서면이 함께 올라온 뒤에 결재한다.</b></li>
+      </ol>
+    </div>
+    <p style="margin-top:18px;"><b>근로기준법 제23조의 이유와 제27조의 서면을 갖춘 뒤에 결재하는 것이 대표의 일입니다.</b></p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
