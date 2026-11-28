@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연쇄계약 손해, 최초 공급자에게 어디까지 물을 수 있을까</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px; }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 { font-size: 19px; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; flex-shrink: 0; }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 15px; color: var(--ink2); }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li { position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2); }
+  ul.points li::before { content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+  .callout { background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px; padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px; }
+  .callout b { color: var(--warn); }
+  .checklist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 연쇄계약 손해배상</div>
+    <h1>연쇄계약 손해, 최초 공급자에게 어디까지 물을 수 있을까</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 손해가 여러 거래 단계에서 나타났다고 해서 <b>전부 제외되거나 전부 인정되지도 않습니다.</b> 민법 제393조는 채무불이행 손해를 <b>통상손해</b>로 한정하고, <b>특별한 사정으로 인한 손해는 채무자가 알았거나 알 수 있었을 때</b> 배상책임을 인정합니다. 승부처는 청구액이 아니라 <b>계약 당시 공유된 정보</b>와 <b>인과관계</b>입니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      <b>잘못된 재료로 만든 빵이 아래 유통점까지 물린 것</b>과 같습니다. 재료를 판 사람이 <b>"내 거래처는 제조사뿐이었다"</b>고 해도, 이미 <b>최종 매장에 납품된다는 걸 알고 있었다면</b> 이야기가 달라집니다. 반대로 몰랐다면 <b>그걸 입증할 자료</b>가 있어야 합니다. 유통점이 손님에게 물어준 돈도 <b>그냥 전가되는 게 아니라</b> 재료 불량과 그 지급 사이의 연결을 봅니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+        <p><b>① 손해배상의 범위(민법 제393조).</b> 채무불이행 손해배상은 <b>통상손해로 한정</b>되고, <b>특별한 사정으로 인한 손해는 채무자가 그 사정을 알았거나 알 수 있었을 때</b> 배상책임을 인정합니다.</p>
+    <p><b>② 통상손해와 특별손해의 구분.</b> 중간 거래를 거쳐 제3자에게 이어진 손해가 어느 쪽인지는 <b>계약 체결 당시 공유된 정보와 구체적 거래 구조</b>로 판단합니다. <b>연쇄계약이라는 이름만으로 통상손해가 되거나, 제3자 손해라고 자동으로 특별손해가 되지 않습니다.</b></p>
+    <p><b>③ 중간 업체가 지급한 배상금.</b> 지급 사실만으로 최초 공급자에게 <b>그대로 전가되지 않습니다.</b> <b>불량과 지급 사이의 관계, 계약에서 예상한 용도와 거래 관행, 책임 부담의 근거</b>를 살펴야 합니다.</p>
+    <p><b>④ 예견가능성의 자료(계약 당시).</b> 최종 사용처와 유통 구조를 설명했고, 공급자가 <b>결함이 어떤 손실로 이어질지 알았거나 알 수 있었다면</b> 특별손해 예견가능성을 뒷받침합니다. <b>업종을 안다는 사실 하나로 모든 후속 손해를 예견했다고 볼 수 없습니다.</b></p>
+    <p><b>⑤ 몰랐다는 주장의 입증.</b> 계약 당시 후속 구조를 알지 못했다는 사정은 <b>특별손해 책임을 다투는 근거</b>가 될 수 있습니다. 이메일, 견적서, 품질 사양, 회의록, 샘플 평가, 계약 부속 문서로 <b>실제 공유 정보와 전달 시점</b>을 정리하십시오.</p>
+    <p><b>⑥ 손해 확대 방지 조치.</b> 재고 격리, 대체 납품, 거래처 통지, 리콜 범위 조정, 추가 생산 중단 등이 있었는지 확인하십시오. 조치가 없었다고 <b>자동 감액되는 것은 아닙니다.</b></p>
+    <p><b>⑦ 과실상계(민법 제396조).</b> 피해 업체 자체 과실이 문제되면 <b>배상액 조정</b>을 별도로 검토합니다.</p>
+    <p><b>⑧ 계약 조항의 한계.</b> 사용 용도 고지, 품질 이상 보고, 검사·보존, 리콜 협조와 비용 산정 절차를 둘 수 있지만, <b>조항이 손해 범위와 예견가능성을 자동 결정해 주지는 않습니다.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>청구액보다 인과관계와 인식</h2>
+    <ul class="points">
+      <li><b>계약 사슬의 비교</b> — 공급·제조·유통 계약의 <b>품질 기준, 검사 시점, 불량 통지, 책임 조항</b>을 나란히 놓으십시오.</li>
+      <li><b>인식 자료의 날짜순 정리</b> — 공급자에게 제공된 정보와 수신 확인을 정리해 <b>예견가능성</b>을 검토하십시오.</li>
+      <li><b>항목별 분리</b> — 청구액을 <b>생산 중단 손실, 후속 배상금, 리콜 비용</b>으로 나누고 각 항목에 자료를 붙이십시오.</li>
+      <li><b>지급 근거와 산정 내역</b> — 최종 거래처에 지급한 금액의 <b>발생 근거와 합리성</b>을 각각 확인하십시오.</li>
+      <li><b>감액 사유</b> — 피해 업체의 <b>과실과 손해 확대 방지 조치</b>를 별도로 검토하십시오.</li>
+      <li><b>설명의 구체성</b> — 업종 앎이 아니라 <b>설명한 자료의 구체성, 리콜 조건, 예상 손해 종류·규모</b>를 보십시오.</li>
+      <li><b>진술과 자료의 구분</b> — "몰랐다"는 진술만 반복하지 말고 <b>어떤 자료가 오가지 않았는지</b> 설명하십시오.</li>
+      <li><b>사후 인식과 계약 당시 인식의 구분</b> — 사후에 거래 구조를 알게 된 것과 <b>계약 당시 알았거나 알 수 있었던 것</b>은 다릅니다.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> "제3자 손해니까 특별손해"라는 등식은 틀립니다. 계약 당시 <b>그 후속 거래와 손실 종류를 알았거나 알 수 있었는지</b>가 갈리고, 그 답은 <b>이메일·견적서·회의록</b> 같은 계약 전 자료에서 나옵니다.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">계약사슬과 인식을 먼저 그려라.</p>
+    <ol>
+      <li><b>① 계약사슬 정리</b> — 공급·제조·유통 계약과 각 책임 조항을 연결하십시오.</li>
+      <li><b>② 인식 자료 확보</b> — 계약 당시 후속 용도·거래구조를 설명하거나 전달한 자료를 날짜순으로 모으십시오.</li>
+      <li><b>③ 손해 항목 분리</b> — 통상손해와 특별손해 주장을 항목별로 나누십시오.</li>
+      <li><b>④ 지급 근거 확보</b> — 제3자 배상금·리콜비용의 발생과 산정 자료를 모으십시오.</li>
+      <li><b>⑤ 감액 사유 검토</b> — 피해 업체 과실과 손해 확대 방지 조치를 별도로 검토하십시오.</li>
+      <li><b>⑥ 시료·검사 기록 보존</b> — 품질 담당자는 불량 확인 시 시료와 검사 기록을 보존하십시오.</li>
+      <li><b>⑦ 정보 공유 절차</b> — 사업부가 거래 정보를 바꾸면 법무팀에 다시 공유하도록 하십시오.</li>
+      <li><b>⑧ 진술 대응 지침</b> — 공급자·제조사·유통업체 설명이 다르면 원인과 시점을 따로 표시해 쟁점이 섞이지 않게 하십시오.</li>
+      <li><b>⑨ 미확인 항목 표시</b> — 증거가 부족한 항목은 사실로 확정하지 말고 추가 제출을 요청하십시오.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
