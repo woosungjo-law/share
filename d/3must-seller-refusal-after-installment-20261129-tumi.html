@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko" data-design="M3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>중도금까지 냈는데 매도인이 계약을 없던 일로 하겠다 — 이행을 요구할 때 먼저 고정할 것 · 3MUST</title>
+<link rel="icon" href="data:,">
+<style>
+
+:root { color-scheme:light dark; --bg:#edf1f3; --paper:#fff; --ink:#202d3d; --muted:#596b80; --line:#cbd6e4; --accent:#245aa6; --wash:#e7eef8; font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; }
+@media(prefers-color-scheme:dark){:root{--bg:#111a20;--paper:#1a252d;--ink:#eff4f4;--muted:#bac7c8;--line:#394a52;--wash:#253541;}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
+main{width:calc(100% - 28px);max-width:850px;margin:24px auto;padding:clamp(22px,5vw,48px);background:var(--paper);border:1px solid var(--line);border-top:7px solid var(--accent)}
+.eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.situation{color:var(--muted);max-width:64ch;margin:14px 0 24px}
+.three{display:grid;gap:0}
+section{padding:17px 0;border-top:1px solid var(--line)}
+h2{font-size:.9rem;color:var(--accent);margin:0 0 7px;letter-spacing:.02em}
+p,li{max-width:68ch} section p{margin:0} section ul,section ol{margin:0;padding-left:1.25rem}
+.pause{margin-top:20px;padding:13px 15px;background:var(--wash);border-left:3px solid var(--accent)}
+.pause strong{display:block;margin-bottom:4px}.sources{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.sources p{margin:4px 0}.disclaimer{font-size:.75rem;color:var(--muted);margin-top:18px}
+/* M1: urgent first-response board */
+html[data-design="M1"]{--accent:#bd4d28;--wash:#f8e7df;--bg:#ece9e5;--line:#dfc7bb;--ink:#252b2c;--muted:#59615f}
+html[data-design="M1"] main{border-top-width:10px}.m1 .three{grid-template-columns:1fr 1fr;gap:12px}.m1 section{border:1px solid var(--line);padding:14px;background:color-mix(in srgb,var(--wash) 35%,var(--paper))}.m1 section:last-child{grid-column:1/-1}
+/* M2: comparison-first contract matrix */
+html[data-design="M2"]{--accent:#176b68;--wash:#e3efed;--bg:#e7eeee;--line:#c5d7d4;--ink:#162c31;--muted:#52696a}
+html[data-design="M2"] h1{font-family:Georgia,"Batang",serif;font-weight:600}.m2 .three{grid-template-columns:1fr 1fr;gap:22px}.m2 section:nth-child(2){background:var(--wash);padding:15px;border-top:0}.m2 section:last-child{grid-column:1/-1}
+/* M3: ordered procedure route */
+html[data-design="M3"]{--accent:#126d57;--wash:#e4f1eb;--bg:#e9eeea;--line:#c5d7cc;--ink:#1d3028;--muted:#5b6e64}
+.m3 .three{position:relative;padding-left:20px}.m3 .three:before{content:"";position:absolute;top:18px;bottom:18px;left:4px;width:2px;background:var(--accent);opacity:.45}.m3 section{position:relative;padding-left:14px}.m3 section:before{content:"";position:absolute;left:-20px;top:20px;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
+/* M4: decision-led branches */
+html[data-design="M4"]{--accent:#714d83;--wash:#eee8f3;--bg:#ece8ef;--line:#d7ccdf;--ink:#292331;--muted:#686071}
+.m4 .situation{background:var(--wash);border-left:3px solid var(--accent);padding:12px 15px}.m4 .three{grid-template-columns:1fr 1fr;gap:12px}.m4 section{border:1px solid var(--line);padding:15px}.m4 section:last-child{grid-column:1/-1}
+/* M5: print-led field handbook */
+html[data-design="M5"]{--accent:#245aa6;--wash:#e7eef8;--bg:#edf1f3;--line:#cbd6e4;--ink:#202d3d;--muted:#596b80}
+.m5 .situation{background:var(--wash);padding:10px 12px;border:1px solid var(--line)}.m5 section{display:grid;grid-template-columns:minmax(145px,.34fr) 1fr;gap:18px}.m5 h2{color:var(--ink)}
+@media(prefers-color-scheme:dark){
+ html[data-design="M1"]{--accent:#f29a72;--wash:#392d29;--bg:#131a1a;--paper:#202929;--line:#48524f;--ink:#edf1ed;--muted:#b9c5bf}
+ html[data-design="M2"]{--accent:#73c6be;--wash:#203936;--bg:#101a1b;--paper:#1b292b;--line:#405452;--ink:#eaf3f2;--muted:#afc6c3}
+ html[data-design="M3"]{--accent:#78d4a8;--wash:#20382f;--bg:#111a17;--paper:#1b2822;--line:#40564a;--ink:#eaf3ed;--muted:#b4c8bc}
+ html[data-design="M4"]{--accent:#d0a5e2;--wash:#342b3a;--bg:#19151d;--paper:#28212e;--line:#51445b;--ink:#f1eaf4;--muted:#c7b9ce}
+ html[data-design="M5"]{--accent:#8cb7ff;--wash:#24364d;--bg:#141a22;--paper:#202a37;--line:#3d4d62;--ink:#edf2fa;--muted:#b8c5d8}
+}
+@media(max-width:620px){main{width:calc(100% - 18px);max-width:850px;margin:9px auto;padding:22px 17px}.m1 .three,.m2 .three,.m4 .three{grid-template-columns:1fr}.m1 section:last-child,.m2 section:last-child,.m4 section:last-child{grid-column:auto}.m5 section{grid-template-columns:1fr;gap:5px}}
+@media print{@page{size:A4 portrait;margin:10mm}html{color-scheme:light}body{background:#fff}main{width:100%;max-width:none;margin:0;padding:10mm;border:0;border-top:4mm solid var(--accent);box-shadow:none}.sources,.disclaimer{font-size:8.5pt}a{color:inherit;text-decoration:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.table-wrap{max-width:100%;overflow-x:auto;margin:12px 0 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.86rem;line-height:1.45}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th:last-child,td:last-child{border-right:0} tbody tr:last-child td{border-bottom:0}
+th{background:var(--wash);font-weight:700;color:var(--ink)}
+code{font-size:.88em;background:var(--wash);padding:1px 4px;border-radius:3px}
+</style>
+</head>
+<body>
+<main class="m3">
+  <p class="eyebrow">3MUST · 부동산법</p>
+  <h1>중도금까지 냈는데 매도인이 계약을 없던 일로 하겠다 — 이행을 요구할 때 먼저 고정할 것</h1>
+  <p class="situation"><strong>적용 상황:</strong> 부동산 매매에서 매도인이 잔금 수령을 거부하거나 계약 해제를 통보했을 때, 매수인이 이행 요구와 보전 조치를 준비하는 단계</p>
+  <div class="three">
+    <section><h2>Must Know · 알아야 할 것</h2><p><strong>해약금으로 빠져나갈 수 있는 구간은 끝났을 수 있습니다.</strong> 매매 당사자가 계약금을 교부했으면 다른 약정이 없는 한, 일방이 이행에 착수할 때까지 교부자는 이를 포기하고 수령자는 그 배액을 상환해 계약을 해제할 수 있습니다(민법 제565조 제1항). 중도금을 냈다는 사실만으로 곧바로 결론이 나는 것은 아니지만, 이행착수 여부와 별도 약정이 갈림길입니다.</p>
+<p><strong>매수인은 잔금 준비를 증명해야 합니다.</strong> 매도인이 받지 않거나 받을 수 없을 때 변제자는 채권자를 위하여 변제의 목적물을 공탁해 채무를 면할 수 있습니다(민법 제487조). 잔금일에 혼자 가는 것보다 준비 사실을 남기는 편이 안전합니다. 공탁이 곧 소유권 이전을 뜻하는 것은 아닙니다.</p>
+<p><strong>소유권 이전과 보전은 별개로 봅니다.</strong> 아직 다른 사람에게 등기가 넘어가지 않았다면 이행 요구와 함께 처분을 막는 방법을 검토하게 됩니다. 등기 상태와 처분 정황을 먼저 확인해야 합니다.</p>
+<p><strong>상대의 해제 통보를 곧바로 받아들이지 마세요.</strong> &quot;없던 일로 하자&quot;는 말이 계약 해제의 효력을 곧바로 발생시키는지, 해약금 규정이 적용되는지, 이행착수가 있었는지는 별도 판단 사항입니다. 통보를 받은 날짜와 문구를 그대로 보존합니다.</p></section>
+    <section><h2>Must Check · 확인할 것</h2><ul><li>계약서의 계약금·중도금·잔금 액수와 지급일, 별도 해제 약정이 있는가</li><li>중도금 지급 내역(계좌 이체 기록·영수증)과 잔금 조달 자료가 있는가</li><li>매도인의 이행거절 문자·통화·내용증명 원본과 수령 시점</li><li>등기사항증명서상 현재 소유자와 근저당·가압류 등 처분 제약</li><li>잔금일 현장에 입회한 중개사·법무사와 그 기록</li><li>목적물에 대한 다른 매수인의 계약·점유 정황</li><li>다음이면 멈추고 검토: 매도인이 해약금 배액을 실제로 지급했을 때, 이미 제3자에게 등기가 넘어갔을 때, 계약서에 해제 조건이 따로 적혀 있을 때, 중도금 성격이 계약금인지 별도 약정인지 다툼이 있을 때</li></ul></section>
+    <section><h2>Must Do · 실행할 것</h2><ol><li>계약서와 지급 내역을 모아 이행착수 시점을 한 문장으로 적습니다. 해약금 규정(민법 제565조)이 문제 되는 구간인지 가르는 첫 기준입니다.</li><li>매도인의 거부 통보를 원문 그대로 보존합니다. 날짜·전송 수단·수신 여부를 함께 적습니다.</li><li>잔금 준비 사실을 남깁니다. 잔금일에 자금을 준비했다는 기록과 입회자 메모를 만들고, 수령 거부 시 내용증명으로 이행을 촉구합니다.</li><li>수령 거부가 계속되면 변제공탁(민법 제487조) 요건을 확인합니다. 채권자를 알 수 없는 경우까지 포함되는 요건을 검토하고, 공탁 후에도 소유권 이전 절차는 별도로 밟습니다.</li><li>등기사항증명서로 현재 소유자와 처분 제약을 확인하고, 제3자 처분 정황이 보이면 보전 조치를 검토합니다.</li><li>해제 통지에 응답할 때는 동의·거부를 분명히 적고, 근거가 되는 계약 조항과 지급 내역을 붙입니다. 감정 표현은 넣지 않습니다.</li></ol>
+<p>시세가 올랐다는 사실은 그 자체로 계약 해제 사유가 아닙니다. 계약 단계와 지급 기록, 잔금 준비, 등기 상태 — 이 네 가지를 먼저 고정한 뒤 이행을 요구하세요.</p></section>
+  </div>
+  <aside class="pause"><strong>잠깐 멈추고 검토할 때</strong><p>다음이면 멈추고 검토: 매도인이 해약금 배액을 실제로 지급했을 때, 이미 제3자에게 등기가 넘어갔을 때, 계약서에 해제 조건이 따로 적혀 있을 때, 중도금 성격이 계약금인지 별도 약정인지 다툼이 있을 때</p></aside>
+  <div class="sources"><p><strong>출처:</strong> 마더노트 '근거와 편집 기록' 참조</p><p><strong>검토일:</strong> 2026-11-29</p></div>
+  <p class="disclaimer">일반적인 법률 정보입니다. 개별 사안에서는 사실관계와 적용 기준을 확인하세요.</p>
+</main>
+</body>
+</html>
