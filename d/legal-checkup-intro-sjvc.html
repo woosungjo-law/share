@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리걸체크업 기업 리스크 건강진단</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 네이비 상단(8개 영역 진단 → 준비 → 받는 것 → 얻는 것) → 1 고민·보는 곳 → 2 결과지 목업 → 3 제출·질문 → 하단(하는 일·하지 않는 일·문의) */
+:root{
+  --bg:#f3f5f9; --paper:#ffffff; --ink:#101e38; --ink2:#3d4a63; --mute:#5f6b82; --line:#d9dfea; --line2:#aab5cc;
+  --accent:#2b5cab; --tint:#e8eef8; --hero:#0d1f3d; --hero-fg:#ffffff; --hero-mute:#c3cfe6;
+  --ok:#1f7a55; --ok-bg:#e1f2ea; --warn:#8f4f00; --warn-bg:#fbefd9; --crit:#b3382c; --crit-bg:#fbe4e0; --neu-bg:#eceff5;
+  --deep:#1f6f78; --deep-bg:#e0f0f0; --desk:#cfd8e8; --st2:#5b4fa8; --st2-bg:#efecf8;
+  --serif:"Noto Serif KR","Nanum Myeongjo",serif; --sans:"Noto Sans KR","Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1222; --paper:#111c33; --ink:#e8edf7; --ink2:#bac5da; --mute:#94a2bf; --line:#27365a; --line2:#3b4d78;
+  --accent:#8fb2ee; --tint:#16264a; --hero:#070e1d; --deep:#6cc3cb; --deep-bg:#10302f; --desk:#05090f; --st2:#b9aef0; --st2-bg:#1e1a38;
+  --ok:#6fd0a5; --ok-bg:#12332a; --warn:#f0b867; --warn-bg:#3a2a10; --crit:#ff9a8d; --crit-bg:#401c18; --neu-bg:#1a2744; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1222; --paper:#111c33; --ink:#e8edf7; --ink2:#bac5da; --mute:#94a2bf; --line:#27365a; --line2:#3b4d78;
+  --accent:#8fb2ee; --tint:#16264a; --hero:#070e1d; --deep:#6cc3cb; --deep-bg:#10302f; --desk:#05090f; --st2:#b9aef0; --st2-bg:#1e1a38;
+  --ok:#6fd0a5; --ok-bg:#12332a; --warn:#f0b867; --warn-bg:#3a2a10; --crit:#ff9a8d; --crit-bg:#401c18; --neu-bg:#1a2744; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--serif);text-wrap:balance;line-height:1.35;margin:0}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.hero{background:var(--hero);color:var(--hero-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:2.4rem}
+.brand{font-size:.85rem;letter-spacing:.06em;color:var(--hero-mute);margin-bottom:1.1rem}
+.hero h1{font-size:clamp(1.6rem,4.5vw,2.55rem);font-weight:700;max-width:21em}
+.hero .lead{margin-top:1rem;font-size:1.05rem;color:var(--hero-mute);max-width:41em}
+.areas{margin-top:1.1rem;font-size:.88rem;color:var(--hero-fg);display:flex;flex-wrap:wrap;gap:.4rem .5rem;padding:0;list-style:none}
+.areas li{border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:.15rem .6rem}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.6rem;border:1px solid rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
+.flow>div{padding:1rem 1.1rem;min-width:0;background:rgba(255,255,255,.05)}
+.flow>div+div{border-left:1px solid rgba(255,255,255,.25)}
+.flow b{display:block;font-size:.82rem;letter-spacing:.04em;color:var(--hero-mute);font-weight:500}
+.flow span{display:block;margin-top:.35rem;font-weight:700;font-size:1.03rem;line-height:1.5}
+.flow small{display:block;margin-top:.4rem;color:var(--hero-mute);font-size:.88rem;line-height:1.6}
+.scope{margin-top:1.1rem;font-size:.92rem;color:var(--hero-mute);border-top:1px solid rgba(255,255,255,.2);padding-top:.9rem;max-width:46em}
+.nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+.nav a{color:var(--hero-fg);text-decoration:none;border:1px solid rgba(255,255,255,.4);padding:.45rem .9rem;border-radius:999px;font-size:.92rem}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.nav a.cta{background:var(--hero-fg);color:var(--hero);font-weight:700}
+
+section{padding-block:3rem}
+section+section{border-top:1px solid var(--line)}
+.eyebrow{font-size:.85rem;color:var(--accent);font-weight:700;letter-spacing:.05em;margin-bottom:.5rem}
+h2{font-size:clamp(1.45rem,3.4vw,2rem)}
+.sub{margin-top:.8rem;color:var(--ink2);max-width:42em}
+
+/* 고민 카드 */
+.lens{margin-top:2rem;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden}
+.lens .row{display:grid;grid-template-columns:10.5rem 1fr 1.3fr;gap:1rem;padding:.8rem 1.1rem;align-items:baseline}
+.lens .row+.row{border-top:1px solid var(--line)}
+.lens .row.head{font-size:.8rem;color:var(--mute);background:var(--neu-bg)}
+.lens .nm{font-weight:700}
+.lens .q{color:var(--ink2)}
+.lens .ex{color:var(--mute);font-size:.93rem}
+.h3s{font-size:1.1rem;margin-top:2rem}
+.tiers{display:grid;grid-template-columns:1.5fr 1fr;gap:1rem;margin-top:.8rem}
+.tier{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:1.3rem 1.4rem;min-width:0}
+.tier.main{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.tier h3{font-size:1.2rem}
+.tier .tag{font-size:.8rem;color:var(--mute);margin-bottom:.4rem}
+.tier dl{margin:.9rem 0 0;font-size:.92rem;color:var(--ink2)}
+.tier dt{font-weight:700;color:var(--ink);margin-top:.5rem}
+.tier dd{margin:0}
+.note{margin-top:1rem;color:var(--ink2);font-size:.95rem}
+
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1.5rem}
+.doc{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem;min-width:0}
+.doc b{display:block;font-size:1rem}
+.doc span{display:block;margin-top:.3rem;font-size:.9rem;color:var(--ink2);line-height:1.6}
+.gain{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1rem}
+.gain div{padding:1rem 1.1rem;border-left:3px solid var(--accent);background:var(--tint);min-width:0;font-size:.93rem}
+.gain b{display:block;margin-bottom:.2rem}
+.toggle{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem;align-items:center}
+.toggle .lbl{font-size:.9rem;color:var(--mute);margin-right:.4rem}
+.toggle button{font:inherit;font-size:.93rem;border:1px solid var(--line2);background:var(--paper);color:var(--ink);padding:.5rem 1rem;border-radius:999px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tghint{font-size:.88rem;color:var(--mute);margin-top:.5rem}
+.demo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.2rem;margin-top:1rem;align-items:start}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1.4rem 1.5rem;box-shadow:0 6px 20px rgba(13,31,61,.10)}
+.sheet .fake{display:inline-block;font-size:.8rem;font-weight:700;background:var(--warn-bg);color:var(--warn);padding:.2rem .6rem;border-radius:4px;margin-bottom:.8rem}
+.sheet h3{font-size:1.25rem}
+.sheet .meta{font-size:.82rem;color:var(--mute);margin-top:.2rem}
+.scopebox{margin-top:.8rem;padding:.6rem .8rem;background:var(--neu-bg);font-size:.86rem;border-radius:4px}
+.hot{cursor:pointer;border-radius:4px;outline:1px dashed var(--line2);outline-offset:3px}
+.hot:hover{outline:2px dashed var(--accent)}
+.hot.on{outline:2px solid var(--accent)}
+.headline{margin-top:1.1rem;font-family:var(--serif);font-weight:600;font-size:1.05rem;line-height:1.65}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+.three div{border:1px solid var(--line);border-radius:4px;padding:.6rem .7rem;font-size:.8rem;color:var(--mute);min-width:0}
+.three b{display:block;font-size:1.5rem;color:var(--ink);font-family:var(--serif);line-height:1.2}
+.three i{display:block;font-style:normal;margin-top:.1rem}
+.cnt{margin-top:.6rem;font-size:.78rem;color:var(--mute)}
+.sl{font-size:.82rem;color:var(--mute);margin:1.1rem 0 .4rem;font-weight:700}
+.tbl{border:1px solid var(--line);border-radius:4px;overflow:hidden;font-size:.86rem}
+.tr{display:grid;grid-template-columns:7rem 8.6rem 8.4rem 1fr;gap:.6rem;padding:.55rem .7rem;align-items:start}
+.tr+.tr{border-top:1px solid var(--line)}
+.tr.th{background:var(--neu-bg);color:var(--mute);font-size:.74rem}
+.tnote{font-size:.82rem;color:var(--ink2);margin-top:.5rem;padding:.5rem .7rem;background:var(--neu-bg);border-radius:4px}
+.pill{display:inline-block;font-size:.76rem;font-weight:700;padding:.12rem .55rem;border-radius:999px;white-space:nowrap}
+.p-ok{background:var(--ok-bg);color:var(--ok)}
+.p-neu{background:var(--neu-bg);color:var(--ink2);border:1px solid var(--line2)}
+.p-miss{background:transparent;color:var(--mute);border:1px dashed var(--mute)}
+.p-watch{background:var(--warn-bg);color:var(--warn)}
+.p-act{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.p-crit{background:var(--crit-bg);color:var(--crit)}
+.date{margin-top:.4rem;padding:.7rem .9rem;border:1px solid var(--crit);border-radius:4px;background:var(--crit-bg);font-size:.88rem}
+.todo{margin:.4rem 0 0;padding:0;list-style:none;font-size:.88rem}
+.todo li{display:grid;grid-template-columns:1.5rem 1fr;gap:.4rem;padding:.4rem 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo em{font-style:normal;font-size:.76rem;color:var(--mute);display:block}
+.unseen{font-size:.86rem;margin:.3rem 0 0;padding:0;list-style:none}
+.unseen li{padding:.3rem 0;border-top:1px solid var(--line)}
+.unseen li:first-child{border-top:0}
+.foot{margin-top:1rem;font-size:.76rem;color:var(--mute);line-height:1.6}
+.explain{position:sticky;top:calc(env(safe-area-inset-top,0px) + .8rem);background:var(--paper);border:1px solid var(--accent);border-radius:8px;padding:1.1rem 1.2rem;min-width:0}
+.explain .k{font-size:.78rem;color:var(--accent);font-weight:700}
+.explain h4{margin:.3rem 0 .5rem;font-family:var(--serif);font-size:1.1rem;line-height:1.4}
+.explain p{font-size:.93rem;color:var(--ink2)}
+.hint{font-size:.85rem;color:var(--mute);margin-top:.9rem}
+.read{margin-top:1.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.read div{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem;font-size:.92rem;color:var(--ink2);min-width:0}
+.read .pill{margin-bottom:.5rem}
+.levels{margin-top:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;font-size:.92rem;color:var(--ink2)}
+.levels b{color:var(--ink)}
+.levels p+p{margin-top:.35rem}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.4rem;margin-top:1.5rem;align-items:start}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:1.3rem 1.4rem;min-width:0}
+.box h3{font-size:1.15rem;margin-bottom:.3rem}
+.checks{list-style:none;margin:.9rem 0 0;padding:0}
+.checks li{border-top:1px solid var(--line)}
+.checks li:first-child{border-top:0}
+.checks label{display:grid;grid-template-columns:1.6rem 1fr;gap:.6rem;padding:.7rem 0;cursor:pointer}
+.checks input{width:1.15rem;height:1.15rem;margin-top:.3rem;accent-color:var(--accent)}
+.checks b{display:block}
+.checks span{display:block;font-size:.88rem;color:var(--mute)}
+.counter{margin-top:.8rem;font-size:.9rem;color:var(--ink2);padding:.6rem .8rem;background:var(--tint);border-radius:4px}
+.three-q{margin:.7rem 0 0;padding-left:1.2rem;color:var(--ink2);font-size:.95rem}
+.three-q li{margin:.4rem 0}
+.qbox{margin-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.qbox .box ul{margin:.6rem 0 0;padding-left:1.1rem;color:var(--ink2);font-size:.93rem}
+.qbox .box p{font-size:.93rem;color:var(--ink2);margin-top:.5rem}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin-top:1.4rem;padding:0;list-style:none}
+.steps li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:.9rem;min-width:0;font-size:.88rem;color:var(--ink2)}
+.steps b{display:block;color:var(--ink);margin-bottom:.3rem;font-size:.95rem}
+.steps i{font-style:normal;font-size:.78rem;color:var(--accent);font-weight:700}
+.pre{margin-top:1rem;font-size:.93rem;color:var(--ink2)}
+.timebox{margin-top:1.2rem;padding:.9rem 1.1rem;border-left:3px solid var(--accent);background:var(--tint);font-size:.95rem;color:var(--ink2)}
+
+.bottom{background:var(--hero);color:var(--hero-fg);padding-block:2.6rem}
+.bottom h3{font-size:1.1rem;margin-bottom:.5rem}
+.bottom ul{margin:0 0 1.2rem;padding-left:1.1rem;color:var(--hero-mute);font-size:.93rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.bottom .lim{font-size:.86rem;color:var(--hero-mute);border-top:1px solid rgba(255,255,255,.2);padding-top:1rem;margin-top:1.2rem}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:.8rem}
+.contact .c{border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:1.1rem 1.2rem;min-width:0}
+.contact .who{font-family:var(--serif);font-size:1.15rem;font-weight:700}
+.contact .line{margin-top:.6rem;font-size:1.1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.contact .line a{color:var(--hero-fg)}
+.contact button{font:inherit;font-size:.8rem;border:1px solid rgba(255,255,255,.5);background:transparent;color:var(--hero-fg);border-radius:999px;padding:.15rem .7rem;cursor:pointer}
+.contact small{display:block;margin-top:.7rem;color:var(--hero-mute);font-size:.9rem;line-height:1.65}
+
+/* 1단계(파랑) 자료 점검 → 2단계(보라) 질문지 */
+.stage{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:1.3rem 1.4rem;margin-top:1.4rem}
+.stage.st1{border-top:4px solid var(--accent)}
+.stage.st2{border-top:4px solid var(--st2);background:var(--st2-bg);border-color:var(--st2)}
+.stagehead{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.stagehead h3{font-size:1.15rem}
+.stagetag{font-size:.8rem;font-weight:700;padding:.15rem .7rem;border-radius:999px;background:var(--tint);color:var(--accent)}
+.stagetag.two{background:var(--paper);color:var(--st2);border:1px solid var(--st2)}
+.lens8{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0 0;padding:0;list-style:none}
+.lens8 li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.8rem .9rem;min-width:0}
+.lens8 b{display:block;font-size:.98rem}
+.lens8 .q{display:block;margin-top:.2rem;font-size:.9rem;color:var(--ink2)}
+.lens8 .ex{display:block;margin-top:.35rem;font-size:.82rem;color:var(--mute)}
+.stagenote{margin-top:.9rem;font-size:.92rem;color:var(--ink2)}
+.arrow{text-align:center;color:var(--mute);font-size:1.1rem;margin-top:.8rem}
+.stage .qbox{margin-top:1rem}
+.stage .box{background:var(--paper)}
+@media (max-width:900px){.lens8{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.lens8{grid-template-columns:1fr}}
+/* 기본검진(파랑)과 정밀검진(청록) 구분 */
+.tier .tag{display:inline-block;padding:.1rem .65rem;border-radius:999px;font-weight:700;background:var(--tint);color:var(--accent);margin-bottom:.5rem}
+.tier.deep{background:var(--deep-bg);border-color:var(--deep);box-shadow:inset 0 3px 0 var(--deep)}
+.tier.deep .tag{background:var(--paper);color:var(--deep);border:1px solid var(--deep)}
+.tier.deep h3{color:var(--deep)}
+.deep-note{background:var(--deep-bg);border-left:3px solid var(--deep);padding:.7rem .9rem;border-radius:4px}
+/* 샘플 검진표: 책상 위의 종이 문서처럼, 서체와 띠 색을 본문과 다르게 */
+.desk{background:var(--desk);border-radius:10px;padding:1.6rem;min-width:0}
+.sheet{border:0;border-top:8px solid var(--stripe,var(--accent));border-radius:2px;font-family:var(--serif);padding:1.8rem 1.9rem;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.sheet[data-t="a"]{--stripe:var(--ok)}
+.sheet[data-t="b"]{--stripe:var(--crit)}
+.docbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.9rem}
+.docbar .case{font-family:var(--sans);font-size:.8rem;font-weight:700;padding:.2rem .65rem;border-radius:4px;border:1px solid var(--stripe);color:var(--stripe)}
+.sheet .fake{margin-bottom:0}
+.sheet h3{font-size:1.4rem;font-weight:700;border-bottom:1px solid var(--line2);padding-bottom:.6rem}
+.sheet .headline{font-size:1.12rem}
+.sheet .pill,.sheet .sl,.sheet .tr.th,.sheet .three div,.sheet .cnt,.sheet .tnote,.sheet .foot,.sheet .fake,.sheet .meta,.sheet .scopebox,.sheet .todo em{font-family:var(--sans)}
+#b-a[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+#b-b[aria-pressed="true"]{background:var(--crit);border-color:var(--crit);color:var(--paper)}
+@media (max-width:780px){.desk{padding:.5rem}.sheet{padding:1.2rem 1rem}}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}.gain{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:780px){
+  .flow{grid-template-columns:1fr}.flow>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.25)}
+  .lens .row{grid-template-columns:1fr;gap:.2rem}.lens .row.head{display:none}
+  .tiers,.docs,.gain,.read,.cols,.steps,.contact,.two,.cards,.qbox{grid-template-columns:1fr}
+  .demo{grid-template-columns:1fr}
+  .explain{order:-1;position:sticky;top:calc(env(safe-area-inset-top,0px) + .4rem);z-index:5;padding:.8rem 1rem;max-height:38vh;overflow:auto}
+  .explain p{font-size:.88rem}
+  .explain .hint{display:none}
+  .tr{grid-template-columns:1fr;gap:.2rem}.tr.th{display:none}
+  .three{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body style="margin:0">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">제공 · 로펌 머스트노우 조우성 변호사</div>
+    <h1>간략한 정보와 서류를 보내 주시면, 8개 영역을 진단해 되돌리기 어려운 날짜와 먼저 할 일을 한 장으로 정리해 드립니다</h1>
+    <p class="lead">리걸체크업은 기업 리스크 건강진단입니다. 대표님이 고르신 계약서 1~3건은 변호사가 원문으로 읽고, 나머지 영역은 질문 답변과 기본 서류로 문제 신호를 가립니다. 그 결과를 되돌리기 어려운 날짜와 지금 먼저 할 일 중심으로 한 장의 검진표에 정리합니다. 각 영역의 판정과 권고는 변호사가 검토해 적습니다.</p>
+    <ul class="areas" aria-label="진단하는 8개 영역"><li>계약 부담</li><li>기한·조건</li><li>분쟁·해지</li><li>인허가·규제</li><li>지식재산·개인정보</li><li>의사결정 체계</li><li>사람·근로</li><li>보증·담보</li></ul>
+    <p style="margin-top:.7rem;font-size:.88rem;color:var(--hero-mute);max-width:44em">계약서 안의 조항(계약 부담·기한·분쟁·보증 등)은 원문으로 확인하고, 계약 밖 현황(인허가·승인 기록·근로 등)은 질문 답변으로 먼저 가립니다.</p>
+    <div class="flow" aria-label="한눈에 보기">
+      <div><b>준비하실 것</b><span>간략한 회사 정보(질문 답변)와 기본 서류</span><small>계약서 1~3건 포함. 정리되어 있지 않아도 되고, 없는 서류는 "없음"이라고 표시하시면 됩니다.</small></div>
+      <div><b>받으시는 것</b><span>검진표 1장 · 상세 결과지 · 실행표 · 결과 상담</span><small>검진표는 점검 결과를 한 장에 모은 문서입니다. 아래에서 샘플을 보실 수 있습니다.</small></div>
+      <div><b>얻으시는 것</b><span>8개 영역 진단 · 되돌리기 어려운 날짜 · 먼저 할 일 3가지</span><small>예를 들어 해지 통지일을 놓쳐 계약이 자동으로 이어지거나, 대표님 개인 보증을 모르고 지나가는 일을 미리 알 수 있습니다.</small></div>
+    </div>
+    <p class="scope">확인하는 범위는 대표님이 내신 자료와 고르신 계약입니다. 보지 못한 곳은 '이번에 보지 않음'으로 따로 적으며, 이는 이상이 없다는 뜻이 아닙니다. 유료 서비스이며, 비용과 일정은 문의해 주시면 서면으로 안내해 드립니다.</p>
+    <nav class="nav" aria-label="바로가기"><a href="#s1">1 무엇을 점검하나</a><a href="#s2">2 어떤 결과를 받나</a><a href="#s3">3 무엇을 내면 되나</a><a href="#contact" class="cta">문의 방법</a></nav>
+  </div>
+</header>
+
+<main>
+<section id="s1"><div class="wrap">
+  <div class="eyebrow">1 · 무엇을 점검하나</div>
+  <h2>제출하신 자료로 8가지를 점검하고, 질문지로 한 번 더 살핍니다</h2>
+  <p class="sub">서류만으로는 보이지 않는 회사의 현황과 고민은 별도의 질문지로 받아 추가로 검토합니다.</p>
+
+  <div class="stage st1">
+    <div class="stagehead"><span class="stagetag">1단계</span><h3>제출하신 자료를 바탕으로 이 8가지를 점검합니다</h3></div>
+    <ul class="lens8" aria-label="점검하는 8개 영역"><li><b>계약 부담</b><span class="q">책임은 어디까지인가</span><span class="ex">손해배상 상한, 비용 부담, 대표 개인이 진 책임</span></li><li><b>기한·조건</b><span class="q">놓치면 되돌리기 어려운 날짜는 언제인가</span><span class="ex">자동갱신, 해지 통지 기한, 허가 만료일</span></li><li><b>분쟁·해지</b><span class="q">문제가 생기면 어떻게 끝나는가</span><span class="ex">해지 사유, 위약금, 잘못을 바로잡을 수 있는 기간</span></li><li><b>인허가·규제</b><span class="q">사업을 계속할 자격은 유지되는가</span><span class="ex">허가·신고 현황, 최근 행정처분</span></li><li><b>지식재산·개인정보</b><span class="q">회사 자산과 정보는 누구 것인가</span><span class="ex">외주 결과물의 권리, 개인정보 처리방침</span></li><li><b>의사결정 체계</b><span class="q">누가 승인했는가</span><span class="ex">이사회 승인, 의사록 등 승인 기록</span></li><li><b>사람·근로</b><span class="q">사람과의 계약은 제대로 되어 있는가</span><span class="ex">근로계약서, 프리랜서·도급 계약의 형태</span></li><li><b>보증·담보</b><span class="q">회사와 대표는 무엇을 걸었는가</span><span class="ex">연대보증, 담보, 한 곳에서 문제가 생기면 다른 채무도 함께 문제 되는 대출 약정</span></li></ul>
+    <p class="stagenote">계약서 안의 조항은 원문으로 확인하고, 계약 밖 현황은 2단계 질문지로 먼저 가립니다.</p>
+  </div>
+  <div class="arrow" aria-hidden="true">▼</div>
+  <div class="stage st2">
+    <div class="stagehead"><span class="stagetag two">2단계</span><h3>별도의 질문지를 받아 추가로 검토합니다</h3></div>
+    <div class="qbox">
+      <div class="box">
+        <h3>먼저, 5분 사전 질문</h3>
+        <p>자료 없이 답합니다.</p>
+        <ul><li>매출을 좌우하는 핵심 거래처가 몇 곳인지</li><li>분쟁·내용증명·클레임이 있는지(있다·없다만 답하고 내용은 적지 않습니다)</li><li>인허가·면허의 만료일을 관리하고 계신지</li><li>회사나 대표님이 선 보증·담보가 있는지</li><li>6~12개월 안의 투자·신사업·해외·대규모 계약 계획</li></ul>
+      </div>
+      <div class="box">
+        <h3>신청 후, 약 10분 자세한 질문 15문항</h3>
+        <p>의사결정 절차, 계약 관리, 규제, 지식재산·개인정보, 인사·노무, 재무·보증을 묻고, 마지막에 <b>지금 가장 걱정되는 사안 한 가지와 먼저 봐 주었으면 하는 영역</b>을 한 줄로 적으시게 합니다. 이때도 상대방 이름과 경위는 적지 않으셔도 됩니다.</p>
+        <p>모르는 항목은 "모름"이라고 답하셔도 정상 답변이며 불리하게 반영되지 않습니다. 정답을 맞히는 설문이 아닙니다.</p>
+      </div>
+    </div>
+    <p class="stagenote">질문지 답변은 서류에 없는 현황(인허가 관리, 승인 절차, 인사·노무 등)에서 문제 신호를 가리는 데 쓰이고, 걱정되는 사안은 먼저 볼 영역을 정하는 데 참고합니다. 답변만으로 본 것은 검진표에 서류로 확인한 것과 구분해 적습니다.</p>
+  </div>
+
+  <h3 class="h3s">두 가지 검진</h3>
+  <div class="tiers">
+    <div class="tier main">
+      <div class="tag">처음 받으시는 분께</div>
+      <h3>기본검진</h3>
+      <dl>
+        <dt>보는 범위</dt><dd>고르신 계약 1~3건은 원문을 읽어 확인합니다. 나머지 영역은 질문 답변으로 문제 신호가 있는지 가립니다.</dd>
+        <dt>준비하실 것</dt><dd>질문 답변, 등기부, 정관, 계약대장, 계약서 1~3건</dd>
+        <dt>결과 상담</dt><dd>15~20분</dd>
+      </dl>
+    </div>
+    <div class="tier deep">
+      <div class="tag">더 깊게 보고 싶을 때</div>
+      <h3>정밀검진</h3>
+      <dl>
+        <dt>보는 범위</dt><dd>계약 외 서류(의사록, 근로계약 등)와 계약 5건 내외까지 원문으로 확인합니다.</dd>
+        <dt>결과 상담</dt><dd>30분</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note">어느 쪽이 맞는지는 자료 없이 답하는 5분짜리 사전 질문으로 이유와 함께 안내해 드립니다. 선택은 대표님이 하십니다. 계약이 많지 않으면 기본검진으로 충분할 수 있습니다.</p>
+</div></section>
+
+<section id="s2"><div class="wrap">
+  <div class="eyebrow">2 · 어떤 결과를 받나</div>
+  <h2>대표님이 5분에 읽는 한 장, 그리고 그 근거</h2>
+  <p class="sub">날짜를 알려 드리는 데서 끝나지 않습니다. 8개 영역을 한 틀로 훑고, 근거를 밝히고, 순서를 정해 실행표까지 드립니다. 점수나 등급은 없습니다.</p>
+
+  <div class="gain">
+    <div><b>넓게 봅니다</b>계약 부담, 기한, 분쟁, 인허가, 지식재산, 의사결정, 사람, 보증의 8개 영역을 같은 틀로 훑습니다. 원문을 읽는 것은 고르신 계약이고, 나머지는 질문 답변으로 신호를 가립니다.</div>
+    <div><b>근거를 밝힙니다</b>서류로 확인한 것은 어느 서류 어느 조항인지 적고, 답변만으로 본 것은 그렇다고 구분합니다.</div>
+    <div><b>순서를 정해 드립니다</b>지금 먼저 할 일 3가지와 되돌리기 어려운 날짜를 앞에 두고, 나머지는 때에 맞춰 실행표로 나눕니다.</div>
+    <div><b>변호사가 검토합니다</b>각 영역의 판정과 권고는 변호사가 직접 검토해 적습니다. 제출 자료 범위 안의 의견이며 법률의견서는 아닙니다.</div>
+  </div>
+
+  <div class="docs">
+    <div class="doc"><b>검진표 1장</b><span>대표님이 먼저 읽는 문서. 날짜, 먼저 할 일, 이번에 보지 않은 곳이 한 장에 있습니다.</span></div>
+    <div class="doc"><b>상세 결과지</b><span>각 소견의 근거 서류와 조항 위치를 적은 설명서입니다.</span></div>
+    <div class="doc"><b>실행표</b><span>무엇을 어떤 순서로 할지 정리한 표입니다. 해결을 누구에게 맡기실지는 대표님이 정하십니다.</span></div>
+    <div class="doc"><b>결과 상담</b><span>검진표를 함께 보며 모르는 말을 풀어 드립니다. 결과지를 보내기 전에 일정을 먼저 잡습니다.</span></div>
+  </div>
+
+  <div class="toggle" role="group" aria-label="샘플 유형">
+    <span class="lbl">샘플 검진표(가상)</span>
+    <button type="button" id="b-a" aria-pressed="true">손볼 곳이 적은 경우</button>
+    <button type="button" id="b-b" aria-pressed="false">손볼 곳이 있는 경우</button>
+  </div>
+  <p class="tghint">두 경우 모두 눌러 보세요. 점선으로 둘러싼 칸을 누르면 그 칸의 뜻이 설명됩니다.</p>
+
+  <div class="demo">
+    <div class="desk"><article class="sheet" id="sheet" aria-live="polite"></article></div>
+    <aside class="explain" aria-live="polite">
+      <div class="k">이 칸은 무엇인가요</div>
+      <h4 id="ex-t">점선 칸을 눌러 보세요</h4>
+      <p id="ex-p">검진표의 칸을 누르면 그 칸이 무엇을 뜻하는지, 대표님이 무엇을 보시면 되는지 이곳에 설명합니다.</p>
+      <p class="hint">샘플의 회사·계약·날짜·수치는 모두 설명용 가상 설정이며, 실제 의뢰 결과와 다를 수 있습니다.</p>
+    </aside>
+  </div>
+
+  <div class="read">
+    <div><span class="pill p-ok">양호</span><br>제출하신 서류 원문에서 문제 신호를 찾지 못했다는 뜻입니다. 어느 계약 어느 조항인지 함께 적습니다. 앞으로의 안전을 약속하는 표시는 아닙니다.</div>
+    <div><span class="pill p-neu">답변상 신호 없음</span><br>질문 답변에 문제 신호가 없다는 뜻입니다. 서류를 확인한 것이 아니므로 양호와 다릅니다.</div>
+    <div><span class="pill p-miss">이번에 보지 않음</span><br>서류도 답변도 받지 못했거나 이번 범위 밖이라 판단하지 않았다는 뜻입니다. 이상이 없다는 뜻이 아닙니다.</div>
+  </div>
+  <div class="levels">
+    <p><b>손볼 정도는 세 단계로 적습니다.</b></p>
+    <p><b>지켜볼 것</b> 지금 문제가 되지는 않지만 정리를 권하는 것</p>
+    <p><b>정리 권고</b> 지금 손대면 비용이 적게 드는 것</p>
+    <p><b>먼저 손볼 것</b> 사업 계속이나 대표님 개인 책임에 닿거나 기한이 가까운 것</p>
+  </div>
+</div></section>
+
+<section id="s3"><div class="wrap">
+  <div class="eyebrow">3 · 무엇을 내면 되나</div>
+  <h2>정리되어 있지 않아도 됩니다. 있는 그대로 보내 주세요</h2>
+  <p class="sub">없는 서류는 "없음"이라고 적어 보내시면 제출로 인정하고 그대로 진행합니다. 없다는 사실도 진단 정보가 됩니다. 진단에 필요하지 않은 주민등록번호·개인 연락처 같은 개인정보는 가려서 보내셔도 됩니다.</p>
+  <div class="timebox">대표님이 쓰실 시간은 사전 질문 약 5분, 신청 후 자세한 질문 약 10분, 그리고 서류를 찾아 보내시는 시간입니다. 결과를 받기까지의 일정은 문의해 주시면 구체적으로 안내해 드립니다.</div>
+
+  <div class="cols">
+    <div class="box">
+      <h3>기본검진 서류 목록</h3>
+      <p style="font-size:.92rem;color:var(--mute)">체크해 보며 준비 상태를 가늠해 보세요. 이 체크는 저장되거나 전송되지 않습니다.</p>
+      <ul class="checks" id="checks">
+        <li><label for="c1"><input type="checkbox" id="c1"><div><b>자세한 질문 15문항 답변</b><span>신청 후 보내 드립니다. 모르는 항목은 "모름"이라고 답하시면 됩니다.</span></div></label></li>
+        <li><label for="c2"><input type="checkbox" id="c2"><div><b>최신 법인등기부등본</b><span>직접 내셔도 되고, 사무소가 열람·발급을 대행할 수도 있습니다(실비 별도).</span></div></label></li>
+        <li><label for="c3"><input type="checkbox" id="c3"><div><b>정관</b><span>회사의 기본 규칙을 적은 문서입니다. 없으면 "없음"으로 표시해 주세요.</span></div></label></li>
+        <li><label for="c4"><input type="checkbox" id="c4"><div><b>계약대장</b><span>계약 상대방·기간·자동갱신 여부·해지 통지일을 적은 목록입니다. 없으면 "없음"으로 표시하시면 양식을 드립니다.</span></div></label></li>
+        <li><label for="c5"><input type="checkbox" id="c5"><div><b>검토받고 싶은 계약서 원문 1~3건</b><span>수정·재체결된 계약은 최초본과 수정본을 함께 주세요.</span></div></label></li>
+        <li><label for="c6"><input type="checkbox" id="c6"><div><b>인허가·면허·신고 현황표 1장</b><span>허가가 필요한 사업만 해당합니다.</span></div></label></li>
+      </ul>
+      <div class="counter" id="counter">준비된 항목 0 / 6</div>
+      <p class="pre deep-note"><b>정밀검진</b>은 위 목록에 더해 이사회 의사록, 임원·근로계약과 취업규칙, 분쟁·소송 목록, 조직도, 계약 5건 내외를 냅니다.</p>
+    </div>
+    <div class="box">
+      <h3>계약 3건은 이렇게 고르세요</h3>
+      <ol class="three-q">
+        <li>해지되면 다음 분기 매출이 가장 크게 빠지는 거래처 계약은 무엇입니까?</li>
+        <li>서명하고 다시 읽지 않았지만 자동갱신·위약금·독점이 있을 법한 계약은 무엇입니까?</li>
+        <li>대표님 개인이 보증인이나 서명 당사자로 들어간 계약이 있습니까?</li>
+      </ol>
+      <p class="pre">서로 다른 거래처와 유형을 권합니다. 이미 분쟁이 진행 중인 계약은 이 검진이 아니라 별도 상담으로 다루는 것이 맞습니다. 계약에 상대방과의 비밀유지 조항이 있다면 제3자에게 내도 되는지 먼저 확인해 주세요.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><i>첫째</i><b>문의 · 이해충돌 확인</b>사무소가 이미 상대방 쪽을 맡고 있는지 먼저 확인합니다. 회사명·대표자명 같은 정보만 받고 사정은 묻지 않습니다.</li>
+    <li><i>둘째</i><b>5분 사전 질문</b>자료 없이 답하시면 기본/정밀 중 어느 쪽이 맞을지 이유와 함께 안내합니다.</li>
+    <li><i>셋째</i><b>견적 안내</b>서류를 받기 전에 비용과 일정을 서면으로 안내합니다. 견적을 보시고 진행 여부를 정하시면 됩니다.</li>
+    <li><i>넷째</i><b>서류와 질문 제출</b>위 목록과 자세한 질문 15문항을 내시면 검진표, 상세 결과지, 실행표를 드립니다.</li>
+    <li><i>다섯째</i><b>결과 상담</b>기본검진 15~20분, 정밀검진 30분. 실행은 직접 하셔도, 다른 전문가에게 맡기셔도, 사무소에 요청하셔도 됩니다.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="bottom" id="contact"><div class="wrap">
+  <div class="two">
+    <div>
+      <h3>이 점검이 하는 일</h3>
+      <ul>
+        <li>질문 답변과 기본 서류로 8개 영역의 문제 신호 가리기</li>
+        <li>고르신 계약 원문의 핵심 조항 확인</li>
+        <li>날짜와 먼저 할 일 정리, 실행표, 결과 상담</li>
+      </ul>
+    </div>
+    <div>
+      <h3>이 점검이 하지 않는 일</h3>
+      <ul>
+        <li>회사의 모든 법률 위험을 조사하는 전수 법률감사</li>
+        <li>진행 중인 분쟁 대응, 소송 수행, 정식 법률의견서</li>
+        <li>계약서 전면 재작성, 상시 법률 모니터링</li>
+        <li>금융기관·투자자·거래상대방 등 제3자에게 제출하기 위한 문서 작성</li>
+      </ul>
+    </div>
+  </div>
+  <h3>문의하기</h3>
+  <div class="contact">
+    <div class="c">
+      <div class="who">로펌 머스트노우 · 조우성 변호사</div>
+      <div class="line"><a href="tel:01054720157">010-5472-0157</a><button type="button" data-copy="010-5472-0157">복사</button></div>
+      <div class="line"><a href="mailto:law@mustknow.co.kr">law@mustknow.co.kr</a><button type="button" data-copy="law@mustknow.co.kr">복사</button></div>
+      <small>유료 서비스이며, 비용과 일정은 문의해 주시면 서면으로 안내해 드립니다. 전화·메일 링크가 열리지 않으면 복사 버튼을 이용해 주세요.</small>
+    </div>
+    <div class="c">
+      <div class="who">처음 문의하실 때</div>
+      <small style="margin-top:.5rem;color:var(--hero-fg);font-size:.95rem">메일 제목을 <b>[기업검진 문의] 회사명</b>으로 쓰시고, 처음에는 회사명·대표자명·연락처만 보내 주세요. 사정과 자료는 이해충돌을 확인한 뒤에 요청드립니다.</small>
+    </div>
+  </div>
+  <p class="lim">제출하신 자료와 지정하신 계약의 범위 안에서 작성한 진단 의견이며 결과를 보장하지 않습니다. '검진'은 순서와 표기 방식을 알기 쉽게 빌린 표현입니다. 의료 검진과 달리 법률 위험은 전수 확인이 아니며, 이 서비스는 법률감사나 법률의견서를 대체하지 않습니다. 제출 자료는 변호사의 비밀유지의무 대상이며 원본은 납품 후 1년이 지나면 파기합니다.</p>
+</div></footer>
+
+<script>
+(function(){
+  function copyText(t,btn,ok){
+    try{navigator.clipboard.writeText(t).then(function(){btn.textContent=ok},function(){btn.textContent="직접 선택해 복사하세요"})}catch(e){btn.textContent="직접 선택해 복사하세요"}
+  }
+
+  var S={
+    a:{co:"가상A유통",kind:"기본검진",date:"2026-12-02",
+      head:"계약서 원문을 확인한 8개 항목 중 7개는 문제 신호가 없어 양호했고, 1개는 정리를 권합니다. 먼저 하실 일은 3가지이고, 가장 가까운 기한은 2027-01-31입니다.",
+      a:7,b:1,c:7,d:1,
+      contracts:"① 주요 판매처 공급계약 ② 물류 위탁계약 ③ 임대차계약",
+      rows:[
+        ["계약 부담","양호","ok",3,1,0,"지정 계약 3건의 책임한도(손해배상 상한)·비용 부담·용역 범위 조항에서 문제 신호를 찾지 못했습니다."],
+        ["기한·조건","지켜볼 것","watch",2,1,0,"공급계약 제12조가 자동갱신이고 해지 통지 기한이 2027-01-31입니다."],
+        ["분쟁·해지","양호","ok",3,1,0,"해지 사유와 시정 기간(잘못을 바로잡을 수 있는 기간) 조항이 양쪽에 같게 적혀 있습니다."],
+        ["인허가·규제","답변상 신호 없음","neu",0,1,1,"허가가 필요한 사업이 아니라고 답변하셨습니다. 현황표는 받지 않아 확인하지 않았습니다."],
+        ["지식재산·개인정보","답변상 신호 없음","neu",0,1,1,"처리방침이 있다고 답변하셨습니다. 문서는 보지 않았습니다."],
+        ["의사결정 체계","답변상 신호 없음","neu",0,1,1,"승인 절차가 있다고 답변하셨습니다. 의사록은 이번 범위 밖입니다."],
+        ["사람·근로","답변상 신호 없음","neu",0,1,0,"근로계약서를 모두 작성했다고 답변하셨습니다. 서류는 보지 않았습니다."],
+        ["보증·담보","정리 권고","act",0,1,1,"대표 개인 보증이 있다고 답변하셨습니다. 계약서를 받지 않아 서류로는 확인 전입니다."]
+      ],
+      dates:"2027-01-31 · 공급계약 자동갱신. 갱신을 원치 않으면 이 날까지 서면으로 통지해야 합니다.",
+      todo:[["자동갱신 통지 기한 2027-01-31을 캘린더에 올리고 갱신 여부를 정합니다","근거: 서류 확인 · 스스로 처리 가능"],
+            ["대표님 개인 보증이 걸린 계약을 찾아 보증 범위와 기한을 확인합니다","근거: 답변 · 정밀검진에서 확인 가능"],
+            ["계약대장을 만들어 갱신일·해지 통지일을 한곳에 정리합니다","근거: 답변 · 스스로 처리 가능"]],
+      unseen:[["인허가 현황","현황표 1장을 주시면 확인할 수 있습니다"],["개인정보 처리방침","처리방침 문서를 주시면 확인할 수 있습니다"],["의사결정 기록","최근 2년 의사록을 주시면 확인할 수 있습니다"],["보증·차입","차입·보증 계약서를 주시면 확인할 수 있습니다"]]},
+    b:{co:"가상B제조",kind:"기본검진",date:"2026-12-02",
+      head:"계약서 원문을 확인한 10개 항목 중 5개는 양호했고 5개는 손볼 곳이 있었습니다. 먼저 하실 일은 3가지이고, 가장 가까운 기한은 2027-01-15입니다.",
+      a:5,b:5,c:5,d:3,
+      contracts:"① 핵심 납품처 공급계약 ② 설비 차입 계약 ③ 가공 위탁계약",
+      rows:[
+        ["계약 부담","먼저 손볼 것","crit",4,1,0,"차입 계약 제9조에서 대표이사가 연대보증인이고 보증 범위와 기한이 정해져 있지 않습니다. 위탁계약에는 책임한도(손해배상 상한)가 없습니다."],
+        ["기한·조건","먼저 손볼 것","crit",2,1,0,"공급계약 제21조가 자동갱신이고 해지 통지 기한이 2027-01-15입니다."],
+        ["분쟁·해지","정리 권고","act",3,1,0,"공급계약 제17조의 해지 사유가 발주사에게만 열려 있고, 잘못을 바로잡을 시정 기간도 없습니다."],
+        ["인허가·규제","답변상 신호 없음","neu",0,1,1,"최근 2년 행정처분이 없다고 답변하셨습니다. 현황표는 받지 않아 확인하지 않았습니다."],
+        ["지식재산·개인정보","양호(지식재산만)","ok",1,1,1,"외주 결과물의 권리 귀속 조항(지식재산)에서만 문제 신호를 찾지 못했습니다. 개인정보 처리방침은 이번에 보지 않아 개인정보는 판단하지 않았습니다."],
+        ["의사결정 체계","정리 권고","act",0,1,1,"중요 거래의 승인 절차가 문서로 없다고 답변하셨습니다. 서류는 보지 않아 확정이 아닙니다."],
+        ["사람·근로","지켜볼 것","watch",0,1,0,"프리랜서 인력의 계약 형태를 점검한 적이 없다고 답변하셨습니다. 서류는 보지 않았습니다."],
+        ["보증·담보","정리 권고","act",0,1,1,"지정 계약 밖의 보증이 있다고 답변하셨습니다. 서류는 보지 않았습니다."]
+      ],
+      dates:"2027-01-15 · 공급계약 자동갱신. 갱신을 원치 않으면 이 날까지 서면으로 통지해야 합니다.",
+      todo:[["갱신 여부를 정하고 2027-01-15 전에 서면으로 통지하거나 갱신 협의를 시작합니다","근거: 서류 확인 · 전문가 도움 권장"],
+            ["차입 계약 제9조의 대표님 연대보증 범위와 기한을 한정하도록 협의합니다","근거: 서류 확인 · 전문가 도움 권장"],
+            ["갱신 협의 때 공급계약 제17조의 해지 사유를 양쪽에 같게 고치고 시정 기간을 요청합니다","근거: 서류 확인 · 전문가 도움 권장"]],
+      unseen:[["인허가 현황","현황표 1장을 주시면 확인할 수 있습니다"],["개인정보 처리방침","처리방침 문서를 주시면 확인할 수 있습니다"],["의사결정 기록","최근 2년 의사록을 주시면 확인할 수 있습니다"],["지정 계약 밖 보증","차입·보증 계약서를 주시면 확인할 수 있습니다"]]}
+  };
+  var EX={
+    head:["한 줄 요약","검진표의 첫 문장입니다. 서류 원문으로 확인한 항목 중 괜찮은 것을 먼저 말하고, 먼저 할 일이 몇 가지인지와 가장 가까운 기한을 알려 드립니다. 점수나 등급은 쓰지 않습니다."],
+    three:["세 칸 요약","검사한 항목을 무엇으로 봤는지에 따라 세 갈래로 나눈 개수입니다. 서류 원문으로 확인한 것, 질문 답변만으로 본 것, 이번에 보지 않은 것입니다. 세 칸을 더하면 검사한 항목 전체입니다. 총점이 아니며, 서로 비교하는 값도 아닙니다."],
+    status:["상태 칸","그 영역에서 가장 무거운 판정 하나입니다. 양호는 서류 원문을 확인한 경우에만, 답변상 신호 없음은 답변만 있는 경우에만 씁니다. 지켜볼 것은 정리를 권하는 정도, 정리 권고는 지금 손대면 비용이 적은 정도, 먼저 손볼 것은 사업 계속이나 대표님 개인 책임에 닿거나 기한이 가까운 정도입니다. 이 칸은 영역별 판정이고, 위의 숫자는 항목 수입니다."],
+    basis:["무엇으로 봤나 칸","그 영역에서 서류 원문 몇 개, 질문 답변 몇 개를 봤고 몇 개는 보지 않았는지입니다. 같은 '신호 없음'이어도 서류를 본 것과 답변만 본 것은 무게가 다릅니다."],
+    note:["한 줄 소견","어느 서류의 어느 조항을 봤는지, 답변만으로 본 것은 그렇다고 밝혀 적습니다. 상담 때 바로 짚어 물어보실 수 있도록 위치를 함께 적습니다."],
+    date:["놓치면 되돌리기 어려운 날짜","자동갱신 통지 기한처럼 지나면 되돌리기 어려운 날짜만 따로 모읍니다. 이번 범위에서 확인된 날짜가 없으면 '확인된 날짜 없음'이라고 적습니다."],
+    todo:["먼저 하실 일 3가지","지금 하실 일은 이 3가지입니다. 각 줄에 근거가 서류 원문인지 질문 답변인지, 스스로 처리할 수 있는지 전문가 도움이 좋은지를 적습니다. 표에 '정리 권고'나 '지켜볼 것'으로 적힌 나머지 항목은 이 3가지를 한 뒤에 실행표의 순서대로 보시면 됩니다."],
+    unseen:["이번에 보지 않은 것","서류가 없거나 범위 밖이라 확인하지 않은 영역과, 보려면 무엇을 주시면 되는지를 한 가지씩 적습니다. 보지 않은 곳이 이상이 없다는 뜻은 아닙니다."]
+  };
+  var cur="a";
+  var sheet=document.getElementById("sheet");
+  function esc(t){return String(t).replace(/[&<>]/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[m]})}
+  function render(){
+    var d=S[cur], o=0,r=0,m=0;
+    d.rows.forEach(function(x){o+=x[3];r+=x[4];m+=x[5]});
+    var T=o+r+m;
+    if(o!==d.a+d.b||r!==d.c+d.d){console.warn("count mismatch",cur)}
+    sheet.setAttribute("data-t",cur);
+    var h='<div class="docbar"><span class="case">'+(cur==="a"?"샘플 1 · 손볼 곳이 적은 경우":"샘플 2 · 손볼 곳이 있는 경우")+'</span><span class="fake">가상 사례 · 실제 의뢰 결과가 아닙니다</span></div>'+
+      '<h3>'+esc(d.co)+' 법률 건강 검진표</h3>'+
+      '<div class="meta">'+d.kind+' · 기준일 '+d.date+'</div>'+
+      '<div class="scopebox">제출해 주신 자료의 범위 안에서만 확인한 결과입니다. 확인한 계약 3건: '+d.contracts+'</div>'+
+      '<p class="headline hot" data-k="head">'+esc(d.head)+'</p>'+
+      '<div class="three hot" data-k="three"><div>서류로 확인한 항목<b>'+o+'</b><i>양호 '+d.a+' · 손볼 곳 '+d.b+'</i></div><div>답변으로 본 항목<b>'+r+'</b><i>신호 없음 '+d.c+' · 신호 있음 '+d.d+'</i></div><div>이번에 보지 않은 항목<b>'+m+'</b><i>이상이 없다는 뜻이 아닙니다</i></div></div>'+
+      '<p class="cnt">검사한 항목 합계 '+T+'개 = '+o+' + '+r+' + '+m+'</p>'+
+      '<div class="sl">영역별 결과</div><div class="tbl"><div class="tr th"><div>영역</div><div>상태</div><div>무엇으로 봤나</div><div>한 줄 소견</div></div>';
+    d.rows.forEach(function(x){
+      h+='<div class="tr"><div><b>'+esc(x[0])+'</b></div><div class="hot" data-k="status"><span class="pill p-'+x[2]+'">'+esc(x[1])+'</span></div><div class="hot" data-k="basis">서류 '+x[3]+' · 답변 '+x[4]+' · 보지 않음 '+x[5]+'</div><div class="hot" data-k="note">'+esc(x[6])+'</div></div>';
+    });
+    h+='</div><p class="tnote">영역별 상태는 그 영역에서 가장 무거운 판정 하나이고, 위 세 칸의 숫자는 항목 수입니다. 단위가 다르므로 표의 칸 수와 위 숫자가 달라도 정상입니다.</p>'+
+      '<div class="sl">놓치면 되돌리기 어려운 날짜</div><div class="date hot" data-k="date">'+esc(d.dates)+'</div>'+
+      '<div class="sl">먼저 하실 일 3가지</div><ul class="todo hot" data-k="todo">';
+    d.todo.forEach(function(t,i){h+='<li><b>'+(i+1)+'</b><div>'+esc(t[0])+'<em>'+esc(t[1])+'</em></div></li>'});
+    h+='</ul><div class="sl">이번에 보지 않은 것</div><ul class="unseen hot" data-k="unseen">';
+    d.unseen.forEach(function(u){h+='<li><b>'+esc(u[0])+'</b> · '+esc(u[1])+'</li>'});
+    h+='</ul><p class="foot">실행은 직접 하셔도, 다른 전문가에게 맡기셔도, 사무소에 요청하셔도 됩니다. 이 검진표는 정식 법률감사·법률의견서가 아니며 결과를 보장하지 않습니다. 금융기관·투자자·거래상대방 등 제3자에게 제출하기 위한 문서가 아닙니다.</p>';
+    sheet.innerHTML=h;
+  }
+  function show(k){
+    var e=EX[k]; if(!e)return;
+    document.getElementById("ex-t").textContent=e[0];
+    document.getElementById("ex-p").textContent=e[1];
+    Array.prototype.forEach.call(sheet.querySelectorAll(".hot"),function(n){n.classList.toggle("on",n.getAttribute("data-k")===k)});
+  }
+  sheet.addEventListener("click",function(ev){var n=ev.target.closest(".hot");if(n)show(n.getAttribute("data-k"))});
+  function setCur(c){cur=c;document.getElementById("b-a").setAttribute("aria-pressed",c==="a");document.getElementById("b-b").setAttribute("aria-pressed",c==="b");render()}
+  document.getElementById("b-a").onclick=function(){setCur("a")};
+  document.getElementById("b-b").onclick=function(){setCur("b")};
+  render();
+  var cs=document.querySelectorAll("#checks input"),cn=document.getElementById("counter");
+  function upd(){var n=0;Array.prototype.forEach.call(cs,function(c){if(c.checked)n++});cn.textContent="준비된 항목 "+n+" / 6"+(n<6?" · 나머지는 \"없음\"으로 표시해 보내시면 됩니다":" · 모두 준비되셨습니다")}
+  Array.prototype.forEach.call(cs,function(c){c.addEventListener("change",upd)});
+  upd();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"),function(b){
+    b.addEventListener("click",function(){copyText(b.getAttribute("data-copy"),b,"복사됨")});
+  });
+})();
+</script>
+
+</body>
+</html>
