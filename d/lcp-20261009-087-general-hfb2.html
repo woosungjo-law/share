@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>거래처가 회생·파산하면 내 채권을 상계할 수 있을까</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #0f6e5c; --accent-d: #07362c; --accent-l: #2a9d83;
+    --accent-tint: #eaf5f2; --accent-tint-ln: #c9e6dc;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #5cc9ae; --accent-d: #0a2420; --accent-l: #7fdcc4;
+      --accent-tint: #132622; --accent-tint-ln: #1e3b34;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">생활법률 안내 · 도산절차와 상계</div>
+    <h1>거래처가 회생·파산하면 내 채권을 상계할 수 있을까</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터 말씀드리면.</b> <b>'거래처가 회생이나 파산절차에 들어갔으니 서로 없던 일로 만들자'고 쉽게 생각하지 마십시오.</b> <b>도산 소식을 안 뒤 생긴 채권인지, 원래 있던 채권인지에 따라 검토가 달라질 수 있습니다.</b> <b>먼저 계약서와 날짜를 모으십시오.</b>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      <b>거래처가 돈을 갚지 못하고 회생이나 파산절차에 들어갔는데, 나도 그 거래처에 지급할 돈이 있는 상황</b>을 떠올려 보십시오. <b>서로 없던 일로 만들고 싶을 수 있지만, 도산 소식을 안 뒤 생긴 채권인지, 원래 있던 채권인지에 따라 검토가 달라질 수 있습니다.</b> <b>회생인지 파산인지, 지급정지·신청·공식 통지를 언제 알았는지, 내 채권과 채무가 언제 생겼는지를 나눠 보는 것</b>이 출발점입니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      <b>채무자 회생 및 파산에 관한 법률 제145조</b>는 <b>회생절차에서, 제422조는 파산절차에서 위기시기 이후 취득한 채권이나 부담한 채무의 상계 제한을 검토하는 기준</b>입니다. <b>회생인지 파산인지, 지급정지·신청·공식 통지를 언제 알았는지, 내 채권과 채무가 언제 생겼는지를 나눕니다.</b>
+    </p>
+    <p>
+      <b>대법원 2025다202598</b>은 <b>부인권 행사로 생긴 원상회복의무와 파산절차상 상계 제한의 관계를 다룬 특수한 판결</b>입니다. <b>일반 매매대금이나 손해배상채권에 그대로 적용된다고 생각하지 말고, 내 채권의 원인과 발생일을 법률가에게 보여 줍니다.</b>
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>상계 전 확인할 조건과 예외를 확인합니다</h2>
+    <ul class="points">
+      <li><b>상계 통지 전에 확인합니다</b> — <b>상계한다고 먼저 통지하면 오히려 분쟁이 커질 수 있습니다.</b> <b>관리인·관재인이나 법원의 공식 안내를 확인하고, 채권 신고기한과 필요한 서류를 묻습니다.</b></li>
+      <li><b>일부 지급과 합의서를 확인합니다</b> — <b>일부 돈을 받거나 합의서에 서명할 때 기존 채권을 포기하는지 읽습니다.</b></li>
+      <li><b>제145조·제422조와 2025다202598을 비교합니다</b> — <b>제145조·제422조의 제한 가능성과 2025다202598의 사실관계가 내 사건과 같은지 상담합니다.</b></li>
+    </ul>
+    <div class="callout"><b>유의.</b> <b>상대방의 전화나 자체 안내만으로 법원 절차가 끝났다고 생각하지 않습니다.</b> <b>공식 문서와 관리인·관재인의 연락처를 보관하고, 내가 제출한 신고서와 접수증을 남깁니다.</b> <b>상계가 가능한지 확정되기 전에는 지급을 일방적으로 거절하거나 상대방의 물건·서류를 임의로 보관하지 않습니다.</b></div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>지금 당장 해야 할 일</h2>
+    <p style="margin-bottom:16px;"><b>도산절차 종류와 공식 통지일을 확인하고, 채권과 채무를 나누어 서류를 모으는 것</b>이 순서입니다.</p>
+    <ol>
+      <li><b>① 도산절차 종류와 공식 통지일을 확인한다</b> — <b>회생인지 파산인지, 공식 통지를 언제 받았는지 확인합니다.</b></li>
+      <li><b>② 돈의 흐름을 따로 모은다</b> — <b>내가 받을 돈과 지급할 돈의 계약서·영수증·송금내역을 따로 모읍니다.</b></li>
+      <li><b>③ 날짜를 달력에 적는다</b> — <b>채권 발생일, 지급기일, 도산 신청일과 내가 안 날짜를 달력에 적습니다.</b></li>
+      <li><b>④ 제한 가능성을 상담한다</b> — <b>제145조·제422조의 제한 가능성과 2025다202598의 사실관계가 내 사건과 같은지 상담합니다.</b></li>
+      <li><b>⑤ 채권 신고 대안을 확인한다</b> — <b>상계 대신 채권 신고·담보·합의가 필요한지와 신고기한을 확인합니다.</b></li>
+      <li><b>⑥ 공식 문서를 보관한다</b> — <b>상대방의 전화나 자체 안내만으로 법원 절차가 끝났다고 생각하지 말고, 공식 문서와 관리인·관재인의 연락처를 보관합니다.</b></li>
+      <li><b>⑦ 신고서와 접수증을 남긴다</b> — <b>내가 제출한 신고서와 접수증을 남깁니다.</b></li>
+      <li><b>⑧ 상계 확정 전에 일방적 조치를 피한다</b> — <b>상계가 가능한지 확정되기 전에는 지급을 일방적으로 거절하거나 상대방의 물건·서류를 임의로 보관하지 않습니다.</b></li>
+      <li><b>⑨ 발생 시점을 비교한다</b> — <b>받을 돈과 지급할 돈이 생긴 원인이 다르면 같은 금액처럼 계산하지 않습니다.</b> <b>계약서, 거래명세, 송금내역, 법원 문서를 날짜순으로 정리해 상담자가 발생 시점을 확인할 수 있게 합니다.</b></li>
+      <li><b>⑩ 합의서를 신중히 읽는다</b> — <b>상대방이 보낸 합의서에 '모든 채권을 정산한다’는 말이 있는지 읽습니다.</b> <b>의미가 분명하지 않으면 서명하지 말고, 상계 통지와 채권 신고가 어떤 관계인지 먼저 상담합니다.</b></li>
+      <li><b>⑪ 공식 기한을 다시 확인한다</b> — <b>법원이나 관리인·관재인이 보낸 문서라면 문서번호와 제출처를 확인합니다.</b> <b>전화 안내만으로 마감일을 판단하지 말고 공식 기한을 다시 확인합니다.</b></li>
+      <li><b>⑫ 사본과 접수증을 보관한다</b> — <b>서류의 사본과 접수증도 보관합니다.</b></li>
+      <li><b>⑬ 마감일을 달력에 표시한다</b> — <b>마감일은 달력에 표시합니다.</b></li>
+      <li><b>⑭ 기한을 놓치지 않는다</b> — <b>기한을 놓치지 않습니다.</b></li>
+      <li><b>⑮ 상담 기록을 남긴다</b> — <b>상담 기록도 남깁니다.</b></li>
+      <li><b>⑯ 받은 날짜와 제출한 날짜를 구분한다</b> — <b>문서를 받은 날짜와 제출한 날짜를 각각 적어 둡니다.</b></li>
+      <li><b>⑰ 기한과 연락처를 함께 보관한다</b> — <b>기한과 연락처도 함께 보관합니다.</b></li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
