@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>카드 정보가 도용됐다면, 책임은 누구에게 있을까</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 카드 부정사용과 차지백</div>
+    <h1>카드 정보가 도용됐다면, 책임은 누구에게 있을까</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 카드 정보가 도용된 온라인 결제에서 차지백 책임은 카드사·가맹점·결제대행사(PG) 각각의 본인확인·보안 이행 여부에 따라 달라집니다. 카드 부정사용과 PG 정산 지연은 원인과 책임 주체가 다르므로 섞어 판단하지 않아야 합니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      상점에서 카드로 결제했는데 누군가 다른 사람이 내 카드 정보를 썼다면, 카드사·가맹점·PG 중 누가 보안 절차를 제대로 지켰는지에 따라 책임을 나누게 됩니다. 카드가 부정 사용된 일과, PG가 가맹점 돈을 제때 정산하지 않은 일은 별개의 문제이므로 한데 섞어 봐서는 안 됩니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      여신전문금융업법 제14조는 카드 정보가 도용된 온라인 결제에서 카드사의 책임과 차지백, 가맹점과 결제대행사의 본인확인 책임, 소비자 보호를 문제 삼는 근거가 됩니다. 한편 전자지급결제대행사(PG)는 전자금융거래법에 따라 가맹점 대금을 정산할 의무를 부담합니다. PG가 시스템 장애나 자금난으로 정산하지 못하면 민법에 따른 채무불이행 책임이 문제 되고, 가맹점의 매출 손실과 소비자 환불 책임이 함께 검토됩니다.
+    </p>
+    <p>
+      카드사와 가맹점, PG는 본인확인과 보안, 승인 절차를 제대로 이행했는지 입증해야 합니다. 소비자는 미승인 사용과 부정 사용을 결제 내역으로 입증하고 차지백을 신청할 수 있습니다. 가맹점으로는 접속 IP와 기기 정보, 인증 기록, 배송지와 주문 패턴을 확인해 정상 거래였다는 점을 설명할 수 있어야 합니다.
+    </p>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">카드 부정사용과 PG 정산 문제는 한 사건에서 함께 나타나 혼동하기 쉽습니다. 아래 여섯 가지를 순서대로 처리하십시오.</p>
+    <ol>
+      <li><b>① 거래 확인</b> — 문제된 거래의 주문·접속·인증 기록을 확인합니다.</li>
+      <li><b>② 계약 확인</b> — 카드사와 PG에 대한 계약상 책임 조항을 확인합니다.</li>
+      <li><b>③ 차지백</b> — 차지백 요청의 근거와 절차를 확인하고, 반론 자료를 정해진 기간 안에 제출합니다.</li>
+      <li><b>④ 정산</b> — PG 정산 지연이 있으면 정산 내역과 지연 사유를 확인합니다.</li>
+      <li><b>⑤ 보안 점검</b> — 가맹점의 본인확인 절차와 보안 조치를 점검합니다.</li>
+      <li><b>⑥ 환불·배상</b> — 소비자 환불과 손해배상 범위를 정리합니다.</li>
+    </ol>
+    <div class="callout"><b>핵심.</b> 거래별로 원인과 책임 주체를 나누어 표로 정리하십시오. 차지백에 대응하려면 거래가 정상이었다는 자료를 신속히 제출해야 하므로, 주문과 인증 기록을 평소에 보관하는 체계가 필요합니다.</div>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
