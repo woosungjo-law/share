@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상속재산분할에서 대상분할과 임대차보증금·재산세 구상</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 상속재산분할</div>
+    <h1>상속재산분할에서 대상분할과 임대차보증금·재산세 구상</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 상속재산분할의 소급효만으로 과거 공동보유 기간의 사실과 비용이 사라지지는 않습니다. 재산세 납부와 임대차보증금 반환은 서로 다른 법률관계이므로, 각 채무와 지급, 구상 가능성을 구분해 분할표에 반영해야 합니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      공동 상속인들이 함께 상가 건물을 물려받고, 그 사이 재산세가 나왔고 세입자 보증금도 반환해야 한다면, 건물만 한 사람에게 준다고 해서 과거 세금과 보증금 문제가 자동으로 없어지는 것은 아닙니다. 누가 세금을 냈고, 보증금을 누구에게 돌려줘야 하는지 항목별로 따져봐야 합니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      민법 제1015조는 상속재산분할의 소급효를 규정합니다. 그러나 분할 전 상속인들이 상속재산을 공유했던 사실 자체가 분할로 소급해 소멸하지 않습니다. 과거 공유기간 중 발생한 재산세 납부나 임대차 관련 채무가 분할 이후에 어떤 관계로 남는지 별도로 살펴야 합니다. 분할로 부동산을 한 사람에게 귀속시키더라도 이전 기간의 세금·비용을 자동으로 없던 일로 취급하지 않습니다.
+    </p>
+    <p>
+      상속개시 후 공동상속인에게 상속재산을 보유하는 동안 재산세가 부과된 경우, 지방세기본법 제44조의 연대납세의무와 민법 제425조의 구상 법리가 문제 될 수 있습니다. 한 상속인이 납부해 다른 상속인과 공동으로 납부의무를 면하게 했다면, 납부액과 법정상속분 등을 기준으로 내부 구상관계를 검토합니다. 대법원 2023다318857 판결은 임대차보증금 반환채무와 세금 납부의무가 같은 구상 법리로 처리되지 않는다는 점을 보여줍니다.
+    </p>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">부동산·채무·납부내역을 함께 정리합니다. 아래 다섯 가지를 순서대로 처리하십시오.</p>
+    <ol>
+      <li><b>① 시점</b> — 상속개시·과세기간·임대인 지위 승계·분할 시점을 구분합니다.</li>
+      <li><b>② 세금</b> — 지방세기본법 제44조와 민법 제425조상 구상 근거를 확인합니다.</li>
+      <li><b>③ 보증금</b> — 임대인 승계와 불가분 반환채무 여부를 검토합니다.</li>
+      <li><b>④ 분할</b> — 민법 제1015조의 소급효와 과거 공유 사실을 나눕니다.</li>
+      <li><b>⑤ 정산</b> — 납부자·상속분·공동면책·증빙을 항목별로 보전합니다.</li>
+    </ol>
+    <div class="callout"><b>핵심.</b> 상속재산 분할표에는 부동산 가치, 임대차보증금 반환채무, 분할 전 재산세 납부액, 납부자, 내부 구상 주장액을 각각 표시합니다. 분할의 소급효를 들어 공유기간의 비용을 무시하거나, 반대로 공유였다는 이유만으로 분할 후 모든 비용을 동일하게 나누지 않습니다.</div>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
