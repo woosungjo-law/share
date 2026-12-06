@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>채권압류와 시효중단, 신청일·대상채권·종료일을 나눠 본다</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2937;
+    --muted: #4b5563;
+    --line: #e5e7eb;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --badge-bg: #dbeafe;
+    --card: #f9fafb;
+    --border: #e5e7eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --line: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a8a;
+      --badge-bg: #1e3a8a;
+      --card: #1e293b;
+      --border: #334155;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Nanum Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    font-size: 16px;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: block;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .lead {
+    font-size: 17px;
+    color: var(--fg);
+    margin: 0 0 24px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 8px 8px 0;
+  }
+  h2 {
+    font-size: 16px;
+    color: var(--fg);
+    margin: 24px 0 10px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px 20px; padding: 0; }
+  li { margin-bottom: 6px; }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--badge-bg);
+    color: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+  .badge-dark { color: var(--fg); background: var(--badge-bg); }
+  .checklist li { list-style: none; margin-bottom: 8px; padding-left: 22px; position: relative; }
+  .checklist li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .disclaimer {
+    margin-top: 32px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .disclaimer strong { color: var(--fg); }
+  @media (max-width: 480px) {
+    .wrap { padding: 20px 16px 48px; }
+    h1 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">법무팀 ELI5 · 채권압류·소멸시효</span>
+    <h1>채권압류와 시효중단, 신청일·대상채권·종료일을 나눠 본다</h1>
+    <span class="meta">원문: 법무팀 컬럼 LCP-20261104-079</span>
+  </header>
+
+  <p class="lead">채권압류는 민법 제168조 제2호의 소멸시효 중단 사유이며, 압류를 신청하거나 집행을 위임한 때에 시효중단 효력이 발생하는 것이 원칙입니다(대법원 2025다212338). 압류 대상 채권의 존재 여부와 집행 절차의 종료 여부를 함께 확인해야 합니다.</p>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">1단 한 문장</span>결론</h2>
+    <p>채권압류는 민법 제168조 제2호의 소멸시효 중단 사유이며, 압류를 신청하거나 집행을 위임한 때에 시효중단 효력이 발생하는 것이 원칙입니다(대법원 2025다212338). 압류 대상 채권의 존재 여부와 집행 절차의 종료 여부를 함께 확인해야 합니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">2단 비유</span>상황을 쉽게 풀이면</h2>
+    <p>채권을 받으려고 법원에 압류를 신청하면, 그 신청을 한 순간부터 시효가 중단됩니다. 나중에 압류 명령이 상대방에게 전달되더라도, 중요한 것은 법원에 신청을 한 시점입니다. 다만 압류할 채권 자체가 이미 없었거나 집행이 끝났다면 이야기 달라질 수 있습니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">3단 세부</span>원문의 핵심과 조건</h2>
+    <ul>
+      <li><strong>민법 제168조 제2호는 압류를 소멸시효 중단 사유로 둡니다.</strong> 대법원 2025다212338은 압류채권자의 권리행사가 압류를 신청한 때 시작되므로, 강제집행을 집행법원이나 집행관에게 신청하거나 위임한 때에 시효중단 효력이 발생하는 것이 원칙이라고 판시했습니다.</li>
+      <li><strong>따라서 효력 발생일을 제3채무자에게 송달한 날로만 보는 것은 정확하지 않을 수 있습니다.</strong> 압류명령 송달일과 신청일을 구분해 확인해야 합니다.</li>
+      <li><strong>압류 당시 피압류채권이 이미 소멸해 존재하지 않더라도 집행채권을 행사한 것으로 볼 수 있으면 시효중단이 될 수 있습니다.</strong> 다만 압류 대상이 없어 명령이 송달돼도 압류 효력이 발생하지 않고 절차가 바로 끝나는 경우, 집행채권 시효는 그 종료 뒤 새로 진행할 수 있습니다.</li>
+      <li><strong>“압류를 신청했다”는 사실만으로 모든 채권의 시효가 영구히 멈춘다고 단정할 수 없습니다.</strong> 압류 대상 채권이 신청 당시 존재했는지, 장래 채권의 발생 가능성을 뒷받침하는 계약과 거래가 있었는지 확인해야 합니다.</li>
+      <li><strong>압류가 유효하게 집행됐는지, 대상이 없어서 절차가 종료됐는지에 따라 중단 효력과 새 시효 진행의 출발점이 달라질 수 있습니다.</strong></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">4단 그래서</span>법무팀이 해야 할 일</h2>
+    <ol class="checklist">
+      <li>압류 신청서, 접수증, 집행위임서, 압류명령, 제3채무자 송달증명, 압류 대상 채권의 계약·거래 자료를 한 타임라인으로 묶습니다.</li>
+      <li>민법 제168조 제2호에 따른 시효중단 여부와 대법원 2025다212338의 신청·위임 시점 기준을 대조합니다.</li>
+      <li>피압류채권이 존재하지 않거나 장래 채권이라면 발생 가능성을 뒷받침할 자료와 집행 절차 종료 시점을 따로 확인합니다.</li>
+      <li>경매 사건이 함께 있다면 가등기권리자 채권신고 최고서, 신고기간, 실제 신고일과 배당표를 확보하고 가등기담보법 제16조 및 대법원 2024다291102의 기준을 적용합니다.</li>
+      <li>낙찰자의 소유권에 기한 민법 제214조 청구는 등기와 점유 상태를 검토한 뒤 별도 청구 전략으로 정리합니다.</li>
+    </ol>
+  </div>
+
+  <p>담당자는 신청서 접수일, 집행기관에 위임한 날, 명령 발령일과 제3채무자 송달일을 구분해 확인합니다. 채권자가 내부 결재를 올린 날과 법원에 실제 신청한 날을 혼동하지 말고, 복수의 압류 신청이 있었다면 신청별 대상채권과 사건번호를 분리합니다. 시효 검토표에는 기초채권의 발생일과 변제기, 적용될 시효기간, 압류 신청 또는 집행위임일, 명령 발령·송달일, 집행 종료일을 각각 기록합니다.</p>
+
+  <p>대법원 2025다212338의 기준을 적용할 때에는 압류를 신청하거나 집행을 위임한 시점의 자료가 중요합니다. 다만 그 판결의 결론은 피압류채권의 존재 여부와 절차의 종료 경과를 무시해도 된다는 의미가 아닙니다. 압류 대상이 존재했는지, 장래채권이라면 발생의 기초가 되는 법률관계와 구체적 발생 가능성이 있었는지 조사합니다. 대상 부존재로 집행이 완료되지 못하고 절차가 끝난 상황이라면 종료 시점과 이후 시효 진행을 추가로 분석합니다. 기록이 불완전하면 사실관계를 단정하지 않고 보완 자료를 요청합니다.</p>
+
+  <p>각 날짜는 접수증, 법원 사건검색 기록, 송달증명 등 확인 가능한 자료로 뒷받침합니다. 시효 완성 여부를 계산할 때 중단 전 기간, 중단 사유의 발생과 종료, 이후 새로 진행하는 기간을 표로 보여 주면 검토자가 계산을 재현할 수 있습니다. 사건기록을 추가로 확보하거나 다른 중단·정지 사유가 확인되면 결론이 달라질 수 있으므로, 확인 범위와 추가 검토 항목을 함께 남깁니다.</p>
+
+  <p>가등기담보권자의 배당 문제는 시효 쟁점과 별도 목차로 다룹니다. 법원의 채권신고 최고, 신고기간의 기산과 만료, 권리자의 실제 신고 여부, 담보가등기의 등기 내용 및 피담보채권 자료를 맞춰 본다. 가등기담보법 제16조와 대법원 2024다291102를 인용할 경우에도 해당 경매절차에서의 신고 의무와 효과를 설명하고, 모든 권리관계에 일반화하지 않는다. 낙찰 후 말소·방해제거가 문제라면 민법 제214조의 요건과 상대방, 현재 등기상태를 별도로 검토한다.</p>
+
+  <p>최종 의견에는 결론의 전제가 되는 날짜와 아직 확인되지 않은 사실을 명시합니다. 경매 배당에서 가등기 말소나 신고가 문제 되는 경우 관련 자료를 따로 살핀다. 민법 제214조에 따른 소유권 방해배제청구 가능성도 낙찰자의 소유권과 가등기 상태, 사건의 구체적 사실을 확인해 검토한다.</p>
+
+  <div class="disclaimer">
+    <strong>로펌 머스트노우</strong> · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.
+  </div>
+</div>
+</body>
+</html>
