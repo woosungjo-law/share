@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>용역대금 청구 쟁점 — 용역 완성과 보수 청구</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f2937; --muted:#4b5563; --line:#e5e7eb; --accent:#1d4ed8; --accent-soft:#eff6ff; --badge-bg:#dbeafe; --card:#f9fafb; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f172a; --fg:#f8fafc; --muted:#94a3b8; --line:#334155; --accent:#60a5fa; --accent-soft:#1e3a8a; --badge-bg:#1e3a8a; --card:#1e293b; --border:#334155; } }
+  * { box-sizing:border-box; } html, body { margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,"Nanum Gothic",sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; font-size:16px; max-width:100%; overflow-x:hidden; }
+  .wrap { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:24px; }
+  .kicker { font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 8px; display:block; }
+  h1 { font-size:22px; margin:0 0 8px; font-weight:700; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); }
+  .lead { font-size:17px; color:var(--fg); margin:0 0 24px; padding-left:14px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; }
+  h2 { font-size:16px; color:var(--fg); margin:24px 0 10px; font-weight:700; }
+  p { margin:0 0 14px; } ul,ol { margin:0 0 14px 20px; padding:0; } li { margin-bottom:6px; }
+  .section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:18px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; background:var(--badge-bg); color:var(--accent-soft); padding:2px 8px; border-radius:4px; margin-right:8px; }
+  .badge-dark { color:var(--fg); background:var(--badge-bg); }
+  .checklist li { list-style:none; margin-bottom:8px; padding-left:22px; position:relative; }
+  .checklist li::before { content:"\2713"; position:absolute; left:0; top:1px; color:var(--accent); font-weight:700; }
+  .disclaimer { margin-top:32px; padding:14px 16px; background:var(--card); border:1px solid var(--border); border-radius:8px; font-size:13px; color:var(--muted); line-height:1.6; }
+  .disclaimer strong { color:var(--fg); }
+  @media (max-width:480px) { .wrap { padding:20px 16px 48px; } h1 { font-size:20px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">법무팀 ELI5 · 민법·도급·용역대금</span>
+    <h1>용역대금 청구 쟁점 — 용역 완성과 보수 청구</h1>
+    <span class="meta">원문: 법무팀 컬럼 LCP-20261104-097</span>
+  </header>
+
+  <p class="lead">도급 계약에서 보수를 청구하려면 계약상 완성해야 할 일이 무엇인지 특정하고, 완성된 목적물을 인도하는 경우 보수는 목적물 인도와 동시에 지급하는 것을 원칙으로 합니다. 결과물을 보냈다는 사실만으로 잔금 지급 의무가 모두 발생한다고 단정하지 않습니다.</p>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">1단 한 문장</span>결론</h2>
+    <p>도급 계약에서 보수를 청구하려면 계약상 완성해야 할 일이 무엇인지 특정하고, 완성된 목적물을 인도하는 경우 보수는 목적물 인도와 동시에 지급하는 것을 원칙으로 합니다. 결과물을 보냈다는 사실만으로 잔금 지급 의무가 모두 발생한다고 단정하지 않습니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">2단 비유</span>상황을 쉽게 풀이면</h2>
+    <p>인테리어 공사를 맡겼는데 업체가 공사를 끝냈다고 보수를 달라고 합니다. 그런데 일부 기능이 부족하고 검수도 안 끝났다면, 공사 전체가 다終わった 것으로 보기는 어렵습니다. 계약서에 어떤 일을 완성하기로 했는지, 어떤 조건으로 돈을 주기로 했는지 먼저 봐야 합니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">3단 세부</span>원문의 핵심과 조건</h2>
+    <ul>
+      <li><strong>민법 제664조는 도급을 한쪽이 어떤 일을 완성하기로 약정하고 상대방이 그 결과에 보수를 지급하기로 하는 계약으로 정합니다.</strong> 따라서 대금 청구를 검토하려면 계약상 완성해야 할 일이 무엇인지 특정해야 합니다.</li>
+      <li><strong>제안서, 요구사항, 작업명세서와 변경 합의가 서로 다르면 체결 당시 약정과 이후 변경 내용을 구별합니다.</strong></li>
+      <li><strong>민법 제665조는 보수 지급시기를 규정하며, 완성된 목적물을 인도해야 하는 경우 보수는 목적물 인도와 동시에 지급하는 것을 원칙으로 합니다.</strong></li>
+      <li><strong>계약에서 단계별 지급, 검수, 인수인계 등 다른 지급 조건을 정했다면 그 문언과 이행 경과를 확인합니다.</strong> 발주자가 결과물을 받았다는 사실, 완성됐다는 평가, 보수 지급기가 도래했다는 판단은 서로 연결되지만 항상 같은 질문은 아닙니다.</li>
+      <li><strong>검수 기준이 계약에 정해져 있다면 항목별 테스트 결과와 불합격 통지를 확인합니다.</strong> 단순한 내부 승인 지연인지, 약정한 기능이 실제로 빠졌는지, 발주 뒤 새로 요청한 기능인지 구별합니다.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">4단 그래서</span>법무팀이 해야 할 일</h2>
+    <ol class="checklist">
+      <li>계약서, 제안서, 요구사항 정의서, 일정표, 변경 요청과 승인, 결과물 버전, 납품 확인, 검수표, 세금계산서와 지급 내역을 수집합니다.</li>
+      <li>원래 약정한 작업과 추가 요청을 구분한 표를 만들고 각 항목의 완료 여부와 증거를 적습니다.</li>
+      <li>민법 제664조의 완성 약정은 무엇인지, 제665조 지급 시점에 해당하는 인도나 합의된 조건이 충족됐는지 각각 검토합니다.</li>
+      <li>발주자와 수급자의 의견을 서로 다른 열에 기록하고 불일치 항목에 대한 확인 질문을 준비합니다.</li>
+      <li>결과물이 전달됐다는 사실만으로 모든 계약상 의무가 끝났다고 단정하지 않으며, 반대로 일부 수정이 남았다는 사정만으로 전체 보수가 지급되지 않는다고 단정하지 않습니다.</li>
+    </ol>
+  </div>
+
+  <p>협상이나 소송 전 내부 기술 담당자가 계약 기준에 따라 기능과 인도 여부를 확인하도록 하고, 검토 결론은 계약 문언과 증거에 맞춰 작성합니다.</p>
+
+  <p>감정적 표현이나 기대 성능을 계약상 의무와 혼동하지 않도록 요구사항의 작성 당시 버전을 확인합니다. 발주자가 결과물을 사용했는지, 사용 과정에서 결함을 통지했는지도 정황 자료로 기록하되 사용 사실 하나만으로 인수나 완성을 확정하지 않습니다. 민법 제664조상 약정한 완성의 의미는 당사자 합의와 목적물의 실제 상태에 비추어 검토합니다. 검토 뒤에도 사실이 불명확한 부분은 추가 시험이나 담당자 확인이 필요한 항목으로 남깁니다.</p>
+
+  <p>분쟁 대응에서는 완성 여부를 추상적으로 평가하지 말고 계약상 결과물을 검증 가능한 항목으로 쪼갠다. 각 항목에 약정 문서, 제출 버전, 시험 결과, 발주자의 통지 및 보완 요청을 연결한다. 계약 변경이 있었다면 변경 전·후의 범위와 대가 조정이 합의됐는지 구분한다. 검수 일정이 지연된 경우 지연 사유와 당사자의 대응을 기록하되, 검수 완료 여부를 추정으로 채우지 않는다.</p>
+
+  <p>청구서의 발행과 보수 지급의무 발생은 서로 다른 단계로 볼 수 있다. 민법 제665조의 인도 시점이나 계약상 검수·인수 조건이 무엇인지 확인하고, 결과물 전달을 입증하는 수신 확인이나 저장소 기록을 확보한다. 계약서에 단계별 지급이 있으면 이미 도래한 금액과 최종 인도 후 지급할 잔금을 나눈다. 일부 기능의 보완이 전체 대금에 미치는 효과는 계약 문언과 당사자 합의를 검토한 뒤 판단한다.</p>
+
+  <p>협상 문안은 사실 확인 전 완성 또는 미완성을 단정하지 않는다. 해결을 위해 수정 기회를 주거나 일부 대금을 지급하기로 한다면 대상 항목, 지급 시점, 남은 권리의 범위를 서면에 분명히 한다. 이 원고에서 다루지 않은 지체상금·하자책임 등의 쟁점은 별도 근거를 조사해 추가 검토한다.</p>
+
+  <div class="disclaimer">
+    <strong>로펌 머스트노우</strong> · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.
+  </div>
+</div>
+</body>
+</html>
