@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상속포기와 유류분, 상속인 지위와 별도 포기를 구분한다</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2937;
+    --muted: #4b5563;
+    --line: #e5e7eb;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --badge-bg: #dbeafe;
+    --card: #f9fafb;
+    --border: #e5e7eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --line: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a8a;
+      --badge-bg: #1e3a8a;
+      --card: #1e293b;
+      --border: #334155;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Nanum Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    font-size: 16px;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: block;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .lead {
+    font-size: 17px;
+    color: var(--fg);
+    margin: 0 0 24px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 8px 8px 0;
+  }
+  h2 {
+    font-size: 16px;
+    color: var(--fg);
+    margin: 24px 0 10px;
+    font-weight: 700;
+  }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px 20px; padding: 0; }
+  li { margin-bottom: 6px; }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--badge-bg);
+    color: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+  }
+  .badge-dark { color: var(--fg); background: var(--badge-bg); }
+  .checklist li { list-style: none; margin-bottom: 8px; padding-left: 22px; position: relative; }
+  .checklist li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .disclaimer {
+    margin-top: 32px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .disclaimer strong { color: var(--fg); }
+  @media (max-width: 480px) {
+    .wrap { padding: 20px 16px 48px; }
+    h1 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">법무팀 ELI5 · 상속·유류분</span>
+    <h1>상속포기와 유류분, 상속인 지위와 별도 포기를 구분한다</h1>
+    <span class="meta">원문: 법무팀 컬럼 LCP-20261104-067</span>
+  </header>
+
+  <p class="lead">상속포기는 법원 신고 절차를 거쳐 상속인 지위 자체를 포기하는 제도이므로, 적법하게 포기하면 처음부터 상속인이 아니었던 것으로 취급되고 유류분 청구 주체 역시 소멸합니다. 분할협의에서 재산을 받지 않았다는 사실만으로 유류분 포기가 자동 인정되지는 않습니다.</p>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">1단 한 문장</span>결론</h2>
+    <p>상속포기는 법원 신고 절차를 거쳐 상속인 지위 자체를 포기하는 제도이므로, 적법하게 포기하면 처음부터 상속인이 아니었던 것으로 취급되고 유류분 청구 주체 역시 소멸합니다. 분할협의에서 재산을 받지 않았다는 사실만으로 유류분 포기가 자동 인정되지는 않습니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">2단 비유</span>상황을 쉽게 풀이면</h2>
+    <p>상속포기는 '상속인이 되기를 처음부터 하지 않겠다'고 법원에 말하는 것과 같습니다. 처음부터 상속인이 아니었다면, 나중에 유류분을 달라고 청구할 주체도 사라집니다. 반면 '나 이 재산 안 받을게'라고 협상장에서言った 것만으로는 유류분 권리를 버린 것은 아닙니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">3단 세부</span>원문의 핵심과 조건</h2>
+    <ul>
+      <li><strong>상속포기는 상속개시 시점으로 소급해 효력이 생깁니다.</strong> 민법 제1042조에 따라 적법하게 포기한 사람은 처음부터 상속인이 아니었던 것으로 취급됩니다. 따라서 유류분 반환청구권의 주체가 상속인 지위에 기초한다면, 상속인 지위가 소멸한 경우 유류분권도 함께 소멸합니다.</li>
+      <li><strong>상속포기 수리 여부와 상속개시 시점을 확인하지 않은 채 결론을 적용해서는 안 됩니다.</strong> 법원 신고 절차를 거쳐야 효력이 생깁니다.</li>
+      <li><strong>상속포기는 사해행위취소의 대상이 되지 않습니다.</strong> 대법원 2011다29307 판결은 상속포기는 상속인 지위 자체를 소멸시키는 인적 결단이라 판단했습니다. 이 판결은 상속포기와 채권자취소권 문제를 다룬 것이므로 유류분권의 소멸과 같은 쟁점으로 섞지 않습니다.</li>
+      <li><strong>분할협의에서 아무것도 받지 않겠다는 사실만으로 유류분 포기 의사가 자동으로 인정되는 것은 아닙니다.</strong> 문서에 표시된 의사, 협의의 경위, 당사자가 알고 있던 내용과 이후 행동을 확인해 의사표시가 있었는지 검토해야 합니다.</li>
+      <li><strong>유류분 포기와 상속포기는 제도와 효과가 다릅니다.</strong> 민법 제1019조는 상속의 승인·포기 기간을, 제1112조는 유류분 권리자와 유류분을 정합니다. 이미 분할협의를 했는지, 상속포기 신고가 언제 수리됐는지, 유류분반환청구권이 문제 되는 시점은 언제인지 시간표를 각각 작성해야 합니다.</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">4단 그래서</span>법무팀이 해야 할 일</h2>
+    <ol class="checklist">
+      <li>사망일, 상속포기 신고일과 수리일, 분할협의일, 유류분 청구 통지일을 표로 만듭니다.</li>
+      <li>가족관계와 상속인 범위, 법원 심판문, 분할협의서, 통지·답변 문서를 원본대로 보존합니다.</li>
+      <li>민법 제1042조의 소급효 적용 여부와 유류분권의 전제를 검토하고, 대법원 2011다29307 판결은 채권자의 사해행위취소 주장에 한정해 적용합니다.</li>
+      <li>분할협의서에 권리 포기 문구가 있으면 포기 대상과 의사표시의 명확성, 작성 당시 당사자 인식을 점검합니다.</li>
+      <li>"재산을 받지 않았다"는 사정과 "유류분 권리를 포기했다"는 결론을 동일시하지 않습니다.</li>
+    </ol>
+  </div>
+
+  <p>상속포기는 단순히 특정 재산을 받지 않겠다는 약속과 다릅니다. 법원 신고 절차를 거쳐 상속인 지위 자체를 포기하는 제도입니다. 분할협의에서 일부 재산을 받지 않았다는 사실만으로 상속포기가 성립했다고 보아서는 안 됩니다. 반대로 이미 적법한 상속포기가 이뤄졌다면 그 법적 효과와 유류분 청구의 전제를 별도로 살펴야 합니다.</p>
+
+  <p>대법원 2011다29307 판결은 상속포기와 채권자취소권 문제를 다룬 것이므로 유류분권의 소멸과 같은 쟁점으로 섞지 않습니다. 상속포기가 사해행위취소 대상이 아니라는 판시를 모든 상속재산분할협의에 확대해서도 안 됩니다.</p>
+
+  <p>분할협의서에 권리 포기 문구가 있으면 포기 대상과 의사표시의 명확성, 작성 당시 당사자 인식을 점검합니다. "재산을 받지 않았다"는 사정과 "유류분 권리를 포기했다"는 결론을 동일시하지 않습니다. 다툼이 있는 경우 권리 존부와 소멸 시점에 관한 의견, 추가 확인이 필요한 사실, 협상 선택지를 구분해 보고합니다. 문서 작성·수정 이력은 보존하고, 확정되지 않은 법률 결론을 협의 당사자에게 단정적으로 전달하지 않습니다.</p>
+
+  <p>민법 제1019조의 기간과 제1112조의 권리자 규정은 사건의 시간표와 당사자 확인에 함께 반영합니다. 상속포기 신고가 적법하게 수리됐는지 확인하지 않은 상태에서 다른 상속인이나 채권자에게 확정적인 답을 보내지 말고, 추가 문서가 필요한 경우 확보 담당자와 일정을 정합니다. 가족 간 협의가 진행 중이면 협의서의 권리 포기 문구가 어떤 권리를 가리키는지 명확히 하고, 상속인 지위에 관한 절차와 유류분 반환 문제를 별도 항목으로 남깁니다. 검토 결론과 전제가 된 사실이 달라지는 경우 재검토 기준도 의견서에 기재합니다.</p>
+
+  <p>후순위 상속인이 등장했는지, 재산을 실제로 관리하거나 처분한 행위가 있었는지도 확인하되, 그러한 사실 하나만으로 단순승인이나 권리 존부를 단정하지 않습니다. 대법원 2011다29307의 취지는 상속포기의 채권자취소 주장에 관한 것이므로 다른 법률관계의 결론을 대신하지 않습니다. "상속인 지위", "유류분 청구 주체", "채권자의 취소 주장"을 분리한 표로 설명하면 혼선을 줄일 수 있습니다.</p>
+
+  <div class="disclaimer">
+    <strong>로펌 머스트노우</strong> · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.
+  </div>
+</div>
+</body>
+</html>
