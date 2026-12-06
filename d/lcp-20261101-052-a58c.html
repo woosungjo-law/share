@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>해제 통지 한 장이 정산 금액을 바꿉니다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 계약해제와 정산</div>
+    <h1>해제 통지 한 장이 정산 금액을 바꿉니다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 상대방의 이행 지연이 있을 때, 상당한 기간을 정해 이행을 최고하고 기간 내 미이행 시 해제할 수 있으며, 해제 후 반환금·이자·손해배상을 구분해 정산해야 합니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      주문한 물품이 계속 오지 않는다면, "이번 주까지 꼭 보내 달라"고 정해진 기간을 주고 그 안에 오지 않으면 계약을 파기할 수 있습니다. 이때 이미 지급한 돈을 돌려받되, 이미 납품된 부분의 값은 빼고 계산해야 합니다. 지연으로 인한 이자와 물건값 반환은 별도로 따져야 하고, 이미 받은 물건의 가치를 그대로 전액 돌려달라고 하면 정산이 맞지 않게 됩니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      민법 제544조에 따르면 상대방이 채무를 이행하지 않을 때 상당한 기간을 정해 이행을 최고하고, 그 기간 안에 이행하지 않으면 계약을 해제할 수 있습니다. 통지에는 본 통지가 도달한 날부터 정한 기간 내에 의무를 이행하라는 내용을 담아야 합니다.
+    </p>
+    <p>
+      다만 같은 조 단서에 해당하거나 민법 제546조가 적용되는 경우에는 별도 최고 없이 계약을 해제할 수 있습니다. 해제하면 원상회복 의무가 생기고, 민법 제548조 제2항의 이자는 원상회복 범위에 속하는 것이지 소송촉진법 이율을 곧바로 적용할 수 있는 지연손해금과는 다릅니다. 따라서 반환금에 붙는 이자와 손해배상으로서의 지연손해금을 구분해 청구해야 합니다.
+    </p>
+    <p>
+      별도 최고 없이 해제하려면 상대방이 미리 이행하지 않을 뜻을 표명했거나 이행이 불가능한 경우 등 법이 정한 사유가 있어야 합니다. 단순히 지연되었다는 사정만으로 최고를 생략하면 해제의 효력이 다투어질 수 있습니다. 해제 후에는 이미 이행된 부분의 정산, 계약금과 중도금 반환, 위약금 몰취 여부를 함께 검토해야 합니다.
+    </p>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">해제 통지와 정산은 문구와 산출 근거가 결과를 결정합니다. 아래 여섯 가지를 순서대로 처리하십시오.</p>
+    <ol>
+      <li><b>① 계약 확인</b> — 계약서의 해제·해지 조항과 위약금 조항을 확인합니다.</li>
+      <li><b>② 이행 기록 정리</b> — 납품 지연과 독촉 기록을 시간순으로 정리합니다.</li>
+      <li><b>③ 최고 통지</b> — 최고 통지에 기간과 이행 내용이 명확한지 확인합니다.</li>
+      <li><b>④ 무최고 해제</b> — 최고 없이 해제하려면 단서·이행불능 등 근거를 확인합니다.</li>
+      <li><b>⑤ 정산 구분</b> — 반환금·이자·손해배상을 나눠 계산합니다.</li>
+      <li><b>⑥ 도달 증명</b> — 내용증명과 발송 기록을 보관합니다.</li>
+    </ol>
+    <div class="callout"><b>핵심.</b> 해제 통지에는 감정적인 표현 대신 사실관계와 이행 요구, 기간, 해제 의사만 명확히 적으십시오. 반환금과 손해배상을 한 덩어리로 청구하면 계산 근거가 흐려지므로 항목을 나누어 제시하십시오.</div>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
