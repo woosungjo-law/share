@@ -4,130 +4,192 @@
 <meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>주류 면허 사업의 동업 의심, 명의보다 운영 실질을 확인한다</title>
+<title>주세법상 동업경영 금지 및 면허취소 리스크</title>
 <style>
   :root {
-    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
-    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
-    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
-    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
-    --warn: #b45309; --warn-tint: #fdf3e7;
+    --bg: #ffffff;
+    --fg: #1f2937;
+    --muted: #4b5563;
+    --line: #e5e7eb;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --badge-bg: #dbeafe;
+    --card: #f9fafb;
+    --border: #e5e7eb;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
-      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
-      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
-      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
-      --warn: #e0a458; --warn-tint: #2c2416;
+      --bg: #0f172a;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --line: #334155;
+      --accent: #60a5fa;
+      --accent-soft: #1e3a8a;
+      --badge-bg: #1e3a8a;
+      --card: #1e293b;
+      --border: #334155;
     }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
   body {
-    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
-    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
-    -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Nanum Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    font-size: 16px;
+    max-width: 100%;
+    overflow-x: hidden;
   }
-  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
-  .header-inner { max-width: 760px; margin: 0 auto; }
-  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
-  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
-  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
-  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  header {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin: 0 0 8px;
+    display: block;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 8px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
   .lead {
-    background: var(--accent-tint); border-left: 3px solid var(--accent);
-    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+    font-size: 17px;
+    color: var(--fg);
+    margin: 0 0 24px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 8px 8px 0;
   }
-  .lead b { color: var(--accent); }
-  section { margin-bottom: 34px; }
   h2 {
-    font-size: 19px; color: var(--accent); margin-bottom: 14px;
-    display: flex; align-items: center; gap: 8px;
+    font-size: 16px;
+    color: var(--fg);
+    margin: 24px 0 10px;
+    font-weight: 700;
   }
-  h2 .num {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
-    color: #fff; font-size: 13px; flex-shrink: 0;
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px 20px; padding: 0; }
+  li { margin-bottom: 6px; }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
   }
-  p { margin-bottom: 14px; color: var(--ink2); }
-  .analogy {
-    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
-    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--badge-bg);
+    color: var(--accent-soft);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
   }
-  .analogy b { color: var(--ink); }
-  ul.points { list-style: none; }
-  ul.points li {
-    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  .badge-dark { color: var(--fg); background: var(--badge-bg); }
+  .checklist li { list-style: none; margin-bottom: 8px; padding-left: 22px; position: relative; }
+  .checklist li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--accent);
+    font-weight: 700;
   }
-  ul.points li::before {
-    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  .disclaimer {
+    margin-top: 32px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
   }
-  .callout {
-    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
-    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
-  }
-  .callout b { color: var(--warn); }
-  .checklist {
-    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
-    padding: 22px 24px;
-  }
-  .checklist h2 { margin-bottom: 16px; }
-  .checklist ol { padding-left: 20px; }
-  .checklist li { margin-bottom: 12px; color: var(--ink2); }
-  .checklist li b { color: var(--ink); }
-  .closing {
-    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
-    font-size: 15px; color: var(--muted); text-align: center;
+  .disclaimer strong { color: var(--fg); }
+  @media (max-width: 480px) {
+    .wrap { padding: 20px 16px 48px; }
+    h1 { font-size: 20px; }
   }
 </style>
 </head>
 <body>
-<div class="header">
-  <div class="header-inner">
-    <div class="eyebrow">법무팀 실무 브리핑 · 주류 면허 동업</div>
-    <h1>주류 면허 사업의 동업 의심, 명의보다 운영 실질을 확인한다</h1>
-    <div class="bar"></div>
+<div class="wrap">
+  <header>
+    <span class="kicker">법무팀 ELI5 · 주류 면허·면허취소</span>
+    <h1>주세법상 동업경영 금지 및 면허취소 리스크</h1>
+    <span class="meta">원문: 법무팀 컬럼 LCP-20261104-037</span>
+  </header>
+
+  <p class="lead">주류 면허 사업의 동업 의심은 명의나 사업자등록이 아니라 운영 실질을 확인해야 합니다. 주류 면허 등에 관한 법률 제13조 제1항 제15호(제조업자)와 제14조의2 제1항 제11호(판매업자)는 타인과의 동업 경영 시 면허 취소를 규정하며, 헌법재판소 2020헌바328 결정이 동업 판단 기준을 제시합니다.</p>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">1단 한 문장</span>결론</h2>
+    <p>주류 면허 사업의 동업 의심은 명의나 사업자등록이 아니라 운영 실질을 확인해야 합니다. 주류 면허 등에 관한 법률 제13조 제1항 제15호(제조업자)와 제14조의2 제1항 제11호(판매업자)는 타인과의 동업 경영 시 면허 취소를 규정하며, 헌법재판소 2020헌바328 결정이 동업 판단 기준을 제시합니다.</p>
   </div>
-</div>
 
-<div class="container">
-
-  <div class="lead">
-    <b>결론부터.</b> 주류 제조·판매 사업자가 다른 사업자와 운영 비용과 수익 배분을 함께 한다면, 계약서 제목이나 사업자등록만으로 단순 용역인지 동업인지 단정해서는 안 됩니다. 운영의 실질—사업 구상·영업·이윤 분배의 의사결정 공유와 손익 공동 분배—를 확인하고, 면허별 취소 조항과 연결해야 합니다.
+  <div class="section">
+    <h2><span class="badge badge-dark">2단 비유</span>상황을 쉽게 풀이면</h2>
+    <p>두 가게가 각각 면허를 갖고 있어도, 돈을 같이 벌고 손해를 같이 나눈다면 단순히 따로 장사하는 것이 아니라 동업하는 것으로 볼 수 있습니다. 면허가 있는 쪽만 문제가 아니라, 실제 함께 운영했는지가 중요합니다.</p>
   </div>
 
-  <section>
-    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
-    <div class="analogy">
-      두 사람이 각자 가게를 내고 운영비를 나누며 수익을 함께 나눈다면, 이름만 다를 뿐 실제로는 한 가게를 함께 운영하는 동업일 수 있습니다. 간판과 등록만 따로 했다고 해서 함께 장사를 한 사실이 사라지는 것은 아닙니다. 누가 가격을 정하고 재고를 관리하며 이익을 나눴는지 실제 운영을 봐야 합니다.
-    </div>
-  </section>
+  <div class="section">
+    <h2><span class="badge badge-dark">3단 세부</span>원문의 핵심과 조건</h2>
+    <ul>
+      <li><strong>주류 제조업자가 타인과 동업 경영을 한 경우 관할 세무서장이 제조면허를 취소합니다.</strong> 주류 면허 등에 관한 법률 제13조 제1항 제15호가 규정하는 조항입니다.</li>
+      <li><strong>주류 판매업자가 타인과 동업 경영을 한 경우 판매업면허 취소를 다룹니다.</strong> 주류 면허 등에 관한 법률 제14조의2 제1항 제11호가 규정하는 조항입니다.</li>
+      <li><strong>두 규정은 대상 면허가 다르므로, 회사가 실제 보유한 면허와 적용 조문을 먼저 특정해야 합니다.</strong> 취소가 법률상 의무인지 여부는 해당 조문 및 사실관계가 충족되는지 검토한 뒤 판단합니다.</li>
+      <li><strong>동업경영 여부는 운영 업종이 같거나 관련되는지, 사업 구상·영업·이윤 분배 전반에서 의사결정을 공유하는지, 손익을 공동으로 분배하는지 등을 고려합니다.</strong> 헌법재판소 2020헌바328 결정에서 제시된 기준입니다.</li>
+      <li><strong>한 항목만 충족하면 곧바로 동업이라고 단정하지 않습니다.</strong> 실제 관계를 보여주는 계약과 현장 운영 자료를 종합합니다.</li>
+      <li><strong>동업 상대방인 '타인'의 범위는 면허 보유 여부와 무관하게 사업자등록이 다른 사람을 포함합니다.</strong> 상대방도 주류 면허를 가지고 있는지, 사업자등록상 업종이 무엇인지 확인하는 것이 중요하지만, 면허가 없다는 이유만으로 동업 관계를 부정할 수는 없습니다.</li>
+    </ul>
+  </div>
 
-  <section>
-    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
-    <p>
-      주류 면허 등에 관한 법률 제13조 제1항 제15호는 주류 제조업자가 타인과 동업 경영을 한 경우 관할 세무서장이 제조면허를 취소하도록 규정합니다. 제14조의2 제1항 제11호는 주류 판매업자가 타인과 동업 경영을 한 경우 판매업면허 취소를 다룹니다. 두 규정은 대상 면허가 다르므로, 회사가 실제 보유한 면허와 적용 조문을 먼저 특정합니다.
-    </p>
-    <p>
-      헌법재판소 2020헌바328 결정에서 동업경영 여부는 운영 업종이 같거나 관련되는지, 사업 구상·영업·이윤 분배 전반에서 의사결정을 공유하는지, 손익을 공동으로 분배하는지 등을 고려하는 기준으로 제시됐습니다. 법무팀은 이 요소들을 체크리스트로 쓰되, 한 항목만 충족하면 곧바로 동업이라고 단정하지 않습니다. 실제 관계를 보여주는 계약과 현장 운영 자료를 종합합니다.
-    </p>
-  </section>
-
-  <section class="checklist">
-    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
-    <p style="margin-bottom:16px;">사업 운영 사실을 세 요소별로 매핑합니다. 아래 다섯 가지를 순서대로 처리하십시오.</p>
-    <ol>
-      <li><b>① 면허</b> — 제조면허 제13조와 판매업면허 제14조의2를 구분합니다.</li>
-      <li><b>② 업종</b> — 동업 상대와 운영 업종의 동일성·관련성을 확인합니다.</li>
-      <li><b>③ 의사결정</b> — 사업 구상·영업·이윤 분배의 권한과 공유 정도를 봅니다.</li>
-      <li><b>④ 손익</b> — 공동 비용·수익 정산과 손실 부담 자료를 대조합니다.</li>
-      <li><b>⑤ 처분</b> — 조사·사전통지·취소처분의 근거와 불복기한을 관리합니다.</li>
+  <div class="section">
+    <h2><span class="badge badge-dark">4단 그래서</span>법무팀이 해야 할 일</h2>
+    <ol class="checklist">
+      <li>제조면허와 판매면허를 분류하고 법인·개인 사업자별 등록과 실제 사업 범위를 확인합니다.</li>
+      <li>상대방과 업종의 동일성 또는 관련성을 검토합니다.</li>
+      <li>사업 구상·영업·이윤 분배에서 의사결정을 공유한 정황을 계약, 회의, 권한 자료와 연결합니다.</li>
+      <li>손익을 공동 부담하거나 분배했는지 정산 내역으로 확인합니다.</li>
+      <li>사업자등록이 다른 상대방이 면허를 갖고 있는지 여부와 무관하게 '타인' 판단을 검토합니다.</li>
     </ol>
-    <div class="callout"><b>핵심.</b> 서면에 '판매대행', '위탁', '컨설팅'이라고 적혀 있어도 실제로 사업 구상과 영업을 함께 결정하고 수익과 손실을 나눈다면 다른 평가가 가능합니다. 반대로 매출 연동 보수나 판매 실적에 따른 수수료가 있다는 사정만으로 공동 손익 분배가 바로 인정되는 것은 아닙니다. 각 계약의 대가 구조, 비용 부담, 재고 소유, 가격 결정권, 거래처 관리 권한을 확인해야 합니다.</div>
-  </section>
+  </div>
 
-  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+  <p>서면에 '판매대행', '위탁', '컨설팅'이라고 적혀 있어도 실제로 사업 구상과 영업을 함께 결정하고 수익과 손실을 나눈다면 다른 평가가 가능합니다. 반대로 매출 연동 보수나 판매 실적에 따른 수수료가 있다는 사정만으로 공동 손익 분배가 바로 인정되는 것은 아닙니다. 각 계약의 대가 구조, 비용 부담, 재고 소유, 가격 결정권, 거래처 관리 권한을 확인해야 합니다.</p>
 
+  <p>공동 운영 여부는 누가 상표·매장·재고를 관리하고, 가격과 판촉을 결정하며, 거래처를 선정하고, 수익을 정산했는지에서 드러날 수 있습니다. 회의록, 공동 계좌, 정산표, 인력 지시, 비용 분담 자료, 메시지와 영업시스템 권한을 확보합니다. 단순히 같은 장소를 사용했거나 서로 업무를 지원했다는 사실은 동업 경영을 곧바로 확정하지 않습니다. 사실별로 법률 평가를 나눠 기록합니다.</p>
+
+  <p>면허 취소는 사업 운영에 중대한 영향을 주므로 조사 대응에서 사실을 축소하거나 자료를 사후 수정하지 않습니다. 조사 통지·처분 사전통지의 내용과 의견 제출 기한을 확인하고, 실제 운영 자료와 계약을 보전합니다. 처분이 내려진 경우에는 처분서에 적힌 법적 근거, 사실 인정, 불복 절차와 기한을 법률 검토합니다. 취소 가능성을 경영진에게 보고할 때 법률상 요건, 확인된 사실, 아직 다투는 사실을 구분합니다.</p>
+
+  <p>의견서에는 제13조 적용 가능성과 제14조의2 적용 가능성을 별도 항목으로 작성합니다. 헌법재판소 2020헌바328의 기준은 업종 관련성, 전반적 의사결정 공유, 손익 공동 분배의 세 축으로 정리하고, 각 축마다 지지 자료와 반대 자료를 붙입니다. 계약서 문구와 실제 운영이 다르면 어느 자료가 실제 관계를 더 잘 보여주는지 근거를 적습니다. 면허 취소 의무 규정이 문제 되는 경우에도 법률요건 충족 여부를 먼저 판단합니다.</p>
+
+  <p>조사 전에 운영방식을 정리할 필요가 있더라도 자료를 감추거나 과거 계약을 소급 수정하지 않습니다. 향후 사업관계 변경은 실제 의사결정·비용·수익 구조가 바뀌도록 설계하고 변경 시점을 명확히 기록합니다. 이미 처분 절차가 진행 중이면 당장 구조를 바꾼 사실이 과거 운영에 대한 평가를 자동으로 바꾸지 않으므로, 불복과 장래 개선을 별도로 검토합니다.</p>
+
+  <p>동업경영 여부는 명칭이나 등록 형태만으로 정해지지 않습니다. 운영의 실질을 세 가지 판단축에 맞춰 확인하고, 면허별 취소 조항과 연결해야 합니다. 자료를 보전하고 사실과 평가를 분리하는 것이 조사 대응과 사후 불복의 토대입니다.</p>
+
+  <div class="disclaimer">
+    <strong>로펌 머스트노우</strong> · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.
+  </div>
 </div>
 </body>
 </html>
