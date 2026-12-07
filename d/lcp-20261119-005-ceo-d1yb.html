@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>하도급 미지급, 협상으로 풀 것인가 조문으로 풀 것인가</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">CEO 의사결정 브리핑 · 원문 전체 통역</div>
+    <h1>하도급 미지급, 협상으로 풀 것인가 조문으로 풀 것인가</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> <b>판단의 기준은 감정이 아니라 확인된 사실입니다.</b> <b>발주처 지급일이 확인되면 협상의 상한과 청구의 하한이 동시에 정해집니다.</b> <b>숫자와 근거를 고정하고, 조문을 붙이고, 그다음에 협상과 법적 절차 중 무엇을 택할지 정합니다.</b>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>사건의 시작: 현장은 끝났고 입금은 멈췄다</h2>
+    <div class="analogy">
+      <b>계약금액 5억 원, 공사 기간 6개월의 조경공사를 준공했는데 도중에 작업량이 늘었고, 원청은 발주처에서 돈이 아직 다 들어오지 않았다고 하는 상황</b>을 떠올려 보십시오. <b>감정적으로 대응하면 거래가 끊기고, 근거 없이 기다리면 청구할 수 있는 것까지 잃습니다.</b> 조경공사 하도급을 받은 회사의 대표는 준공 후 두 달째 미지급금을 안고 있습니다. <b>계약금액은 5억 원, 공사 기간은 6개월이었고, 도중에 현장 조건이 바뀌어 작업량이 늘었습니다.</b> <b>원청은 발주처에서 돈이 아직 다 들어오지 않았다고 설명합니다.</b> <b>대표가 판단해야 할 것은 세 가지입니다.</b> <b>얼마를 더 청구할 수 있는지, 언제까지 기다려야 하는지, 기다리는 동안 무엇을 멈춰야 하는지.</b> <b>감정적으로 대응하면 거래가 끊기고, 근거 없이 기다리면 청구할 수 있는 것까지 잃습니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 보는 핵심: 기한과 증액과 특약과 직접지급</h2>
+    <p><b>하도급거래 공정화에 관한 법률 제13조는 원사업자가 발주처로부터 기성금을 받으면 그날부터 15일 이내에 수급사업자에게 지급하도록 정합니다.</b> <b>자금 사정은 기한을 미루는 사유가 아닙니다.</b> <b>제16조는 원사업자가 발주자로부터 설계변경 등으로 계약금액을 증액받았으면 그 내용과 비율에 따라 하도급대금을 증액하도록 합니다.</b> <b>반대로 발주처의 증액이 없으면 이 조문으로 증액을 요구하기 어렵습니다.</b> <b>제3조의4는 서면에 없는 사항을 요구해 생긴 비용을 수급사업자에게 부담시키는 약정처럼, 수급사업자의 이익을 부당하게 침해하는 특약을 금지합니다.</b> <b>제14조 제1항은 원사업자가 지급정지·파산하거나 하도급대금을 2회 이상 지급하지 않는 등의 사유가 있고 수급사업자가 직접 지급을 요청하면, 발주자가 원사업자에게 지급할 대금 한도 안에서 직접 지급하도록 합니다.</b></p>
+    <p><b>협상과 법적 절차의 비용 차이도 계산에 넣습니다.</b> <b>지급명령과 소송은 시간이 걸리지만 판단을 강제할 수 있고, 협상은 빠르지만 상대의 자금 사정에 좌우됩니다.</b> <b>미지급액이 크고 발주처의 지급 사실이 확인된다면 절차를 병행하는 편이 낫고, 금액이 작고 거래를 이어갈 생각이라면 기한과 담보를 문서로 정하는 쪽이 실익이 있습니다.</b></p>
+    <p><b>원청의 항변도 예상해야 합니다.</b> <b>발주처에서 아직 받지 못했다는 설명, 상계, 하자 공제가 대표적입니다.</b> <b>이 항변은 각각 근거 서류를 요구할 수 있으므로, 협상 자리에서 언제 받았는지와 무엇을 얼마에 상계하는지를 문서로 확인하는 것만으로도 청구의 윤곽이 잡힙니다.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외: 무엇이 확인되면 청구가 서는가</h2>
+    <p><b>첫째, 발주처가 원청에 기성금을 지급한 사실이 확인되어야 제13조의 기한이 계산됩니다.</b></p>
+    <p><b>둘째, 발주처의 증액 사실과 비율이 확인되어야 제16조의 증액 청구가 섭니다.</b></p>
+    <p><b>셋째, 비용 전가 약정은 계약서와 실제 부담 흐름을 함께 봐야 합니다.</b></p>
+    <p><b>넷째, 직접 지급은 지급정지·파산·2회 이상 미지급 같은 사유와 요청 기록이 있어야 합니다.</b></p>
+    <div class="callout">
+      <b>주의.</b> <b>자금 사정은 기한을 미루는 사유가 아닙니다.</b> <b>근거 없이 기다리면 청구할 수 있는 것까지 잃습니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서, 대표가 정할 것: 청구와 관계를 분리해 순서를 정한다</h2>
+    <div class="checklist">
+      <p style="margin-bottom:16px;"><b>먼저 숫자와 근거를 고정하고, 그다음에 조문을 붙이고, 마지막에 협상과 법적 절차 중 무엇을 택할지 정합니다.</b></p>
+      <ol>
+        <li><b>① 청구액</b> — <b>미지급 원금과 지연이자를 나눠 숫자로 만든다.</b></li>
+        <li><b>② 근거 고정</b> — <b>계약서, 현장 지시, 인력·장비 투입표, 세금계산서를 날짜순으로 묶는다.</b></li>
+        <li><b>③ 조문 선택</b> — <b>발주처 지급 사실은 제13조, 증액 사실은 제16조, 비용 전가는 제3조의4로 나눈다.</b></li>
+        <li><b>④ 중단 기준</b> — <b>추가 작업 착수 여부와 기한을 문서로 남기고, 미지급이 두 번 반복되면 직접 지급 요건 검토로 넘어간다.</b></li>
+        <li><b>⑤ 창구 일원화</b> — <b>실무자 구두 협의와 법적 청구를 분리해 기록이 흔들리지 않게 한다.</b></li>
+        <li><b>⑥ 비용 계산</b> — <b>소송·지급명령 비용과 거래 단절 위험을 함께 산정한다.</b></li>
+      </ol>
+    </div>
+    <p style="margin-top:18px;"><b>현장 직원에게도 기준을 내려 보내야 합니다.</b> <b>추가 작업을 요청받으면 착수 전에 서면 확인을 받고, 발주처의 지급 소식이 들리면 날짜와 금액을 기록으로 남기는 규칙이 있으면 나중에 협상 자리에서 근거가 흔들리지 않습니다.</b></p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
