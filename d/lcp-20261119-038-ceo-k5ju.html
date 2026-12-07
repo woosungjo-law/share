@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>매장을 여러 호실로 나눠 쓰면 계산이 달라진다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">CEO 의사결정 브리핑 · 원문 전체 통역</div>
+    <h1>매장을 여러 호실로 나눠 쓰면 계산이 달라진다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> <b>여러 호실을 쓰는 매장은 계약 구조 자체가 리스크입니다.</b> <b>합산 기준과 존속 의제를 함께 놓고 보면 지금 관리해야 할 숫자가 분명해집니다.</b> <b>계약서 장수를 줄이는 것이 아니라 실질과 공시를 맞추는 것이 대표의 몫입니다.</b>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>사건의 시작: 계약서 세 장으로 시작된 갱신 분쟁</h2>
+    <div class="analogy">
+      <b>호실마다 계약서가 따로 있어 보증금도 따로 계산되었는데, 임대인은 합산하면 법 적용 한도를 넘는다는 입장을 보인 상황</b>을 떠올려 보십시오. <b>계약서와 등기부, 사업자등록증을 한자리에 놓고 검토가 시작됐습니다.</b> 여러 호실을 이어 하나의 매장을 운영하는 회사의 대표는 임대차 갱신을 앞두고 예상하지 못한 문제를 만났습니다. <b>호실마다 계약서가 따로 있어 보증금도 따로 계산되었는데, 임대인은 합산하면 법 적용 한도를 넘는다는 입장을 보였습니다.</b> <b>대표가 판단해야 할 것은 세 가지였습니다.</b> <b>합산 기준을 받아들일지, 넘는다면 어떤 권리를 포기해야 하는지, 그리고 사업자등록에 적힌 내용이 실제 계약과 어긋날 때 생기는 위험을 어떻게 줄일지였습니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 보는 핵심: 실질로 합산하고, 공시는 실제와 맞춘다</h2>
+    <p><b>대법원 2013다27152 사건은 임차인이 동일 임대인으로부터 여러 구분점포를 임차해 하나의 사업장으로 단일 영업을 하는 경우, 계약서가 여러 장이라도 전부를 합산한 환산보증금을 기준으로 판단해야 한다는 법리를 보여 줍니다.</b> <b>호실별로 쪼개 계산하면 법 적용의 문턱을 피해 갈 수 있기 때문에, 법원은 계약의 형식이 아니라 운영의 실질을 봅니다.</b></p>
+    <p><b>공시의 정확성도 중요합니다.</b> <b>대법원 2010다56678 사건은 상가건물 일부를 임차한 경우 사업자등록 신청 시 임차 부분을 표시한 도면을 첨부하는 것이 원칙이고, 특정 층이나 호실 전부처럼 명확히 구분되거나 현황·위치 기재만으로 객관적 특정이 가능한 경우에는 예외가 인정된다고 보았습니다.</b> <b>사업자등록의 기재가 제3자에 대한 공시가 되므로, 잘못 적힌 내용은 그대로 위험이 됩니다.</b></p>
+    <p><b>갱신과 존속에 관한 규율도 확인해야 합니다.</b> <b>상가건물 임대차보호법 제9조 제1항은 기간을 정하지 않거나 1년 미만으로 정한 임대차의 기간을 1년으로 보되 임차인이 1년 미만의 기간이 유효함을 주장할 수 있다고 정하고, 제2항은 임대차가 종료한 경우에도 임차인이 보증금을 돌려받을 때까지 임대차 관계가 존속하는 것으로 본다고 정합니다.</b> <b>대법원 2023다307116 사건은 이 존속 의제를 확인하면서, 임차인이 대항력을 취득한 뒤 건물이 양도되면 양수인이 임대인의 지위를 승계한다고 보았습니다.</b> <b>보증금을 돌려받지 못한 상태라면 계약이 끝났다는 말만으로 관계가 정리되지 않습니다.</b></p>
+    <p><b>대법원 2010다42990 사건은 갱신 시 권리의 범위를 다루었습니다.</b> <b>대항력과 우선변제권을 갖춘 임대차계약이 갱신되면 종전 보증금의 범위 내에서 최초 계약에 의한 권리가 유지되고, 증액분은 별도로 취득 요건과 시점을 따집니다.</b> <b>갱신 조건을 협상할 때 어느 부분이 기존 권리이고 어느 부분이 새로 취득하는 것인지 구분해야 합니다.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외: 대표가 확인할 지점</h2>
+    <p><b>첫째, 합산 기준을 피할 수 없습니다.</b> <b>하나의 사업장으로 운영하는 이상 계약서 장수는 결론을 바꾸지 못합니다.</b></p>
+    <p><b>둘째, 공시의 일치입니다.</b> <b>사업자등록의 보증금과 차임이 실제와 다르면 제3자와의 관계에서 불이익을 감수해야 합니다.</b> <b>변경 시 정정신고가 필수입니다.</b></p>
+    <p><b>셋째, 적용 시점입니다.</b> <b>대법원 2017다228809 사건은 시행일 기준으로 존속 중인 임대차이면 보증금액을 초과하는 임대차에도 권리금 회수기회 보호조항이 적용된다고 보았습니다.</b> <b>계약을 언제 체결·갱신했는지가 적용 법률을 가릅니다.</b></p>
+    <p><b>넷째, 종료 후의 상태입니다.</b> <b>보증금을 반환하지 않은 채 건물이 팔리면 새 소유자가 임대인 지위를 이어받습니다.</b></p>
+    <div class="callout">
+      <b>주의.</b> <b>하나의 사업장으로 운영하는 이상 계약서 장수는 결론을 바꾸지 못합니다.</b> <b>사업자등록의 보증금과 차임이 실제와 다르면 제3자와의 관계에서 불이익을 감수해야 합니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서, 대표가 정할 것: 계약 구조와 공시를 함께 관리한다</h2>
+    <div class="checklist">
+      <p style="margin-bottom:16px;"><b>지금 관리해야 할 숫자가 무엇인지 분명히 합니다.</b></p>
+      <ol>
+        <li><b>① 호실별 계약 한 표</b> — <b>보증금과 차임, 기간, 임대인을 정리한다.</b></li>
+        <li><b>② 합산 기준 계산</b> — <b>하나의 사업장으로 운영되는지 도면과 영업 형태로 확인한다.</b></li>
+        <li><b>③ 한도 초과 점검</b> — <b>초과하면 권리 행사 전략을 다시 세운다.</b></li>
+        <li><b>④ 사업자등록 정비</b> — <b>보증금·차임 기재를 실제 계약과 일치시키고 변경 시 정정한다.</b></li>
+        <li><b>⑤ 갱신 조건 분리</b> — <b>기존 보증금과 증액분의 권리 발생 시점을 구분한다.</b></li>
+        <li><b>⑥ 종료 후 반환 관리</b> — <b>보증금 반환 전에는 임대차가 존속하는 것으로 취급된다.</b></li>
+      </ol>
+    </div>
+    <p style="margin-top:18px;"><b>대법원 2013다27152 사건이 보여 준 합산 기준과 상가건물 임대차보호법 제9조의 존속 의제를 함께 놓고 봅니다.</b></p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
