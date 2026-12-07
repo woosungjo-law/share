@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="임금 인상이 같은 사람의 노력을 바꾸는지 자리에 오는 사람의 구성을 바꾸는지, 두 모형과 한 제도 사례로 비교하는 3분 브리핑">
+<title>보상은 동기인가 신호인가 — Lead Read 3분 브리핑</title>
+<style>
+:root{
+  --ink:#14181b; --ink-soft:#3c4448; --muted:#6b7478;
+  --paper:#f6f7f4; --card:#ffffff; --line:#dbe0d8;
+  --a:#2f5d34; --a-soft:#e4efe3; --b:#6b3a6e; --b-soft:#f1e7f2;
+  --radius:12px; --maxw:760px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#e9ede7; --ink-soft:#c1c8c0; --muted:#98a09a; --paper:#12150f; --card:#1a1e19;
+         --line:#2c332b; --a:#9ccf9f; --a-soft:#1d2b1e; --b:#d3a8d6; --b-soft:#2a1f2b; }
+}
+[data-theme="dark"]{ --ink:#e9ede7; --ink-soft:#c1c8c0; --muted:#98a09a; --paper:#12150f; --card:#1a1e19;
+         --line:#2c332b; --a:#9ccf9f; --a-soft:#1d2b1e; --b:#d3a8d6; --b-soft:#2a1f2b; }
+[data-theme="light"]{ --ink:#14181b; --ink-soft:#3c4448; --muted:#6b7478; --paper:#f6f7f4; --card:#ffffff;
+         --line:#dbe0d8; --a:#2f5d34; --a-soft:#e4efe3; --b:#6b3a6e; --b-soft:#f1e7f2; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Noto Sans KR","Pretendard","Malgun Gothic",sans-serif;
+  font-size:16.5px; line-height:1.78; word-break:keep-all; overflow-wrap:break-word}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px 70px}
+header.top{padding:32px 0 6px; border-bottom:1px solid var(--line)}
+.brand{font-size:12px; letter-spacing:.16em; text-transform:none; color:var(--muted); font-weight:700}
+h1{font-size:clamp(1.7rem,4.6vw,2.3rem); line-height:1.3; margin:.45em 0 .3em; letter-spacing:-.01em}
+.dek{color:var(--ink-soft); margin:0 0 16px; font-size:1rem}
+h2{font-size:1.13rem; margin:2.4em 0 .65em}
+h2 .dot{display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--a); margin-right:9px; vertical-align:middle}
+p{margin:0 0 1em}
+.lead{font-size:1.06rem}
+.leadbox{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:19px 21px; margin:1.3em 0}
+.leadbox .q{font-size:.79rem; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:0 0 .55em}
+.leadbox p:last-child{margin-bottom:0}
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:0; margin:1.4em 0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card)}
+.pole{padding:18px 18px 6px}
+.pole + .pole{border-left:1px solid var(--line)}
+.pole h3{margin:.1em 0 .4em; font-size:1rem}
+.pole.x h3{color:var(--a)} .pole.y h3{color:var(--b)}
+.pole .cond{display:inline-block; font-size:.75rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px; margin-bottom:10px}
+.pole p{font-size:.94rem; color:var(--ink-soft)}
+.clash{background:var(--a-soft); border-radius:var(--radius); padding:17px 20px; margin:1.3em 0; border-left:4px solid var(--a)}
+.clash p:last-child{margin-bottom:0}
+.closing{background:var(--b-soft); border-radius:var(--radius); padding:18px 20px; margin:1.6em 0}
+.closing p:last-child{margin-bottom:0}
+.ask{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; margin:1.1em 0}
+.ask ol{margin:.3em 0 0; padding-left:1.3em}
+.ask li{margin-bottom:.65em}
+.ask li:last-child{margin-bottom:0}
+.cite{font-size:.91rem; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:13px; margin-top:13px}
+.cite .who{font-weight:700; color:var(--ink)}
+details{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:13px 17px; margin:1.1em 0}
+summary{cursor:pointer; font-weight:700; color:var(--a)}
+summary:focus-visible, a:focus-visible{outline:3px solid var(--a); outline-offset:3px; border-radius:4px}
+details p{font-size:.92rem; color:var(--ink-soft); margin:.6em 0}
+footer{border-top:1px solid var(--line); margin-top:2.3em; padding-top:18px; color:var(--muted); font-size:.85rem}
+.author-credit{font-size:.85rem; color:var(--muted); margin:8px 0 0}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 15px 54px}
+  .duo{grid-template-columns:1fr}
+  .pole + .pole{border-left:none; border-top:1px solid var(--line)}
+  h2{margin-top:2em}
+}
+@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">Lead Read · 3분 브리핑</div>
+  <h1>보상은 동기인가 신호인가</h1>
+  <p class="dek">같은 임금 숫자의 두 가지 개입점 — 마음을 바꾸는가, 자리에 오는 사람을 바꾸는가.</p>
+</header>
+
+<main>
+
+<h2><span class="dot"></span>상황 — 인상안이 바꾸는 것</h2>
+<p class="lead">임금 인상안을 결재할 때 보통 두 가지를 기대한다. 지금 있는 사람이 더 열심히 하기를, 그리고 좋은 사람이 지원하기를. 이 두 기대는 같은 예산으로 서로 다른 곳을 건드린다. 문제는 결재서류에 적히는 것이 대개 두 번째뿐이라는 점이다.</p>
+<div class="leadbox">
+  <p class="q">핵심 질문</p>
+  <p>우리가 올리려는 임금은 같은 사람의 노력을 바꾸려는 것인가, 이 자리에 들어오는 사람의 구성을 바꾸려는 것인가.</p>
+  <p><strong>임금 인상 뒤에 확인되는 것은 대개 지원자의 구성이다.</strong> 동기 변화는 측정하지 않으면 보이지 않고, 기록에는 조항과 금액만 남는다.</p>
+</div>
+
+<h2><span class="dot"></span>두 연구의 대비</h2>
+<div class="duo">
+  <div class="pole x">
+    <h3>임금이 마음을 움직인다</h3>
+    <span class="cond">1990 · 선물 교환</span>
+    <p>아커로프와 옐렌은 임금을 선물에 비유했다. 기업이 공정하다고 여겨지는 임금을 건네면 직원은 그 호의에 답해 약속된 이상의 노력을 내놓는다. 노동계약에는 노력의 크기가 적혀 있지 않으므로 이 남는 부분이 선물의 몫이다. 반대로 임금을 깎으면 사람은 먼저 노력을 줄인다.</p>
+    <p>임금이 떨어져도 노력이 그대로라면 실업이 늘지 않겠지만, 노력이 함께 줄면 임금 인하가 생산성을 더 끌어내린다. 그래서 불황기에도 임금이 잘 안 떨어지고, 경기변동을 임금 대신 고용 수로 흡수하는 관행이 생긴다. 공정하다는 느낌의 기준은 과거의 임금, 동료의 임금, 회사의 이익 같은 비교 가능한 것에서 온다.</p>
+  </div>
+  <div class="pole y">
+    <h3>임금이 사람을 고른다</h3>
+    <span class="cond">1976 · 선별</span>
+    <p>로스차일드와 스티글리츠는 같은 임금 조건을 구분 장치로 읽었다. 정보를 많이 가진 쪽과 적게 가진 쪽이 만나면, 조건을 제시하는 쪽은 상대의 유형을 걸러 내는 계약을 설계한다. 위험이 높은 사람과 낮은 사람에게 같은 조건을 제시하면 시장이 한쪽으로 기운다.</p>
+    <p>노동시장에 옮기면 임금 수준은 사람의 노력을 바꾸기 전에 어떤 사람이 지원할지를 정한다. 높은 임금은 더 좋은 지원자를 끌어들이고, 낮은 임금은 다른 지원자만 남긴다. 신호가 비용일 때만 믿을 만하다는 점도 여기서 나온다. 아무나 낼 수 있는 약속은 아무것도 말해 주지 않는다. 채용 담당자가 임금을 조정할 때 실제로 바꾸려는 것이 사기가 아니라 지원자의 구성일 수 있는 이유다.</p>
+  </div>
+</div>
+
+<h2><span class="dot"></span>갈라지는 지점</h2>
+<div class="clash">
+  <p>한쪽은 임금을 올린 뒤 <strong>같은 사람의 노력</strong>이 달라지는지를 묻고, 다른 쪽은 임금 수준이 바뀌면서 <strong>누가 들어왔는지</strong>를 묻는다. 두 논문은 같은 숫자를 두고 서로 다른 개입점을 가리킨다. 그래서 판별점은 하나로 모인다. 임금 인상 뒤 기존 직원의 행동이 달라졌는가, 아니면 임금 조건이 다른 지원자를 끌어모았는가.</p>
+</div>
+
+<h2>사례 — 연방계약 임금 하한, 2014년</h2>
+<p>2014년 미국의 행정명령 13658은 이 갈림을 제도로 옮긴 사례다. 대통령은 2월 12일 서명했고 문서는 2월 20일 연방관보에 실렸다. 연방계약자와 하청업체가 일정 계약에서 시간당 10달러 10센트 이상을 지급하도록 정했고, 2015년 1월 1일부터 적용했다. 2016년부터는 물가에 따라 매년 조정하도록 했고, 보조금과 일부 부족 관련 계약은 제외했다. 노동부는 이 명령을 계약 조항으로 넣어 하청까지 내려가게 했다.</p>
+<p>이후 2021년 다른 행정명령이 연방계약자 임금을 시간당 15달러로 올렸고, 2025년 3월 그 명령이 취소되면서 2014년 명령이 다시 적용 대상이 됐다. 노동부는 2026년 2월 공고로 2015년부터 2022년 사이에 맺어 아직 갱신되지 않은 계약에 시간당 13달러 65센트를 적용한다고 밝혔다.</p>
+<p>여기서 임금 인상이 계약자의 태도를 바꿨는지는 공개 자료만으로 단정할 수 없다. 다만 임금 하한을 정한 방식은 신호에 가까웠다. 계약을 따르려면 조항을 지킨다는 문서를 내야 했고, 감사에서는 태도가 아니라 요건 충족 여부가 확인됐다. 명령이 바뀔 때마다 계약서의 조항 문구가 바뀌었고, 계약자의 반응보다 적용 금액이 먼저 정리됐다. 정책이 사람의 태도를 바꾸려 했는가와 실제로 무엇이 바뀌었는가는 별개의 질문이다.</p>
+
+<h2><span class="dot"></span>검증가능성 — 기록에 먼저 남는 쪽</h2>
+<p>카르나프가 말한 검증가능성이 여기서 갈린다. 그에게 의미 있는 명제는 원칙적으로 확인할 수 있는 것에 기대야 했다. 임금이 사람의 마음을 움직였다는 문장은 같은 사람의 노력을 임금 전후로 측정하지 않는 한 확인하기 어렵다. 반면 계약서에 임금 조항이 들어갔는가, 특정 시점에 적용된 시간당 금액이 얼마인가는 문서로 바로 확인된다.</p>
+<p>실무 장면도 비슷하다. 급여 인상 보고서에는 예산과 적용 인원이 적히고, 동기 변화는 인터뷰 한두 문장으로 남는다. 검증 가능한 쪽이 보고서를 채우고, 검증이 어려운 쪽은 구두 설명으로 밀린다. 임금을 동기 장치로 쓰겠다면 이 불균형을 의식해야 한다. 동기 효과를 주장하는 쪽이 측정 방법을 먼저 내놓아야 하고, 같은 사람의 산출을 전후로 비교하거나 비교 가능한 집단을 두고 차이를 보는 방식이 그 방법이 된다.</p>
+
+<div class="closing">
+  <p><strong>정리하면</strong> 임금 결정은 동기와 신호를 동시에 담지만, 감사와 보고가 읽는 쪽은 대개 신호다. 첫 물음에 답할 수 있으면 동기이고, 나머지만 남으면 신호다.</p>
+</div>
+
+<h2><span class="dot"></span>판단 질문</h2>
+<div class="ask">
+  <ol>
+    <li>임금을 바꾼 뒤 기존 사람의 행동을 측정할 수 있는가. 측정하지 않는다면 그 주장은 어디에 기대고 있는가.</li>
+    <li>임금 조건이 바뀌며 지원자 구성이 달라졌는가.</li>
+    <li>기록에 남은 것이 조항 충족인가, 태도 변화인가.</li>
+    <li>공정하다고 느끼는 기준을 누가 정했는가. 그 기준을 설명할 수 있는가.</li>
+  </ol>
+</div>
+
+<h2><span class="dot"></span>근거와 출처</h2>
+<div class="cite">
+  <p><span class="who">아커로프·옐렌</span>, 선물 교환으로 본 임금, 경제학계간지 105권 2호(1990), 255~283쪽. 공정한 임금이 약속 이상의 노력을 끌어내고, 삭감이 노력을 먼저 줄인다는 논지다. 이 글은 논지의 재구성이며 원문 인용이 아니다.</p>
+</div>
+<div class="cite">
+  <p><span class="who">로스차일드·스티글리츠</span>, 선별 장치로서의 임금, 경제학계간지 90권 4호(1976), 629~649쪽. 임금 조건이 지원자의 유형을 거르는 신호로 작동한다는 논지다.</p>
+</div>
+<div class="cite">
+  <p><span class="who">미국 행정명령 13658(2014)·연방관보 79 FR 9851·노동부 공고</span>. 2월 12일 서명, 2월 20일 게재, 시간당 10달러 10센트와 2015년 1월 1일 적용, 2021년 15달러 명령, 2025년 3월 취소, 2026년 2월 공고의 13달러 65센트를 확인했다.</p>
+</div>
+<div class="cite">
+  <p><span class="who">카르나프</span>, 검증가능성에 관한 논의. 의미 있는 명제가 원칙적으로 확인 가능한 것에 기대야 한다는 기준을 이 글의 언어로 옮겼다.</p>
+</div>
+
+<details>
+  <summary>이 브리핑을 쓸 때 남겨둔 한계</summary>
+  <p>제도 사례에서 확인되는 것은 요율과 조항의 변동이지 계약자의 태도 변화가 아니다. 이 글은 정책의 효과나 우열을 판정하지 않는다.</p>
+  <p>두 모형은 서로 다른 질문에서 출발한다. 실제 조직에서는 같은 임금 인상이 두 경로를 동시에 건드리므로, 하나의 지표로 효과를 단정하면 빗나갈 수 있다.</p>
+</details>
+
+</main>
+
+<footer>
+  <p>Lead Read · 3분 브리핑 · 조직의 판단을 돕는 읽기</p>
+  <p class="author-credit">&lt;조우성 변호사 작성&gt;</p>
+</footer>
+
+</div>
+</body>
+</html>
