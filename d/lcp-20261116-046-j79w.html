@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>딜룸 문을 여는 순간 시작되는 세 가지 책임</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · M&A 딜룸 정보접근 통제</div>
+    <h1>딜룸 문을 여는 순간 시작되는 세 가지 책임</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> M&A 데이터룸을 여는 순간, 자료를 모아 두는 것이 아니라 정보가 이동하는 통로를 만든 것입니다. 누가 어떤 폴더를 열었는지, 자문사가 내부에서 누구에게 공유했는지, 경쟁사가 참여하는지 — 이 세 가지를 통제하지 않으면 정보 유출과 부정거래 책임이 따라옵니다. 자본시장법 제178조(부정거래행위 금지)와 제447조(벌칙)가 문제되는 핵심은 접근 로그와 통신 기록입니다. 세 층을 갖춰야 합니다. 접근 통제, 참여자 명부, 정보이용 금지·청산벽.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      회사 매각을 위해 데이터룸(딜룸)을 열었습니다. 인수 후보자, 회계사, 변호사, 일부 임직원이 순차적으로 자료를 봅니다. 그런데 문제는 서류가 아니라 사람입니다. 누가 어떤 폴더를 열었는지 기록이 없고, 자문사가 자기 내부에서 누구에게 자료를 공유했는지도 파악되지 않습니다. 이것은 자료를 잠겨둔 금고에 넣어 둔 것과 다를 바가 없습니다. 금고 문만 잠그면 되는 것이 아니라, 누가 금고를 열었는지, 무엇을 꺼냈는지, 누구에게 보여줬는지를 모두 기록해야 합니다. 정보가 이동하는 통로의 입구와 출구를 모두 기록해야 사고가 났을 때 설명할 수 있습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      자본시장법 제178조는 부정거래행위를 금지합니다. 거래에서 중요한 사항에 관해 허위 표시를 하거나, 중요한 사실을 누락시키거나, 그 밖에 부정한 수단·계획·기교를 쓰는 행위를 규제하는 구조입니다. 딜룸 국면에서 이 조문이 문제되는 방식은 두 갈래입니다. 첫째, 딜룸 안에서 확인한 정보를 이용해 거래를 하는 경우. 둘째, 딜룸 밖의 사람에게 그 정보가 흘러가 거래에 쓰이는 경우. 어느 쪽이든 정보를 실제로 사용했는지가 핵심 사실이 되고, 그 사용을 증명하는 자료는 대개 접근 로그와 통신 기록입니다.
+    </p>
+    <p>
+      자본시장법 제447조는 이와 관련된 벌칙을 정합니다. 조문이 규율하는 행위가 확인되면 형사처벌과 과징금이 함께 문제될 수 있다는 구조입니다. 법무팀 입장에서 중요한 것은 벌칙의 강도가 아니라, 벌칙이 붙는 판단의 출발점이 절차 준수 여부가 아니라 정보의 이동 경로라는 점입니다. 아무리 좋은 내부 규정을 만들어 두어도 정보가 실제로 어디로 흘렀는지 설명하지 못하면 방어가 서지 않습니다.
+    </p>
+    <p>
+      그래서 실무에서는 세 개의 층을 나눠 관리합니다. 첫째 층은 접근 통제입니다. 누가 어떤 폴더에 접근할 수 있는지 권한을 설계하고, 접근 로그를 남기고, 참여자 전원에게 비밀유지 의무를 문서로 받습니다. 둘째 층은 참여자 명부입니다. 정보에 접근하거나 정보를 받은 사람을 목록으로 관리하고, 변동이 생길 때마다 갱신합니다. 셋째 층은 정보이용 금지와 청산벽입니다. 자문사 내부에서 담당 부서와 다른 부서 사이에 정보가 넘어가지 않도록 절차를 두고, 중립 자문 관행을 지킵니다. 이 세 층이 갖춰져 있으면 사고가 나더라도 "우리가 어디까지 통제했는가"를 설명할 수 있습니다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>사고 이후를 함께 설계한다</h2>
+    <ul class="points">
+      <li><b>권한 설계와 자료 이력을 먼저 만든다</b> — 폴더 단위로 접근 권한을 나누고, 열람 이력이 자동으로 남는 구조를 만들어야 한다. 자료를 내려받는 행위 자체를 기록해야 사후에 경로를 복원할 수 있다. 이 기록이 없으면 사고가 확인된 뒤에도 범위를 특정하지 못한다.</li>
+      <li><b>비밀유지 문서를 참여자 전원에게서 받는다</b> — 인수 후보자뿐 아니라 그 후보자가 선임한 자문사, 자문사가 다시 고용한 외부 인력까지 포함해야 한다. 문서에는 비밀정보의 범위, 사용 목적의 제한, 반환·파기 의무, 위반 시 배상 조항을 담는다. 문서가 없으면 위반이 확인되어도 계약상 책임을 물을 근거가 없다.</li>
+      <li><b>참여자 명부를 살아 있는 문서로 관리한다</b> — 명부는 한 번 만들어 두는 목록이 아니라 접근이 발생할 때마다 갱신되는 기록이다. 누가 언제 어떤 자료에 접근했는지를 연결해 두면, 유출 의심 시점에 후보자를 좁힐 수 있다.</li>
+      <li><b>자문사와 경쟁사에 대해서는 목적과 범위를 계약으로 한정한다</b> — 자문사는 딜룸 자료를 자기 회사의 다른 업무에 쓰지 않아야 하고, 경쟁사가 참여하는 경우에는 특히 정보 차단 장치가 필요하다. 자문사 내부의 정보이용·누설 방지 절차를 확인하고, 유출 의심 시 즉시 보고하고 거래를 보류하는 조항을 넣는다.</li>
+      <li><b>유출이 확인되면 공시와 시장 안정화를 함께 검토한다</b> — 상장사라면 정보의 중요성과 확정 가능성에 따라 공시 시점을 판단해야 하고, 그와 동시에 거래 절차를 어떻게 유지할지 정해야 한다. 공시만 하고 거래를 계속하면 이해관계자 사이의 형평 문제가 생긴다.</li>
+      <li><b>손해는 계약으로 정리한다</b> — 딜이 무산되면 그 손해를 누구에게 물을 것인지가 남는다. 비밀유지 계약의 배상 조항, 자문 계약의 책임 조항, 임직원의 비밀유지 서약이 각각 어디까지 적용되는지를 미리 확인해 두어야 한다. 사고 후에 조항을 찾으면 늦다.</li>
+    </ul>
+    <p>
+      딜룸은 자료를 모아 두는 방이 아니라 정보가 이동하는 통로다. 통로의 입구와 출구를 모두 기록해야 사고가 났을 때 설명할 수 있다.
+    </p>
+  </section>
+
+  <div class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">법무팀은 세 층과 한 개의 명부를 만들어야 합니다. 아래 7개 항목을 확인하십시오.</p>
+    <ol>
+      <li><b>① 접근 권한과 이력 기록</b> — 폴더 단위 접근 권한과 열람·반출 이력 기록 체계를 갖춘다.</li>
+      <li><b>② 비밀유지 문서 수령</b> — 인수 후보자·자문사·외부 인력 전원에게 비밀유지 문서를 받는다.</li>
+      <li><b>③ 참여자 명부 작성·갱신</b> — 정보 접근·수령자 명부를 만들고 변동 시마다 갱신한다.</li>
+      <li><b>④ 자문사 정보 차단 확인</b> — 자문사의 내부 정보이용 방지 절차와 청산벽 운영을 확인한다.</li>
+      <li><b>⑤ 유출 의심 시 절차 계약 명시</b> — 유출 의심 시 보고·거래 보류 절차를 계약에 명시한다.</li>
+      <li><b>⑥ 공시와 거래 절차 동시 검토</b> — 공시 판단과 거래 절차 유지 방안을 동시에 검토한다.</li>
+      <li><b>⑦ 배상 조항 적용 범위 대조</b> — 배상 조항이 적용되는 범위를 계약별로 대조한다.</li>
+    </ol>
+  </div>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
