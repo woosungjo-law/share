@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CB·BW 발행, 결의부터 권리 행사까지 추적하기</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f2937; --muted:#4b5563; --line:#e5e7eb; --accent:#1d4ed8; --accent-soft:#eff6ff; --badge-bg:#dbeafe; --card:#f9fafb; --border:#e5e7eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f172a; --fg:#f8fafc; --muted:#94a3b8; --line:#334155; --accent:#60a5fa; --accent-soft:#1e3a8a; --badge-bg:#1e3a8a; --card:#1e293b; --border:#334155; } }
+  * { box-sizing:border-box; } html, body { margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,"Nanum Gothic",sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; font-size:16px; max-width:100%; overflow-x:hidden; }
+  .wrap { max-width:720px; margin:0 auto; padding:32px 20px 64px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:24px; }
+  .kicker { font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 8px; display:block; }
+  h1 { font-size:22px; margin:0 0 8px; font-weight:700; line-height:1.35; }
+  .meta { font-size:13px; color:var(--muted); }
+  .lead { font-size:17px; color:var(--fg); margin:0 0 24px; padding:12px 16px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 8px 8px 0; }
+  h2 { font-size:16px; color:var(--fg); margin:24px 0 10px; font-weight:700; }
+  p { margin:0 0 14px; } ul,ol { margin:0 0 14px 20px; padding:0; } li { margin-bottom:6px; }
+  .section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:18px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; background:var(--badge-bg); color:var(--accent-soft); padding:2px 8px; border-radius:4px; margin-right:8px; }
+  .badge-dark { color:var(--fg); background:var(--badge-bg); }
+  .checklist li { list-style:none; margin-bottom:8px; padding-left:22px; position:relative; }
+  .checklist li::before { content:"\2713"; position:absolute; left:0; top:1px; color:var(--accent); font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 14px; }
+  th,td { border:1px solid var(--border); padding:8px; text-align:left; vertical-align:top; }
+  th { background:var(--accent-soft); }
+  .disclaimer { margin-top:32px; padding:14px 16px; background:var(--card); border:1px solid var(--border); border-radius:8px; font-size:13px; color:var(--muted); line-height:1.6; }
+  .disclaimer strong { color:var(--fg); }
+  @media (max-width:480px) { .wrap { padding:20px 16px 48px; } h1 { font-size:20px; } ul,ol { margin-left:16px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="kicker">법무팀 ELI5 · 전환사채·신주인수권부사채</span>
+    <h1>CB·BW 발행, 결의부터 권리 행사까지 추적하기</h1>
+    <span class="meta">원문: 법무팀 컬럼 LCP-20261104-157</span>
+  </header>
+
+  <p class="lead">전환사채(CB)와 신주인수권부사채(BW)는 둘 다 "나중에 주식을 받을 수 있는 사채"로 요약되지만 권리 구조가 다릅니다. CB 전환은 전환권 행사로 사채권이 소멸하고 주식으로 바뀌는 구조로 설명되고, BW는 신주인수권을 행사해도 사채가 그 권리와 별개로 존속할 수 있으며 권리 행사에 별도 납입이 수반되는 구조가 됩니다.</p>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">1단 한 문장</span>결론</h2>
+    <p>CB는 상법 제513조, BW는 제516조의2와 제516조의9를 각각 기준으로 발행 결의·조건·절차와 권리 행사 방식을 나눠 검토하고, 구체적 자금 흐름과 사채 존속은 발행 조건과 행사 방식에 따라 문서로 확인합니다. 제513조 하나로 모든 BW 구조를 뒷받침한다고 확장하지 않습니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">2단 비유</span>교환권과 별도 구매권</h2>
+    <p>커피 쿠폰 두 장이 있다고 해 봅시다. 하나는 "이 쿠폰을 내면 커피로 바뀝니다" — 내면 쿠폰은 사라지고 커피가 남습니다. 다른 하나는 "이 쿠폰을 내고 돈을 더 내면 커피를 살 수 있습니다" — 쿠폰은 여전히 남아 있고, 돈을 내야 커피가 나옵니다. <strong>둘 다 커피와 관련 있지만, 쿠폰이 사라지는지 남는지, 돈을 더 내야 하는지가 다릅니다.</strong> 회계 처리와 권리 관리대장도 이 차이를 그대로 반영해야 합니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">3단 세부</span>원문의 핵심과 조건</h2>
+    <ul>
+      <li><strong>상법 제513조</strong> — 전환사채 발행을 다룹니다. 정해진 조건에 따라 주식으로 전환할 권리가 붙은 사채입니다.</li>
+      <li><strong>상법 제516조의2</strong> — 신주인수권부사채 발행을 다룹니다. 사채와 구별되는 신주인수권이 부착된 사채입니다. 권리 구조가 다르므로 발행 근거와 조건, 주주에 대한 절차를 해당 조항과 회사 문서에 맞춰 검토합니다.</li>
+      <li><strong>상법 제516조의9</strong> — 신주인수권 행사에 관한 조문입니다. 행사 신청의 방식·시기, 납입 및 신주 발행 후 회사가 해야 할 기록 업무를 현행 조문과 발행 조건에 맞춰 확인합니다.</li>
+      <li><strong>구조 차이</strong> — CB 전환은 전환권 행사로 사채권이 소멸하고 주식으로 전환되는 구조로 설명됩니다. BW는 신주인수권을 행사하더라도 사채가 별개로 존속할 수 있고, 권리 행사에 별도의 납입이 수반되는 구조가 됩니다.</li>
+      <li><strong>범위 확장 금지</strong> — 이 차이를 제513조 하나에 기대어 단정하지 않고, 각 증권의 발행·행사 조문과 계약 문언으로 확인합니다.</li>
+      <li><strong>조문 제목으로 추정 금지</strong> — 실제 청약서, 납입 증빙, 주주명부·등기 자료를 대조합니다.</li>
+    </ul>
+    <table>
+      <tr><th>구분</th><th>CB</th><th>BW</th></tr>
+      <tr><td>발행 근거</td><td>상법 제513조</td><td>상법 제516조의2</td></tr>
+      <tr><td>행사</td><td>전환 청구 → 사채 소멸, 주식 전환</td><td>신주인수권 행사(제516조의9) + 별도 납입</td></tr>
+      <tr><td>사채</td><td>전환 시 소멸</td><td>권리 행사 후에도 존속할 수 있음(조건·방식에 따라 문서 확인)</td></tr>
+    </table>
+    <p><strong>함께 볼 것.</strong> CB와 BW는 사채와 주식 권리가 결합된 금융수단이므로, 희석 효과, 권리 행사 가능 기간, 사채 상환과 전환·인수의 관계, 회계 처리와 공시 내용을 함께 검토합니다.</p>
+  </div>
+
+  <div class="section">
+    <h2><span class="badge badge-dark">4단 그래서</span>법무팀이 지금 할 일</h2>
+    <ol class="checklist">
+      <li><strong>유형별 체크리스트 분리</strong> — CB에는 사채 발행 결의, 전환 조건, 전환가액 조정·통지, 전환 청구와 사채 소멸 기록을 둡니다. BW에는 사채 발행, 신주인수권의 부여·분리 여부, 행사 조건, 행사대금 납입, 신주 발행과 사채 잔액 확인을 둡니다.</li>
+      <li><strong>조문·문서 대조</strong> — 조문 번호와 제목을 결의 당시 적용 법령으로 대조하고, 발행 시점의 승인 문서와 실제 조건이 일치하는지 확인합니다.</li>
+      <li><strong>주주 절차 검토</strong> — 이사회 의사록, 발행 안내, 기간, 대상 주주, 실제 발송 자료를 확인합니다.</li>
+      <li><strong>가액 계산 기록</strong> — 전환가액·행사가액 계산은 적용 조건, 산식, 기준일, 반올림 및 변경 자료를 보존합니다. 발행 후 조건이 바뀌었다면 그 변경을 승인한 기관과 통지 내용을 따로 기록합니다.</li>
+      <li><strong>행사 기록 연결</strong> — 권리자의 신청 접수일, 행사 수량, 납입액, 사채 잔액, 발행 주식 수, 주주명부·등기 반영을 연결합니다.</li>
+      <li><strong>처리 혼합 금지</strong> — CB 전환과 BW 권리 행사를 같은 회계·법률 처리로 입력하지 않습니다. BW 행사 후 사채가 남는지, 추가 납입이 이뤄졌는지는 계약과 증빙으로 결정합니다.</li>
+      <li><strong>회계·공시 협업</strong> — 권리 행사로 인한 희석과 재무제표 분류를 별도로 검토하게 하고, 법무 의견에는 제513조·제516조의2·제516조의9와 발행 조건의 관계를 요약하되 확인되지 않은 세부 요건을 단정하지 않습니다. 투자자 안내 자료와 사채 계약, 이사회 보고 수치가 일치하는지도 검증합니다.</li>
+      <li><strong>기존 문서 재사용 시</strong> — 일반 신주발행 절차 문서를 그대로 가져오지 말고 CB·BW 전용 항목(권리의 차이, 가격 산정, 행사 통지, 사채 잔액 처리, 희석 효과)을 추가합니다.</li>
+      <li><strong>투자자 질의 대응</strong> — 발행 당시 제공한 요약 자료와 계약 전문의 차이를 대조하고, 권리 행사 시점의 가격이나 주식 수가 달라질 수 있다면 어떤 조건에서 달라지는지 표시하며 수익을 보장하는 표현은 사용하지 않습니다.</li>
+    </ol>
+  </div>
+
+  <div class="disclaimer">
+    <strong>로펌 머스트노우</strong> · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.
+  </div>
+</div>
+</body>
+</html>
