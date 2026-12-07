@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>출퇴근길 다침·과로 쓰러짐, 업무와 연결되면 산재가 된다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #0f6e5c; --accent-d: #07362c; --accent-l: #2a9d83;
+    --accent-tint: #eaf5f2; --accent-tint-ln: #c9e6dc;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #5cc9ae; --accent-d: #0a2420; --accent-l: #7fdcc4;
+      --accent-tint: #132622; --accent-tint-ln: #1e3b34;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 23px; font-weight: 700; line-height: 1.5; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  .selfcheck {
+    background: var(--panel2); border: 1px dashed var(--accent-l); border-radius: 10px;
+    padding: 14px 18px; font-size: 14.5px; color: var(--ink2); margin-bottom: 24px;
+  }
+  .selfcheck b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">생활법률 안내 · 산업재해</div>
+    <h1>출퇴근길 다침·과로 쓰러짐, 업무와 연결되면 산재가 된다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터 말씀드리면.</b> 걱정부터 풀어드리면 — 업무상 재해의 인정 기준은 <b>산업재해보상보험법 제37조</b>입니다. <b>출퇴근 재해</b>가 업무상 재해가 되려면 <b>출퇴근 과정이 사업주의 지배·관리 아래</b> 있어야 하고(사업주 제공 교통수단 등), <b>과로 사건</b>은 <b>업무와 사망 사이의 상당인과관계</b>로 접근합니다(대법원 <b>2016두58840</b>). 기저질환은 <b>배척 사유가 아니라 경합 구조</b>로 설계할 여지가 있습니다.
+  </div>
+
+  <div class="selfcheck">
+    🧭 <b>1분 자가진단</b> — 내 상황에 해당하는지 1분 만에 확인해 보십시오. 자가진단은 원문 문서 상단의 🧭 링크에서 이어집니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      <b>출퇴근길 사고와 과로 쓰러짐</b>을 떠올려 보십시오. 개인인 창업자 박서연은 <b>출퇴근길 사고</b>와 <b>장시간 근로 뒤의 쓰러짐</b>을 겪었습니다. 업무상 재해로 인정받을 수 있는지, <b>출퇴근 과정이 사업주의 지배와 관리 아래</b> 있었는지, <b>과로와 발병 사이의 고리</b>를 어떻게 보일 것인지가 궁금해졌습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      <b>첫째, 인정 기준의 문제입니다.</b> <b>산업재해보상보험법 제37조</b>는 업무상 재해의 <b>인정 기준</b>을 규정합니다.
+    </p>
+    <p>
+      <b>둘째, 출퇴근 재해의 문제입니다.</b> 출퇴근 재해가 업무상 재해가 되려면, <b>사업주 제공이나 이에 준하는 교통수단 이용 등으로 출퇴근 과정이 사업주의 지배·관리하에 있는 경우</b>여야 합니다. <b>산업재해보상보험법 제37조</b>가 그 근거입니다.
+    </p>
+    <p>
+      <b>셋째, 상당인과관계의 문제입니다.</b> <b>대법원 2016두58840 판결</b>은 업무상 스트레스로 우울증세가 악화되어 <b>합리적인 판단을 기대할 수 없을 정도</b>에 이른 경우, <b>업무와 사망 사이에 상당인과관계가 인정될 수 있는지</b>를 다룹니다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>지배·가중·경합을 따져 보는 눈이 필요합니다</h2>
+    <ul class="points">
+      <li><b>첫째, 지배·관리 요소의 확인입니다.</b> 출퇴근 과정이 <b>사업주의 지배·관리하에 있었는지</b>를 살펴보십시오.</li>
+      <li><b>둘째, 과로 사건의 입증입니다.</b> <b>업무부담 가중요인과 발병 직전 변화, 휴식 곤란과 의학적 소견의 논리 구조</b>가 핵심입니다.</li>
+      <li><b>셋째, 기저질환과 개인 취약성의 취급입니다.</b> 기저질환의 존재만으로 배척하기보다 <b>경합 구조로 설계</b>할 여지가 있습니다. 개인 취약성이 영향을 미쳤더라도 <b>달리 볼 것은 아니라는 점</b>을 알아두십시오.</li>
+      <li><b>넷째, 통상 경로와 일탈의 문제입니다.</b> <b>통상 경로와 방법</b>으로 출퇴근했는지, <b>일탈과 중단 사유</b>가 있었는지를 함께 살펴야 합니다.</li>
+    </ul>
+    <p>
+      <b>업무시간과 업무량, 책임과 압박의 정도를 시간 순서로</b> 정리해 두는 편이 좋습니다. <b>휴식 곤란의 내역과 의학적 소견의 논리 구조</b>를 함께 정리해 두십시오. 기록이 곧 근거가 됩니다.
+    </p>
+    <div class="callout"><b>핵심.</b> <b>기저질환은 종점이 아니라 경합입니다.</b> 업무 가중요인과 발병 직전의 변화를 시간 순서로 엮고, 의학적 소견으로 고리를 닫으십시오.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>지금 당장 해야 할 일 — 지배·가중·인과를 순서대로 챙기십시오</h2>
+    <p style="margin-bottom:16px;">산재 신청을 앞두고 다음 순서로 움직이십시오.</p>
+    <ol>
+      <li><b>① 지배 살핌</b> — 출퇴근 과정의 지배·관리 요소를 살피십시오.</li>
+      <li><b>② 가중 정리</b> — 업무부담 가중요인과 발병 직전 변화를 정리하십시오.</li>
+      <li><b>③ 인과 검토</b> — 대법원 2016두58840 판결에 따른 상당인과관계를 따져보십시오.</li>
+      <li><b>④ 경로 확인</b> — 통상 경로와 방법으로 출퇴근했는지를 확인하십시오.</li>
+      <li><b>⑤ 기록 보관</b> — 업무시간·업무량·책임과 압박·의학적 소견을 하나의 파일로 묶어 보관하십시오.</li>
+      <li><b>⑥ 경합 살핌</b> — 기저질환과의 경합 구조를 살펴보십시오.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
