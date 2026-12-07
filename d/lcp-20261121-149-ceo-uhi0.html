@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로봇 한 대의 사고가 회계에 남기는 세 갈래 비용</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">경영진 브리핑 · 자율주행 로봇 사고의 비용 구조</div>
+    <h1>로봇 한 대의 사고가 회계에 남기는 세 갈래 비용</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 로봇 사고는 기술 사고가 아니라 <b>적용 조문이 만드는 비용 구조의 문제</b>입니다. 불법행위, 차량 운행 책임, 제품 결함 — <b>어느 층에서 다투느냐</b>에 따라 준비할 자료와 비용이 달라집니다. 그리고 가장 큰 위험은 배상액이 아니라 <b>보험의 공백</b>입니다. 로봇은 자동차 보험 대상이 아닐 수 있어 손해가 일반 배상 책임으로 돌아옵니다. 지금 대표가 정할 것은 보상액이 아니라 <b>어느 층에 설지</b>입니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      같은 사고라도 <b>자전거 사고</b>와 <b>자동차 사고</b>는 처리 창구가 다릅니다. 자전거는 개인 배상 책임의 영역이고, 자동차는 별도의 보험 체계가 과실과 무관하게 먼저 보상합니다. 창구가 다르면 <b>다투는 지점도, 준비할 서류도, 돈이 나가는 순서도</b> 달라집니다. 로봇은 이 경계에 걸쳐 있습니다. 길 위의 로봇과 길 위의 트럭이 같은 사고를 내도 비용의 갈래가 다릅니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      <b>첫째 갈래는 불법행위</b>입니다. <b>민법 제750조</b>는 고의 또는 과실로 다른 사람에게 손해를 가한 자가 그 손해를 배상할 책임이 있다고 정합니다. 운행과 관리에 과실이 있었는지를 따지는 구조이므로, 이 층에서는 <b>회사가 어떤 주의를 기울였는지</b>가 곧 비용의 크기를 좌우합니다.
+    </p>
+    <p>
+      <b>둘째 갈래는 차량 운행의 책임</b>입니다. <b>자동차손해배상 보장법 제3조</b>는 자기를 위하여 자동차를 운행하는 자가 그 운행으로 다른 사람을 사망하거나 부상하게 한 경우 손해를 배상할 책임이 있다고 정합니다. <b>대상이 자동차여야 한다는 전제</b>가 붙으므로, 보도를 운행하는 배송로봇은 이 법상 자동차에 해당하지 않을 수 있고, 그 경우 불법행위나 사용자책임, 시설물 관리책임의 층에서 판단됩니다. 배송차량이 도로에서 사고를 냈다면 이 조문이 정면으로 적용되고, <b>과실을 전제하지 않는 구조</b>가 작동합니다.
+    </p>
+    <p>
+      <b>셋째 갈래는 제품 결함</b>입니다. <b>제조물 책임법 제3조</b>는 제조물의 결함으로 생명·신체·재산에 손해가 발생한 경우 제조업자가 배상할 책임이 있다고 정합니다. 센서나 소프트웨어의 결함이 원인이면 제조사와 소프트웨어 제공자가 이 층에 섭니다. 회사가 제조사가 아니라면 이 갈래는 <b>구상의 문제</b>로 돌아옵니다.
+    </p>
+    <p>
+      여기에 영상 처리의 층이 붙습니다. <b>자율주행자동차 상용화 촉진 및 지원에 관한 법률 제3조 제3항</b>은 관련 정보 처리에 관해 <b>개인정보 보호법</b>에 따르도록 합니다. 사고 대응에 필요한 영상이 곧 규제 대상이라는 뜻입니다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>비용이 갈리는 다섯 지점</h2>
+    <ul class="points">
+      <li><b>적용 조문이 비용의 성격을 정한다</b> — 과실을 전제하지 않는 층에서는 다툼이 과실 유무가 아니라 손해액과 면책 사유로 옮겨 갑니다. 반대로 과실이 필요한 층에서는 회사의 관리 체계가 직접 심판대에 오릅니다.</li>
+      <li><b>보험의 공백</b> — 차량이 아닌 로봇은 자동차 보험의 대상이 아닐 수 있어 사고 손해가 일반 배상 책임으로 돌아옵니다. 별도 배상 책임 보험 구조를 사고 전에 설계해야 합니다.</li>
+      <li><b>원인 분석 비용</b> — 주행 데이터와 센서 로그가 없으면 원인을 특정할 수 없고, 특정하지 못하면 가장 무거운 층에서 다투게 됩니다.</li>
+      <li><b>계약 구조가 구상의 방향을 정한다</b> — 제조사·소프트웨어 제공자·운행 사업자 사이의 배분이 계약에 없으면 회사가 먼저 물고 나서 되찾아야 합니다.</li>
+      <li><b>사전 승인과 안전기준</b> — 적합성 승인, 안전기준 준수, 보험 가입 상태가 갖춰져 있으면 관리상 과실을 부정할 자료가 생깁니다.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> 둘째 항목이 <b>사고 뒤에는 메울 수 없는</b> 유일한 구멍입니다. 나머지는 사고 후에도 자료를 모으고 협상할 수 있지만, 보험 계약은 사고 전에만 체결됩니다. 보장의 공백을 숫자로 확인해 두어야 합니다.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>대표가 정할 것</h2>
+    <p style="margin-bottom:16px;"><b>사고 전에</b> 다섯 가지를 정하십시오. 사고 당일에는 결정할 시간이 없습니다.</p>
+    <ol>
+      <li><b>① 층별 표 작성</b> — 장소, 대상, 피해 종류를 조합해 적용 조문 후보를 정리하고, 각 층에서 필요한 자료를 명시합니다. 이 표가 사고 당일의 의사결정 속도를 만듭니다.</li>
+      <li><b>② 보험 구조 재설계</b> — 자동차 보험의 적용 여부를 확인하고, 적용되지 않는 영역을 별도 배상 책임 보험으로 채웁니다.</li>
+      <li><b>③ 데이터 보존 예산</b> — 주행 데이터, 센서 로그, 영상의 보존 기간과 저장 비용을 정하고, 사고 시 즉시 추출할 수 있게 준비합니다.</li>
+      <li><b>④ 계약의 구상 조항 정비</b> — 제조사와 소프트웨어 제공자의 책임, 운행 사업자의 책임, 비용 분담 비율을 계약에 명시합니다.</li>
+      <li><b>⑤ 중단 기준 설정</b> — 사고 유형과 빈도를 기준으로 운행 중단, 노선 조정, 속도 제한을 발동하는 임계치를 숫자로 정합니다. 기준이 없으면 사고 때마다 즉흥적으로 결정하게 되고, 그 결정이 더 큰 비용을 만듭니다.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
