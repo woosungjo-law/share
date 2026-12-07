@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상속을 포기한 거래처, 돈을 받을 방법이 남아 있는가</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">CEO 의사결정 브리핑 · 원문 전체 통역</div>
+    <h1>상속을 포기한 거래처, 돈을 받을 방법이 남아 있는가</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> <b>상속포기를 취소하는 소송은 대법원의 기준상 성립하기 어렵습니다.</b> <b>대신 포기 전후의 처분과 은닉, 재산목록 누락을 민법 제1026조의 틀로 확인하고, 회수 가능액이 비용을 넘을 때만 절차에 들어갑니다.</b>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>사건의 시작: 부도 통지와 상속포기 소식이 겹친 주</h2>
+    <div class="analogy">
+      <b>납품대금을 못 받았는데 거래처 대표가 지급불능이 되었다는 이야기와, 그가 부친의 땅을 포기했다는 이야기를 같은 주에 들은 상황</b>을 떠올려 보십시오. <b>대표가 알아야 할 것은 세 가지였습니다. 소송으로 되찾을 수 있는 돈이 있는지, 얼마를 써야 하는지, 언제 멈춰야 하는지.</b> 납품대금을 받지 못한 회사의 대표는 거래처 대표가 개인적으로 지급불능 상태가 되었다는 이야기와, 그가 부친의 재산을 포기했다는 이야기를 같은 주에 들었습니다. <b>상속재산에는 땅이 있었습니다.</b> 사내에서는 "저 사람이 재산을 일부러 포기한 것 아니냐"는 말이 나왔고, 법률 검토를 맡은 쪽은 회수 가능성과 비용을 함께 보고 결정하자고 했습니다. <b>대표가 알아야 할 것은 세 가지였습니다.</b> <b>소송으로 되찾을 수 있는 돈이 있는지, 얼마를 써야 하는지, 언제 멈춰야 하는지.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 보는 핵심: 취소할 수 있는 행위와 그렇지 않은 행위</h2>
+    <p><b>민법 제406조 제1항은 채무자가 채권자를 해함을 알고 재산권을 목적으로 한 법률행위를 하면 채권자가 취소와 원상회복을 청구할 수 있다고 정합니다.</b> <b>이익을 받은 자나 전득한 자가 그 사실을 알지 못했다면 청구할 수 없고, 같은 조 제2항은 취소원인을 안 날부터 1년, 법률행위가 있은 날부터 5년의 기간을 둡니다.</b></p>
+    <p><b>그런데 상속포기는 이 조문의 대상이 아닙니다.</b> <b>대법원은 상속포기가 인적 결단의 성격이 강하고 상속관계 전반을 복잡하게 만들 위험이 있어 민법 제406조의 재산권 법률행위가 아니므로 사해행위취소의 대상이 될 수 없다고 명시했습니다.</b> <b>즉 "포기했으니 취소하자"는 경로는 처음부터 막혀 있습니다.</b></p>
+    <p><b>남는 것은 단순승인 의제입니다.</b> <b>민법 제1026조는 상속인이 상속재산에 대한 처분행위를 한 때, 기간 안에 한정승인이나 포기를 하지 않은 때, 한정승인·포기 후 재산을 은닉하거나 부정소비하거나 고의로 재산목록에 기입하지 않은 때에 단순승인을 한 것으로 봅니다.</b> <b>단순승인이 의제되면 상속인은 상속을 승인한 사람이 되므로, 채권자 입장에서 재산 관계를 다시 따질 여지가 생깁니다.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외: 포기 전후의 행동이 핵심 증거다</h2>
+    <p><b>첫째, 포기 수리 전에 분할협의나 등기가 있었더라도 그 협의가 상속포기를 전제로 포기자에게 권리를 인정하지 않는 내용이라면 민법 제1026조의 처분행위로 보지 않아 단순승인 의제가 부정됩니다.</b> <b>형식이 아니라 내용이 기준입니다.</b></p>
+    <p><b>둘째, 반대로 포기자가 실제로 재산을 나눠 가졌다면 처분행위로 평가될 수 있습니다.</b> <b>협의서, 등기, 대금 흐름을 함께 봐야 합니다.</b></p>
+    <p><b>셋째, 회수 가능액은 상속재산 전체가 아니라 문제된 처분의 범위에서 계산합니다.</b> <b>소송 비용과 회수 기대값을 함께 두고 판단해야 합니다.</b></p>
+    <p><b>넷째, 기간이 지나면 논리와 무관하게 청구가 막힙니다.</b> <b>민법 제406조 제2항의 기간을 먼저 달력에 표시합니다.</b></p>
+    <p><b>회수 시나리오는 세 갈래로 나누어 두면 판단이 빨라집니다.</b> <b>첫째는 협상으로 일부를 받는 길이고, 둘째는 단순승인 의제를 근거로 절차에 들어가는 길이며, 셋째는 회수를 포기하고 거래 손실로 정리하는 길입니다.</b> <b>세 갈래마다 드는 비용과 걸리는 기간이 다르므로, 어느 쪽이든 숫자를 붙여 비교해야 대표의 결정이 흔들리지 않습니다.</b></p>
+    <div class="callout">
+      <b>주의.</b> <b>상속포기 자체는 사해행위취소의 대상이 아닙니다.</b> <b>기간이 지나면 논리와 무관하게 청구가 막힙니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서, 대표가 정할 것: 회수 시나리오를 셋으로 나눈다</h2>
+    <div class="checklist">
+      <p style="margin-bottom:16px;"><b>결론은 단순합니다. 상속포기를 취소하는 소송은 성립하기 어렵습니다.</b></p>
+      <ol>
+        <li><b>① 포기 확인</b> — <b>수리 심판 일자와 상속재산 범위를 서류로 확인한다.</b></li>
+        <li><b>② 취소 배제</b> — <b>상속포기 자체는 사해행위취소 대상이 아님을 전제로 시나리오를 다시 짠다.</b></li>
+        <li><b>③ 단순승인 의제</b> — <b>처분행위, 은닉, 부정소비, 재산목록 누락 여부를 확인한다.</b></li>
+        <li><b>④ 회수액</b> — <b>문제된 처분 범위와 소송 비용을 함께 산정한다.</b></li>
+        <li><b>⑤ 중단 기준</b> — <b>회수 기대값이 비용을 넘지 못하면 협상이나 다른 채권 회수로 전환한다.</b></li>
+        <li><b>⑥ 기간 관리</b> — <b>취소원인을 안 날과 법률행위일을 각각 기록한다.</b></li>
+      </ol>
+    </div>
+    <p style="margin-top:18px;"><b>포기 전후의 처분과 은닉, 재산목록 누락을 민법 제1026조의 틀로 확인하고, 그 결과 회수 가능액이 비용을 넘을 때만 절차에 들어가는 것이 경영 판단의 순서입니다.</b></p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
