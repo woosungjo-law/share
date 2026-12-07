@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>돈을 받는 일은 절차의 속도가 아니라 되돌아갈 지점을 아는 일이다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">경영진 브리핑 · 지급명령과 화해 절차</div>
+    <h1>돈을 받는 일은 절차의 속도가 아니라 되돌아갈 지점을 아는 일이다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 빠른 절차는 <b>빠르게 끝날 때만</b> 이점입니다. 이의신청이 들어오면 절차는 <b>되돌아가지만</b>, 그동안 쌓인 기록은 남습니다. 구분해야 할 것은 세 가지입니다. <b>절차의 현재 위치, 결정의 확정 여부, 효력이 미치는 사람의 범위.</b> 지금 대표가 정할 것은 어떤 절차를 고를지가 아니라 <b>되돌아갈 지점의 시나리오</b>입니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      <b>게임의 세이브 포인트</b>를 떠올려 봅시다. 진행이 빠른 이유는 체크포인트가 자주 있기 때문입니다. 그런데 <b>이전 세이브로 돌아가는 것</b>과 <b>해금한 아이템이 사라지는 것</b>은 다릅니다. 되돌아가도 <b>이미 얻은 것은 그대로</b>입니다. 소송 절차도 이 구조입니다. 절차는 돌아가지만 <b>기록은 남습니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      <b>첫째, 되돌아가는 시점</b>입니다. <b>민사소송법 제232조</b>에 따르면 <b>이의신청이 적법한 때에는 소송이 화해권고결정 이전의 상태로 돌아가고</b>, 그 이전에 행한 소송행위는 <b>그대로 효력을 가집니다.</b> 화해권고결정은 <b>그 심급에서 판결이 선고된 때에 효력을 잃습니다.</b> 대표에게 중요한 것은 <b>두 문장의 차이</b>입니다. 절차는 즉시 되돌아가지만 <b>결정의 효력 상실은 판결 선고 시점</b>입니다. "결정이 이미 없어졌다"거나 "아직 살아 있다"는 판단을 <b>시점별로 나눠</b> 해야 합니다.
+    </p>
+    <p>
+      <b>둘째, 화해의 문이 닫히지 않는다는 점</b>입니다. <b>제145조</b>는 법원이 <b>소송의 정도와 관계없이</b> 화해를 권고할 수 있고, <b>당사자 본인이나 법정대리인의 출석을 명할 수</b> 있다고 정합니다. 협상이 <b>판결 직전까지 열려 있다</b>는 뜻입니다. 반대로 말하면 언제든 화해 제안이 올 수 있으므로 <b>조건을 준비해 두어야 합니다.</b>
+    </p>
+    <p>
+      <b>셋째, 효력이 미치는 범위</b>입니다. <b>대법원 2010다2558 판결</b>의 판시사항은 <b>화해권고결정의 기판력은 확정시를 기준</b>으로 하고, <b>전소의 소송물이 채권적 청구권의 성질을 가지는 경우 확정 후 목적물의 등기를 이전받은 사람을 그 기판력이 미치는 승계인으로 보기 어렵다</b>는 판시를 담고 있습니다. 물권적 청구에 관한 판시도 함께 있습니다. <b>결정이 확정되었다고 해서 모든 후속 거래가 같은 효력 아래 놓이는 것은 아닙니다.</b>
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>비용은 시간에서 나온다</h2>
+    <ul class="points">
+      <li><b>이의신청 한 장이 이점을 되돌린다</b> — 지급명령이 빠른 이유는 절차가 짧기 때문인데, 이의신청이 들어오면 그 이점이 사라집니다. <b>신청 전에 상대의 다툼 가능성을 먼저 가늠해야 하는 이유</b>입니다.</li>
+      <li><b>화해는 비용을 확정하는 도구다</b> — 판결은 결과를 예측하기 어렵지만 화해는 <b>지금 정한 조건으로 끝낼 수 있습니다.</b> 제145조가 시점의 제약을 두지 않는다는 점은 협상 카드가 늘 열려 있다는 뜻이기도 합니다.</li>
+      <li><b>확정 시점을 관리해야 한다</b> — 기판력의 기준이 확정시라면 <b>확정일 이후의 거래와 처분을 따로 관리</b>해야 합니다. 확정일을 모른 채 후속 계약을 진행하면 효력 범위를 잘못 가정하게 됩니다.</li>
+      <li><b>승계인 주장은 소송물의 성질에 달려 있다</b> — 채권적 청구였는지 물권적 청구였는지에 따라 효력이 미치는 사람이 달라집니다. <b>거래 구조를 설계할 때 이 차이를 미리 계산</b>해 두면 나중의 소송을 줄일 수 있습니다.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> 첫째 항목이 <b>절차 선택의 전제</b>입니다. 상대가 다툴 가능성이 높다면 지급명령은 <b>짧은 절차가 아니라 긴 절차의 첫 단계</b>가 됩니다. 그 판단을 신청 전에 하지 않으면, 이후의 모든 비용이 예상 밖에서 나옵니다.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>대표가 정할 것</h2>
+    <p style="margin-bottom:16px;"><b>세 개의 장부</b>를 만드십시오. 장부가 있으면 회의실에서 조건이 흔들리지 않습니다.</p>
+    <ol>
+      <li><b>① 채권 장부</b> — 거래처별 <b>채권액, 발생일, 지급기한, 독촉 이력, 다툼 가능성</b>을 한 표에 적습니다. 다툼 가능성이 높은 건은 <b>지급명령보다 협상이나 담보 확보를 먼저</b> 검토합니다.</li>
+      <li><b>② 절차 장부</b> — 사건별로 <b>신청일, 송달일, 이의신청일, 결정일, 확정일</b>을 기록합니다. 이 장부가 있어야 경영진 보고에서 "지금 어느 단계인가"를 정확히 말할 수 있습니다.</li>
+      <li><b>③ 화해 기준</b> — <b>최소 회수 금액, 분할 납부 허용 범위, 담보 요구 조건</b>을 미리 숫자로 정합니다. 기준이 없으면 조건이 흔들리고, 그 흔들림이 다시 협상력을 깎습니다.</li>
+      <li><b>④ 확정일 이후의 별도 표시</b> — 확정 이후의 거래와 처분을 따로 관리합니다. 효력 범위를 잘못 가정한 후속 계약을 막는 장치입니다.</li>
+      <li><b>⑤ 중단 기준</b> — 상대가 이의신청으로 절차를 반복해 온다면, <b>추가 비용이 회수 예상액을 넘는 시점</b>을 정해 둡니다.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
