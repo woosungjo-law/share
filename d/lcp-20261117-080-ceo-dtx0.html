@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>앱에 금융을 넣기 전에 계약서 세 칸을 본다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">CEO 의사결정 브리핑 · 원문 전체 통역</div>
+    <h1>앱에 금융을 넣기 전에 계약서 세 칸을 본다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> <b>앱 속 금융은 개발이 아니라 계약서로 엽니다.</b> <b>누구의 인허가로 들어가는지, 위탁과 고지가 갖춰졌는지, 사고 책임을 어떻게 나누는지 세 칸이 차야 출시를 결재합니다.</b>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>사건의 시작: 앱에 넣으려는 은행 기능</h2>
+    <div class="analogy">
+      <b>개발은 다 됐는데 인허가·고지·사고 책임이 정해지지 않은 채 금융 기능을 앱에 넣으려는 상황</b>을 떠올려 보십시오. <b>앱을 열기 전에 계약서 세 칸을 봐야 합니다.</b> 쇼핑 앱에 은행과 카드, 보험 기능을 넣으려는 회사의 대표는 금융사와의 제휴를 앞에 두고 있었습니다. <b>개발은 다 됐는데 법무의 말이 심상치 않았습니다.</b> 인허가가 있는지, 고객에게 무엇을 알려야 하는지, 사고가 나면 누가 책임지는지가 정해지지 않았다는 것이었습니다. <b>대표가 정해야 할 것은 세 가지였습니다. 누구의 인허가로 들어가는지, 위탁과 고지가 갖춰졌는지, 사고 책임을 어떻게 나누는지.</b> <b>앱을 열기 전에 계약서 세 칸을 보는 것이 이 보고의 목적입니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 보는 핵심: 인허가와 위탁, 책임이 먼저다</h2>
+    <p><b>은행과 카드, 보험 기능의 제공은 인허가와 업무범위가 필요합니다.</b> <b>전자금융거래법 제2조와 제28조가 가리키는 지점입니다.</b> <b>대표가 볼 것은 기능의 화려함이 아니라 인허가의 유무입니다.</b> <b>어느 기능이 누구의 인허가로 들어가는지를 표로 받습니다.</b> <b>인허가 없이 금융기능을 넣으면 그 자리에서 막힙니다.</b></p>
+    <p><b>비금융 플랫폼이 은행과 카드, 보험 기능을 앱 안에 넣으면 인허가와 업무범위, 업무위탁과 고객고지, 사고책임 분담이 문제됩니다.</b> <b>전자금융거래법 제28조가 가리키는 지점입니다.</b> <b>대표가 두 번째로 볼 것이 여기입니다.</b> <b>위탁 계약의 범위가 어디까지인지, 고객에게 위탁 사실을 알렸는지, 사고가 나면 플랫폼과 금융사가 어떻게 나누는지를 보고받습니다.</b> <b>고객고지와 책임 분담을 명확히 했는지가 다음입니다.</b> <b>사고와 보안 책임을 다투는 자리를 미리 정했는지가 마지막입니다.</b> <b>플랫폼 측에서는 위탁 범위와 인허가, 고지를 준수하고, 금융사 측에서는 규정 준수와 고객 보호를 입증합니다.</b> <b>위탁규제와 책임 분담이 핵심입니다.</b></p>
+    <p><b>인허가를 물을 때는 허가인지 등록인지를 함께 받습니다.</b> <b>전자금융거래법 제28조는 전자화폐의 발행·관리업무에는 금융위원회의 허가를, 전자자금이체업무나 직불전자지급수단의 발행·관리 같은 업무에는 등록을 요구하고, 은행 등 대통령령이 정하는 금융회사는 적용에서 뺍니다.</b> <b>같은 앱 안의 기능이라도 어느 칸에 속하는지에 따라 일정과 비용이 달라지므로, 기능 목록 옆에 허가·등록 구분을 적어 받습니다.</b> <b>준비가 덜 된 기능을 출시 범위에서 빼는 판단도 이 표에서 나옵니다.</b></p>
+    <p><b>대표가 결재 전에 물을 질문은 세 개입니다.</b> <b>인허가가 누구 것인지, 위탁과 고지가 갖춰졌는지, 사고 책임을 어떻게 나누는지.</b> <b>전자금융거래법 제2조와 제28조의 인허가와 위탁, 고지와 책임이 세 질문의 답입니다.</b> <b>세 답이 함께 올라오지 않으면 출시 결재를 미룹니다.</b> <b>보고에는 어느 기능이 누구의 인허가인지를 표로 붙이게 합니다.</b> <b>은행과 카드, 보험 기능이 각각 누구 것인지를 한 장으로 받습니다.</b> <b>위탁 계약의 범위와 고지 화면을 함께 받습니다.</b> <b>사고책임 분담의 문서도 함께 받습니다.</b> <b>세 칸이 찬 것을 확인한 뒤에 출시를 결재합니다.</b> <b>서두른 출시 한 번이 남기는 제재와 분쟁을 생각하면, 하루 늦은 출시가 훨씬 쌉니다.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외: 대표가 볼 지점</h2>
+    <p><b>첫째, 인허가를 묻습니다.</b> <b>전자금융거래법 제2조와 제28조에 따라 누구의 인허가인지를 보고받습니다.</b></p>
+    <p><b>둘째, 위탁을 묻습니다.</b> <b>금융기능의 위탁 범위를 보고받습니다.</b></p>
+    <p><b>셋째, 고지를 묻습니다.</b> <b>고객에게 위탁 사실과 내용을 알렸는지를 보고받습니다.</b></p>
+    <p><b>넷째, 책임을 묻습니다.</b> <b>사고책임 분담이 정해졌는지를 보고받습니다.</b></p>
+    <p><b>다섯째, 입증을 묻습니다.</b> <b>규정 준수와 고객 보호의 입증을 보고받습니다.</b></p>
+    <p><b>여섯째, 문서를 묻습니다.</b> <b>플랫폼과 금융사의 책임 분담 문서를 보고받습니다.</b></p>
+    <p><b>일곱째, 표를 받습니다.</b> <b>어느 기능이 누구의 인허가인지를 표로 받습니다.</b></p>
+    <p><b>여덟째, 문서를 받습니다.</b> <b>위탁과 고지, 책임 분담의 문서를 함께 받습니다.</b></p>
+    <p><b>아홉째, 갱신을 묻습니다.</b> <b>위탁 기간과 갱신 조건을 함께 보고받습니다.</b></p>
+    <div class="callout">
+      <b>주의.</b> <b>인허가 없이 금융기능을 넣으면 그 자리에서 막힙니다.</b> <b>서두른 출시 한 번이 남기는 제재와 분쟁을 생각해야 합니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서, 대표가 정할 것: 출시 전에 세 칸을 결재한다</h2>
+    <div class="checklist">
+      <p style="margin-bottom:16px;"><b>앱 속 금융은 개발이 아니라 계약서로 엽니다.</b></p>
+      <ol>
+        <li><b>① 인허가와 범위</b> — <b>전자금융거래법 제2조와 제28조의 인허가와 업무범위를 보고받는다.</b></li>
+        <li><b>② 위탁과 고지</b> — <b>위탁 범위와 고객고지를 보고받는다.</b></li>
+        <li><b>③ 책임 분담</b> — <b>사고책임 분담을 보고받는다.</b></li>
+        <li><b>④ 문서</b> — <b>책임 분담 문서를 함께 받는다.</b></li>
+        <li><b>⑤ 출시 결재</b> — <b>세 칸이 찬 뒤에 출시를 결재한다.</b></li>
+      </ol>
+    </div>
+    <p style="margin-top:18px;"><b>전자금융거래법 제2조와 제28조를 결재 옆에 두는 것이 대표의 일입니다.</b></p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
