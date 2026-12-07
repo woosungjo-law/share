@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>담보를 팔아 받고도 남았다면 — 남은 돈을 청구할 기준</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">CEO 의사결정 브리핑 · 원문 전체 통역</div>
+    <h1>담보를 팔아 받고도 남았다면 — 남은 돈을 청구할 기준</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> <b>경매가 끝났다고 채권이 사라지는 것은 아닙니다.</b> <b>하지만 남은 금액을 정확히 계산하지 않으면 추가 청구가 오히려 손실이 될 수 있습니다.</b> <b>숫자를 다시 세우고, 비용과 견주어 결정해야 합니다.</b>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>사건의 시작: 경매가 끝났는데 회수는 절반</h2>
+    <div class="analogy">
+      <b>담보 부동산이 경매로 넘어갔는데 배당금이 원금에도 못 미치고, 배당표와 등기부, 채권 계산서의 숫자가 서로 맞지 않았던 상황</b>을 떠올려 보십시오. <b>대표가 정해야 할 것은 추가 청구를 진행할지, 비용을 더 넣을 가치가 있는지, 그리고 담보 제공자와의 관계를 어떻게 정리할지였습니다.</b> 담보로 잡아 둔 부동산이 경매로 넘어갔고, 배당금은 채권 원금에도 못 미쳤습니다. <b>대표는 남은 금액을 계속 청구할 수 있는지, 담보를 제공한 사람에게도 청구할 수 있는지, 그동안의 이자와 비용은 어디까지 주장할 수 있는지 확인을 요청했습니다.</b> <b>담당자는 배당표와 등기부, 채권 계산서를 가져왔지만 숫자가 서로 맞지 않았습니다.</b> <b>대표가 정해야 할 것은 추가 청구를 진행할지, 비용을 더 넣을 가치가 있는지, 그리고 담보 제공자와의 관계를 어떻게 정리할지였습니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 보는 핵심: 구상 관계와 담보의 범위</h2>
+    <p><b>먼저 담보를 제공한 사람의 지위를 알아야 합니다.</b> <b>민법 제341조는 타인의 채무를 담보하기 위한 질권설정자가 그 채무를 변제하거나 질권의 실행으로 질물의 소유권을 잃은 때에는 보증채무에 관한 규정에 의하여 채무자에 대한 구상권이 있다고 정합니다.</b> <b>담보 제공자가 자기 재산을 잃으면 채무자에게 되돌려 받을 권리가 생깁니다.</b> <b>우리 회사가 채권자라면, 채무자와 담보 제공자 중 누구에게 얼마를 청구하는지가 정리되어야 합니다.</b></p>
+    <p><b>다음은 담보가 담보한 범위입니다.</b> <b>잔존채무를 계산하려면 담보가 무엇을 담보했는지 확정해야 합니다.</b> <b>대법원 2024마7294 결정은 가집행선고부 판결의 집행정지를 위해 공탁한 담보의 효력 범위를 다루면서, 지연손해금 지급을 명한 판결의 집행을 정지한 경우 집행 정지 기간에 발생한 지연손해금 상당의 손해가 담보공탁의 피담보채권이 된다고 보았습니다.</b> <b>담보의 범위가 원금에만 머물지 않는다는 판단입니다.</b></p>
+    <p><b>대법원 2025마7333 결정은 그 범위를 운용하는 문제를 다루었습니다.</b> <b>권리행사의 최고를 받은 담보권리자가 일부에 한정해 권리를 행사했다면 초과 부분에 대한 일부 담보를 취소해야 하고, 가집행선고부 판결이 확정된 뒤 손해가 모두 변제되었거나 이에 준하는 사유가 증명되면 담보취소를 신청할 수 있다는 취지입니다.</b> <b>담보가 실제로 담보하는 부분과 그렇지 않은 부분을 나누어 보아야 한다는 뜻입니다.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외: 대표가 확인할 지점</h2>
+    <p><b>첫째, 충당 순서입니다.</b> <b>배당금이 여러 채무에 걸쳐 있으면 어느 채무에 먼저 충당했는지에 따라 남는 채무가 달라집니다.</b></p>
+    <p><b>둘째, 중복 만족의 제한입니다.</b> <b>이미 다른 담보에서 우선변제를 받았다면 같은 금액을 다시 주장하기 어렵습니다.</b></p>
+    <p><b>셋째, 담보권 자체의 존부입니다.</b> <b>경매의 기초가 된 담보권이 소멸했거나 다툼이 있으면 결론이 달라집니다.</b></p>
+    <p><b>넷째, 비용 대비 회수입니다.</b> <b>남은 채무가 소액인데 추가 절차 비용이 더 크면 중단을 판단해야 합니다.</b></p>
+    <p><b>담보 제공자와의 관계도 미리 정리해야 합니다.</b> <b>담보 제공자가 먼저 변제한 경우에는 그가 채무자에게 구상할 권리가 생기고, 우리 회사가 그 구상의 상대가 될 수도 있습니다.</b> <b>누가 어떤 순서로 변제했는지를 기록해 두지 않으면 이후 계산이 엉킵니다.</b></p>
+    <div class="callout">
+      <b>주의.</b> <b>이미 다른 담보에서 우선변제를 받았다면 같은 금액을 다시 주장하기 어렵습니다.</b> <b>누가 어떤 순서로 변제했는지 기록하지 않으면 이후 계산이 엉킵니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서, 대표가 정할 것: 남은 금액과 비용을 나란히 둔다</h2>
+    <div class="checklist">
+      <p style="margin-bottom:16px;"><b>남은 금액을 정확히 계산하지 않으면 추가 청구가 오히려 손실이 될 수 있습니다.</b></p>
+      <ol>
+        <li><b>① 배당 결과</b> — <b>회수된 금액과 충당된 채무를 표로 정리한다.</b></li>
+        <li><b>② 남은 채무</b> — <b>원금, 이자, 비용을 항목별로 나누어 산정한다.</b></li>
+        <li><b>③ 담보 범위</b> — <b>담보가 담보한 부분과 아닌 부분을 구분한다.</b></li>
+        <li><b>④ 청구 상대</b> — <b>채무자, 담보 제공자, 보증인별로 청구 금액을 나눈다.</b></li>
+        <li><b>⑤ 비용</b> — <b>추가 소송과 집행에 드는 비용과 기간을 계산한다.</b></li>
+        <li><b>⑥ 중단 기준</b> — <b>회수 예상액이 비용을 밑돌면 절차를 줄인다.</b></li>
+      </ol>
+    </div>
+    <p style="margin-top:18px;"><b>민법 제341조의 구상 구조와 2024마7294, 2025마7333 결정이 보여 준 담보 범위 판단을 참고해 숫자를 다시 세우는 것이 대표의 몫입니다.</b></p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
