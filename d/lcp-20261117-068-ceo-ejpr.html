@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>땅을 사기 전에 계획의 숫자를 본다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">CEO 의사결정 브리핑 · 원문 전체 통역</div>
+    <h1>땅을 사기 전에 계획의 숫자를 본다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> <b>땅은 입지가 아니라 숫자로 삽니다.</b> <b>지구단위계획의 용도·건폐율·높이·공개공지가 원하는 건물과 맞는지를 먼저 보고, 어긋나는 땅은 싸 보여도 비싼 땅입니다.</b> <b>땅값보다 계획의 숫자가 먼저입니다.</b>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>사건의 시작: 사고 싶은 땅에 붙은 숫자들</h2>
+    <div class="analogy">
+      <b>마음에 드는 상가 부지를 찾았는데, 지구단위계획의 숫자가 생각한 건물과 어긋난다는 말을 듣는 상황</b>을 떠올려 보십시오. <b>땅값보다 먼저 볼 것이 있습니다.</b> 상가 부지를 물색하던 회사의 대표는 마음에 드는 땅을 찾았습니다. <b>그런데 법무의 말이 심상치 않았습니다.</b> 지구단위계획의 용도와 건폐율, 높이와 공개공지 제한이 생각한 건물과 어긋난다는 것이었습니다. <b>대표가 정해야 할 것은 세 가지였습니다. 이 땅에 원하는 건물이 올라가는지, 안 되면 조건부로라도 되는지, 그리고 계획을 바꾸는 길이 있는지.</b> <b>땅값보다 먼저 볼 것이 있다는 점을 확인하는 것이 이 보고의 목적입니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 보는 핵심: 계획의 숫자가 허가를 정한다</h2>
+    <p><b>지구단위계획상 용도와 건폐율, 높이와 공개공지 제한이 개별 건축허가와 충돌하면, 계획의 해석과 건축허가 제한, 계획변경 가능성이 문제됩니다.</b> <b>국토의 계획 및 이용에 관한 법률 제49조가 가리키는 지점입니다.</b> <b>대표가 볼 것은 입지가 아니라 숫자입니다.</b> <b>용도 제한이 어디까지인지, 건폐율과 높이의 숫자가 어떻게 적혀 있는지, 공개공지 부담이 있는지를 보고받습니다.</b> <b>계획 위반이 없는지가 먼저고, 합치된다는 입증이 다음입니다.</b> <b>용도의 문언이 신청 용도를 덮는지, 건폐율과 높이의 숫자가 신청 수치를 받아주는지를 도면과 숫자로 보고받습니다.</b> <b>계획과 어긋나는 땅은 싸 보여도 비싼 땅입니다.</b> <b>합치의 입증이 도면으로 서지 않으면 허가로 넘어갈 수 없으므로, 대조표부터 받습니다.</b></p>
+    <p><b>개발행위허가에 조건을 붙일 수 있습니다.</b> <b>국토의 계획 및 이용에 관한 법률 제57조가 정하는 바가 여기입니다.</b> <b>대표가 두 번째로 볼 것이 여기입니다.</b> <b>허가 자체가 안 되는 것이 아니라 조건을 붙여 나갈 수 있는지를 보고받습니다.</b> <b>부관을 붙여서 받는 길과 계획변경을 노리는 길, 불허에 맞서 취소소송을 가는 길이 따로 있습니다.</b> <b>지구단위계획의 해석과 적용, 건축허가 제한과 계획변경이 승부처입니다.</b> <b>건축주 측에서는 계획 위반 부재와 합치를 입증하고, 불허가 나오면 계획변경과 취소소송을 봅니다.</b> <b>행정청 측에서는 계획의 구속력과 불허의 근거를 듭니다.</b> <b>양쪽의 논리가 어디서 갈리는지를 보고받습니다.</b></p>
+    <p><b>대표가 결재 전에 물을 질문은 세 개입니다.</b> <b>계획의 숫자가 무엇인지, 조건부로 받을 수 있는지, 계획을 바꿀 수 있는지.</b> <b>국토의 계획 및 이용에 관한 법률 제49조의 해석과 국토의 계획 및 이용에 관한 법률 제57조의 조건이 세 질문의 답입니다.</b> <b>세 답이 함께 올라오지 않으면 땅 결재를 미룹니다.</b> <b>서두른 매입 한 번이 남기는 비용을 생각하면, 하루 늦은 결재가 훨씬 쌉니다.</b> <b>땅값보다 계획의 숫자가 먼저입니다.</b></p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외: 대표가 볼 지점</h2>
+    <p><b>첫째, 숫자를 묻습니다.</b> <b>국토의 계획 및 이용에 관한 법률 제49조에 비춰 용도와 건폐율, 높이와 공개공지를 보고받습니다.</b></p>
+    <p><b>둘째, 위반을 묻습니다.</b> <b>계획 위반이 있는지를 보고받습니다.</b></p>
+    <p><b>셋째, 조건을 묻습니다.</b> <b>국토의 계획 및 이용에 관한 법률 제57조에 따라 조건부 허가를 보고받습니다.</b></p>
+    <p><b>넷째, 변경을 묻습니다.</b> <b>불허 시 계획변경과 취소소송을 보고받습니다.</b></p>
+    <p><b>다섯째, 양쪽 논리를 묻습니다.</b> <b>건축주 측과 행정청 측의 근거를 함께 보고받습니다.</b></p>
+    <p><b>여섯째, 대조표를 받습니다.</b> <b>허가 신청 전에 계획 대조표를 먼저 받습니다.</b></p>
+    <p><b>일곱째, 땅값을 나중에 봅니다.</b> <b>계획이 맞는지를 본 뒤에 가격을 봅니다.</b></p>
+    <p><b>여덟째, 세 갈림길의 비용을 묻습니다.</b> <b>부관과 변경, 소송의 비용과 기간을 함께 보고받습니다.</b></p>
+    <div class="callout">
+      <b>주의.</b> <b>계획과 어긋나는 땅은 싸 보여도 비싼 땅입니다.</b> <b>합치의 입증이 도면으로 서지 않으면 허가로 넘어갈 수 없습니다.</b>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서, 대표가 정할 것: 땅값보다 계획의 숫자를 결재한다</h2>
+    <div class="checklist">
+      <p style="margin-bottom:16px;"><b>땅은 입지가 아니라 숫자로 삽니다.</b></p>
+      <ol>
+        <li><b>① 계획 숫자</b> — <b>국토의 계획 및 이용에 관한 법률 제49조의 계획 숫자를 보고받는다.</b></li>
+        <li><b>② 위반과 합치</b> — <b>계획 위반 부재와 합치를 보고받는다.</b></li>
+        <li><b>③ 조건부 허가</b> — <b>국토의 계획 및 이용에 관한 법률 제57조의 조건부 허가를 보고받는다.</b></li>
+        <li><b>④ 불허 시</b> — <b>불허 시 계획변경과 취소소송을 보고받는다.</b></li>
+        <li><b>⑤ 가격</b> — <b>계획 대조표를 먼저 받고 가격을 나중에 본다.</b></li>
+      </ol>
+    </div>
+    <p style="margin-top:18px;"><b>국토의 계획 및 이용에 관한 법률 제49조와 제57조를 결재 옆에 두는 것이 대표의 일입니다.</b></p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
