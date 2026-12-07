@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>개인정보 유출 첫 24시간에 결정되는 것들</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 개인정보 유출 대응과 구제</div>
+    <h1>개인정보 유출 첫 24시간에 결정되는 것들</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 개인정보 유출 사실이 확인되면 첫 24시간이 대응의 방향을 가릅니다. 무엇을 언제까지 판단하고, 무엇을 언제 누구에게 알리는지가 첫날에 정해져야 이후 대응이 흔들리지 않습니다. 법적 판단보다 먼저 수집 목록을 복원하고, 통지서에 담을 네 가지(유출 항목·시점과 경위·피해 경감 조치·상담 연락처)를 챙기며, 법정손해배상 대응과 보상 방안을 통지 전에 결정해야 합니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      집에 불이 났다고 합시다. 화재 현장에 소방차가 도착했을 때 가장 먼저 필요한 것은 "무슨 일이 있었는지 정리하는 것"입니다. 어느 방에서 불이 났는지, 언제 났는지, 무엇이 탔는지, 어떻게 끄는지, 거주자는 어디로 대피할지 — 이 순서를 먼저 정하지 않으면 대응이 헤맵니다. 개인정보 유출도 마찬가지입니다. 어떤 정보가 나갔는지, 언제 어떤 경위로 나갔는지, 피해를 줄이기 위해 무엇을 하는지, 이용자가 어디에 물어볼지 — 첫날에 이 순서를 정해야 합니다. "일단 확인되면 알리자"거나 "먼저 알리면 난리 난다"는 판단이 아니라, 순서를 먼저 만드는 것이 첫 24시간의 핵심입니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      개인정보 보호법 제15조는 개인정보의 수집·이용에 관한 근거를 정합니다. 유출 사고 국면에서 이 조문이 중요한 이유는 역산입니다. 우리가 어떤 근거로 어떤 항목을 수집했는지가 정리되어 있어야, 유출된 항목의 범위를 특정하고 그중 무엇이 문제인지 판단할 수 있습니다. 수집 근거가 흩어져 있으면 유출 통지서에 적을 항목조차 확정하지 못합니다. 사고 대응의 첫 단계는 법적 판단이 아니라 수집 목록의 복원입니다.
+    </p>
+    <p>
+      개인정보 보호법 제34조는 유출 통지에 관한 규정입니다. 통지 항목은 유출된 개인정보의 항목, 유출 시점과 경위, 피해 경감 조치, 상담 연락처 등입니다. 이 네 가지는 선택이 아니라 구성 요소입니다. 실무에서 자주 빠지는 것은 유출 경위와 피해 경감 조치입니다. 경위는 아직 조사 중이라는 이유로 비워 두기 쉽고, 경감 조치는 "모니터링 중"이라는 한 줄로 대체되기 쉽습니다. 그러나 통지서를 받은 사람이 실제로 알고 싶은 것은 무엇이 나갔고, 내가 무엇을 해야 하며, 어디에 물어볼 수 있는지입니다.
+    </p>
+    <p>
+      개인정보 보호법 제39조의2는 법정손해배상에 관한 규정입니다. 입증 책임을 완화해 피해자가 실제 손해를 일일이 증명하지 않아도 배상을 청구할 수 있게 하는 구조입니다. 사업자 입장에서 이 조문이 뜻하는 것은 명확합니다. 피해 규모가 크지 않아도 청구가 몰리면 총액이 커지고, 대응 비용도 함께 늘어납니다. 법정손해배상은 입증 부담을 덜어 주는 제도이지 손해를 충분히 보전해 주는 제도가 아니므로, 사업자로서는 별도의 보상 방안을 마련해 두는 편이 낫습니다. 통지서에 보상 절차를 함께 안내하면 개별 분쟁이 줄어듭니다.
+    </p>
+    <p>
+      판례도 통지의 구체성을 강조합니다. 대법원 2023다311184는 유출 통지 의무와 관련해 개인정보처리자가 유출 통지 시 유출된 개인정보 항목과 유출 경위, 피해 경감 조치 등을 구체적으로 포함해야 한다고 판시했습니다. 형식적으로 통지서를 보냈다는 사실만으로는 부족하고, 내용이 구체적이어야 한다는 취지입니다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>첫날에 정할 다섯 가지</h2>
+    <ul class="points">
+      <li><b>유출 항목을 확정한다</b> — 어떤 테이블의 어떤 필드가 나갔는지를 기술적으로 특정하고, 그 필드가 어떤 수집 근거로 모인 것인지 함께 정리한다. 항목이 확정되지 않으면 통지서를 쓸 수 없고, 신고 규모도 산정할 수 없다.</li>
+      <li><b>경위를 시간순으로 기록한다</b> — 최초 인지 시점, 침해 발생 추정 시점, 차단 시점을 구분해 적는다. 조사가 끝나지 않았더라도 현재까지 확인된 사실을 시점별로 남기면, 이후 통지서와 신고서의 기재가 일관된다.</li>
+      <li><b>경감 조치를 구체적으로 설계한다</b> — 비밀번호 초기화, 접속 차단, 이상 거래 모니터링, 피싱 주의 안내처럼 이용자가 실제로 할 수 있는 행동과 회사가 하는 조치를 나눠 적는다. "모니터링 중"이라는 표현은 조치가 아니라 상태다.</li>
+      <li><b>연락 창구를 만든다</b> — 전화번호와 이메일을 하나로 통일하고, 응대 매뉴얼과 예상 질문 답변을 미리 준비한다. 창구가 여러 개면 같은 질문에 다른 답이 나가고, 그 자체가 추가 분쟁의 원인이 된다.</li>
+      <li><b>보상 방안을 함께 결정한다</b> — 법정손해배상 청구가 예상되는 상황에서 개별 협상으로 대응할지, 일괄 보상 절차를 마련할지, 안내만 하고 개별 청구에 응할지를 정한다. 이 결정은 통지서 문구와 연결되므로 통지 전에 정해져 있어야 한다.</li>
+    </ul>
+    <p>
+      여섯째, 내부 승인 체계를 정한다. 통지서 문구, 신고 시점, 대외 메시지를 누가 승인하는지 미리 정한다. 사고 국면에서는 시간이 압박이므로, 승인자가 정해져 있지 않으면 문구를 다듬는 사이 기한이 흘러간다. 일곱째, 기록을 한 파일로 모은다. 인지 시점, 기술 확인 결과, 통지서 문구, 신고 내역, 상담 응대 기록, 보상 처리 내역을 한 폴더에 시간순으로 쌓는다. 여덟째, 종료 시점을 정한다. 사고 대응은 무한히 이어지지 않는다. 통지와 신고를 마치고, 경감 조치가 정상 작동하며, 추가 유출 정황이 없다고 판단되는 시점을 종료로 정하고 그 근거를 남긴다.
+    </p>
+  </section>
+
+  <div class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">법무팀은 순서표를 만들어 시간을 통제해야 합니다. 아래 7개 항목을 확인하십시오.</p>
+    <ol>
+      <li><b>① 유출 항목 특정</b> — 유출 항목을 기술적으로 특정하고 수집 근거와 연결한다.</li>
+      <li><b>② 시점 구분 기록</b> — 인지·발생·차단 시점을 구분해 시간순으로 기록한다.</li>
+      <li><b>③ 통지서 4개 항목</b> — 통지서에 항목·경위·경감 조치·연락처를 모두 담는다.</li>
+      <li><b>④ 경감 조치 구체화</b> — 경감 조치를 이용자 행동과 회사 조치로 나눠 구체화한다.</li>
+      <li><b>⑤ 연락 창구 단일화</b> — 연락 창구를 단일화하고 응대 매뉴얼을 준비한다.</li>
+      <li><b>⑥ 보상 방안 결정</b> — 법정손해배상 대응과 보상 방안을 통지 전에 결정한다.</li>
+      <li><b>⑦ 승인자 지정</b> — 문구·신고·대외 발표의 승인자를 지정한다.</li>
+    </ol>
+  </div>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
