@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>근무표 한 장이 회사의 부채를 만들기도 하고 지우기도 한다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1a2f4a; --accent-d: #0d1b2e; --accent-l: #3a5a85;
+    --accent-tint: #eef1f5; --accent-tint-ln: #d2dae3;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #7fa0c9; --accent-d: #0a1420; --accent-l: #9fbcdc;
+      --accent-tint: #182430; --accent-tint-ln: #28374a;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">경영진 브리핑 · 근로시간 부채 리스크</div>
+    <h1>근무표 한 장이 회사의 부채를 만들기도 하고 지우기도 한다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 근로시간 규제는 하나의 숫자가 아니라 <b>여섯 겹의 층</b>입니다. 기준근로시간, 유연화 제도, 연장 한도, 휴게, 휴일, 연차 — 어느 한 층에서 절차나 기록이 빠지면 그 층에 해당하는 부채가 따로 쌓입니다. 반대로 절차와 기록이 갖춰져 있으면 그 층의 부채는 확정되지 않습니다. 3년치 미지급 수당이라는 숫자는 대개 <b>법이 넓어서가 아니라 기록이 비어서</b> 커집니다. 지금 대표가 정할 것은 얼마를 지급할지가 아니라 <b>어느 층에서 무엇이 비었는지 확인하는 순서</b>입니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      여섯 층 건물의 배관을 생각해 보십시오. 3층에서 물이 새면 3층만 젖는 것이 아니라 아래층까지 번집니다. 배관 도면이 있으면 어디를 잠그면 되는지 압니다. 도면이 없으면 벽을 다 뜯어야 합니다. <b>근로시간 부채도 층별로 샙니다.</b> 연장 가산수당, 휴일 가산수당, 미사용 연차, 휴게 미부여분은 각각 다른 배관입니다. 어느 층이 새는지 모른 채 전체를 추정하면, 벽을 다 뜯는 비용을 치르게 됩니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      <b>근로기준법 제50조부터 제62조</b>는 근로시간의 상한, 연장근로의 제한, 휴게와 휴일의 보장, 연차유급휴가의 발생 요건을 규율하는 시간 보장 체계입니다. 숫자 하나가 아니라 서로 다른 층이 겹쳐 있어서, 한 층을 어기면 그 층에 해당하는 부채가 따로 쌓입니다.
+    </p>
+    <p>
+      기준은 <b>제50조</b>가 정한 1주 40시간, 1일 8시간입니다. 이 기준을 넘는 시간에는 근거와 대가가 필요합니다. <b>제51조·제52조</b>의 탄력적·선택적·재량 근로시간제는 요건과 절차를 갖추었을 때만 기준 적용을 달리합니다. 제도 이름만 붙이고 절차를 갖추지 않으면 기준이 그대로 적용됩니다.
+    </p>
+    <p>
+      연장근로에는 상한이 있습니다(<b>제53조</b>). 상한을 넘긴 운영은 그 자체로 위법입니다. 여기에 가산수당 지급 의무가 붙습니다(<b>제56조</b>).
+    </p>
+    <p>
+      휴게는 별도 층입니다. <b>제54조</b>는 4시간에 30분, 8시간에 1시간의 휴게를 근로시간 도중에 부여하도록 정합니다. 중요한 것은 휴게시간의 성질입니다. 근로자가 자유로이 이용할 수 있어야 하고, 그 시간에 업무 지시가 있으면 휴게가 아니라 근로시간이 됩니다. 응대 대기, 호출 대기, 현장 대기는 휴게로 인정되지 않는 경우가 많습니다.
+    </p>
+    <p>
+      휴일도 별도 층입니다. <b>제55조</b>는 1주 평균 1회 이상의 유급주휴일을 보장합니다. 요건을 채운 주에는 유급 휴일이 발생하고 그 임금이 계산됩니다. 마지막 층은 누적입니다. <b>제60조</b>의 연차유급휴가는 발생 요건을 채우면 생기고, 사용되지 않으면 부채로 남습니다. 사용 촉진 절차를 거쳐야 소멸시킬 수 있습니다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>부채가 확정되는 다섯 지점</h2>
+    <ul class="points">
+      <li><b>절차 흠결</b> — 유연화 제도를 도입했어도 근로자대표와의 서면 합의 같은 절차가 없으면 효력이 없습니다. 절차가 없으면 처음부터 기준근로시간이 적용되어 초과분이 그대로 남습니다.</li>
+      <li><b>포괄 합의의 위험</b> — 연장근로 합의에 기간과 한도가 없으면 사실상 무제한 합의로 평가되어 다툼에서 불리해집니다.</li>
+      <li><b>휴게의 실질 운영</b> — 규정에 휴게가 있어도 실제로 업무를 시켰다면 그 시간은 근로시간으로 계산됩니다. 기록이 없으면 근로자 진술이 기준이 될 수 있습니다.</li>
+      <li><b>연차 촉진 절차의 이행</b> — 사용하지 않은 연차를 소멸시키려면 정해진 통지와 촉진 절차를 실제로 밟아야 합니다. 말로 "쓰세요"라고 한 것은 촉진으로 인정되기 어렵습니다.</li>
+      <li><b>기록의 부재</b> — 근로시간 기록이 없으면 회사가 입증에 실패합니다. 부채를 줄이려는 시도 자체가 어려워집니다.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> 다섯 지점 중 넷은 <b>서류의 문제</b>이고, 하나는 <b>운영의 문제</b>입니다. 돈을 쓰기 전에 서류부터 갖추면 부채의 크기가 달라집니다. 반대로 순서를 뒤집으면 기록이 없는 상태에서 추정으로 계산됩니다.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>대표가 정할 것</h2>
+    <p style="margin-bottom:16px;"><b>부채 확정 → 구조 변경</b>의 순서로 진행하십시오. 확정 없이 구조만 바꾸면 과거분은 그대로 남습니다.</p>
+    <ol>
+      <li><b>① 3년치 기록 수집</b> — 출퇴근 기록, 근무표, 연장근로 신청서를 한곳에 모아 빠진 기간을 표시합니다. 빠진 기간은 추정으로 채워지므로 먼저 파악해야 합니다.</li>
+      <li><b>② 항목별 부채 분해</b> — 연장 가산수당, 휴일 가산수당, 미사용 연차, 휴게 미부여분을 각각 계산합니다. 항목을 나누면 어디가 큰지 보이고 대응 순서가 정해집니다.</li>
+      <li><b>③ 절차 흠결 확인</b> — 유연화 제도의 도입 합의서, 연장근로 합의서, 연차 촉진 통지서가 실제로 있는지 확인합니다. 없는 것은 지금부터라도 만듭니다.</li>
+      <li><b>④ 휴게 운영 변경</b> — 휴게시간에 업무 지시를 하지 않도록 업무 분장과 대체 인력을 정하고, 휴게 실시 기록을 남깁니다. 규정과 운영을 일치시키는 것이 먼저입니다.</li>
+      <li><b>⑤ 연차 관리 체계</b> — 발생 통지, 사용 계획 제출, 미사용 통지, 촉진 통지의 단계를 서식으로 만들고 이행 기록을 남깁니다.</li>
+      <li><b>⑥ 정산 계획</b> — 한 번에 지급하기 어렵다면 분할 계획과 근로자 동의 절차를 문서로 만듭니다. 방치하면 부채는 이자와 함께 커집니다.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
