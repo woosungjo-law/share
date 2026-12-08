@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>조건인지 기한인지에 따라 계약의 효력이 달라진다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 계약 조건과 기한</div>
+    <h1>조건인지 기한인지에 따라 계약의 효력이 달라진다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 계약서 한 줄이 공사 착수 시점과 대금 청구 시점, 나아가 해제의 가능성까지 바꾼다. "승인이 나면"이라는 문장이 조건인지 기한인지에 따라 회사가 지는 위험이 달라진다. 조건은 일어날지 여부가 불확실한 사실이고, 기한은 도래가 확실한 사실이다. 효력 발생 조항과 이행 시점 조항을 한 문장에 묶지 않고 나누어 읽어야 분쟁의 쟁점을 가를 수 있다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      계약서 초안에 "발주처의 승인이 나면 본 계약의 효력이 발생한다"는 문장이 들어갔다. 이 문장이 조건인지 기한인지에 따라 회사가 지는 위험이 달라진다. 승인이라는 사건이 반드시 일어날 것인지, 언제 일어날지가 정해져 있는지에 따라 효력 발생의 구조가 달라진다. 승인이 날지 알 수 없다면 조건이고, 승인일이 정해져 있다면 기한이다. 이 한 줄이 공사 착수 시점과 대금 청구 시점, 나아가 해제의 가능성까지 바꾼다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      민법 제147조는 조건이 성취된 때의 효과를 정한다. 정지조건이 있는 법률행위는 조건이 성취한 때로부터 그 효력이 생긴다. 해제조건이 있는 법률행위는 조건이 성취한 때로부터 그 효력을 잃는다. 조건은 일어날지 여부가 불확실한 사실이다. 그래서 조건이 성취되기 전에는 효력이 발생하지 않거나, 이미 발생한 효력이 유지될 수 있다.
+    </p>
+    <p>
+      민법 제152조는 기한이 도래한 때의 효과를 정한다. 시기 있는 법률행위는 기한이 도래한 때로부터 그 효력이 생긴다. 종기 있는 법률행위는 기한이 도래한 때로부터 그 효력을 잃는다. 기한은 도래가 확실한 사실이다. 날짜가 정해져 있거나 반드시 도래할 사건이면 기한이고, 일어날지 여부가 불확실하면 조건이다.
+    </p>
+    <p>
+      두 개념은 효력의 발생과 소멸을 다루는 점에서 닮았지만, 판단의 출발이 다르다. 조건은 불확실성을 전제로 효력의 발생이나 소멸을 미룬다. 기한은 확실성을 전제로 시점만 정한다. 계약서 문구를 볼 때 "반드시 일어나는가"를 먼저 묻고, 그 답에 따라 조항의 성격과 효과를 정해야 한다. 승인, 허가, 인증처럼 외부의 판단이 개입하는 사건은 불확실성이 있어 조건으로 읽히기 쉽고, 계약 체결일이나 특정 월의 말일처럼 도래가 확실한 시점은 기한으로 읽힌다.
+    </p>
+    <p>
+      실무에서 문제가 되는 것은 문구가 두 성격을 섞는 경우다. "승인이 나면 효력이 발생하고, 승인일로부터 10일 안에 대금을 지급한다"는 문장은 효력 발생의 요건과 이행 시점을 함께 둔다. 앞부분은 조건, 뒷부분은 기한의 성격을 띤다. 어느 부분이 어떤 성격인지 나누어 읽지 않으면, 효력이 발생했는지와 이행이 지연되었는지를 동시에 다투게 된다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외</h2>
+    <ul class="points">
+      <li><b>사건의 불확실성을 본다.</b> 그 사건이 반드시 일어나는지, 일어날 시점이 정해져 있는지를 확인한다. 불확실하면 조건, 확실하면 기한으로 출발한다.</li>
+      <li><b>효력의 발생인지 소멸인지 본다.</b> 정지조건은 성취 시 효력이 생기고, 해제조건은 성취 시 효력이 없어진다. 시기는 효력 발생, 종기는 효력 소멸을 정한다.</li>
+      <li><b>소급 의사가 있는지 본다.</b> 조건 성취 전으로 효력을 되돌리려는 의사가 계약서에 적혀 있는지 확인한다.</li>
+      <li><b>이행 시점과 효력 시점을 분리한다.</b> 효력 발생 조항과 대금 지급·착수 시점 조항이 같은 문장에 섞여 있으면 각각 나누어 정리한다.</li>
+      <li><b>조건의 성취를 촉진하거나 방해하는 행위를 살핀다.</b> 당사자가 조건의 성취에 관여할 수 있는 구조라면, 그 관여가 분쟁의 원인이 될 수 있음을 계약서에 반영한다.</li>
+      <li><b>조건이 성취되지 않을 경우의 처리를 정한다.</b> 계약의 효력이 발생하지 않았을 때 이미 지출한 비용과 반환 범위를 정해 두지 않으면 분쟁이 길어진다.</li>
+      <li><b>해제조건이 성취된 뒤의 정산을 정한다.</b> 효력이 없어진 시점 이후의 이행, 반환, 원상회복을 조항으로 남긴다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서 법무팀이 해야 할 일</h2>
+    <div class="checklist">
+      <h2>법무팀을 위한 실무 지침: 조건·기한 구별 체크포인트</h2>
+      <ol>
+        <li>사건이 불확실한지 확실한지 먼저 판단한다.</li>
+        <li>정지조건인지 해제조건인지, 시기인지 종기인지 표시한다.</li>
+        <li>효력 발생 시점과 이행 시점을 나누어 적는다.</li>
+        <li>소급 의사가 있으면 계약서에 명시한다.</li>
+        <li>조건 미성취·해제 시의 정산 조항을 둔다.</li>
+        <li>조건 성취에 관여하는 행위의 위험을 검토한다.</li>
+        <li>조항별 성격을 표로 만들어 상대방과 확인한다.</li>
+      </ol>
+    </div>
+    <p>
+      계약서의 한 줄은 효력의 시계를 정한다. 민법 제147조와 제152조를 조항 옆에 두고 조건과 기한을 나누어 읽는 것이 법무의 일이다.
+    </p>
+  </section>
+
+  <div class="closing">
+    로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.
+  </div>
+
+</div>
+</body>
+</html>
