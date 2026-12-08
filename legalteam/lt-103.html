@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>원사업자가 하도급 대금을 두 번 이상 지급하지 않았다면, 발주자 직접 지급 요건을 확인했나요?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법무팀 실무 점검</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단 · 법무팀</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "원사업자가 하도급 대금을 두 번 이상 지급하지 않았다면, 발주자 직접 지급 요건을 확인했나요?", "myth": "하도급 대금은 원사업자에게만 청구할 수 있고 발주자는 관계없다", "teaser": "직접 지급 사유와 요청 방식, 청구 범위를 자료로 대조합니다.", "icon": "🏗️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20261001-100-hotg.html", "questions": {"Q1": {"text": "원사업자의 하도급 대금 미지급이 두 번 이상이거나 지급정지·파산 같은 사유가 있었나요?", "why": "직접 지급은 사유가 발생한 경우에만 검토할 수 있습니다.", "options": [{"label": "해당 사유가 있고 미지급 금액도 확인된다", "next": "Q2"}, {"label": "미지급은 있지만 횟수나 사유를 확인하지 못했다", "next": "C"}, {"label": "해당 없음(현재 미지급이 없다)", "next": "D"}]}, "Q2": {"text": "발주자에게 직접 지급을 요청한 서면과 시공 부분 확인 자료가 있나요?", "why": "사유만으로는 부족하고, 수급사업자의 요청과 시공 부분 확인이 함께 문제됩니다.", "options": [{"label": "요청 서면을 보냈고 시공 부분도 확인된다", "next": "Q3"}, {"label": "구두로 요청했거나 시공 부분 확인 자료가 없다", "next": "B"}, {"label": "요청하지 않았거나 확인하지 못했다", "next": "C"}]}, "Q3": {"text": "발주자가 원사업자에게 이미 지급한 금액을 빼고 청구 범위를 계산했나요?", "why": "직접 지급에서는 발주자가 이미 지급한 금액을 빼고 지급합니다.", "options": [{"label": "기지급액과 시공 부분을 대조해 청구 범위를 계산했다", "next": "A"}, {"label": "청구 범위 계산이 아직 정리되지 않았다", "next": "B"}, {"label": "확인하지 못했다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "", "title": "직접 지급 요건과 청구 범위를 갖췄어요", "why": "미지급 사유와 요청 서면, 시공 부분 확인, 기지급액 대조까지 갖춰져 있습니다.", "fact": "하도급법 제14조는 지급정지·파산 등 지급 불능, 2회분 이상 미지급, 3자 합의, 지급보증 의무 불이행 시 발주자의 직접 지급을 정합니다. 직접 지급 시 발주자가 원사업자에게 이미 지급한 금액은 빼고 지급합니다.", "basis": "미지급 내역, 요청 서면, 시공 부분 확인 자료, 기지급액 대조표를 한 묶음으로 보관합니다.", "caution": "요건과 자료를 확인한 것이며, 실제 지급 여부나 금액을 확정하는 판단은 아닙니다.", "checklist": ["미지급 횟수와 금액을 거래명세와 대조한다", "직접 지급 요청 서면과 발송 기록을 보관한다", "기지급액과 시공 부분을 대조한 청구 범위표를 만든다"], "share_summary": "판단 이유: 미지급 사유와 요청 서면, 청구 범위 자료를 갖췄습니다.\n지금 할 일: 미지급 내역·요청 서면·기지급액 대조표를 한 묶음으로 보관하세요.\n주의: 이 점검만으로 실제 지급 여부나 금액이 확정되지는 않습니다.", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "", "title": "요청 서면과 시공 부분 자료를 보강하세요", "why": "미지급 사유는 확인되지만 요청 방식이나 청구 범위 자료가 비어 있습니다.", "fact": "하도급법 제14조에 따른 직접 지급은 사유 발생과 수급사업자의 요청을 전제로 하고, 지급 범위는 실제 시공 부분에 상당하는 금액입니다.", "basis": "구두 요청은 서면으로 다시 정리하고, 시공 부분과 기지급액을 대조한 자료를 붙입니다.", "caution": "요청 기록이 없으면 직접 지급을 주장할 근거가 약해질 수 있습니다.", "checklist": ["직접 지급 요청을 서면으로 다시 발송한다", "시공 부분과 기성 확인 자료를 확보한다", "발주자의 기지급액을 확인해 청구 범위를 계산한다"], "share_summary": "판단 이유: 요청 서면이나 청구 범위 자료가 일부 비어 있습니다.\n지금 할 일: 요청을 서면으로 정리하고 시공 부분·기지급액 자료를 붙이세요.\n주의: 요청 기록이 없으면 직접 지급 근거가 약해질 수 있습니다.", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "", "title": "미지급 사유와 요청 기록부터 확인해야 해요", "why": "미지급 횟수·사유나 요청 기록을 확인할 자료가 부족합니다.", "fact": "하도급법 제14조는 정해진 사유가 발생한 때 발주자가 수급사업자에게 직접 지급하도록 정하고, 그 범위는 실제 시공 부분에 상당하는 금액입니다.", "basis": "거래명세, 미지급 내역, 요청 서면, 시공 부분 자료를 먼저 모읍니다.", "caution": "자료 확인 전에는 직접 지급 요건 해당 여부를 판단하지 않습니다.", "checklist": ["하도급 계약서와 거래명세로 미지급 횟수를 확인한다", "원사업자의 지급정지·파산 여부를 공식 기록으로 확인한다", "직접 지급 요청 기록이 있는지 찾아본다"], "share_summary": "판단 이유: 미지급 사유나 요청 기록을 확인할 자료가 부족합니다.\n지금 할 일: 거래명세·미지급 내역·요청 기록을 모으세요.\n주의: 자료 확인 전에는 직접 지급 요건 해당 여부를 판단하지 않습니다.", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "", "title": "현재는 직접 지급을 검토할 단계가 아니에요", "why": "확인된 미지급이 없어 직접 지급 요건을 따질 상황은 아닙니다.", "fact": "하도급법 제14조의 직접 지급은 지급정지·파산 등 지급 불능, 2회분 이상 미지급, 3자 합의, 지급보증 의무 불이행 같은 사유가 있을 때 문제됩니다.", "basis": "지급기일과 지급보증 이행 여부를 기록으로 확인해 두면 이후 판단이 쉬워집니다.", "caution": "이후 미지급이 발생하면 요건 판단이 달라지므로 정기적으로 확인이 필요합니다.", "checklist": ["하도급 대금 지급기일과 실제 입금 내역을 대조한다", "지급보증 의무 이행 여부를 확인한다"], "share_summary": "판단 이유: 확인된 미지급이 없어 직접 지급 요건을 따질 상황이 아닙니다.\n지금 할 일: 지급기일과 입금 내역, 지급보증 이행 여부를 기록해 두세요.\n주의: 이후 미지급이 발생하면 요건 판단이 달라집니다.", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "원사업자가 하도급 대금을 두 번 이상 지급하지 않았다면, 발주자 직접 지급 요건을 확인했나요?", "myth": "하도급 대금은 원사업자에게만 청구할 수 있고 발주자는 관계없다", "teaser": "직접 지급 사유와 요청 방식, 청구 범위를 자료로 대조합니다.", "icon": "🏗️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20261001-100-hotg.html", "questions": {"Q1": {"text": "원사업자의 하도급 대금 미지급이 두 번 이상이거나 지급정지·파산 같은 사유가 있었나요?", "why": "직접 지급은 사유가 발생한 경우에만 검토할 수 있습니다.", "options": [{"label": "해당 사유가 있고 미지급 금액도 확인된다", "next": "Q2"}, {"label": "미지급은 있지만 횟수나 사유를 확인하지 못했다", "next": "C"}, {"label": "해당 없음(현재 미지급이 없다)", "next": "D"}]}, "Q2": {"text": "발주자에게 직접 지급을 요청한 서면과 시공 부분 확인 자료가 있나요?", "why": "사유만으로는 부족하고, 수급사업자의 요청과 시공 부분 확인이 함께 문제됩니다.", "options": [{"label": "요청 서면을 보냈고 시공 부분도 확인된다", "next": "Q3"}, {"label": "구두로 요청했거나 시공 부분 확인 자료가 없다", "next": "B"}, {"label": "요청하지 않았거나 확인하지 못했다", "next": "C"}]}, "Q3": {"text": "발주자가 원사업자에게 이미 지급한 금액을 빼고 청구 범위를 계산했나요?", "why": "직접 지급에서는 발주자가 이미 지급한 금액을 빼고 지급합니다.", "options": [{"label": "기지급액과 시공 부분을 대조해 청구 범위를 계산했다", "next": "A"}, {"label": "청구 범위 계산이 아직 정리되지 않았다", "next": "B"}, {"label": "확인하지 못했다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "", "title": "직접 지급 요건과 청구 범위를 갖췄어요", "why": "미지급 사유와 요청 서면, 시공 부분 확인, 기지급액 대조까지 갖춰져 있습니다.", "fact": "하도급법 제14조는 지급정지·파산 등 지급 불능, 2회분 이상 미지급, 3자 합의, 지급보증 의무 불이행 시 발주자의 직접 지급을 정합니다. 직접 지급 시 발주자가 원사업자에게 이미 지급한 금액은 빼고 지급합니다.", "basis": "미지급 내역, 요청 서면, 시공 부분 확인 자료, 기지급액 대조표를 한 묶음으로 보관합니다.", "caution": "요건과 자료를 확인한 것이며, 실제 지급 여부나 금액을 확정하는 판단은 아닙니다.", "checklist": ["미지급 횟수와 금액을 거래명세와 대조한다", "직접 지급 요청 서면과 발송 기록을 보관한다", "기지급액과 시공 부분을 대조한 청구 범위표를 만든다"], "share_summary": "판단 이유: 미지급 사유와 요청 서면, 청구 범위 자료를 갖췄습니다.\n지금 할 일: 미지급 내역·요청 서면·기지급액 대조표를 한 묶음으로 보관하세요.\n주의: 이 점검만으로 실제 지급 여부나 금액이 확정되지는 않습니다.", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "", "title": "요청 서면과 시공 부분 자료를 보강하세요", "why": "미지급 사유는 확인되지만 요청 방식이나 청구 범위 자료가 비어 있습니다.", "fact": "하도급법 제14조에 따른 직접 지급은 사유 발생과 수급사업자의 요청을 전제로 하고, 지급 범위는 실제 시공 부분에 상당하는 금액입니다.", "basis": "구두 요청은 서면으로 다시 정리하고, 시공 부분과 기지급액을 대조한 자료를 붙입니다.", "caution": "요청 기록이 없으면 직접 지급을 주장할 근거가 약해질 수 있습니다.", "checklist": ["직접 지급 요청을 서면으로 다시 발송한다", "시공 부분과 기성 확인 자료를 확보한다", "발주자의 기지급액을 확인해 청구 범위를 계산한다"], "share_summary": "판단 이유: 요청 서면이나 청구 범위 자료가 일부 비어 있습니다.\n지금 할 일: 요청을 서면으로 정리하고 시공 부분·기지급액 자료를 붙이세요.\n주의: 요청 기록이 없으면 직접 지급 근거가 약해질 수 있습니다.", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "", "title": "미지급 사유와 요청 기록부터 확인해야 해요", "why": "미지급 횟수·사유나 요청 기록을 확인할 자료가 부족합니다.", "fact": "하도급법 제14조는 정해진 사유가 발생한 때 발주자가 수급사업자에게 직접 지급하도록 정하고, 그 범위는 실제 시공 부분에 상당하는 금액입니다.", "basis": "거래명세, 미지급 내역, 요청 서면, 시공 부분 자료를 먼저 모읍니다.", "caution": "자료 확인 전에는 직접 지급 요건 해당 여부를 판단하지 않습니다.", "checklist": ["하도급 계약서와 거래명세로 미지급 횟수를 확인한다", "원사업자의 지급정지·파산 여부를 공식 기록으로 확인한다", "직접 지급 요청 기록이 있는지 찾아본다"], "share_summary": "판단 이유: 미지급 사유나 요청 기록을 확인할 자료가 부족합니다.\n지금 할 일: 거래명세·미지급 내역·요청 기록을 모으세요.\n주의: 자료 확인 전에는 직접 지급 요건 해당 여부를 판단하지 않습니다.", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "", "title": "현재는 직접 지급을 검토할 단계가 아니에요", "why": "확인된 미지급이 없어 직접 지급 요건을 따질 상황은 아닙니다.", "fact": "하도급법 제14조의 직접 지급은 지급정지·파산 등 지급 불능, 2회분 이상 미지급, 3자 합의, 지급보증 의무 불이행 같은 사유가 있을 때 문제됩니다.", "basis": "지급기일과 지급보증 이행 여부를 기록으로 확인해 두면 이후 판단이 쉬워집니다.", "caution": "이후 미지급이 발생하면 요건 판단이 달라지므로 정기적으로 확인이 필요합니다.", "checklist": ["하도급 대금 지급기일과 실제 입금 내역을 대조한다", "지급보증 의무 이행 여부를 확인한다"], "share_summary": "판단 이유: 확인된 미지급이 없어 직접 지급 요건을 따질 상황이 아닙니다.\n지금 할 일: 지급기일과 입금 내역, 지급보증 이행 여부를 기록해 두세요.\n주의: 이후 미지급이 발생하면 요건 판단이 달라집니다.", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "직접 지급 때 발주자는 실제 수행한 부분에 상당하는 대금을 지급한다.", "answer": true, "why": "법은 제조·수리·시공 또는 용역수행을 한 부분에 상당하는 대금을 직접 지급하도록 정해요."}, {"id": "C2", "statement": "원사업자가 제13조 제1항·제3항 대금 2회분을 미지급하면 요청 없이도 발주자가 직접 지급해야 한다.", "answer": false, "why": "이 사유는 두 회분 이상 미지급뿐 아니라 수급사업자의 직접 지급 요청도 요구해요."}, {"id": "C3", "statement": "발주자가 원사업자에게 이미 지급한 금액도 다시 더해 직접 지급한다.", "answer": false, "why": "발주자가 원사업자에게 이미 지급한 하도급 금액은 직접 지급액에서 빼야 해요."}], "page_url": "https://woosungjo-law.github.io/share/legalteam/lt-103.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"자료 확보", mid:"자료 보강", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법무팀 실무 점검] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단 · 법무팀] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
