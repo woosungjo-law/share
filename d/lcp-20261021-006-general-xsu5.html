@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>남은 연차, 퇴직하면 사라지는 것과 남는 것이 다르다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #0f6e5c; --accent-d: #07362c; --accent-l: #2a9d83;
+    --accent-tint: #eaf5f2; --accent-tint-ln: #c9e6dc;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #5cc9ae; --accent-d: #0a2420; --accent-l: #7fdcc4;
+      --accent-tint: #132622; --accent-tint-ln: #1e3b34;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">생활법률 안내 · 연차유급휴가</div>
+    <h1>남은 연차, 퇴직하면 사라지는 것과 남는 것이 다르다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터 말씀드리면.</b> 걱정부터 풀어드리면 — 퇴직을 앞두고 남은 연차가 어떻게 되는지는 <b>회사의 공지가 아니라 발생 기준과 정산 절차</b>에 달려 있습니다. "회계연도 기준으로 일괄 정리했다"는 말만으로 남은 연차가 사라지지는 않습니다. <b>내 입사일을 기준으로</b> 다시 계산해야 합니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      <b>퇴사 통보 뒤에 남은 연차 일수</b>를 떠올려 보십시오. 2년 가까이 다닌 회사를 그만두기로 하고 인사팀에 남은 연차를 물었더니, "올해 연차는 회계연도 기준이라 이미 정리됐고, 남은 게 없다"는 답이 돌아왔습니다. 입사일은 3월이었고, 그해 연차를 거의 쓰지 못한 상태였습니다. 회사가 연차를 쓰라고 공지한 메일은 기억했지만, <b>자신이 며칠을 남겼는지 알려준 서면</b>은 받은 적이 없었습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      언제 발생하고, 얼마까지 쌓이는가를 봅니다.
+    </p>
+    <ul class="points">
+      <li><b>기본 발생</b> — 근로기준법 제60조 제1항은 1년간 80퍼센트 이상 출근한 근로자에게 15일의 유급휴가를 주어야 한다고 정합니다.</li>
+      <li><b>1년 미만·출근율 미달</b> — 제2항은 계속 근로기간이 1년 미만인 근로자나 1년간 80퍼센트 미만 출근한 근로자에게 1개월 개근 시 1일의 유급휴가를 주어야 한다고 정합니다.</li>
+      <li><b>가산과 한도</b> — 제4항은 3년 이상 계속 근로한 근로자에게 최초 1년을 초과하는 계속 근로 연수 매 2년에 대하여 1일을 가산하고, 총 휴가 일수를 25일로 한도한다고 정합니다.</li>
+      <li><b>판례의 정리</b> — 대법원 2022다245419 판결은 1년을 초과하되 2년 이하의 기간 동안 근로를 제공한 근로자에게 부여될 수 있는 최대 연차휴가일수를 총 26일로 정리했습니다. 대법원 2023도5476 판결은 연차휴가 사용 권리와 미사용수당 청구권이 전년도 1년간 근로에 대한 대가이고, 1년간 계속근로의 기산점은 원칙적으로 근로를 개시한 날이라고 정리했습니다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외 — 회사가 절차를 밟았는지가 갈림길</h2>
+    <p>
+      근로기준법 제61조는 회사가 연차 사용을 촉진하는 조치를 하였음에도 근로자가 쓰지 않아 소멸된 경우에는 보상할 의무가 없다고 정합니다. 그 조치는 휴가 기간이 끝나기 6개월 전을 기준으로 10일 이내에 근로자별로 남은 휴가 일수를 알려주고, 사용 시기를 정해 회사에 알리도록 서면으로 촉구하는 것입니다.
+    </p>
+    <ul class="points">
+      <li><b>서면에 남은 일수</b> — 내가 받은 서면에 남은 일수가 적혀 있었는지.</li>
+      <li><b>받은 시점</b> — 그 서면을 받은 시점이 휴가 기간 종료 6개월 전 10일 이내였는지.</li>
+      <li><b>사용 시기 통보</b> — 내가 사용 시기를 회사에 알린 기록이 있는지.</li>
+      <li><b>장기 휴업·재해</b> — 업무상 재해나 질병으로 오래 쉬었다면 이야기가 달라집니다. 장기 휴업 중인 근로자의 연차수당을 일괄 부정하는 취업규칙은 무효이므로, 휴업 기간이 있었다는 이유만으로 연차를 없앨 수 없습니다.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> 회사가 <b>사용촉진 절차</b>를 밟았는지가 갈림길입니다. 밟았다면 수당을 받기 어려울 수 있고, 밟지 않았다면 정산을 요구할 여지가 있습니다.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>지금 당장 해야 할 일</h2>
+    <p style="margin-bottom:16px;">입사일부터 다시 세십시오.</p>
+    <ol>
+      <li><b>① 근무 기간</b> — 입사일과 퇴사 예정일을 적고 근무 기간을 계산해 발생 일수를 다시 산정하십시오.</li>
+      <li><b>② 서면 확인</b> — 회사가 보낸 연차 관련 메일과 서면을 모아 남은 일수가 적혀 있었는지 확인하십시오.</li>
+      <li><b>③ 기록 요청</b> — 받은 적이 없다면 인사팀에 근로자별 미사용 일수와 사용촉진 기록을 서면으로 요청하십시오.</li>
+      <li><b>④ 사용 내역</b> — 급여명세서와 연차 사용 내역을 대조해 실제로 며칠을 썼는지 확인하십시오.</li>
+      <li><b>⑤ 상담 신청</b> — 정산이 되지 않으면 퇴직 후 관할 노동청에 상담을 신청하십시오.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
