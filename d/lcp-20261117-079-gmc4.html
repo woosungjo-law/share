@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>앱 속 금융기능은 위탁과 고지, 책임으로 나눈다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Malgun Gothic", "Segoe UI", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 임베디드 금융</div>
+    <h1>앱 속 금융기능은 위탁과 고지, 책임으로 나눈다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 쇼핑 앱에 은행·카드·보험 기능이 들어간 앱 속 금융은 세 칸으로 나눠야 한다. 인허가의 칸(전자금융거래법 제2조·제28조), 위탁과 고지의 칸, 책임의 칸이다. 어느 기능이 누구의 인허가로 들어가는지를 표로 만들고, 위탁 범위와 고객고지를 계약서에 적으며, 사고책임 분담을 정한다. 앱 속 금융은 기능이 아니라 계약서로 놓는다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      쇼핑 앱에 은행과 카드, 보험 기능이 들어갔다. 비금융 플랫폼이 금융 기능을 앱 안에 넣은 것이다. 무엇을 갖춰야 앱 속 금융이 되는지, 위탁의 범위가 어디까지인지, 고객에게 무엇을 알려야 하는지, 사고가 나면 누가 책임지는지가 한 번에 얽혀 있었다. 앱 속 금융기능을 세 칸으로 나누는 것이 출발이다. 인허가와 위탁, 고지와 책임을 한 계약서에 둔다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      은행과 카드, 보험 기능의 제공은 인허가와 업무범위가 필요하다. 전자금융거래법 제2조와 제28조가 가리키는 지점이다. 금융기능을 제공하려면 인허가가 있는지, 업무범위 안에 들어가는지를 본다. 인허가 없이 금융기능을 넣으면 그 자리에서 막힌다. 전자화폐의 발행과 관리업무를 하려는 자는 금융위원회의 허가를 받아야 하고, 전자자금이체업무나 직불전자지급수단의 발행·관리 같은 업무를 하려는 자는 금융위원회에 등록해야 한다.
+    </p>
+    <p>
+      비금융 플랫폼이 은행과 카드, 보험 기능을 앱 안에 넣으면 인허가와 업무범위, 업무위탁과 고객고지, 사고책임 분담이 문제된다. 위탁 계약의 범위가 어디까지인지, 고객에게 위탁 사실을 알렸는지, 사고가 나면 플랫폼과 금융사가 어떻게 나누는지를 본다. 고객고지와 책임 분담을 명확히 하는 것이 둘째 순서다. 사고와 보안 책임을 다투는 자리가 셋째다.
+    </p>
+    <p>
+      플랫폼 측에서는 금융기능의 위탁 범위와 인허가, 고지를 준수하고, 고객고지와 책임 분담을 명확히 하며, 사고와 보안 책임을 다툰다. 금융사 측에서는 위탁과 임베드의 규정 준수, 고객 보호를 입증하고, 사고 책임의 분담을 정리한다. 위탁규제인 인허가와 고지, 책임과 플랫폼·금융사의 책임 분담이 핵심이다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외</h2>
+    <ul class="points">
+      <li><b>기능을 나눈다.</b> 전자금융거래법 제2조에 비춰 은행과 카드, 보험 기능을 나눈다.</li>
+      <li><b>인허가를 본다.</b> 전자금융거래법 제28조에 따라 인허가와 업무범위를 본다.</li>
+      <li><b>위탁을 본다.</b> 금융기능의 위탁 범위가 어디까지인지를 본다.</li>
+      <li><b>고지를 본다.</b> 고객에게 위탁 사실과 내용을 알렸는지를 본다.</li>
+      <li><b>책임을 나눈다.</b> 사고책임 분담이 정해졌는지를 본다.</li>
+      <li><b>보안을 본다.</b> 사고와 보안 책임의 자리를 함께 본다.</li>
+      <li><b>입증을 본다.</b> 위탁과 임베드의 규정 준수, 고객 보호를 입증할 수 있는지를 본다.</li>
+      <li><b>정리를 둔다.</b> 플랫폼과 금융사의 책임 분담을 문서로 둔다.</li>
+      <li><b>다툼을 본다.</b> 사고 책임을 다투는 자리를 미리 정한다.</li>
+      <li><b>표를 둔다.</b> 어느 기능이 누구의 인허가로 들어가는지를 표로 둔다.</li>
+      <li><b>계약서를 묶는다.</b> 위탁과 고지, 책임을 한 계약서에 둔다.</li>
+      <li><b>번호를 본다.</b> 인허가 번호와 업무범위의 문서를 함께 본다.</li>
+      <li><b>대가를 본다.</b> 위탁의 범위와 기간, 대가가 적혀 있는지를 본다.</li>
+      <li><b>다툼 자리를 본다.</b> 사고 책임을 다투는 자리를 미리 정한다.</li>
+      <li><b>갱신을 본다.</b> 위탁 기간과 갱신 조건을 함께 본다.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>그래서 법무팀이 해야 할 일</h2>
+    <div class="checklist">
+      <h2>법무팀을 위한 실무 지침: 임베디드 금융 체크포인트</h2>
+      <ol>
+        <li>전자금융거래법 제2조와 제28조에 따라 인허가와 업무범위를 본다.</li>
+        <li>금융기능의 위탁 범위를 본다.</li>
+        <li>고객고지가 갖춰졌는지를 본다.</li>
+        <li>사고책임 분담이 정해졌는지를 본다.</li>
+        <li>위탁과 임베드의 규정 준수, 고객 보호를 입증한다.</li>
+        <li>플랫폼과 금융사의 책임 분담을 문서로 둔다.</li>
+        <li>어느 기능이 누구의 인허가인지를 표로 둔다.</li>
+      </ol>
+    </div>
+    <p>
+      앱 속 금융은 기능이 아니라 계약서로 놓는다. 전자금융거래법 제2조와 제28조로 인허가와 위탁, 고지와 책임을 나누는 것이 법무의 일이다.
+    </p>
+  </section>
+
+  <div class="closing">
+    로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.
+  </div>
+
+</div>
+</body>
+</html>
