@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>/내글 사용설명서</title><style>
+:root{--bg:#faf8f4;--fg:#222;--mut:#666;--line:#ddd6c8;--acc:#8a3b12;--box:#f1ede4}
+@media(prefers-color-scheme:dark){:root{--bg:#161513;--fg:#e8e4da;--mut:#a9a498;--line:#37332b;--acc:#e39b6c;--box:#211f1b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:1.7rem;line-height:1.4;border-bottom:3px solid var(--acc);padding-bottom:14px}
+h2{font-size:1.3rem;margin-top:2.6em;border-bottom:1px solid var(--line);padding-bottom:6px;color:var(--acc)}
+h3{font-size:1.05rem;margin-top:1.8em}
+a{color:var(--acc)}
+blockquote{margin:1.2em 0;padding:4px 16px;border-left:4px solid var(--acc);background:var(--box);color:var(--mut)}
+pre{background:var(--box);padding:14px;border-radius:8px;overflow-x:auto;white-space:pre-wrap}
+code{background:var(--box);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre code{padding:0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--box)}
+</style></head><body><main>
+<h1>/내글 사용설명서 — 내가 쓰고 AI는 편집자</h1>
+<blockquote>
+<p>절차의 정본은 <code>_COMMANDS/내글.md</code>입니다. 이 설명서와 정본이 다르면 정본이 우선합니다.
+상태는 <strong>시험 운용(pilot)</strong> 입니다. 아래의 효용은 설계 의도이며, 실제 글로 검증한 결과가 아닙니다.
+예시 대화는 모두 설명용으로 꾸민 것입니다.</p>
+</blockquote>
+<h2>1. 한눈에 보기</h2>
+<p><strong>한 줄 요약:</strong> 본문은 내가 쓰고, AI는 질문자·구조 제안자·첫 독자만 맡습니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>하고 싶은 일</th>
+<th>입력</th>
+<th>AI가 하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>머릿속이 정리 안 됨</td>
+<td><code>/내글 생각 …</code></td>
+<td>되짚고, 반박하고, 질문한다</td>
+</tr>
+<tr>
+<td>뼈대를 잡고 싶음</td>
+<td><code>/내글 구조 …</code></td>
+<td>서로 다른 구조 3~4안을 낸다</td>
+</tr>
+<tr>
+<td>초고를 다 썼음</td>
+<td><code>/내글 편집 …</code></td>
+<td>새 눈으로 읽고 보고한다</td>
+</tr>
+<tr>
+<td>한 문단이 걸림</td>
+<td><code>/내글 문장 …</code></td>
+<td>그 문단의 변주 5개를 낸다</td>
+</tr>
+<tr>
+<td>어디서 시작할지 모름</td>
+<td><code>/내글</code></td>
+<td>무엇에 대해 쓰는지 한 줄 묻는다</td>
+</tr>
+</tbody>
+</table></div>
+<p>가장 빠른 첫 사용법은 <strong>이미 써 둔 글 하나에 <code>/내글 편집</code></strong> 을 걸어 보는 것입니다.</p>
+<h2>2. 왜 이 방식인가</h2>
+<p>바탕이 된 글은 Felix Rieseberg의 <a href="https://felixrieseberg.com/the-slop-machine-is-a-great-editor/">The slop machine is a great editor</a>(2026-12-04)입니다. 요지를 풀어 쓰면, AI는 아직 혼자서 좋은 글을 쓰기 어렵지만 편집자와 생각 상대로는 훨씬 쓸 만하다는 것입니다. 필자 개인의 경험과 의견이며, 필자는 Anthropic 소속입니다.</p>
+<p><code>/내글</code>이 노리는 효용은 네 가지입니다.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>효용</th>
+<th>어떻게 얻나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>내 생각이 선명해진다</td>
+<td>직접 쓰는 과정에서 내 입장을 알게 된다</td>
+</tr>
+<tr>
+<td>내 말투가 남는다</td>
+<td>AI가 본문을 쓰지 않는다</td>
+</tr>
+<tr>
+<td>뜻대로 읽히는지 확인된다</td>
+<td>의도를 모르는 첫 독자가 주장을 되읽어 준다</td>
+</tr>
+<tr>
+<td>글이 짧고 단단해진다</td>
+<td>삭제 후보를 약 10% 받는다</td>
+</tr>
+</tbody>
+</table></div>
+<p>비용도 있습니다. AI에게 통째로 맡기는 것보다 <strong>내 시간이 더 듭니다.</strong> 대량 생산에는 맞지 않습니다.</p>
+<h2>3. 호출하는 법</h2>
+<h3>3-1. 명령어</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>도구</th>
+<th>입력</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td><code>/내글</code> 또는 <code>/mywrite</code></td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code>/내글</code> 또는 <code>/mywrite</code></td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>/prompts:내글</code> 또는 <code>/prompts:mywrite</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/mywrite</code>는 한글 입력 중에 자동완성이 흔들릴 때 쓰는 영문 별칭입니다. 동작은 같습니다.</p>
+<h3>3-2. 말로 부르기</h3>
+<p>아래 표현도 같은 절차로 연결됩니다.</p>
+<ul>
+<li><code>내글 편집해줘</code></li>
+<li><code>첫 독자로 읽어줘</code></li>
+</ul>
+<h3>3-3. 기본 형식</h3>
+<pre><code>/내글 [생각|구조|편집|문장] [메모 · 개요 · 초고 또는 파일 경로]
+</code></pre>
+<p>단계 이름을 생략해도 입력 모양을 보고 판단합니다. 두서없는 메모면 생각, 개요면 구조, 완성된 본문이면 편집, 지목한 문단이면 문장입니다. 헷갈릴 여지를 없애려면 단계 이름을 붙이세요.</p>
+<p><strong>어느 단계에서든 바로 시작할 수 있습니다.</strong> 앞 단계를 거치라고 요구하지 않습니다.</p>
+<h2>4. 1단계 — 생각</h2>
+<h3>언제 쓰나</h3>
+<ul>
+<li>쓰고 싶은 것은 있는데 주장이 한 문장으로 안 나올 때</li>
+<li>누구에게 쓰는 글인지 흐릿할 때</li>
+<li>쓰다가 자꾸 옆길로 샐 때</li>
+</ul>
+<h3>명령 예</h3>
+<pre><code>/내글 생각 요즘 계약서 검토 요청이 서명 전날에 몰린다. 현업 탓만 할 일은 아닌 것 같고,
+법무팀이 언제 들어가야 하는지를 한 번도 말해준 적이 없는 것 같다. 이걸 쓰고 싶은데 잘 모르겠다.
+</code></pre>
+<p>음성으로 받아 적은 그대로 붙여도 됩니다. 정리해서 넣을 필요가 없습니다.</p>
+<h3>AI가 하는 일</h3>
+<ul>
+<li>내 말을 AI의 말로 되짚어 맞는지 확인합니다.</li>
+<li>빠뜨린 관점을 꺼냅니다.</li>
+<li>회의적인 독자처럼 반박합니다.</li>
+<li>질문은 한 번에 3개 이하입니다.</li>
+</ul>
+<h3>AI가 하지 않는 일</h3>
+<p>본문 문장을 쓰지 않습니다.</p>
+<h3>예시 대화 (가상)</h3>
+<blockquote>
+<p><strong>AI:</strong> 제가 이해한 바로는, 늦은 검토 요청의 원인이 현업의 게으름이 아니라 "언제 부를지"를 법무팀이 정해 주지 않은 데 있다는 말씀입니다. 맞나요?
+1. 현업이 시점을 알았어도 영업 마감 때문에 늦었을 경우는 어떻게 보시나요?
+2. 이 글은 현업에게 읽히려는 건가요, 법무팀 동료에게 읽히려는 건가요?</p>
+</blockquote>
+<h3>끝나는 조건</h3>
+<p>아래 세 줄을 내가 확인하면 끝입니다.</p>
+<pre><code>독자:
+읽을 이유:
+읽고 나서 할 일(행동 변화·생각 수정·알아차림):
+</code></pre>
+<p>이 세 줄은 이후 편집 단계의 기준이 되므로 적어 두는 것이 좋습니다.</p>
+<h3>효용을 키우는 요령</h3>
+<ul>
+<li>결론이 아니라 <strong>불편했던 장면</strong>부터 말하세요.</li>
+<li>AI의 되짚기가 틀리면 바로 고쳐 주세요. 틀린 지점이 대개 내 생각이 흐린 지점입니다.</li>
+<li>반박이 아프면 그 반박을 본문에서 다룰 후보로 적어 두세요.</li>
+</ul>
+<h2>5. 2단계 — 구조</h2>
+<h3>언제 쓰나</h3>
+<ul>
+<li>할 말은 정해졌는데 순서가 안 잡힐 때</li>
+<li>늘 같은 구성으로 쓰게 될 때</li>
+</ul>
+<h3>명령 예</h3>
+<pre><code>/내글 구조
+1. 서명 전날 들어온 계약서 장면
+2. 왜 늦게 오는가
+3. 법무팀이 알려줘야 할 세 시점
+4. 마무리
+</code></pre>
+<p><strong>내 개요를 먼저 넣는 것이 원칙입니다.</strong> AI 안을 먼저 보면 거기에 끌려가기 때문입니다. 개요가 없으면 먼저 써 보라고 한 번 권하고, 그래도 원하면 바로 제안합니다.</p>
+<h3>AI가 내는 것</h3>
+<ul>
+<li>서로 다른 방식의 구조 3~4안. 예: 결론 먼저, 장면에서 시작하는 서사, 문제→해결</li>
+<li>안마다 절별 한 줄과, 그 절을 읽은 독자가 알거나 느낄 것</li>
+<li>내 개요의 장단점</li>
+</ul>
+<h3>고르는 기준</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>어울리는 구조</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>바쁜 사람이 읽는 의견·보고</td>
+<td>결론 먼저</td>
+</tr>
+<tr>
+<td>페이스북처럼 스크롤을 멈추게 해야 하는 글</td>
+<td>장면에서 시작</td>
+</tr>
+<tr>
+<td>해결책을 설득해야 하는 글</td>
+<td>문제→해결</td>
+</tr>
+</tbody>
+</table></div>
+<p>두 안을 섞어도 됩니다. "2안의 도입 + 내 개요의 본론"처럼 말하면 됩니다.</p>
+<h2>6. 3단계 — 초고 (내가 쓴다)</h2>
+<p>명령이 없는 단계입니다. AI는 부탁받기 전까지 끼어들지 않습니다.</p>
+<ul>
+<li><strong>일부러 거칠게</strong> 쓰세요. 첫 원고의 목표는 완성이 아니라 내 생각을 밖으로 꺼내는 것입니다.</li>
+<li>첫 줄에 "어차피 버릴 초고" 같은 제목을 달아 부담을 낮추는 것도 방법입니다.</li>
+<li>막히면 문장을 다듬지 말고 <code>(여기 사례)</code> 같은 표시를 하고 넘어가세요.</li>
+<li>확인이 필요한 숫자·판례는 <code>(확인)</code>으로 표시해 두세요.</li>
+</ul>
+<h2>7. 4단계 — 편집 (새 눈)</h2>
+<p><code>/내글</code>에서 가장 효용이 클 것으로 보는 단계입니다.</p>
+<h3>명령 예</h3>
+<pre><code>/내글 편집 C:\obsidian\지식관리\_ATELIER\내글\20261209_계약검토시점.md
+</code></pre>
+<pre><code>/내글 편집 (여기에 초고 전문 붙여넣기)
+</code></pre>
+<pre><code>첫 독자로 읽어줘. 독자는 현업 팀장이야. (초고)
+</code></pre>
+<p><strong>독자를 한 줄 알려 주면</strong> 읽기가 정확해집니다. 반대로 <strong>내가 말하려는 주장은 알려 주지 마세요.</strong> 글만 읽고 주장이 전달되는지가 시험의 핵심입니다.</p>
+<h3>누가 읽나</h3>
+<ul>
+<li>Claude Code에서는 글을 함께 만들지 않은 <strong>별도 에이전트</strong>가 읽습니다. 초고와 독자 한 줄만 넘깁니다. 토큰이 추가로 듭니다.</li>
+<li>별도 에이전트를 쓸 수 없는 도구에서, 같은 세션에서 생각·구조를 거쳤다면 새 세션에서 부르라고 안내합니다. 그냥 진행하면 <code>(같은 맥락 읽기)</code>라고 표시합니다. 이 경우 효과가 줄어듭니다.</li>
+</ul>
+<h3>받는 보고 6가지</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>번호</th>
+<th>항목</th>
+<th>내가 할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>이 글의 주장은 무엇이라고 읽었나</td>
+<td><strong>내 의도와 다르면 이것부터</strong> 고친다</td>
+</tr>
+<tr>
+<td>2</td>
+<td>어디서 길을 잃었나</td>
+<td>그 앞 문단에 빠진 연결을 채운다</td>
+</tr>
+<tr>
+<td>3</td>
+<td>건너뛸 문단, 알맹이 있는 문단</td>
+<td>건너뛸 문단은 지우거나 합친다</td>
+</tr>
+<tr>
+<td>4</td>
+<td>삭제 후보 (약 10%)</td>
+<td>하나씩 보고 지운다. 전부 따를 필요는 없다</td>
+</tr>
+<tr>
+<td>5</td>
+<td>어색한 문법·남용한 비유·끊기는 흐름</td>
+<td>소리 내어 읽으며 고친다</td>
+</tr>
+<tr>
+<td>6</td>
+<td>확인이 필요한 사실·수치·인용·조문</td>
+<td>별도 검증 절차로 확인한다</td>
+</tr>
+</tbody>
+</table></div>
+<p>콘텐츠 생산 마스터의 AI티 항목(3연발 병렬, 상투 연결어, 설교조 종결 등)에 걸리는 것이 있으면 덧붙입니다.</p>
+<h3>보고 예시 (가상)</h3>
+<blockquote>
+<ol>
+<li>주장: "법무팀은 검토 시점을 먼저 알려줘야 한다"로 읽었습니다.</li>
+<li>3문단에서 갑자기 전자서명 이야기가 나와 흐름을 놓쳤습니다.</li>
+<li>2문단은 건너뛰겠습니다. 4문단의 세 시점이 알맹이입니다.</li>
+<li>"사실상", "어느 정도"는 지워도 뜻이 같습니다. "이제 세 가지를 보겠습니다"는 예고만 합니다.</li>
+<li>5문단의 "대부분의 분쟁"은 근거 확인이 필요합니다.</li>
+</ol>
+</blockquote>
+<h3>원고는 고쳐지지 않습니다</h3>
+<p>AI는 파일을 수정하지 않습니다. 고치는 사람은 나입니다. 고친 뒤 다시 부르면 새 눈으로 다시 읽습니다.</p>
+<h3>몇 번 돌리나</h3>
+<p>정해진 횟수는 없습니다. 1번 항목이 내 의도와 맞고, 2번에 남은 것이 없으면 충분합니다. 같은 지적을 받아도 내가 의도한 것이면 남겨도 됩니다.</p>
+<h2>8. 5단계 — 문장 변주</h2>
+<h3>명령 예</h3>
+<pre><code>/내글 문장 이 문단 흐름이 마음에 안 든다.
+&quot;검토는 늦게 온다. 늦게 오는 이유는 여러 가지다. 그중 하나는 우리에게 있다.&quot;
+</code></pre>
+<h3>규칙</h3>
+<ul>
+<li>지목한 문단만, 서로 다른 5안을 냅니다.</li>
+<li>새 사실·사례·수치를 넣지 않습니다.</li>
+<li>내 말투를 유지합니다.</li>
+<li><strong>중요한 글일수록 덜 고쳐 씁니다.</strong> 대외 제출 문서, 법률 의견, 실명 발행 글은 5안보다 문제 지점 설명을 먼저 냅니다.</li>
+</ul>
+<h3>쓰는 요령</h3>
+<p>5안 중 하나를 그대로 붙이기보다, 마음에 드는 어순이나 첫 단어만 가져와 다시 쓰세요. 말투가 덜 흔들립니다.</p>
+<h2>9. 상황별 사용 순서</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>상황</th>
+<th>추천 순서</th>
+<th>참고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>페이스북 개인 에세이</td>
+<td>생각 → 초고 → 편집</td>
+<td>구조 단계는 생략해도 된다</td>
+</tr>
+<tr>
+<td>법률 컬럼 (내 이름)</td>
+<td>생각 → 구조 → 초고 → 편집 → 검증</td>
+<td>편집 6번 목록을 검증에 넘긴다</td>
+</tr>
+<tr>
+<td>의견서·자문 메일</td>
+<td>초고 → 편집</td>
+<td>독자를 "결정권자"처럼 구체적으로</td>
+</tr>
+<tr>
+<td>강의 도입부</td>
+<td>생각 → 구조 → 초고 → 편집</td>
+<td>소리 내어 읽기를 함께</td>
+</tr>
+<tr>
+<td>급한 짧은 글</td>
+<td>편집만</td>
+<td>1·2번 항목만 봐도 된다</td>
+</tr>
+</tbody>
+</table></div>
+<h2>10. 처음부터 끝까지 한 번 (가상)</h2>
+<pre><code>/내글 생각 서명 전날 계약서가 오는 문제를 쓰고 싶다
+</code></pre>
+<p>→ 질문에 답하며 세 줄을 확정합니다.</p>
+<pre><code>/내글 구조 (내 개요 4줄)
+</code></pre>
+<p>→ 구조를 고릅니다.</p>
+<p>직접 초고를 씁니다.</p>
+<pre><code>/내글 편집 (초고)
+</code></pre>
+<p>→ 읽힌 주장부터 확인하고 고칩니다.</p>
+<pre><code>/내글 문장 (걸리는 문단 하나)
+</code></pre>
+<p>→ 다듬습니다.</p>
+<pre><code>/내글 편집 (고친 원고)
+</code></pre>
+<p>→ 한 번 더 확인하고 발행은 내가 합니다.</p>
+<h2>11. 다른 명령과의 구분</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>명령</th>
+<th>누가 본문을 쓰나</th>
+<th>언제</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/내글</code></td>
+<td><strong>나</strong></td>
+<td>내 목소리가 중요한 글</td>
+</tr>
+<tr>
+<td><code>/컬럼</code></td>
+<td>AI</td>
+<td>법률 컬럼 초안이 필요할 때</td>
+</tr>
+<tr>
+<td><code>/대화체</code></td>
+<td>AI</td>
+<td>사건을 대화체로 해부할 때</td>
+</tr>
+<tr>
+<td><code>/그릴</code></td>
+<td>(착수 전 질문)</td>
+<td>계획의 구멍을 찾을 때</td>
+</tr>
+<tr>
+<td><code>/자문회</code></td>
+<td>(착수 전 AI 자문자답)</td>
+<td>전제를 맞출 때</td>
+</tr>
+<tr>
+<td><code>/대화자문회</code></td>
+<td>(전문가 토론)</td>
+<td>해법을 겨뤄 볼 때</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/내글 생각</code>은 글 한 편의 주장을 찾는 대화이고, <code>/그릴</code>은 작업 계획 전반을 캐묻습니다.</p>
+<p>3MUST, 컴파일러, 무인루프 같은 자동 생산 라인에는 <code>/내글</code>이 아무 영향을 주지 않습니다.</p>
+<h2>12. 저장 위치</h2>
+<ul>
+<li>저장을 원하거나 단계를 이어갈 때: <code>_ATELIER/내글/{YYYYMMDD}_{제목}.md</code> 한 파일에 <code>## 세 줄</code> / <code>## 개요</code> / <code>## 초고</code></li>
+<li>이미 있는 원고는 그 자리에 둡니다. 덮어쓰지 않습니다.</li>
+<li>사건·의뢰인 정보가 든 글은 <code>_ATELIER</code>에 옮기지 않고 해당 사건 폴더에 둡니다.</li>
+</ul>
+<p>이어서 작업할 때는 파일 경로를 함께 넘기면 됩니다.</p>
+<pre><code>/내글 구조 C:\obsidian\지식관리\_ATELIER\내글\20261209_계약검토시점.md
+</code></pre>
+<h2>13. 지켜야 할 것</h2>
+<ul>
+<li>정확성·기밀 게이트가 <code>/내글</code>보다 우선합니다.</li>
+<li>법률 글의 조문·판례는 편집 보고의 6번 목록을 받아 <strong>기존 검증 절차로 확정</strong>합니다. 편집 보고는 검증이 아닙니다.</li>
+<li>사건·의뢰인 식별정보는 웹·법령 검색어에 넣지 않습니다.</li>
+<li>발행·게시는 내가 합니다.</li>
+</ul>
+<h2>14. 자주 묻는 것</h2>
+<p><strong>Q. 대신 써 달라고 하면?</strong>
+<code>/내글</code> 밖의 작업이라고 한 줄 알리고, 확답을 받으면 <code>/컬럼</code> 같은 생산 라인으로 넘깁니다.</p>
+<p><strong>Q. 앞 단계를 건너뛰어도 되나?</strong>
+됩니다. 초고가 있으면 편집부터 시작하세요.</p>
+<p><strong>Q. 삭제 후보를 다 지워야 하나?</strong>
+아닙니다. 판단은 내 몫입니다. 유보 표현이 법적으로 필요한 경우도 있습니다.</p>
+<p><strong>Q. 첫 독자가 칭찬만 하면?</strong>
+독자를 더 까다롭게 지정해 다시 부르세요. 예: "독자는 이 주장에 반대하는 현업 팀장".</p>
+<p><strong>Q. 영어 글에도 되나?</strong>
+절차는 같습니다. AI티 점검 항목은 한국어 기준입니다.</p>
+<p><strong>Q. <code>/</code> 목록에 안 보인다.</strong>
+앱을 다시 시작하세요. Codex는 <code>/prompts:내글</code>입니다. 그래도 안 보이면 <code>.claude/install_global_commands.ps1</code>을 다시 실행합니다.</p>
+<h2>15. 시험 운용 점검표</h2>
+<p>글 2~3편에 써 본 뒤 아래를 보고 계속 둘지 정합니다.</p>
+<ul>
+<li>&#9744; 첫 독자가 읽은 주장이 내 의도와 어긋난 적이 있었고, 그 지적이 쓸모 있었나</li>
+<li>&#9744; 받은 지적 중 실제로 반영한 비율은 얼마인가</li>
+<li>&#9744; 늘어난 시간이 결과에 값하는가</li>
+<li>&#9744; 문장 변주를 그대로 붙여 말투가 흔들리지 않았나</li>
+<li>&#9744; "새 눈 읽기"를 자동 생산 라인에도 넣을 만한가</li>
+</ul></main></body></html>
