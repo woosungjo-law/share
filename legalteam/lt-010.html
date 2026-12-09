@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>공증받은 공정증서로 바로 강제집행하려 한다면, 집행이 가능한 요건을 갖췄는지 확인했나요?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법무팀 실무 점검</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단 · 법무팀</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "공증받은 공정증서로 바로 강제집행하려 한다면, 집행이 가능한 요건을 갖췄는지 확인했나요?", "myth": "공증을 받기만 하면 어떤 채무든 곧바로 집행할 수 있다", "teaser": "청구 내용, 집행 승낙 문구, 변제기 자료를 확인합니다.", "icon": "📜", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260927-018-kuiw.html", "questions": {"Q1": {"text": "공증인이 작성한 문서가 금전 지급 등 법에서 정한 청구를 대상으로 하나요?", "why": "모든 공증 문서가 강제집행의 기초가 되는 것은 아닙니다.", "options": [{"label": "청구 내용과 금액이 특정돼 있다", "next": "Q2"}, {"label": "일반 합의서나 변제계획서뿐이다", "next": "C"}, {"label": "문서 내용을 모르겠다", "next": "C"}]}, "Q2": {"text": "채무자가 강제집행을 승낙한다는 취지가 공정증서에 적혀 있나요?", "why": "집행 승낙 취지의 기재 여부가 집행권원 확인의 핵심입니다.", "options": [{"label": "승낙 취지가 기재돼 있다", "next": "Q3"}, {"label": "그런 문구를 찾지 못했다", "next": "C"}, {"label": "모르겠다", "next": "C"}]}, "Q3": {"text": "분할변제 약정이라면 집행하려는 회차의 변제기가 이미 도래했나요?", "why": "아직 변제기가 오지 않은 회차는 집행 가능 여부를 따로 살펴야 합니다.", "options": [{"label": "일시 지급이거나 해당 회차 변제기가 지났다", "next": "A"}, {"label": "집행하려는 회차의 변제기가 오지 않았다", "next": "B"}, {"label": "변제기 자료를 확인하지 못했다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "", "title": "문서 요건과 집행 범위를 다시 대조하세요", "why": "대상 청구와 집행 승낙, 지급 시점을 확인했다고 답했습니다.", "fact": "공정증서도 법이 정한 내용과 집행 승낙 취지 등 요건을 갖춘 범위에서 집행권원이 될 수 있습니다.", "basis": "민사집행법 제56조 제4호는 일정한 급여 청구와 채무자의 강제집행 승낙 취지가 적힌 공정증서를 집행권원으로 규정합니다.", "caution": "집행문·승계·조건 등 추가 요건이나 청구이의 사유는 별도로 확인해야 합니다.", "checklist": ["공정증서 원본과 집행 승낙 문구를 확인한다", "채무액·지급기·회차를 대조한다", "집행문 및 집행 제한 사유를 검토한다"], "share_summary": "판단 이유: 문서와 지급 시점을 확인했다고 답했습니다.\n지금 할 일: 집행 승낙 문구와 집행 범위를 대조하세요.\n주의: 이 진단만으로 실제 집행 가능성이 확정되지는 않습니다.", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "", "title": "해당 회차의 변제기와 조건을 확인하세요", "why": "집행하려는 분할금의 지급기가 아직 오지 않았다고 답했습니다.", "fact": "분할 변제 약정에서는 각 회차의 변제기와 집행 범위를 따로 확인해야 합니다.", "basis": "공정증서의 집행력은 기재된 청구와 변제 조건에 따라 달라질 수 있습니다.", "caution": "기한 전 집행 가능 여부나 계약상 기한이익 상실은 개별 문서 검토가 필요합니다.", "checklist": ["회차별 변제기와 연체 여부를 확인한다", "기한이익 상실 조항과 통지 요건을 검토한다", "집행하려는 금액의 근거를 정리한다"], "share_summary": "판단 이유: 집행하려는 회차의 변제기가 아직 오지 않았습니다.\n지금 할 일: 회차별 변제기와 조건을 확인하세요.\n주의: 기한이익 상실 여부는 별도 검토가 필요합니다.", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "", "title": "공정증서 원본과 지급자료부터 확보하세요", "why": "집행권원 문구나 지급 조건을 확인하지 못했습니다.", "fact": "일반 변제 합의서와 집행 승낙이 기재된 공정증서는 다를 수 있습니다.", "basis": "민사집행법 제56조는 집행권원이 되는 공정증서의 범위를 정합니다.", "caution": "정보가 부족하므로 집행 가능 여부를 판단하지 않습니다.", "checklist": ["공증 문서 전체와 별지를 확보한다", "강제집행 승낙 취지와 채무액을 확인한다", "지급기·분할 조건과 이행 내역을 정리한다"], "share_summary": "판단 이유: 문서나 지급 조건이 확인되지 않았습니다.\n지금 할 일: 공정증서 원본과 변제 내역을 확보하세요.\n주의: 현재 정보로 집행 가능성을 단정하지 않습니다.", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "공증받은 공정증서로 바로 강제집행하려 한다면, 집행이 가능한 요건을 갖췄는지 확인했나요?", "myth": "공증을 받기만 하면 어떤 채무든 곧바로 집행할 수 있다", "teaser": "청구 내용, 집행 승낙 문구, 변제기 자료를 확인합니다.", "icon": "📜", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260927-018-kuiw.html", "questions": {"Q1": {"text": "공정증서가 일정한 금액 지급이나 일정 수량의 대체물·유가증권 급여를 청구 대상으로 하나요?", "why": "민사집행법 제56조 제4호는 일정한 금액이나 수량의 급여 청구를 대상으로 해요.", "options": [{"label": "네, 금액 또는 수량이 일정하게 특정됐습니다", "next": "Q2"}, {"label": "아니오, 청구 대상이나 금액·수량이 요건과 다릅니다", "next": "D"}, {"label": "문서에서 요건을 확인하지 못했습니다", "next": "C"}]}, "Q2": {"text": "채무자가 강제집행을 승낙한다는 취지가 공정증서에 적혀 있나요?", "why": "집행 승낙 취지의 기재 여부가 집행권원 확인의 핵심입니다.", "options": [{"label": "승낙 취지가 기재돼 있다", "next": "Q3"}, {"label": "승낙 문구가 기재돼 있지 않다", "next": "D"}, {"label": "모르겠다", "next": "C"}]}, "Q3": {"text": "일시 지급이거나 분할변제라면, 집행하려는 금액의 변제기가 도래했나요?", "why": "아직 변제기가 오지 않은 금액은 집행 가능 여부를 따로 살펴야 합니다.", "options": [{"label": "변제기가 도래했다", "next": "A"}, {"label": "아직 변제기가 도래하지 않았다", "next": "B"}, {"label": "변제기 자료를 확인하지 못했다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "", "title": "문서 요건과 집행 범위를 다시 대조하세요", "why": "대상 청구와 집행 승낙, 변제기 도래를 확인했다고 답했습니다.", "fact": "공정증서도 법이 정한 내용과 집행 승낙 취지 등 요건을 갖춘 범위에서 집행권원이 될 수 있습니다.", "basis": "민사집행법 제56조 제4호는 일정한 급여 청구와 채무자의 강제집행 승낙 취지가 적힌 공정증서를 집행권원으로 규정합니다.", "caution": "집행문·승계·조건 등 추가 요건이나 청구이의 사유는 별도로 확인해야 합니다.", "checklist": ["공정증서 원본과 집행 승낙 문구를 확인한다", "채무액·지급기·회차를 대조한다", "집행문 및 집행 제한 사유를 검토한다"], "share_summary": "판단 이유: 문서와 변제기 도래를 확인했다고 답했습니다.\n지금 할 일: 집행 승낙 문구와 집행 범위를 대조하세요.\n주의: 이 진단만으로 실제 집행 가능성이 확정되지는 않습니다.", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "", "title": "집행하려는 금액의 변제기와 조건을 확인하세요", "why": "일시 지급이면 그 변제기가, 분할변제면 집행하려는 회차의 변제기가 아직 도래하지 않았다고 답했습니다.", "fact": "일시 지급이든 분할변제든 집행하려는 금액의 변제기와 집행 범위를 확인해야 합니다.", "basis": "공정증서의 집행력은 기재된 청구와 변제 조건에 따라 달라질 수 있습니다.", "caution": "기한 전 집행 가능 여부나 계약상 기한이익 상실은 개별 문서 검토가 필요합니다.", "checklist": ["집행하려는 금액의 변제기와 연체 여부를 확인한다", "기한이익 상실 조항과 통지 요건을 검토한다", "집행하려는 금액의 근거를 정리한다"], "share_summary": "판단 이유: 집행하려는 금액의 변제기가 아직 도래하지 않았습니다.\n지금 할 일: 일시 지급·분할변제 조건과 변제기를 확인하세요.\n주의: 기한이익 상실 여부는 별도 검토가 필요합니다.", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "", "title": "공정증서 원본과 지급자료부터 확보하세요", "why": "집행권원 문구나 지급 조건을 확인하지 못했습니다.", "fact": "일반 변제 합의서와 집행 승낙이 기재된 공정증서는 다를 수 있습니다.", "basis": "민사집행법 제56조는 집행권원이 되는 공정증서의 범위를 정합니다.", "caution": "정보가 부족하므로 집행 가능 여부를 판단하지 않습니다.", "checklist": ["공증 문서 전체와 별지를 확보한다", "강제집행 승낙 취지와 채무액을 확인한다", "지급기·분할 조건과 이행 내역을 정리한다"], "share_summary": "판단 이유: 문서나 지급 조건이 확인되지 않았습니다.\n지금 할 일: 공정증서 원본과 변제 내역을 확보하세요.\n주의: 현재 정보로 집행 가능성을 단정하지 않습니다.", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "", "title": "이 문서만으로 바로 집행하기는 어려울 수 있어요", "why": "청구 대상이 요건과 다르거나 집행 승낙 문구가 기재돼 있지 않다고 답했습니다.", "fact": "공정증서가 집행권원이 되려면 법이 정한 청구와 채무자의 집행 승낙 취지가 적혀 있어야 합니다.", "basis": "민사집행법 제56조 제4호는 일정한 급여 청구와 채무자의 강제집행 승낙 취지가 적힌 공정증서를 집행권원으로 규정합니다.", "caution": "문서 요건이 갖춰지지 않았다면 별도의 지급명령·소송 등 다른 권리 행사 방법을 검토해야 합니다.", "checklist": ["공정증서 원본과 별지를 다시 확인한다", "청구 대상·금액·수량과 집행 승낙 문구를 대조한다", "다른 권리 행사 방법의 기한과 자료를 정리한다"], "share_summary": "판단 이유: 문서의 청구 대상이나 집행 승낙 문구가 요건과 맞지 않거나 기재돼 있지 않습니다.\n지금 할 일: 공정증서 원본을 다시 확인하고 다른 권리 행사 방법을 검토하세요.\n주의: 이 진단만으로 집행 가능성이나 다른 절차의 결과가 확정되지는 않습니다.", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "민사집행법 제56조 제4호는 공정증서의 대상 청구와 집행 승낙 취지를 집행권원 요건으로 둔다.", "answer": true, "why": "일정한 금액이나 수량의 급여 청구에 대해 공증인이 작성하고 채무자의 집행 승낙 취지가 적힌 공정증서는 집행권원이 될 수 있어요."}, {"id": "C2", "statement": "민사집행법 제57조는 제56조 집행권원에 기초한 강제집행에 제58조·제59조를 제외하고 제28조부터 제55조까지를 준용한다.", "answer": true, "why": "제56조의 집행권원에 기초한 강제집행에는 제58조와 제59조의 예외를 빼고 제28조부터 제55조까지를 준용해요."}, {"id": "C3", "statement": "공정증서가 집행권원 요건을 갖추면, 정해진 변제기 전에도 언제나 강제집행을 시작할 수 있다.", "answer": false, "why": "이행 시일이 정해진 채무는 그 시일이 지난 뒤에 강제집행을 개시할 수 있어요."}], "page_url": "https://woosungjo-law.github.io/share/legalteam/lt-010.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"자료 확보", mid:"자료 보강", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법무팀 실무 점검] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단 · 법무팀] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
