@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>가게를 샀는데 문제가 보이면 보수부터 해야 할까요?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "가게를 샀는데 문제가 보이면 보수부터 해야 할까요?", "myth": "고쳐 놓고 나중에 알리면 매도인에게 책임을 물을 수 있다", "teaser": "상인 간 매매인지, 하자를 언제 알았는지, 통지를 했는지 1분 만에 점검해 보세요.", "icon": "🏪", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20261001-051-zonc.html", "questions": {"Q1": {"text": "매수인과 매도인이 모두 상인인가요?", "why": "상인 간 매매에는 목적물 검사와 하자 통지의 특별한 기준이 적용될 수 있어요.", "options": [{"label": "둘 다 상인이다", "next": "Q2"}, {"label": "상인이 아니다", "next": "C"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q2": {"text": "하자를 발견한 시점은 언제인가요?", "why": "즉시 보이는 하자와 나중에 발견되는 하자는 통지 시점 판단이 달라질 수 있어요.", "options": [{"label": "받자마자 보이는 하자다", "next": "Q3"}, {"label": "즉시 발견하기 어려운 하자다", "next": "B"}, {"label": "언제 생긴 문제인지 모르겠다", "next": "D"}]}, "Q3": {"text": "하자를 안 뒤 매도인에게 바로 서면 통지했나요?", "why": "발견 뒤 통지 시점과 내용이 권리 보전에 중요해요.", "options": [{"label": "사진과 함께 바로 통지했다", "next": "A"}, {"label": "수리부터 했거나 통지가 늦었다", "next": "C"}, {"label": "아직 통지하지 않았다", "next": "B"}]}}, "outcomes": {"A": {"grade": "high", "tag": "검사와 통지를 갖춘 상황", "title": "하자를 확인한 즉시 자료를 남기고 통지했다면 다음 단계로 넘어갈 준비가 된 상황이에요.", "why": "상인 간 매매에서 하자를 확인한 뒤 사진과 함께 바로 알렸다고 답하셨어요.", "fact": "수리 전 하자 상태와 통지 시점을 남겨 두는 것이 중요해요.", "basis": "상법 제69조는 상인 간 매매에서 목적물을 지체 없이 검사하고 하자를 발견하면 즉시 통지하도록 정합니다.", "caution": "계약서의 검사·통지 조항과 실제 매매 당사자의 지위를 함께 확인하세요.", "checklist": ["하자 사진·영상과 발견 날짜를 보관하세요.", "통지서에 하자 내용과 요구사항을 구체적으로 적으세요.", "수리 전 상태와 견적서를 함께 남기세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "잠복하자 또는 미통지 상황", "title": "하자를 발견했다면 더 늦기 전에 상태와 발견 시점을 정리해 통지하세요.", "why": "하자가 잠복했거나 아직 매도인에게 통지하지 않았다고 답하셨어요.", "fact": "즉시 발견하기 어려운 하자도 발견 후 통지와 증거 확보가 필요해요.", "basis": "상법 제69조는 즉시 발견하기 어려운 하자도 발견하면 6개월 내 통지하는 기준을 둡니다.", "caution": "6개월 기준만으로 모든 사안의 결론을 단정하지 말고 계약 내용과 하자 성격을 확인하세요.", "checklist": ["발견 경위와 날짜를 메모하세요.", "수리 전에 사진과 전문가 의견을 확보하세요.", "매도인에게 서면으로 하자와 요구사항을 알리세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "통지 지연과 하자담보를 확인할 상황", "title": "수리나 통지가 먼저였다면 권리와 증거가 남아 있는지부터 점검해야 해요.", "why": "하자 통지가 늦었거나 상인 간 매매가 아닌데 상법 기준을 적용하려고 했어요.", "fact": "상인 간 매매인지와 매수인이 하자를 알았는지가 책임 판단에 영향을 줄 수 있어요.", "basis": "상법 제69조와 민법 제580조를 거래 당사자와 하자 인식 시점에 맞춰 확인해야 합니다.", "caution": "하자담보책임의 성립과 범위는 계약 특약과 사실관계에 따라 달라질 수 있어요.", "checklist": ["계약 당사자의 사업자 여부를 확인하세요.", "수리 전후 사진과 영수증을 모으세요.", "하자를 알았거나 알 수 있었는지 경위를 적어 두세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "거래 지위와 발견 시점을 확인할 상황", "title": "누가 상인인지와 하자를 언제 알았는지부터 확인해야 해요.", "why": "당사자 지위나 하자 발견 시점이 불명확하다고 답하셨어요.", "fact": "상법상 검사·통지 기준과 민법상 하자담보 판단의 출발점이 달라질 수 있어요.", "basis": "상법 제69조와 민법 제580조를 계약서·거래자료·하자 발견 기록과 함께 대조하세요.", "caution": "자료가 정리되기 전 책임 유무를 단정하지 마세요.", "checklist": ["매매계약서와 사업자등록 관련 자료를 확인하세요.", "하자를 처음 본 날짜와 통지 내역을 정리하세요.", "수리·대금지급 자료를 한곳에 모으세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "가게를 샀는데 문제가 보이면 보수부터 해야 할까요?", "myth": "고쳐 놓고 나중에 알리면 매도인에게 책임을 물을 수 있다", "teaser": "상인 간 매매인지, 하자를 언제 알았는지, 통지를 했는지 1분 만에 점검해 보세요.", "icon": "🏪", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20261001-051-zonc.html", "questions": {"Q1": {"text": "매수인과 매도인이 모두 상인인가요?", "why": "상인 간 매매에는 목적물 검사와 하자 통지의 특별한 기준이 적용될 수 있어요.", "options": [{"label": "둘 다 상인이다", "next": "Q2"}, {"label": "상인이 아니다", "next": "C"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q2": {"text": "하자를 발견한 시점은 언제인가요?", "why": "즉시 보이는 하자와 나중에 발견되는 하자는 통지 시점 판단이 달라질 수 있어요.", "options": [{"label": "받자마자 보이는 하자다", "next": "Q3"}, {"label": "즉시 발견하기 어려운 하자다", "next": "B"}, {"label": "언제 생긴 문제인지 모르겠다", "next": "D"}]}, "Q3": {"text": "하자를 안 뒤 매도인에게 바로 서면 통지했나요?", "why": "발견 뒤 통지 시점과 내용이 권리 보전에 중요해요.", "options": [{"label": "사진과 함께 바로 통지했다", "next": "A"}, {"label": "수리부터 했거나 통지가 늦었다", "next": "C"}, {"label": "아직 통지하지 않았다", "next": "B"}]}}, "outcomes": {"A": {"grade": "high", "tag": "검사와 통지를 갖춘 상황", "title": "하자를 확인한 즉시 자료를 남기고 통지했다면 다음 단계로 넘어갈 준비가 된 상황이에요.", "why": "상인 간 매매에서 하자를 확인한 뒤 사진과 함께 바로 알렸다고 답하셨어요.", "fact": "수리 전 하자 상태와 통지 시점을 남겨 두는 것이 중요해요.", "basis": "상법 제69조는 상인 간 매매에서 목적물을 지체 없이 검사하고 하자를 발견하면 즉시 통지하도록 정합니다.", "caution": "계약서의 검사·통지 조항과 실제 매매 당사자의 지위를 함께 확인하세요.", "checklist": ["하자 사진·영상과 발견 날짜를 보관하세요.", "통지서에 하자 내용과 요구사항을 구체적으로 적으세요.", "수리 전 상태와 견적서를 함께 남기세요."], "share_summary": "판단 이유: 상인 간 매매에서 하자를 확인한 뒤 사진과 함께 바로 알렸다고 답하셨어요.\n지금 할 일: 하자 사진·영상과 발견 날짜를 보관하세요. / 통지서에 하자 내용과 요구사항을 구체적으로 적으세요. / 수리 전 상태와 견적서를 함께 남기세요.\n주의: 계약서의 검사·통지 조항과 실제 매매 당사자의 지위를 함께 확인하세요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "잠복하자 또는 미통지 상황", "title": "하자를 발견했다면 더 늦기 전에 상태와 발견 시점을 정리해 통지하세요.", "why": "하자가 잠복했거나 아직 매도인에게 통지하지 않았다고 답하셨어요.", "fact": "즉시 발견하기 어려운 하자도 발견 후 통지와 증거 확보가 필요해요.", "basis": "상법 제69조는 즉시 발견하기 어려운 하자도 발견하면 6개월 내 통지하는 기준을 둡니다.", "caution": "6개월 기준만으로 모든 사안의 결론을 단정하지 말고 계약 내용과 하자 성격을 확인하세요.", "checklist": ["발견 경위와 날짜를 메모하세요.", "수리 전에 사진과 전문가 의견을 확보하세요.", "매도인에게 서면으로 하자와 요구사항을 알리세요."], "share_summary": "판단 이유: 하자가 잠복했거나 아직 매도인에게 통지하지 않았다고 답하셨어요.\n지금 할 일: 발견 경위와 날짜를 메모하세요. / 수리 전에 사진과 전문가 의견을 확보하세요. / 매도인에게 서면으로 하자와 요구사항을 알리세요.\n주의: 6개월 기준만으로 모든 사안의 결론을 단정하지 말고 계약 내용과 하자 성격을 확인하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "통지 지연과 하자담보를 확인할 상황", "title": "수리나 통지가 먼저였다면 권리와 증거가 남아 있는지부터 점검해야 해요.", "why": "하자 통지가 늦었거나 상인 간 매매가 아닌데 상법 기준을 적용하려고 했어요.", "fact": "상인 간 매매인지와 매수인이 하자를 알았는지가 책임 판단에 영향을 줄 수 있어요.", "basis": "상법 제69조와 민법 제580조를 거래 당사자와 하자 인식 시점에 맞춰 확인해야 합니다.", "caution": "하자담보책임의 성립과 범위는 계약 특약과 사실관계에 따라 달라질 수 있어요.", "checklist": ["계약 당사자의 사업자 여부를 확인하세요.", "수리 전후 사진과 영수증을 모으세요.", "하자를 알았거나 알 수 있었는지 경위를 적어 두세요."], "share_summary": "판단 이유: 하자 통지가 늦었거나 상인 간 매매가 아닌데 상법 기준을 적용하려고 했어요.\n지금 할 일: 계약 당사자의 사업자 여부를 확인하세요. / 수리 전후 사진과 영수증을 모으세요. / 하자를 알았거나 알 수 있었는지 경위를 적어 두세요.\n주의: 하자담보책임의 성립과 범위는 계약 특약과 사실관계에 따라 달라질 수 있어요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "거래 지위와 발견 시점을 확인할 상황", "title": "누가 상인인지와 하자를 언제 알았는지부터 확인해야 해요.", "why": "당사자 지위나 하자 발견 시점이 불명확하다고 답하셨어요.", "fact": "상법상 검사·통지 기준과 민법상 하자담보 판단의 출발점이 달라질 수 있어요.", "basis": "상법 제69조와 민법 제580조를 계약서·거래자료·하자 발견 기록과 함께 대조하세요.", "caution": "자료가 정리되기 전 책임 유무를 단정하지 마세요.", "checklist": ["매매계약서와 사업자등록 관련 자료를 확인하세요.", "하자를 처음 본 날짜와 통지 내역을 정리하세요.", "수리·대금지급 자료를 한곳에 모으세요."], "share_summary": "판단 이유: 당사자 지위나 하자 발견 시점이 불명확하다고 답하셨어요.\n지금 할 일: 매매계약서와 사업자등록 관련 자료를 확인하세요. / 하자를 처음 본 날짜와 통지 내역을 정리하세요. / 수리·대금지급 자료를 한곳에 모으세요.\n주의: 자료가 정리되기 전 책임 유무를 단정하지 마세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "상인 간 매매에서는 매수인이 목적물을 받은 뒤 지체 없이 검사하고, 하자를 발견하면 즉시 매도인에게 알려야 한다.", "answer": true, "why": "상법은 상인 간 매매에서 수령 뒤 지체 없는 검사와 하자 발견 뒤 즉시 통지를 정해요."}, {"id": "C2", "statement": "상인 간 매매에서는 목적물을 검사할 필요가 없고, 하자를 발견해도 즉시 통지할 필요가 없다.", "answer": false, "why": "상법은 목적물을 지체 없이 검사하고 하자를 발견하면 즉시 매도인에게 통지를 보내도록 정해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261001-051-mdk9.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
