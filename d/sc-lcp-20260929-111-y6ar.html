@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>가해자가 사망하면, 내 배상 청구도 끝날까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "가해자가 사망하면, 내 배상 청구도 끝날까?", "myth": "가해자가 죽으면 배상도 함께 사라진다", "teaser": "형사 절차가 멈춰도 배상 채무는 상속인에게 넘어가요. 재산이 흩어지기 전에, 3개월의 시간 안에 움직여야 해요. 1분 만에 확인해 보세요.", "icon": "⚖️", "time": "약 1분", "start": "Q1", "nq_min": 2, "nq_max": 2, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260929-111-jcfz.html", "questions": {"Q1": {"text": "가해자 사망 후 지금 어디에 가장 가까운가요?", "why": "형사 종결인지, 상속인 특정인지, 재산 보전인지에 따라 할 일이 달라요.", "options": [{"label": "형사 절차가 공소기각으로 끝났다는 안내를 받았다", "next": "Q2"}, {"label": "상속인이 누구인지 모르겠다", "next": "Q3"}, {"label": "상속 재산이 팔리거나 흩어질까 걱정된다", "next": "Q4"}, {"label": "내 손해를 얼마로 청구할지 모르겠다", "next": "Q5"}]}, "Q2": {"text": "형사 종결과 배상 청구가 별개라는 걸 아시나요?", "why": "형사는 처벌 절차, 배상은 채무의 문제라 목적이 달라요.", "options": [{"label": "안다(배상을 계속 청구할 생각이다)", "next": "A"}, {"label": "형사가 끝나면 민사도 끝난 줄 알았다", "next": "B"}]}, "Q3": {"text": "상속인을 특정해 보셨나요?", "why": "배상 청구의 상대는 가해자의 상속인이에요.", "options": [{"label": "가족관계증명서로 상속인을 확인했다", "next": "C"}, {"label": "아직 확인하지 못했다", "next": "D"}]}, "Q4": {"text": "상속 재산을 묶어 둘 방법을 아시나요?", "why": "상속 재산이 흩어지기 전에 가압류로 보전할 수 있어요.", "options": [{"label": "가압류를 검토하거나 신청하고 있다", "next": "E"}, {"label": "상속인이 상속을 포기하면 어쩌나 걱정된다", "next": "I"}, {"label": "그런 방법이 있는지 몰랐다", "next": "F"}]}, "Q5": {"text": "치료비·장비 손해 등 근거를 문서로 정리하셨나요?", "why": "배상액은 문서 근거로 세워요.", "options": [{"label": "영수증·기록으로 손해 근거를 정리했다", "next": "G"}, {"label": "아직 정리하지 못했다", "next": "H"}]}}, "outcomes": {"A": {"grade": "high", "tag": "형사·민사 별개", "title": "형사가 끝났어도 배상은 사라지지 않아요. 청구를 계속할 수 있어요.", "why": "형사 종결과 배상 청구가 별개임을 안다고 답하셨어요.", "fact": "가해자가 죽으면 형사 처벌은 멈추지만, 배상 채무는 상속인에게 넘어가요.", "basis": "형사소송법 제328조 제1항 제2호는 피고인이 사망하면 결정으로 공소를 기각한다고 정합니다. 그러나 민법 제1005조에 따라 상속인은 상속개시된 때부터 피상속인의 재산에 관한 포괄적 권리의무를 승계하므로, 가해자의 배상 채무는 상속인에게 그대로 남습니다.", "caution": "형사가 끝났으니 배상도 끝났다는 생각은 형사와 민사를 섞은 착각이에요.", "checklist": ["형사 종결 통보와 별개로 배상 청구를 계속하세요.", "가족관계증명서로 상속인을 특정하세요.", "검찰청에 수사기록 등사를 신청해 재료를 확보하세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "check", "tag": "형사·민사 구분", "title": "형사 절차 종결과 배상 청구는 별개예요. 배상은 계속 다툴 수 있어요.", "why": "형사가 끝나면 민사도 끝난 줄 알았다고 답하셨어요.", "fact": "형사 처벌은 불가능해져도, 배상 청구는 다른 절차예요.", "basis": "형사소송법 제328조 제1항 제2호에 따라 피고인 사망 시 공소가 기각되지만, 이는 형사 처벌 절차가 멈추는 것일 뿐입니다. 민법 제1005조에 따라 상속인이 가해자의 재산에 관한 권리의무를 승계하므로 배상 청구는 상속인을 상대로 이어질 수 있습니다.", "caution": "형사와 민사는 목적과 상대가 달라요. 하나가 끝났다고 다른 하나도 끝나는 게 아니에요.", "checklist": ["형사 종결 통보가 와도 배상 청구를 멈추지 마세요.", "상속인을 특정하고 손해 근거를 정리하세요.", "절차 방향을 전문가와 상담하세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "high", "tag": "상속인 특정", "title": "상속인을 특정했다면, 배상 청구의 상대를 잡은 거예요.", "why": "가족관계증명서로 상속인을 확인했다고 답하셨어요.", "fact": "가해자의 배상 채무는 상속인에게 승계되므로, 상속인이 청구의 상대가 돼요.", "basis": "민법 제1005조는 상속인이 상속개시된 때부터 피상속인의 재산에 관한 포괄적 권리의무를 승계한다고 정합니다. 금전채권인 배상 채무도 상속인에게 승계됩니다.", "caution": "상속포기·한정승인의 효과는 개별적으로 따져야 하므로, 단정하지 마세요.", "checklist": ["가족관계증명서로 상속인을 특정하세요.", "상속인의 인적사항과 주소를 확인하세요.", "손해 근거와 함께 청구 자료를 정리하세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "상속인 확인", "title": "먼저 상속인이 누구인지 특정하는 것이 출발점이에요.", "why": "상속인을 아직 확인하지 못했다고 답하셨어요.", "fact": "배상 청구의 상대는 상속인이에요. 먼저 그 사람을 특정해야 해요.", "basis": "민법 제1005조에 따라 상속인이 가해자의 재산에 관한 권리의무를 승계하므로, 배상 청구의 상대는 상속인이 됩니다. 가족관계증명서로 상속인을 특정하는 것이 첫 단계입니다.", "caution": "상속인이 여러 명일 수 있어, 범위를 확인해야 해요.", "checklist": ["가족관계증명서로 상속인을 확인하세요.", "확인된 상속인의 인적사항을 정리하세요.", "전문가의 도움을 받으면 상속인 특정이 빠릅니다."], "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "가압류 검토", "title": "가압류를 검토하고 있다면, 상속포기 전에 재산을 묶어 두는 것이 회수의 핵심이에요.", "why": "가압류를 검토하거나 신청하고 있다고 답하셨어요.", "fact": "상속 재산이 흩어지거나 팔리기 전에 묶어 두는 제도가 가압류예요.", "basis": "민사집행법 제276조는 가압류를 금전채권이나 금전으로 환산할 수 있는 채권에 대하여 강제집행을 보전하기 위하여 할 수 있다고 정합니다. 배상 청구는 금전채권이므로 가압류로 재산을 보전할 수 있습니다.", "caution": "가압류는 재산을 묶어 두는 절차이고, 배상액이 확정되는 것은 아니에요.", "checklist": ["가압류 대상 재산과 관할을 확인하세요.", "상속포기 기간(3개월) 안에 움직이세요.", "가압류 신청 서류를 전문가와 준비하세요."], "disclaimer": "", "cta": ""}, "F": {"grade": "check", "tag": "가압류 인식", "title": "상속 재산이 움직이기 전에 묶어 둘 수 있어요. 가압류부터 알아보세요.", "why": "가압류 방법이 있는지 몰랐다고 답하셨어요.", "fact": "상속 재산이 흩어지기 전에 묶어 두는 것이 회수의 핵심이에요.", "basis": "민사집행법 제276조는 가압류를 금전채권 등에 대하여 강제집행을 보전하기 위하여 할 수 있다고 정합니다. 배상 청구는 금전채권이므로 가압류 대상이 됩니다.", "caution": "가압류는 보전 절차라, 본안 청구와 함께 진행해야 실익이 있어요.", "checklist": ["배상 청구 금액과 근거를 먼저 정리하세요.", "가압류 신청 방법과 관할을 알아보세요.", "상속포기 전에 신청할 수 있도록 상담하세요."], "disclaimer": "", "cta": ""}, "G": {"grade": "mid", "tag": "손해 근거 정리", "title": "치료비·장비 손해 등 근거를 문서로 정리했다면, 청구의 뼈대가 갖춰진 거예요.", "why": "영수증·기록으로 손해 근거를 정리했다고 답하셨어요.", "fact": "배상액은 감정이 아니라 치료비·장비 손해 같은 문서 근거로 세워요.", "basis": "가해자의 배상 채무는 상속인에게 승계되므로(민법 제1005조), 청구 금액의 근거를 문서로 정리하고 가압류 등 보전 절차(민사집행법 제276조)와 함께 준비해야 합니다.", "caution": "배상액의 범위는 개별 사정에 따라 판단되므로, 단정할 수 없어요.", "checklist": ["치료비 영수증과 장비 구입 영수증을 모으세요.", "일을 쉰 기간의 기록을 정리하세요.", "손해 내역을 합산해 청구 금액 근거를 만드세요."], "disclaimer": "", "cta": ""}, "H": {"grade": "check", "tag": "손해 근거 확보", "title": "배상액의 근거를 문서로 정리하는 것이 먼저예요.", "why": "손해 근거를 아직 정리하지 못했다고 답하셨어요.", "fact": "치료비·장비 손해·일을 쉰 기간 기록이 배상액의 근거가 돼요.", "basis": "배상 청구는 금전채권으로서 상속인에게 승계되고(민법 제1005조), 가압류로 보전할 수 있습니다(민사집행법 제276조). 청구 금액의 근거를 문서로 갖춰야 합니다.", "caution": "근거가 없으면 청구가 어려워질 수 있어, 문서부터 모으세요.", "checklist": ["치료비·장비 구입 영수증을 모으세요.", "일을 쉰 기간과 못 번 금액을 기록하세요.", "손해 내역을 정리해 청구 금액을 산정하세요."], "disclaimer": "", "cta": ""}, "I": {"grade": "check", "tag": "포기 전 보전", "title": "상속인이 포기하면 어쩌나 걱정된다면, 그 전에 재산을 묶어 두세요.", "why": "상속인이 상속을 포기할까 걱정된다고 답하셨어요.", "fact": "상속포기가 이뤄지기 전에 가압류로 재산을 보전하는 것이 핵심이에요.", "basis": "민법 제1005조에 따라 상속인이 가해자의 권리의무를 승계하고, 민사집행법 제276조에 따라 그 배상 채무를 보전하기 위한 가압류를 할 수 있습니다. 상속포기·한정승인의 효과는 개별적으로 따져야 합니다.", "caution": "상속포기·한정승인이 되면 회수가 어려워질 수 있으므로, 서둘러 보전하는 것이 좋아요.", "checklist": ["상속인과 상속 재산을 확인하세요.", "상속포기 기간(3개월) 안에 가압류를 검토하세요.", "개별 사정은 전문가와 상담하세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "가해자가 사망하면, 내 배상 청구도 끝날까?", "myth": "가해자가 죽으면 배상도 함께 사라진다", "teaser": "형사 절차가 멈춰도 배상 채무는 상속인에게 넘어가요. 재산이 흩어지기 전에, 3개월의 시간 안에 움직여야 해요. 1분 만에 확인해 보세요.", "icon": "⚖️", "time": "약 1분", "start": "Q1", "nq_min": 2, "nq_max": 2, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260929-111-jcfz.html", "questions": {"Q1": {"text": "가해자 사망 후 지금 어디에 가장 가까운가요?", "why": "형사 종결인지, 상속인 특정인지, 재산 보전인지에 따라 할 일이 달라요.", "options": [{"label": "형사 절차가 공소기각으로 끝났다는 안내를 받았다", "next": "Q2"}, {"label": "상속인이 누구인지 모르겠다", "next": "Q3"}, {"label": "상속 재산이 팔리거나 흩어질까 걱정된다", "next": "Q4"}, {"label": "내 손해를 얼마로 청구할지 모르겠다", "next": "Q5"}]}, "Q2": {"text": "형사 종결과 배상 청구가 별개라는 걸 아시나요?", "why": "형사는 처벌 절차, 배상은 채무의 문제라 목적이 달라요.", "options": [{"label": "안다(배상을 계속 청구할 생각이다)", "next": "A"}, {"label": "형사가 끝나면 민사도 끝난 줄 알았다", "next": "B"}]}, "Q3": {"text": "상속인을 특정해 보셨나요?", "why": "배상 청구의 상대는 가해자의 상속인이에요.", "options": [{"label": "가족관계증명서로 상속인을 확인했다", "next": "C"}, {"label": "아직 확인하지 못했다", "next": "D"}]}, "Q4": {"text": "상속 재산을 묶어 둘 방법을 아시나요?", "why": "상속 재산이 흩어지기 전에 가압류로 보전할 수 있어요.", "options": [{"label": "가압류를 검토하거나 신청하고 있다", "next": "E"}, {"label": "상속인이 상속을 포기하면 어쩌나 걱정된다", "next": "I"}, {"label": "그런 방법이 있는지 몰랐다", "next": "F"}]}, "Q5": {"text": "치료비·장비 손해 등 근거를 문서로 정리하셨나요?", "why": "배상액은 문서 근거로 세워요.", "options": [{"label": "영수증·기록으로 손해 근거를 정리했다", "next": "G"}, {"label": "아직 정리하지 못했다", "next": "H"}]}}, "outcomes": {"A": {"grade": "high", "tag": "형사·민사 별개", "title": "형사가 끝났어도 배상은 사라지지 않아요. 청구를 계속할 수 있어요.", "why": "형사 종결과 배상 청구가 별개임을 안다고 답하셨어요.", "fact": "가해자가 죽으면 형사 처벌은 멈추지만, 배상 채무는 상속인에게 넘어가요.", "basis": "형사소송법 제328조 제1항 제2호는 피고인이 사망하면 결정으로 공소를 기각한다고 정합니다. 그러나 민법 제1005조에 따라 상속인은 상속개시된 때부터 피상속인의 재산에 관한 포괄적 권리의무를 승계하므로, 가해자의 배상 채무는 상속인에게 그대로 남습니다.", "caution": "형사가 끝났으니 배상도 끝났다는 생각은 형사와 민사를 섞은 착각이에요.", "checklist": ["형사 종결 통보와 별개로 배상 청구를 계속하세요.", "가족관계증명서로 상속인을 특정하세요.", "검찰청에 수사기록 등사를 신청해 재료를 확보하세요."], "share_summary": "판단 이유: 형사 종결과 배상 청구가 별개임을 안다고 답하셨어요.\n지금 할 일: 형사 종결 통보와 별개로 배상 청구를 계속하세요. / 가족관계증명서로 상속인을 특정하세요. / 검찰청에 수사기록 등사를 신청해 재료를 확보하세요.\n주의: 형사가 끝났으니 배상도 끝났다는 생각은 형사와 민사를 섞은 착각이에요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "check", "tag": "형사·민사 구분", "title": "형사 절차 종결과 배상 청구는 별개예요. 배상은 계속 다툴 수 있어요.", "why": "형사가 끝나면 민사도 끝난 줄 알았다고 답하셨어요.", "fact": "형사 처벌은 불가능해져도, 배상 청구는 다른 절차예요.", "basis": "형사소송법 제328조 제1항 제2호에 따라 피고인 사망 시 공소가 기각되지만, 이는 형사 처벌 절차가 멈추는 것일 뿐입니다. 민법 제1005조에 따라 상속인이 가해자의 재산에 관한 권리의무를 승계하므로 배상 청구는 상속인을 상대로 이어질 수 있습니다.", "caution": "형사와 민사는 목적과 상대가 달라요. 하나가 끝났다고 다른 하나도 끝나는 게 아니에요.", "checklist": ["형사 종결 통보가 와도 배상 청구를 멈추지 마세요.", "상속인을 특정하고 손해 근거를 정리하세요.", "절차 방향을 전문가와 상담하세요."], "share_summary": "판단 이유: 형사가 끝나면 민사도 끝난 줄 알았다고 답하셨어요.\n지금 할 일: 형사 종결 통보가 와도 배상 청구를 멈추지 마세요. / 상속인을 특정하고 손해 근거를 정리하세요. / 절차 방향을 전문가와 상담하세요.\n주의: 형사와 민사는 목적과 상대가 달라요. 하나가 끝났다고 다른 하나도 끝나는 게 아니에요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "high", "tag": "상속인 특정", "title": "상속인을 특정했다면, 배상 청구의 상대를 잡은 거예요.", "why": "가족관계증명서로 상속인을 확인했다고 답하셨어요.", "fact": "가해자의 배상 채무는 상속인에게 승계되므로, 상속인이 청구의 상대가 돼요.", "basis": "민법 제1005조는 상속인이 상속개시된 때부터 피상속인의 재산에 관한 포괄적 권리의무를 승계한다고 정합니다. 금전채권인 배상 채무도 상속인에게 승계됩니다.", "caution": "상속포기·한정승인의 효과는 개별적으로 따져야 하므로, 단정하지 마세요.", "checklist": ["가족관계증명서로 상속인을 특정하세요.", "상속인의 인적사항과 주소를 확인하세요.", "손해 근거와 함께 청구 자료를 정리하세요."], "share_summary": "판단 이유: 가족관계증명서로 상속인을 확인했다고 답하셨어요.\n지금 할 일: 가족관계증명서로 상속인을 특정하세요. / 상속인의 인적사항과 주소를 확인하세요. / 손해 근거와 함께 청구 자료를 정리하세요.\n주의: 상속포기·한정승인의 효과는 개별적으로 따져야 하므로, 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "상속인 확인", "title": "먼저 상속인이 누구인지 특정하는 것이 출발점이에요.", "why": "상속인을 아직 확인하지 못했다고 답하셨어요.", "fact": "배상 청구의 상대는 상속인이에요. 먼저 그 사람을 특정해야 해요.", "basis": "민법 제1005조에 따라 상속인이 가해자의 재산에 관한 권리의무를 승계하므로, 배상 청구의 상대는 상속인이 됩니다. 가족관계증명서로 상속인을 특정하는 것이 첫 단계입니다.", "caution": "상속인이 여러 명일 수 있어, 범위를 확인해야 해요.", "checklist": ["가족관계증명서로 상속인을 확인하세요.", "확인된 상속인의 인적사항을 정리하세요.", "전문가의 도움을 받으면 상속인 특정이 빠릅니다."], "share_summary": "판단 이유: 상속인을 아직 확인하지 못했다고 답하셨어요.\n지금 할 일: 가족관계증명서로 상속인을 확인하세요. / 확인된 상속인의 인적사항을 정리하세요. / 전문가의 도움을 받으면 상속인 특정이 빠릅니다.\n주의: 상속인이 여러 명일 수 있어, 범위를 확인해야 해요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "가압류 검토", "title": "가압류를 검토하고 있다면, 상속포기 전에 재산을 묶어 두는 것이 회수의 핵심이에요.", "why": "가압류를 검토하거나 신청하고 있다고 답하셨어요.", "fact": "상속 재산이 흩어지거나 팔리기 전에 묶어 두는 제도가 가압류예요.", "basis": "민사집행법 제276조는 가압류를 금전채권이나 금전으로 환산할 수 있는 채권에 대하여 강제집행을 보전하기 위하여 할 수 있다고 정합니다. 배상 청구는 금전채권이므로 가압류로 재산을 보전할 수 있습니다.", "caution": "가압류는 재산을 묶어 두는 절차이고, 배상액이 확정되는 것은 아니에요.", "checklist": ["가압류 대상 재산과 관할을 확인하세요.", "상속포기 기간(3개월) 안에 움직이세요.", "가압류 신청 서류를 전문가와 준비하세요."], "share_summary": "판단 이유: 가압류를 검토하거나 신청하고 있다고 답하셨어요.\n지금 할 일: 가압류 대상 재산과 관할을 확인하세요. / 상속포기 기간(3개월) 안에 움직이세요. / 가압류 신청 서류를 전문가와 준비하세요.\n주의: 가압류는 재산을 묶어 두는 절차이고, 배상액이 확정되는 것은 아니에요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "가압류만 신청하고 본안 청구는 아직 시작하지 않았다면", "then": "가압류는 강제집행을 보전하는 절차이므로, 본안 청구를 함께 준비해야 실익이 있어요."}]}, "F": {"grade": "check", "tag": "가압류 인식", "title": "상속 재산이 움직이기 전에 묶어 둘 수 있어요. 가압류부터 알아보세요.", "why": "가압류 방법이 있는지 몰랐다고 답하셨어요.", "fact": "상속 재산이 흩어지기 전에 묶어 두는 것이 회수의 핵심이에요.", "basis": "민사집행법 제276조는 가압류를 금전채권 등에 대하여 강제집행을 보전하기 위하여 할 수 있다고 정합니다. 배상 청구는 금전채권이므로 가압류 대상이 됩니다.", "caution": "가압류는 보전 절차라, 본안 청구와 함께 진행해야 실익이 있어요.", "checklist": ["배상 청구 금액과 근거를 먼저 정리하세요.", "가압류 신청 방법과 관할을 알아보세요.", "상속포기 전에 신청할 수 있도록 상담하세요."], "share_summary": "판단 이유: 가압류 방법이 있는지 몰랐다고 답하셨어요.\n지금 할 일: 배상 청구 금액과 근거를 먼저 정리하세요. / 가압류 신청 방법과 관할을 알아보세요. / 상속포기 전에 신청할 수 있도록 상담하세요.\n주의: 가압류는 보전 절차라, 본안 청구와 함께 진행해야 실익이 있어요.\n", "disclaimer": "", "cta": ""}, "G": {"grade": "mid", "tag": "손해 근거 정리", "title": "치료비·장비 손해 등 근거를 문서로 정리했다면, 청구의 뼈대가 갖춰진 거예요.", "why": "영수증·기록으로 손해 근거를 정리했다고 답하셨어요.", "fact": "배상액은 감정이 아니라 치료비·장비 손해 같은 문서 근거로 세워요.", "basis": "가해자의 배상 채무는 상속인에게 승계되므로(민법 제1005조), 청구 금액의 근거를 문서로 정리하고 가압류 등 보전 절차(민사집행법 제276조)와 함께 준비해야 합니다.", "caution": "배상액의 범위는 개별 사정에 따라 판단되므로, 단정할 수 없어요.", "checklist": ["치료비 영수증과 장비 구입 영수증을 모으세요.", "일을 쉰 기간의 기록을 정리하세요.", "손해 내역을 합산해 청구 금액 근거를 만드세요."], "share_summary": "판단 이유: 영수증·기록으로 손해 근거를 정리했다고 답하셨어요.\n지금 할 일: 치료비 영수증과 장비 구입 영수증을 모으세요. / 일을 쉰 기간의 기록을 정리하세요. / 손해 내역을 합산해 청구 금액 근거를 만드세요.\n주의: 배상액의 범위는 개별 사정에 따라 판단되므로, 단정할 수 없어요.\n", "disclaimer": "", "cta": ""}, "H": {"grade": "check", "tag": "손해 근거 확보", "title": "배상액의 근거를 문서로 정리하는 것이 먼저예요.", "why": "손해 근거를 아직 정리하지 못했다고 답하셨어요.", "fact": "치료비·장비 손해·일을 쉰 기간 기록이 배상액의 근거가 돼요.", "basis": "배상 청구는 금전채권으로서 상속인에게 승계되고(민법 제1005조), 가압류로 보전할 수 있습니다(민사집행법 제276조). 청구 금액의 근거를 문서로 갖춰야 합니다.", "caution": "근거가 없으면 청구가 어려워질 수 있어, 문서부터 모으세요.", "checklist": ["치료비·장비 구입 영수증을 모으세요.", "일을 쉰 기간과 못 번 금액을 기록하세요.", "손해 내역을 정리해 청구 금액을 산정하세요."], "share_summary": "판단 이유: 손해 근거를 아직 정리하지 못했다고 답하셨어요.\n지금 할 일: 치료비·장비 구입 영수증을 모으세요. / 일을 쉰 기간과 못 번 금액을 기록하세요. / 손해 내역을 정리해 청구 금액을 산정하세요.\n주의: 근거가 없으면 청구가 어려워질 수 있어, 문서부터 모으세요.\n", "disclaimer": "", "cta": ""}, "I": {"grade": "check", "tag": "포기 전 보전", "title": "상속인이 포기하면 어쩌나 걱정된다면, 그 전에 재산을 묶어 두세요.", "why": "상속인이 상속을 포기할까 걱정된다고 답하셨어요.", "fact": "상속포기가 이뤄지기 전에 가압류로 재산을 보전하는 것이 핵심이에요.", "basis": "민법 제1005조에 따라 상속인이 가해자의 권리의무를 승계하고, 민사집행법 제276조에 따라 그 배상 채무를 보전하기 위한 가압류를 할 수 있습니다. 상속포기·한정승인의 효과는 개별적으로 따져야 합니다.", "caution": "상속포기·한정승인이 되면 회수가 어려워질 수 있으므로, 서둘러 보전하는 것이 좋아요.", "checklist": ["상속인과 상속 재산을 확인하세요.", "상속포기 기간(3개월) 안에 가압류를 검토하세요.", "개별 사정은 전문가와 상담하세요."], "share_summary": "판단 이유: 상속인이 상속을 포기할까 걱정된다고 답하셨어요.\n지금 할 일: 상속인과 상속 재산을 확인하세요. / 상속포기 기간(3개월) 안에 가압류를 검토하세요. / 개별 사정은 전문가와 상담하세요.\n주의: 상속포기·한정승인이 되면 회수가 어려워질 수 있으므로, 서둘러 보전하는 것이 좋아요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "가해자가 사망하면 형사 재판은 피고인 사망을 이유로 공소기각 결정으로 끝나요.", "answer": true, "why": "형사소송법은 피고인이 사망한 때 결정으로 공소를 기각하도록 정하고 있어요."}, {"id": "C2", "statement": "가해자가 사망하면 배상 채무도 없어져서, 상속인에게 따로 청구할 수 없어요.", "answer": false, "why": "상속인은 상속이 개시된 때부터 피상속인의 재산에 관한 포괄적 권리의무를 승계해요. 배상 채무도 상속인에게 넘어가요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20260929-111-y6ar.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
