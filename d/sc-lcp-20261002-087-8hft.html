@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>담보 건물이 불탔는데 보험금이 남에게 갔다면, 언제 붙잡아야 했을까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "담보 건물이 불탔는데 보험금이 남에게 갔다면, 언제 붙잡아야 했을까?", "myth": "담보를 잡아 두면 재산이 사라져도 자동으로 지켜진다", "teaser": "담보는 바뀐 돈에도 미치지만, 지급되기 전에 붙잡아야 합니다.", "icon": "🏚️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "담보 목적물에 무슨 일이 생겼나요?", "why": "멸실·훼손·수용으로 돈으로 바뀌었는지가 출발점이에요.", "options": [{"label": "화재·멸실로 보험금이 나왔다", "next": "Q2"}, {"label": "수용으로 보상금이 나왔다", "next": "Q2"}, {"label": "아직은 그대로 있으나 걱정된다", "next": "Q2"}, {"label": "상황을 모르겠다", "next": "C"}]}, "Q2": {"text": "그 돈이 지급되기 전에 권리를 실행했나요?", "why": "지급 전 압류가 효력을 가르기 때문이에요.", "options": [{"label": "지급 전에 압류·배당요구 등 실행을 했다", "next": "Q3"}, {"label": "등기만 있고 별도 실행은 안 했다", "next": "Q3"}, {"label": "이미 상대에게 지급된 뒤다", "next": "Q3"}, {"label": "실행 여부를 모르겠다", "next": "C"}]}, "Q3": {"text": "청구권 성격과 시점 기록은 어떤 상태인가요?", "why": "무엇을 언제 붙잡았는지가 결과를 가릅니다.", "options": [{"label": "보험금·보상금 청구권이 무엇인지 확인했고 시점을 남겼다", "next": "B"}, {"label": "보증보험 같은 복잡한 청구권이라 성격을 못 가렸다", "next": "A"}, {"label": "시점 기록이 없다", "next": "E"}, {"label": "무엇을 확인할지 모르겠다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "성격·시점 즉시 점검", "title": "청구권 성격과 실행 시점을 바로 점검해야 하는 상황이에요.", "why": "복잡한 청구권이거나 지급 후 실행이라고 답했어요.", "fact": "청구권의 성격을 잘못 짚으면 엉뚱한 대상을 붙잡게 될 수 있다고 마더는 설명합니다.", "basis": "민법 제342조는 지급·인도 전에 압류해야 효력이 미치므로, 지급 뒤에는 되돌리기 어렵습니다.", "caution": "이름은 보험이어도 법리는 다를 수 있으니 함부로 단정하지 마세요.", "checklist": ["보험금·보상금 청구권이 무엇인지 확인하세요.", "복잡하면 전문가와 상의해 성격을 가리세요.", "강제집행 신청·위임 시점을 기록하세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "실행 이어가기", "title": "지급 전 실행과 기록을 이어가고 있는 상황이에요.", "why": "청구권을 확인하고 시점을 남겼다고 답했어요.", "fact": "절차를 서두르는 만큼 권리가 지켜질 가능성이 커진다고 마더는 설명합니다.", "basis": "민법 제342조·제370조에 따라 저당권도 바뀐 금전·물건에 미치며, 지급 전 압류가 조건입니다.", "caution": "언제 움직였는지가 결과를 가를 수 있어요.", "checklist": ["압류·배당요구 기록을 날짜별로 보관하세요.", "언제 움직였는지 집행 기록을 남기세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "상황 확인 필요", "title": "무슨 일이 생겼고 실행을 했는지부터 볼 상황이에요.", "why": "상황이나 실행 여부를 확인하지 못했어요.", "fact": "담보를 잡아 두었다는 사실과 실제로 행사했는지는 다르다고 마더는 설명합니다.", "basis": "민법 제342조는 멸실·훼손·수용으로 생긴 금전·물건에 담보를 행사할 수 있다고 정합니다.", "caution": "등기만으로 자동 보호된다고 보지 마세요.", "checklist": ["목적물에 무슨 일이 생겼는지 확인하세요.", "돈이 지급됐는지 실행했는지 보세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "사전 대비 점검", "title": "실행 절차를 처음부터 알아볼 상황이에요.", "why": "무엇을 확인할지 모르겠다고 답했어요.", "fact": "소실·수용되면 곧바로 실행 절차를 알아보는 것이 순서라고 마더는 설명합니다.", "basis": "민법 제342조·제370조 틀에서 지급 전 압류 등 권리실행이 필요합니다.", "caution": "가만히 두면 따라가지 못할 수 있어요.", "checklist": ["보험금·보상금 청구권이 무엇인지 미리 보세요.", "실행 절차와 시점 기록 방법을 알아두세요."], "disclaimer": "", "cta": ""}, "E": {"grade": "check", "tag": "기록 목록 확인", "title": "시점 기록부터 남겨야 하는 상황이에요.", "why": "시점 기록이 없거나 무엇을 확인할지 모르겠다고 답했어요.", "fact": "언제 강제집행을 신청·위임했는지 기록을 남기라고 마더는 설명합니다.", "basis": "언제 움직였는지가 결과를 가르므로, 시점 기록이 권리행사의 출발점입니다.", "caution": "시점 없이 효력을 단정하지 마세요.", "checklist": ["신청·위임 날짜를 적으세요.", "청구권 성격 메모를 함께 두세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "담보 건물이 불탔는데 보험금이 남에게 갔다면, 언제 붙잡아야 했을까?", "myth": "담보를 잡아 두면 재산이 사라져도 자동으로 지켜진다", "teaser": "담보는 바뀐 돈에도 미치지만, 지급되기 전에 붙잡아야 합니다.", "icon": "🏚️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "담보 목적물에 무슨 일이 생겼나요?", "why": "멸실·훼손·수용으로 돈으로 바뀌었는지가 출발점이에요.", "options": [{"label": "멸실·훼손·수용으로 보험금이나 보상금이 생겼다", "next": "Q2"}, {"label": "아직은 그대로 있으나 걱정된다", "next": "F"}, {"label": "상황을 모르겠다", "next": "C"}]}, "Q2": {"text": "그 돈이 지급되기 전에 권리를 실행했나요?", "why": "지급 전 압류가 효력을 가르기 때문이에요.", "options": [{"label": "지급 전에 압류·배당요구 등 실행을 했다", "next": "Q3"}, {"label": "등기만 있고 별도 실행은 안 했다", "next": "D"}, {"label": "이미 상대에게 지급된 뒤다", "next": "G"}, {"label": "실행 여부를 모르겠다", "next": "C"}]}, "Q3": {"text": "지급일과 압류 등 권리실행일을 자료로 대조할 수 있나요?", "why": "지급 전에 권리를 실행했는지 날짜 자료로 확인해야 해요.", "options": [{"label": "실행일과 지급일이 모두 문서로 확인된다", "next": "A"}, {"label": "실행 자료는 있지만 지급일을 확인할 자료가 없다", "next": "B"}, {"label": "두 날짜를 문서로 대조할 자료가 아직 없다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "요건·시점 확인", "title": "지급 전 실행과 날짜 자료를 함께 확인할 수 있는 상황이에요.", "why": "지급 전에 실행했고 실행일과 지급일이 문서로 확인된다고 답했어요.", "fact": "바뀐 금전·물건에 권리를 행사한 시점을 지급 시점과 대조할 수 있어요.", "basis": "민법 제342조·제370조에 따라 저당권도 지급·인도 전 압류로 효력이 미칩니다.", "caution": "이 진단은 효력이나 배당 결과를 확정하지 않습니다.", "checklist": ["압류·배당요구 기록을 날짜별로 보관하세요.", "청구권 성격과 금액을 문서로 정리하세요.", "지급 시점과 집행 시점을 대조하세요."], "share_summary": "판단 이유: 지급 전에 실행했고 실행일과 지급일이 문서로 확인된다고 답했어요.\n지금 할 일: 압류·배당요구 기록을 날짜별로 보관하세요. / 청구권 성격과 금액을 문서로 정리하세요. / 지급 시점과 집행 시점을 대조하세요.\n주의: 이 진단은 효력이나 배당 결과를 확정하지 않습니다.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "지급일 자료 보강", "title": "지급일을 확인할 자료를 더 찾아야 해요.", "why": "실행 자료는 있지만 지급일을 확인할 자료가 없다고 답했어요.", "fact": "실행일을 지급일과 대조할 자료가 있어야 시점 요건을 검토할 수 있어요.", "basis": "민법 제342조·제370조의 물상대위 대상인지 확인이 필요합니다.", "caution": "이름이 보험이어도 법리가 다를 수 있습니다.", "checklist": ["보험금·보상금이 실제 지급된 날짜를 확인하세요.", "지급 내역과 실행 기록을 같은 표에 정리하세요.", "압류·배당요구 기록을 날짜별로 보관하세요."], "share_summary": "판단 이유: 실행 자료는 있지만 지급일을 확인할 자료가 없다고 답했어요.\n지금 할 일: 보험금·보상금이 지급된 날짜를 찾아 실행 기록과 대조하세요. / 압류·배당요구 기록을 날짜별로 보관하세요.\n주의: 지급일이 확인되기 전에는 시점 요건을 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "상황 확인 필요", "title": "무슨 일이 생겼고 실행을 했는지부터 볼 상황이에요.", "why": "상황이나 실행 여부를 확인하지 못했어요.", "fact": "담보등기만으로 금전·물건에 권리를 행사한 것이 되지는 않아요.", "basis": "민법 제342조는 멸실·훼손·수용으로 생긴 금전·물건에 담보를 행사할 수 있다고 정합니다.", "caution": "등기만으로 자동 보호된다고 보지 마세요.", "checklist": ["목적물에 무슨 일이 생겼는지 확인하세요.", "돈이 지급됐는지 실행했는지 보세요."], "share_summary": "판단 이유: 상황이나 실행 여부를 확인하지 못했어요.\n지금 할 일: 목적물에 무슨 일이 생겼는지 확인하세요. / 돈이 지급됐는지 실행했는지 보세요.\n주의: 등기만으로 자동 보호된다고 보지 마세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "실행 전 점검", "title": "등기만 있고 실행 전이라면 지급 전 압류를 서두르세요.", "why": "등기만 있고 별도 실행은 하지 않았다고 답했어요.", "fact": "등기만으로 자동 보호되지 않고, 지급·인도 전 압류 등 권리실행이 필요합니다.", "basis": "민법 제342조·제370조에 따라 지급 전 압류가 효력 요건입니다.", "caution": "지급된 뒤에는 효력을 다투기 어려울 수 있습니다.", "checklist": ["보험금·보상금 지급 시점을 확인하세요.", "지급 전 압류·배당요구 등 실행 절차를 알아보세요.", "실행 시점을 기록하세요."], "share_summary": "판단 이유: 등기만 있고 별도 실행은 하지 않았다고 답했어요.\n지금 할 일: 보험금·보상금 지급 시점을 확인하고, 지급 전 압류·배당요구 절차를 알아보세요.\n주의: 지급된 뒤에는 효력을 다투기 어려울 수 있습니다.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "check", "tag": "시점·자료 정리", "title": "실행일과 지급일 자료부터 정리하세요.", "why": "실행일과 지급일을 문서로 대조할 자료가 아직 없다고 답했어요.", "fact": "지급 또는 인도 전에 권리를 실행했는지 날짜를 맞춰 보는 것이 중요해요.", "basis": "민법 제342조의 지급 전 압류 요건과 제370조의 준용을 확인합니다.", "caution": "시점 없이 효력을 단정하지 마세요.", "checklist": ["압류·배당요구 등 실행 날짜를 확인하세요.", "보험금·보상금 지급 시점 자료를 확보하세요.", "두 날짜를 같은 표에 정리하세요."], "share_summary": "판단 이유: 실행일과 지급일을 문서로 대조할 자료가 아직 없다고 답했어요.\n지금 할 일: 압류·배당요구 등 실행 자료와 지급 시점 자료를 확보하세요. / 두 날짜를 비교해 기록하세요.\n주의: 시점 없이 효력을 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "check", "tag": "발생 전 점검", "title": "아직 목적물이 그대로라면 발생 전 준비를 점검하세요.", "why": "아직 목적물이 그대로 있지만 걱정된다고 답했어요.", "fact": "물상대위는 멸실·훼손·수용으로 금전·물건이 생겼을 때 문제 됩니다.", "basis": "민법 제342조·제370조의 물상대위 요건을 확인합니다.", "caution": "아직 사고가 없으면 물상대위 문제도 발생하지 않았습니다.", "checklist": ["화재·수용 가능성과 보험·보상 절차를 확인하세요.", "사고 시 보험금 청구권 발생과 지급 시점을 확인하세요.", "등기만으로 자동 보호되지 않음을 기억하세요."], "share_summary": "판단 이유: 아직 목적물이 그대로 있지만 걱정된다고 답했어요.\n지금 할 일: 화재·수용 가능성과 보험·보상 절차를 확인하세요. / 등기만으로 자동 보호되지 않음을 기억하세요.\n주의: 아직 사고가 없으면 물상대위 문제도 발생하지 않았습니다.\n", "disclaimer": "", "cta": ""}, "G": {"grade": "check", "tag": "지급 후 대응", "title": "이미 지급됐다면 물상대위 효력을 다투기 어려울 수 있어요.", "why": "보험금이 이미 상대방에게 지급된 뒤라고 답했어요.", "fact": "물상대위는 지급·인도 전에 압류해야 효력이 미칩니다.", "basis": "민법 제342조·제370조에 따라 지급 전 압류가 효력 요건입니다.", "caution": "지급 뒤의 효력이나 배당 결과는 실행 기록과 지급 경위를 함께 확인해야 합니다.", "checklist": ["지급 시점과 경로를 확인하세요.", "압류·배당요구를 했는지 기록을 확인하세요."], "share_summary": "판단 이유: 보험금이 이미 상대방에게 지급된 뒤라고 답했어요.\n지금 할 일: 지급 시점과 압류·배당요구 기록을 확인하세요. / 관련 자료를 정리해 별도 검토를 받으세요.\n주의: 지급 뒤의 효력이나 배당 결과는 실행 기록과 지급 경위를 함께 확인해야 합니다.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "등기만 해 두면 보험금이 자동으로 우선 지급된다.", "answer": false, "why": "물상대위는 지급·인도 전에 압류해야 효력이 생기고, 등기만으로 자동 우선되지 않아요."}, {"id": "C2", "statement": "물상대위의 효력은 그 금전이나 물건이 지급되거나 인도되기 전에 압류해야 미친다.", "answer": true, "why": "민법 제342조는 지급 또는 인도 전에 압류할 것을 요건으로 정하고, 제370조가 저당권에 준용해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261002-087-8hft.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
