@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>시공 결과가 어긋났다면, 어디까지 &#x27;다시 해 달라&#x27;고 할 수 있을까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "시공 결과가 어긋났다면, 어디까지 '다시 해 달라'고 할 수 있을까?", "myth": "맘에 안 들면 전부 다시 시공해 달라고 할 수 있다", "teaser": "하자 보수 요구에도 조건과 기간이 있어요. 내 요구가 힘을 갖는 범위를 1분 만에 확인해 보세요.", "icon": "🪚", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260928-051-5d2o.html", "questions": {"Q1": {"text": "계약서·도면·자재 목록과 실제 시공 결과를 항목별로 비교해 본 상태인가요?", "why": "요구의 기준은 '마음'이 아니라 정해 둔 문서예요. 대조가 첫 단계예요.", "options": [{"label": "비교했고, 어긋난 지점 목록이 있다", "next": "Q2"}, {"label": "비교 전이다", "next": "C"}, {"label": "문서 없이 구두로만 정했다", "next": "C"}]}, "Q2": {"text": "어긋난 부분을 고치는 데 드는 비용은 어느 정도인가요?", "why": "중요하지 않은 하자에 과다한 비용이 드면 보수 청구가 제한돼요.", "options": [{"label": "큰 비용 없이 고칠 수 있는 수준이다", "next": "Q3"}, {"label": "사소한 흠인데 고치는 비용이 크다", "next": "D"}, {"label": "비용을 아직 모른다", "next": "Q3"}]}, "Q3": {"text": "문제가 된 자재나 수치를 누가 정했나요?", "why": "도급인이 제공한 재료·지시에 기인한 하자는 담보책임 청구가 배제될 수 있어요.", "options": [{"label": "업체의 자재·기준이었다", "next": "Q4"}, {"label": "내가 고른 자재·내가 정한 수치였다", "next": "Q4"}, {"label": "누가 정했는지 불분명하다", "next": "C"}]}, "Q4": {"text": "설치 완료(인도) 후 얼마나 지났나요?", "why": "하자 보수·배상 청구는 인도받은 날부터 1년 내에 해야 해요.", "options": [{"label": "1년이 지나지 않았다", "next": "D"}, {"label": "1년이 지났다", "next": "O"}, {"label": "인도일이 정확히 기억나지 않는다", "next": "C"}]}}, "outcomes": {"D": {"grade": "high", "tag": "기준 안의 청구 가능", "title": "정해 둔 기준과 기간 안이라면, 하자 보수 또는 보수에 갈음한 배상으로 정리할 수 있는 상태로 보여요.", "why": "어긋난 지점이 문서로 확인되고, 요구 기간 안에 있다고 답하셨어요.", "fact": "'마음에 안 들면 전부 다시'라는 통념과 달리, 요구는 하자 보수와 금액 배상이라는 두 갈래로 정해져 있어요.", "basis": "완성된 목적물에 하자가 있으면 도급인은 상당한 기간을 정해 하자의 보수를 청구할 수 있고(민법 제667조 제1항), 보수에 갈음하여 또는 보수와 함께 손해배상을 청구할 수 있습니다(같은 조 제2항). 청구는 목적물의 인도를 받은 날부터 1년 내에 해야 합니다(제670조 제1항).", "caution": "붙박이 시설처럼 시설에 붙는 부분은 계약 해제보다 보수·배상으로 정리하는 쪽이 현실적이에요(제668조).", "checklist": ["고칠 항목과 금액으로 정리할 항목을 나눠 서면으로 요구하세요(체크포인트 ③).", "각 항목에 사진과 확인 날짜를 붙여 보내세요(체크포인트 ③).", "인도일과 요구일을 기록으로 남기세요(체크포인트 ④)."], "disclaimer": "", "cta": ""}, "O": {"grade": "mid", "tag": "기간 경과 확인 필요", "title": "인도 후 1년이 지났다면 담보책임 청구가 어려워졌을 수 있어요. 날짜 자료부터 다시 확인해야 해요.", "why": "설치 완료 후 1년이 지났다고 답하셨어요.", "fact": "'문제를 발견한 뒤에 요구하면 된다'는 통념과 달리, 기산점은 발견일이 아니라 인도일이에요.", "basis": "하자의 보수, 손해배상의 청구 및 계약의 해제는 목적물의 인도를 받은 날부터 1년 내에 하여야 합니다(민법 제670조 제1항). 별도 약정이나 사정에 따라 계산이 달라질 수 있으므로, 인도일·계약서·요구 기록을 먼저 대조해야 해요.", "caution": "기간 경과 여부는 자료 대조로 판단해야 하지, 기억으로 단정하면 위험해요.", "checklist": ["인도일·잔금일·설치 확인 기록을 모아 날짜를 확정하세요(체크포인트 ④).", "1년 안에 요구한 흔적(문자·메일)이 있는지 찾아 보세요.", "기록을 가지고 청구 가능 여부를 확인한 뒤 다음 행동을 정하세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "기준·원인 확인이 먼저", "title": "기준 문서나 원인이 확인되기 전에는, 요구보다 대조와 정리가 앞서는 상황이에요.", "why": "문서 비교 전이거나 자재·수치를 누가 정했는지 불분명하다고 답하셨어요.", "fact": "요구의 힘은 '도면·자재 목록과의 차이'에서 나와요. 기준이 없으면 요구도 흐려져요.", "basis": "하자 보수 청구는 완성된 목적물의 하자를 전제로 하며(민법 제667조 제1항), 하자가 도급인이 제공한 재료의 성질 또는 도급인의 지시에 기인한 때에는 청구가 배제될 수 있습니다(제669조). 기준과 원인이 확인돼야 어느 항목을 요구할 수 있는지 가려져요.", "caution": "내가 정한 부분이라도, 업체가 부적당함을 알고 고지하지 않았다면 요구 근거가 달라질 수 있어요.", "checklist": ["계약서·도면·자재 목록을 확보해 항목별로 대조하세요(체크포인트 ①).", "자재·수치를 내가 정한 부분과 업체가 정한 부분을 나눠 표시하세요(체크포인트 ②).", "업체가 문제를 알고도 고지하지 않은 사실이 있으면 함께 기록하세요(체크포인트 ②)."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "시공 결과가 어긋났다면, 어디까지 '다시 해 달라'고 할 수 있을까?", "myth": "맘에 안 들면 전부 다시 시공해 달라고 할 수 있다", "teaser": "하자 보수 요구에도 조건과 기간이 있어요. 내 요구가 힘을 갖는 범위를 1분 만에 확인해 보세요.", "icon": "🪚", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260928-051-5d2o.html", "questions": {"Q1": {"text": "계약서·도면·자재 목록과 실제 시공 결과를 항목별로 비교해 본 상태인가요?", "why": "요구의 기준은 '마음'이 아니라 정해 둔 문서예요. 대조가 첫 단계예요.", "options": [{"label": "비교했고, 어긋난 지점 목록이 있다", "next": "Q2"}, {"label": "비교 전이다", "next": "C"}, {"label": "문서 없이 구두로만 정했다", "next": "C"}]}, "Q2": {"text": "어긋난 부분을 고치는 데 드는 비용은 어느 정도인가요?", "why": "중요하지 않은 하자에 과다한 비용이 드면 보수 청구가 제한돼요.", "options": [{"label": "큰 비용 없이 고칠 수 있는 수준이다", "next": "Q3"}, {"label": "사소한 흠인데 고치는 비용이 크다", "next": "Q3X"}, {"label": "비용을 아직 모른다", "next": "C"}]}, "Q3": {"text": "문제가 된 자재·지시가 내 선택이었다면, 업체가 문제를 알고도 알리지 않았나요?", "why": "내 재료나 지시가 원인이면 청구가 제한될 수 있지만, 업체가 부적당함을 알고도 알리지 않은 경우는 예외예요.", "options": [{"label": "업체가 자재·기준을 정했다", "next": "Q4"}, {"label": "내 선택이었고, 업체는 문제를 알고도 알리지 않았다", "next": "Q4"}, {"label": "내 선택이었고, 업체가 경고했거나 알았는지 모른다", "next": "C"}, {"label": "누가 정했는지 또는 원인이 불분명하다", "next": "C"}]}, "Q4": {"text": "설치 완료(인도) 후 얼마나 지났나요?", "why": "하자 보수·배상 청구는 인도받은 날부터 1년 내에 해야 해요.", "options": [{"label": "1년이 지나지 않았다", "next": "D"}, {"label": "1년이 지났다", "next": "O"}, {"label": "인도일이 정확히 기억나지 않는다", "next": "C"}]}, "Q3X": {"text": "문제가 된 자재·지시가 내 선택이었다면, 업체가 문제를 알고도 알리지 않았나요?", "why": "내 재료나 지시가 원인이면 청구가 제한될 수 있지만, 업체가 부적당함을 알고도 알리지 않은 경우는 예외예요.", "options": [{"label": "업체가 자재·기준을 정했다", "next": "Q4X"}, {"label": "내 선택이었고, 업체는 문제를 알고도 알리지 않았다", "next": "Q4X"}, {"label": "내 선택이었고, 업체가 경고했거나 알았는지 모른다", "next": "C"}, {"label": "누가 정했는지 또는 원인이 불분명하다", "next": "C"}]}, "Q4X": {"text": "설치 완료(인도) 후 얼마나 지났나요?", "why": "하자 보수·배상 청구는 인도받은 날부터 1년 내에 해야 해요.", "options": [{"label": "1년이 지나지 않았다", "next": "D2"}, {"label": "1년이 지났다", "next": "O"}, {"label": "인도일이 정확히 기억나지 않는다", "next": "C"}]}}, "outcomes": {"D": {"grade": "high", "tag": "기준 안의 청구 가능", "title": "정해 둔 기준과 기간 안이라면, 하자 보수 또는 보수에 갈음한 배상으로 정리할 수 있는 상태로 보여요.", "why": "어긋난 지점이 문서로 확인되고, 요구 기간 안에 있다고 답하셨어요.", "fact": "'마음에 안 들면 전부 다시'라는 통념과 달리, 요구는 하자 보수와 금액 배상이라는 두 갈래로 정해져 있어요.", "basis": "완성된 목적물에 하자가 있으면 도급인은 상당한 기간을 정해 하자의 보수를 청구할 수 있고(민법 제667조 제1항), 보수에 갈음하여 또는 보수와 함께 손해배상을 청구할 수 있습니다(같은 조 제2항). 청구는 목적물의 인도를 받은 날부터 1년 내에 해야 합니다(제670조 제1항).", "caution": "붙박이 시설처럼 시설에 붙는 부분은 계약 해제보다 보수·배상으로 정리하는 쪽이 현실적이에요(제668조).", "checklist": ["고칠 항목과 금액으로 정리할 항목을 나눠 서면으로 요구하세요(체크포인트 ③).", "각 항목에 사진과 확인 날짜를 붙여 보내세요(체크포인트 ③).", "인도일과 요구일을 기록으로 남기세요(체크포인트 ④)."], "share_summary": "판단 이유: 어긋난 지점이 문서로 확인되고, 요구 기간 안에 있다고 답하셨어요.\n지금 할 일: 고칠 항목과 금액으로 정리할 항목을 나눠 서면으로 요구하세요. / 각 항목에 사진과 확인 날짜를 붙여 보내세요. / 인도일과 요구일을 기록으로 남기세요.\n주의: 붙박이 시설처럼 시설에 붙는 부분은 계약 해제보다 보수·배상으로 정리하는 쪽이 현실적이에요(제668조).\n", "disclaimer": "", "cta": "", "paths": [{"if": "중요하지 않은 하자에 보수비용이 많이 든다면", "then": "그 하자 자체의 보수 청구는 제한될 수 있어요. 보수에 갈음한 손해배상 등 가능한 요구를 별도로 확인하세요."}]}, "D2": {"grade": "mid", "tag": "보수 대신 배상 검토", "title": "사소한 하자의 보수비가 크다면, 보수 대신 손해배상으로 정리할 수 있는지 확인해 볼 단계예요.", "why": "사소한 하자에 보수비가 많이 들고, 인도 후 1년이 지나지 않았다고 답하셨어요.", "fact": "보수 청구가 제한되는 경우에도 보수에 갈음한 손해배상 청구를 검토할 수 있어요.", "basis": "중요하지 않은 하자에 보수비용이 과다하면 하자보수 청구는 제한됩니다(민법 제667조 제1항 단서). 도급인은 보수에 갈음한 손해배상을 청구할 수 있고(제667조 제2항), 그 청구는 인도받은 날부터 1년 내에 해야 합니다(제670조 제1항). 다만 손해와 책임 범위는 자료 확인이 필요합니다.", "caution": "보수비가 크다는 사정만으로 손해배상액이나 책임이 확정되는 것은 아니에요.", "checklist": ["하자 사진, 계약 기준, 보수 견적을 함께 모으세요.", "보수비와 손해액 산정 자료를 나눠 확보하세요.", "인도일과 업체에 알린 날짜를 확인하세요."], "share_summary": "판단 이유: 사소한 하자에 보수비가 많이 들고, 인도 후 1년이 지나지 않았다고 답하셨어요.\n지금 할 일: 하자 사진·계약 기준·보수 견적과 손해액 자료를 모으고 인도일을 확인하세요.\n주의: 보수비가 크다는 사정만으로 손해배상액이나 책임이 확정되는 것은 아니에요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "중요하지 않은 하자에 보수비용이 많이 든다면", "then": "하자보수 청구는 제한될 수 있으니, 보수에 갈음한 손해배상과 그 범위를 자료로 확인하세요."}]}, "O": {"grade": "mid", "tag": "기간 경과 확인 필요", "title": "인도 후 1년이 지났다면 담보책임 청구가 어려워졌을 수 있어요. 날짜 자료부터 다시 확인해야 해요.", "why": "설치 완료 후 1년이 지났다고 답하셨어요.", "fact": "'문제를 발견한 뒤에 요구하면 된다'는 통념과 달리, 기산점은 발견일이 아니라 인도일이에요.", "basis": "하자의 보수, 손해배상의 청구 및 계약의 해제는 목적물의 인도를 받은 날부터 1년 내에 하여야 합니다(민법 제670조 제1항). 별도 약정이나 사정에 따라 계산이 달라질 수 있으므로, 인도일·계약서·요구 기록을 먼저 대조해야 해요.", "caution": "기간 경과 여부는 자료 대조로 판단해야 하지, 기억으로 단정하면 위험해요.", "checklist": ["인도일·잔금일·설치 확인 기록을 모아 날짜를 확정하세요(체크포인트 ④).", "1년 안에 요구한 흔적(문자·메일)이 있는지 찾아 보세요.", "기록을 가지고 청구 가능 여부를 확인한 뒤 다음 행동을 정하세요."], "share_summary": "판단 이유: 설치 완료 후 1년이 지났다고 답하셨어요.\n지금 할 일: 인도일·잔금일·설치 확인 기록을 모아 날짜를 확정하세요. / 1년 안에 요구한 흔적(문자·메일)이 있는지 찾아 보세요. / 기록을 가지고 청구 가능 여부를 확인한 뒤 다음 행동을 정하세요.\n주의: 기간 경과 여부는 자료 대조로 판단해야 하지, 기억으로 단정하면 위험해요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "기준·책임 확인이 먼저", "title": "기준 문서나 자재·지시의 원인, 업체의 인지 여부가 확인되기 전에는 대조와 정리가 먼저예요.", "why": "문서 비교, 보수 비용, 재료·지시의 원인, 업체의 인지·고지 여부 또는 인도일 중 확인되지 않은 사항이 있어요.", "fact": "요구의 힘은 '도면·자재 목록과의 차이'에서 나와요. 기준이 없으면 요구도 흐려져요.", "basis": "하자 보수 청구는 완성된 목적물의 하자를 전제로 합니다(민법 제667조 제1항). 하자가 도급인이 제공한 재료의 성질 또는 지시에 기인하면 제667조·제668조가 적용되지 않지만, 수급인이 그 부적당함을 알고도 고지하지 않았다면 예외입니다(제669조). 기준·원인과 업체의 인지·고지 여부를 확인해야 어느 항목을 요구할 수 있는지 가릴 수 있어요.", "caution": "내가 정한 부분이라도, 업체가 부적당함을 알고 고지하지 않았다면 요구 근거가 달라질 수 있어요.", "checklist": ["계약서·도면·자재 목록을 확보해 항목별로 대조하세요(체크포인트 ①).", "보수 견적을 받아 비용이 과다한지 확인하세요(체크포인트 ③).", "자재·수치의 선택 주체와 하자의 원인, 업체가 부적당함을 알았거나 경고했는지 확인할 자료를 모으세요(체크포인트 ②).", "인도일과 업체에 요구한 날짜를 확인하세요(체크포인트 ④)."], "share_summary": "판단 이유: 문서 비교, 보수 비용, 재료·지시의 원인, 업체의 인지·고지 여부 또는 인도일 중 확인되지 않은 사항이 있어요.\n지금 할 일: 계약서·도면·자재 목록을 확보해 항목별로 대조하세요. / 보수 견적을 받아 비용이 과다한지 확인하세요. / 자재·수치의 선택 주체와 업체의 인지·고지 여부를 확인할 자료를 모으세요. / 인도일과 업체에 요구한 날짜를 확인하세요.\n주의: 내 재료·지시가 원인이면 청구가 제한될 수 있지만, 업체가 부적당함을 알고도 알리지 않은 경우는 예외예요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "중요하지 않은 하자에 과다한 보수비용이 들면 하자보수를 청구할 수 없다.", "answer": true, "why": "민법 제667조 제1항은 하자가 중요하지 않고 보수에 과다한 비용이 드는 경우를 예외로 정해요."}, {"id": "C2", "statement": "하자가 도급인 제공 재료 때문이면, 수급인이 그 재료의 문제를 알고도 알리지 않았어도 늘 면책된다.", "answer": false, "why": "수급인이 재료나 지시의 부적당함을 알고도 도급인에게 알리지 않았다면 제669조의 면책 예외가 적용되지 않아요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20260928-051-egv7.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
