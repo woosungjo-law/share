@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>가게가 고장 났는데 세입자가 고쳐야 할까, 창고를 빌려줘도 될까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,6 +75,7 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
@@ -82,7 +87,7 @@
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "가게가 고장 났는데 세입자가 고쳐야 할까, 창고를 빌려줘도 될까?", "myth": "월세를 내는 세입자가 고장도 떠안고, 빈 공간은 자유롭게 빌려줄 수 있다", "teaser": "수선 문제와 공간을 빌려준 문제는 따로 봐야 해요. 내 상황의 첫 조치를 1분 만에 확인해 보세요.", "icon": "🏪", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 2, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260930-147-hwx8.html", "questions": {"Q1": {"text": "임차 목적물에 사용·수익을 방해하는 고장이 있나요?", "why": "고장이 있다면 임대인의 수선의무와 요구 기록이 먼저 문제돼요.", "options": [{"label": "누수·고장 등 방해가 있다", "next": "Q2"}, {"label": "특별한 고장이 없다", "next": "Q3"}, {"label": "고장 여부를 모르겠다", "next": "D"}]}, "Q2": {"text": "고장 내용과 수선 요구를 글과 사진으로 남겼나요?", "why": "언제 무엇을 요구했는지와 피해 상태를 확인해야 해요.", "options": [{"label": "글과 사진으로 남겼다", "next": "A"}, {"label": "말로만 요구했다", "next": "B"}, {"label": "아직 요구하지 않았다", "next": "B"}]}, "Q3": {"text": "임차 공간 일부를 다른 사람에게 빌려주었나요?", "why": "전대는 임대인의 동의가 있었는지가 별도 갈림축이에요.", "options": [{"label": "빌려준 적이 없다", "next": "A2"}, {"label": "빌려줬고 임대인 동의가 있다", "next": "B2"}, {"label": "빌려줬지만 동의가 없다", "next": "C"}, {"label": "동의 여부를 모르겠다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "수선 요구의 기록이 있는 상황", "title": "고장과 요구를 남겼다면, 임대인에게 수선을 요구할 자료가 있어 보여요.", "why": "고장이 있고 글·사진으로 수선 요구를 남겼다고 답하셨어요.", "fact": "사용을 방해하는 고장을 세입자가 당연히 떠안는 구조로만 보기는 어려워요.", "basis": "민법 제623조는 임대인이 계약존속 중 목적물을 사용·수익에 필요한 상태로 유지할 의무를 부담한다고 정합니다.", "caution": "수선의무의 범위와 비용 문제는 고장 내용과 계약 자료를 함께 확인해야 해요.", "checklist": ["고장 내용과 수선 요청 기한을 보낸 글을 보관하세요.", "현장 사진과 피해 내역을 날짜별로 모으세요.", "임의 공사·비용 청구는 먼저 상담으로 확인하세요."], "disclaimer": "", "cta": ""}, "A2": {"grade": "mid", "tag": "전대 문제는 없고 수선 여부를 살필 상황", "title": "전대 문제는 보이지 않지만, 고장과 수선 요구 자료를 따로 챙겨야 해요.", "why": "공간을 빌려준 적은 없다고 답하셨어요.", "fact": "수선 문제와 전대 문제는 서로 대신 해결해 주는 관계가 아니에요.", "basis": "민법 제623조에 따른 수선 문제와 민법 제629조에 따른 전대 제한은 별개의 판단 대상입니다.", "caution": "고장이 없다면 수선 요구의 필요성도 달라질 수 있어요.", "checklist": ["고장 여부와 사용 방해 정도를 기록하세요.", "수선 요구를 글로 남기세요.", "계약서와 사진을 함께 보관하세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "수선 요구 자료를 보강할 상황", "title": "고장은 있지만, 수선 요구를 입증할 기록을 먼저 보강할 필요가 있어요.", "why": "고장은 있으나 글·사진 기록이 부족하다고 답하셨어요.", "fact": "말로만 항의하면 무엇을 언제 요구했는지 다투어질 수 있어요.", "basis": "민법 제623조의 수선의무를 주장하려면 고장 상태와 수선 요구 경위를 함께 정리하는 것이 중요합니다.", "caution": "자료를 갖추는 것만으로 수선 결과가 확정되는 것은 아니에요.", "checklist": ["고장 부위 사진을 날짜와 함께 남기세요.", "고장 내용과 요청 기한을 글로 보내세요.", "기존 연락 내역을 모아 두세요."], "disclaimer": "", "cta": ""}, "B2": {"grade": "mid", "tag": "동의 자료를 확인할 상황", "title": "공간을 빌려준 동의가 있다면, 그 범위와 기록을 확인해 보세요.", "why": "공간을 빌려줬지만 임대인의 동의가 있다고 답하셨어요.", "fact": "전대 동의는 나중 설명보다 언제 어떤 범위로 받았는지가 중요해요.", "basis": "민법 제629조는 임차인이 임대인의 동의 없이 임차물을 전대하지 못한다고 정하므로, 동의의 존재와 범위를 확인해야 합니다.", "caution": "동의가 일부 범위에만 미쳤는지 확인이 필요해요.", "checklist": ["임대인의 동의 글과 동의 범위를 보관하세요.", "빌려준 공간·기간·상대방을 정리하세요.", "수선 문제 자료와 전대 자료를 분리하세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "무단 전대 정리가 먼저인 상황", "title": "동의 없는 전대라면, 창고 사용과 동의 문제를 먼저 정리해야 해요.", "why": "임차 공간을 빌려줬지만 임대인의 동의는 없다고 답하셨어요.", "fact": "임대인의 수선 지연이 전대 동의 없는 문제를 자동으로 없애주지는 않아요.", "basis": "민법 제629조는 임대인의 동의 없는 전대를 금지하고, 위반 시 임대인이 계약을 해지할 수 있다고 정합니다.", "caution": "계약 해지 여부는 구체적 전대 사실과 계약 내용을 확인해야 해요.", "checklist": ["빌려준 공간과 기간을 정리하세요.", "사용을 멈추게 하거나 임대인에게 서면 동의를 구하는 방안을 확인하세요.", "수선 요구와 전대 문제를 한 문서에 섞지 마세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "사실관계 확인이 먼저인 상황", "title": "고장 또는 동의 여부가 불분명해 자료 확인부터 필요한 상황이에요.", "why": "고장이나 임대인의 동의 여부를 모르겠다고 답하셨어요.", "fact": "모르는 사실을 추측해 수선·전대 결론을 먼저 내리면 위험해요.", "basis": "민법 제623조의 수선의무와 제629조의 전대 제한은 고장 상태·요구 기록·동의 자료를 각각 확인해야 판단할 수 있습니다.", "caution": "자료 확인 전에는 계약 해지나 비용 부담을 단정하지 마세요.", "checklist": ["고장 사진과 연락 내역을 모으세요.", "동의 글·계약서·빌려준 범위를 확인하세요.", "확인된 사실을 수선과 전대 항목으로 나눠 적으세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "가게가 고장 났는데 세입자가 고쳐야 할까, 창고를 빌려줘도 될까?", "myth": "월세를 내는 세입자가 고장도 떠안고, 빈 공간은 자유롭게 빌려줄 수 있다", "teaser": "수선 문제와 공간을 빌려준 문제는 따로 봐야 해요. 내 상황의 첫 조치를 1분 만에 확인해 보세요.", "icon": "🏪", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 2, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260930-147-hwx8.html", "questions": {"Q1": {"text": "임차 목적물에 사용·수익을 방해하는 고장이 있나요?", "why": "고장이 있다면 임대인의 수선의무와 요구 기록이 먼저 문제돼요.", "options": [{"label": "누수·고장 등 방해가 있다", "next": "Q2"}, {"label": "특별한 고장이 없다", "next": "Q3"}, {"label": "고장 여부를 모르겠다", "next": "D"}]}, "Q2": {"text": "고장 내용과 수선 요구를 글과 사진으로 남겼나요?", "why": "언제 무엇을 요구했는지와 피해 상태를 확인해야 해요.", "options": [{"label": "글과 사진으로 남겼다", "next": "A"}, {"label": "말로만 요구했다", "next": "B"}, {"label": "아직 요구하지 않았다", "next": "B"}]}, "Q3": {"text": "임차 공간 일부를 다른 사람에게 빌려주었나요?", "why": "전대는 임대인의 동의가 있었는지가 별도 갈림축이에요.", "options": [{"label": "빌려준 적이 없다", "next": "A2"}, {"label": "빌려줬고 임대인 동의가 있다", "next": "B2"}, {"label": "빌려줬지만 동의가 없다", "next": "C"}, {"label": "동의 여부를 모르겠다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "수선 요구의 기록이 있는 상황", "title": "고장과 요구를 남겼다면, 임대인에게 수선을 요구할 자료가 있어 보여요.", "why": "고장이 있고 글·사진으로 수선 요구를 남겼다고 답하셨어요.", "fact": "사용을 방해하는 고장을 세입자가 당연히 떠안는 구조로만 보기는 어려워요.", "basis": "민법 제623조는 임대인이 계약존속 중 목적물을 사용·수익에 필요한 상태로 유지할 의무를 부담한다고 정합니다.", "caution": "수선의무의 범위와 비용 문제는 고장 내용과 계약 자료를 함께 확인해야 해요. 전대 동의 여부는 이 결과에서 다루지 않았으니 따로 확인하세요.", "checklist": ["고장 내용과 수선 요청 기한을 보낸 글을 보관하세요.", "현장 사진과 피해 내역을 날짜별로 모으세요.", "임의 공사·비용 청구는 먼저 상담으로 확인하세요."], "share_summary": "판단 이유: 고장이 있고 글·사진으로 수선 요구를 남겼다고 답하셨어요.\n지금 할 일: 고장 내용과 수선 요청 기한을 보낸 글을 보관하세요. / 현장 사진과 피해 내역을 날짜별로 모으세요. / 임의 공사·비용 청구는 먼저 상담으로 확인하세요.\n주의: 수선의무의 범위와 비용 문제는 고장 내용과 계약 자료를 함께 확인해야 해요. 전대 동의 여부는 이 결과에서 다루지 않았으니 따로 확인하세요.", "disclaimer": "", "cta": ""}, "A2": {"grade": "mid", "tag": "전대 문제는 없고 수선 여부를 살필 상황", "title": "전대 문제는 보이지 않지만, 고장과 수선 요구 자료를 따로 챙겨야 해요.", "why": "공간을 빌려준 적은 없다고 답하셨어요.", "fact": "수선 문제와 전대 문제는 서로 대신 해결해 주는 관계가 아니에요.", "basis": "민법 제623조에 따른 수선 문제와 민법 제629조에 따른 전대 제한은 별개의 판단 대상입니다.", "caution": "고장이 없다면 수선 요구의 필요성도 달라질 수 있어요.", "checklist": ["고장 여부와 사용 방해 정도를 기록하세요.", "수선 요구를 글로 남기세요.", "계약서와 사진을 함께 보관하세요."], "share_summary": "판단 이유: 공간을 빌려준 적은 없다고 답하셨어요.\n지금 할 일: 고장 여부와 사용 방해 정도를 기록하세요. / 수선 요구를 글로 남기세요. / 계약서와 사진을 함께 보관하세요.\n주의: 고장이 없다면 수선 요구의 필요성도 달라질 수 있어요.", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "수선 요구 자료를 보강할 상황", "title": "고장은 있지만, 수선 요구를 입증할 기록을 먼저 보강할 필요가 있어요.", "why": "고장은 있으나 글·사진 기록이 부족하다고 답하셨어요.", "fact": "말로만 항의하면 무엇을 언제 요구했는지 다투어질 수 있어요.", "basis": "민법 제623조의 수선의무를 주장하려면 고장 상태와 수선 요구 경위를 함께 정리하는 것이 중요합니다.", "caution": "자료를 갖추는 것만으로 수선 결과가 확정되는 것은 아니에요. 전대 동의 여부는 이 결과에서 다루지 않았으니 따로 확인하세요.", "checklist": ["고장 부위 사진을 날짜와 함께 남기세요.", "고장 내용과 요청 기한을 글로 보내세요.", "기존 연락 내역을 모아 두세요."], "share_summary": "판단 이유: 고장은 있으나 글·사진 기록이 부족하다고 답하셨어요.\n지금 할 일: 고장 부위 사진을 날짜와 함께 남기세요. / 고장 내용과 요청 기한을 글로 보내세요. / 기존 연락 내역을 모아 두세요.\n주의: 자료를 갖추는 것만으로 수선 결과가 확정되는 것은 아니에요. 전대 동의 여부는 이 결과에서 다루지 않았으니 따로 확인하세요.", "disclaimer": "", "cta": ""}, "B2": {"grade": "mid", "tag": "동의 자료를 확인할 상황", "title": "공간을 빌려준 동의가 있다면, 그 범위와 기록을 확인해 보세요.", "why": "공간을 빌려줬지만 임대인의 동의가 있다고 답하셨어요.", "fact": "전대 동의는 나중 설명보다 언제 어떤 범위로 받았는지가 중요해요.", "basis": "민법 제629조는 임차인이 임대인의 동의 없이 임차물을 전대하지 못한다고 정하므로, 동의의 존재와 범위를 확인해야 합니다.", "caution": "동의가 일부 범위에만 미쳤는지 확인이 필요해요.", "checklist": ["임대인의 동의 글과 동의 범위를 보관하세요.", "빌려준 공간·기간·상대방을 정리하세요.", "수선 문제 자료와 전대 자료를 분리하세요."], "share_summary": "판단 이유: 공간을 빌려줬지만 임대인의 동의가 있다고 답하셨어요.\n지금 할 일: 임대인의 동의 글과 동의 범위를 보관하세요. / 빌려준 공간·기간·상대방을 정리하세요. / 수선 문제 자료와 전대 자료를 분리하세요.\n주의: 동의가 일부 범위에만 미쳤는지 확인이 필요해요.", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "무단 전대 정리가 먼저인 상황", "title": "동의 없는 전대라면, 창고 사용과 동의 문제를 먼저 정리해야 해요.", "why": "임차 공간을 빌려줬지만 임대인의 동의는 없다고 답하셨어요.", "fact": "임대인의 수선 지연이 전대 동의 없는 문제를 자동으로 없애주지는 않아요.", "basis": "민법 제629조는 임대인의 동의 없는 전대를 금지하고, 위반 시 임대인이 계약을 해지할 수 있다고 정합니다.", "caution": "계약 해지 여부는 구체적 전대 사실과 계약 내용을 확인해야 해요.", "checklist": ["빌려준 공간과 기간을 정리하세요.", "사용을 멈추게 하거나 임대인에게 서면 동의를 구하는 방안을 확인하세요.", "수선 요구와 전대 문제를 한 문서에 섞지 마세요."], "share_summary": "판단 이유: 임차 공간을 빌려줬지만 임대인의 동의는 없다고 답하셨어요.\n지금 할 일: 빌려준 공간과 기간을 정리하세요. / 사용을 멈추게 하거나 임대인에게 서면 동의를 구하는 방안을 확인하세요. / 수선 요구와 전대 문제를 한 문서에 섞지 마세요.\n주의: 계약 해지 여부는 구체적 전대 사실과 계약 내용을 확인해야 해요.", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "사실관계 확인이 먼저인 상황", "title": "고장 여부가 불분명해 수선 문제를 자료로 확인해야 해요.", "why": "사용·수익을 방해하는 고장인지 불분명하다고 답하셨어요.", "fact": "수선 문제는 실제 고장과 계약 내용, 임대인에게 알린 경위를 확인해야 해요.", "basis": "민법 제623조는 임대인이 계약 존속 중 목적물을 사용·수익에 필요한 상태로 유지할 의무를 정합니다. 고장 상태와 계약 내용을 확인해야 수선 범위를 판단할 수 있어요.", "caution": "자료 확인 전에는 계약 해지나 비용 부담을 단정하지 마세요.", "checklist": ["고장 사진과 연락 내역을 모으세요.", "고장 사진과 계약 내용을 함께 대조하세요.", "임차 공간을 다른 사람에게 빌려준 경우라면 임대인 동의 자료도 따로 확인하세요."], "share_summary": "판단 이유: 사용·수익을 방해하는 고장인지 불분명하다고 답하셨어요.\n지금 할 일: 고장 사진과 연락 내역을 모으세요. / 고장 사진과 계약 내용을 함께 대조하세요. / 임차 공간을 다른 사람에게 빌려준 경우라면 임대인 동의 자료도 따로 확인하세요.\n주의: 자료 확인 전에는 계약 해지나 비용 부담을 단정하지 마세요.", "disclaimer": "", "cta": ""}}}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
@@ -169,6 +174,34 @@ function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
 }
 
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  var x = cleanOne(s);
+  if(x.length <= 220) return x;
+  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
+  return [
+    "[법률 자가진단] " + cleanOne(D.hook),
+    "내 답변: " + (answers || "기록 없음"),
+    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
+    summary,
+    "법적 근거: " + shortLegal(o.basis),
+    "※ " + cleanOne(o.disclaimer || D.disclaimer),
+    "진단 링크: " + location.href
+  ].join("\n");
+}
+
 function showOutcome(oid){
   var o = D.outcomes[oid];
   clearScreen(); setProgress(0, true);
@@ -188,6 +221,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,19 +232,22 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
   var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
   cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
+    var t = copySummaryText(o);
     copyText(t, cp);
   };
   actions.appendChild(cp);
