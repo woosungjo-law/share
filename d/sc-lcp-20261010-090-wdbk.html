@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>몇 년 전 일로 징계 통지를 받았다면, 정말 시효가 끝난 걸까?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "몇 년 전 일로 징계 통지를 받았다면, 정말 시효가 끝난 걸까?", "myth": "오래된 일로는 징계를 못 한다", "teaser": "통지를 받았다면 — 결과를 가르는 건 흐른 해수가 아니라, 적용 기간과 멈췄던 구간의 계산입니다.", "icon": "🏛️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "문제 삼는 사유는 무엇인가요? (통지서에 적힌 내용 중 가장 가까운 것)", "why": "사유에 따라 적용되는 기간이 3년·5년·10년으로 갈려요.", "options": [{"label": "일반적인 직무위반·태만·품위손상", "next": "Q2"}, {"label": "금품·향응수수, 공금 횡령·유용, 채용비리", "next": "Q2"}, {"label": "성 관련 비위(성매매·성폭력·성희롱 등)", "next": "Q2"}, {"label": "무엇으로 문제 삼는지 모르겠다", "next": "C"}]}, "Q2": {"text": "사유가 발생한 날부터 지금까지, 적용 기간(3년·5년·10년)이 지났나요?", "why": "발생일부터 기간이 지나면 의결 요구 자체가 금지돼요.", "options": [{"label": "기간 안에 들어온다", "next": "Q3"}, {"label": "기간을 넘겼다", "next": "A"}, {"label": "발생 시점을 모르겠다", "next": "C"}]}, "Q3": {"text": "그 사이 감사원 조사나 수사기관 수사가 진행된 적이 있나요?", "why": "조사·수사 통보를 받은 구간은 기간 계산에서 따로 봐야 해요.", "options": [{"label": "감사원 조사가 있었다", "next": "Q4"}, {"label": "수사기관 수사가 있었다", "next": "Q4"}, {"label": "둘 다 없었다", "next": "E"}, {"label": "모른다", "next": "B"}]}, "Q4": {"text": "조사·수사 개시 통보를 받은 날과 마친 날을 확인할 자료가 있나요?", "why": "통보일과 종료일이 있어야 멈춘 구간을 계산할 수 있어요.", "options": [{"label": "통보일·종료일 자료가 다 있다", "next": "B"}, {"label": "일부만 있거나 없다", "next": "D"}, {"label": "통보 자체가 없었다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "시효 완성 가능성", "title": "사유 발생일부터 적용 기간이 지났다면, 의결 요구가 금지되는 유형이에요.", "why": "적용 기간(3년·5년·10년)을 넘겼다고 답하셨어요.", "fact": "오래됐다고 끝이 아니라, 발생일부터 기간을 셌을 때 넘겼다면 시효가 완성되는 유형이에요.", "basis": "국가공무원법 제83조의2 제1항은 징계의결등의 요구는 사유 발생일부터 구분에 따른 기간(최중대 10년·중대 5년·그 밖 3년)이 지나면 하지 못한다고 정합니다. 시효가 완성되면 그 요구가 금지되고, 위반한 징계는 무효·취소 사유가 됩니다.", "caution": "정지 구간이 있으면 만료일이 달라질 수 있어요. 조사·수사 이력도 함께 확인하세요.", "checklist": ["발생일 특정: 사유가 발생했다고 보는 시점을 날짜로 적으세요.", "적용기간 확정: 사유에 맞는 3년·5년·10년 중 하나를 특정하세요.", "계산 문서화: 시효 완성 계산을 문서로 정리해 절차에서 제시하세요."], "share_summary": "판단 이유: 적용 기간(3년·5년·10년)을 넘겼다고 답하셨어요.\n지금 할 일: 발생일 특정: 사유가 발생했다고 보는 시점을 날짜로 적으세요. / 적용기간 확정: 사유에 맞는 3년·5년·10년 중 하나를 특정하세요. / 계산 문서화: 시효 완성 계산을 문서로 정리해 절차에서 제시하세요.\n주의: 정지 구간이 있으면 만료일이 달라질 수 있어요. 조사·수사 이력도 함께 확인하세요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "정지기간 계산 필요", "title": "조사·수사 구간이 있다면, 그 기간을 빼고 다시 계산해야 해요.", "why": "감사원 조사나 수사기관 수사가 있었거나 있었는지 모른다고 답하셨어요.", "fact": "멈췄던 구간만큼 만료일이 뒤로 밀릴 수 있어, 통보일 계산이 관건이에요.", "basis": "제83조 제1항은 감사원 조사 중에는 조사개시 통보를 받은 날부터 징계 절차를 진행하지 못한다고 하고, 제2항은 수사기관 수사 중에는 수사개시 통보를 받은 날부터 진행하지 아니할 수 있다고 합니다. 제3항은 조사·수사의 시작과 마침을 10일 내 통보하도록 합니다.", "caution": "감사원 조사와 수사기관 수사는 멈춤의 문구가 달라요. 어느 기관의 어느 단계였는지 구분하세요.", "checklist": ["날짜 수집: 사유 발생일, 감사 착수·종료, 수사 착수·종료, 각 통보일, 절차 시작일을 한 줄씩 적으세요.", "정지 계산: 통보받은 날부터 마친 날까지의 구간을 기간에서 빼고 만료일을 다시 계산하세요.", "통보 확보: 통보 시점·방식을 확인할 문서를 확보하세요."], "share_summary": "판단 이유: 감사원 조사나 수사기관 수사가 있었거나 있었는지 모른다고 답하셨어요.\n지금 할 일: 날짜 수집: 사유 발생일, 감사 착수·종료, 수사 착수·종료, 각 통보일, 절차 시작일을 한 줄씩 적으세요. / 정지 계산: 통보받은 날부터 마친 날까지의 구간을 기간에서 빼고 만료일을 다시 계산하세요. / 통보 확보: 통보 시점·방식을 확인할 문서를 확보하세요.\n주의: 감사원 조사와 수사기관 수사는 멈춤의 문구가 달라요. 어느 기관의 어느 단계였는지 구분하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "적용기간 특정 필요", "title": "사유나 발생 시점을 모르면, 적용 기간부터 특정해야 해요.", "why": "무엇으로 문제 삼는지, 또는 발생 시점을 모른다고 답하셨어요.", "fact": "기간은 사유 따라 3년과 10년으로 갈리니, 특정 없이는 계산이 안 서요.", "basis": "제78조는 법령·명령 위반, 직무상 의무 위반·태만, 체면·위신 손상 행위를 징계 사유로 정합니다. 제83조의2의 기간은 사유가 무엇인지에 따라 정해져요.", "caution": "사유 특정이 틀리면 기간 계산 전체가 틀어져요. 통지서 문구를 기준으로 하세요.", "checklist": ["통지서 확인: 징계 통지서에 적힌 사유를 그대로 옮겨 적으세요.", "발생일 좁히기: 사유가 발생했다고 보는 시점을 최대한 좁히세요."], "share_summary": "판단 이유: 무엇으로 문제 삼는지, 또는 발생 시점을 모른다고 답하셨어요.\n지금 할 일: 통지서 확인: 징계 통지서에 적힌 사유를 그대로 옮겨 적으세요. / 발생일 좁히기: 사유가 발생했다고 보는 시점을 최대한 좁히세요.\n주의: 사유 특정이 틀리면 기간 계산 전체가 틀어져요. 통지서 문구를 기준으로 하세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "통보자료 확보 필요", "title": "통보 자료가 없으면, 정지 구간을 다툴 준비부터 하세요.", "why": "통보일·종료일 자료가 일부만 있거나 없다고 답하셨어요.", "fact": "통보가 있었는지·언제였는지가 확인 대상이라, 부재 자체가 다툼의 근거가 돼요.", "basis": "제83조 제3항은 조사·수사의 시작과 마침을 10일 내 소속 기관의 장에게 통보하도록 합니다. 통보가 제대로 이뤄지지 않았다면 정지 기간을 다툴 여지가 생깁니다.", "caution": "자료가 없다고 멈추지 말고, 부재 자체를 근거로 정리하세요.", "checklist": ["자료 요청: 통보 시점·방식을 확인할 문서를 확보하세요.", "부재 기록: 없는 자료는 '없음'으로 명시해 두세요.", "계산 병기: 통보 있음·없음 두 경우의 만료일을 함께 계산하세요."], "share_summary": "판단 이유: 통보일·종료일 자료가 일부만 있거나 없다고 답하셨어요.\n지금 할 일: 자료 요청: 통보 시점·방식을 확인할 문서를 확보하세요. / 부재 기록: 없는 자료는 '없음'으로 명시해 두세요. / 계산 병기: 통보 있음·없음 두 경우의 만료일을 함께 계산하세요.\n주의: 자료가 없다고 멈추지 말고, 부재 자체를 근거로 정리하세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "기간 내 대응 준비", "title": "멈춘 구간 없이 기간 안에 들어온다면, 실체 대응을 준비하세요.", "why": "조사·수사 이력이 없거나 통보가 없었다고 답하셨어요.", "fact": "시효 다툼보다 사유 자체에 대한 소명이 중심이 되는 단계예요.", "basis": "정지 구간이 없으면 사유 발생일부터 적용 기간까지가 그대로 기한이에요. 이 경우 시효 완성 계산보다 통지서 사유에 대한 자료 정리가 먼저입니다.", "caution": "기간 안이라고 안심하지 말고, 제출 기한을 놓치지 마세요.", "checklist": ["사유 소명: 통지서 사유에 대한 경위와 자료를 정리하세요.", "날짜 보관: 발생일과 통지일을 달력에 표시해 두세요.", "절차 확인: 앞으로의 절차 일정과 제출 기한을 확인하세요."], "share_summary": "판단 이유: 조사·수사 이력이 없거나 통보가 없었다고 답하셨어요.\n지금 할 일: 사유 소명: 통지서 사유에 대한 경위와 자료를 정리하세요. / 날짜 보관: 발생일과 통지일을 달력에 표시해 두세요. / 절차 확인: 앞으로의 절차 일정과 제출 기한을 확인하세요.\n주의: 기간 안이라고 안심하지 말고, 제출 기한을 놓치지 마세요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "몇 년 전 일로 징계 통지를 받았다면, 정말 시효가 끝난 걸까?", "myth": "오래된 일로는 징계를 못 한다", "teaser": "통지를 받았다면 — 결과를 가르는 건 흐른 해수가 아니라, 적용 기간과 멈췄던 구간의 계산입니다.", "icon": "🏛️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "문제 삼는 사유는 무엇인가요? (통지서에 적힌 내용 중 가장 가까운 것)", "why": "사유에 따라 적용되는 기간이 3년·5년·10년으로 갈려요.", "options": [{"label": "일반적인 직무위반·태만·품위손상", "next": "Q2"}, {"label": "금품·향응 등 재산상 이익을 취득·제공했거나 공금 등을 횡령·유용한 유형", "next": "Q2"}, {"label": "제83조의2 제1항 제1호의 성매매·성폭력·아동청소년 성범죄·성희롱 유형", "next": "Q2"}, {"label": "무엇으로 문제 삼는지 모르겠다", "next": "C"}]}, "Q2": {"text": "사유 발생일부터 적용 기간(3년·5년·10년)이 지난 것으로 보이나요?", "why": "기간 경과 여부를 먼저 가려도, 감사·수사 통보가 있었는지 함께 확인해야 해요.", "options": [{"label": "적용 기간을 넘긴 것 같다", "next": "Q3A"}, {"label": "아직 적용 기간 안인 것 같다", "next": "Q3B"}, {"label": "발생일이나 적용 기간을 모르겠다", "next": "C"}]}, "Q3A": {"text": "기간을 넘긴 것 같더라도, 기관이 감사·수사 개시 통보를 받은 적이 있나요?", "why": "통보가 있었다면 시효 계산에 영향을 주는 절차가 있었는지 살펴야 해요.", "options": [{"label": "감사원 조사개시 통보를 받았다", "next": "Q4A"}, {"label": "수사기관의 수사개시 통보를 받았다", "next": "Q4A"}, {"label": "그런 통보가 없었다", "next": "A"}, {"label": "통보 여부를 모르겠다", "next": "B"}]}, "Q3B": {"text": "기간 안인 것 같더라도, 기관이 감사·수사 개시 통보를 받은 적이 있나요?", "why": "통보된 조사·수사가 끝난 뒤 적용될 시효 계산 규칙도 확인해야 해요.", "options": [{"label": "감사원 조사개시 통보를 받았다", "next": "Q4B"}, {"label": "수사기관의 수사개시 통보를 받았다", "next": "Q4B"}, {"label": "그런 통보가 없었다", "next": "E"}, {"label": "통보 여부를 모르겠다", "next": "B"}]}, "Q4A": {"text": "개시 통보와 조사·수사 종료 통보의 날짜를 확인할 자료가 있나요?", "why": "종료 통보 뒤 적용되는 추가 기간까지 포함해야 만료일을 다시 계산할 수 있어요.", "options": [{"label": "개시·종료 통보 날짜가 확인된다", "next": "B"}, {"label": "일부 날짜가 없거나 절차가 아직 진행 중이다", "next": "D"}, {"label": "통보 문서를 아직 확인하지 못했다", "next": "D"}]}, "Q4B": {"text": "개시 통보와 조사·수사 종료 통보의 날짜를 확인할 자료가 있나요?", "why": "종료 통보 뒤 적용되는 추가 기간까지 포함해야 만료일을 다시 계산할 수 있어요.", "options": [{"label": "개시·종료 통보 날짜가 확인된다", "next": "B"}, {"label": "일부 날짜가 없거나 절차가 아직 진행 중이다", "next": "D"}, {"label": "통보 문서를 아직 확인하지 못했다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "시효 완성 가능성", "title": "시효 완성 여부를 확인해볼 단계예요.", "why": "적용 기간을 넘겼다고 보았고, 그 사이 감사·수사 개시 통보는 없었다고 답하셨어요.", "fact": "오래됐다는 이유만으로 결론 내리기보다, 사유 발생일·적용 기간·통보 이력을 함께 따져야 해요.", "basis": "국가공무원법 제83조의2 제1항은 징계의결등의 요구에 사유별 10년·5년·3년의 기간을 둡니다. 감사·수사 통보가 있었는지와 종료 통보 뒤의 규정까지 확인한 뒤 시효 완성 여부를 검토해야 합니다.", "caution": "발생일이나 통보 이력이 다르면 계산이 달라질 수 있으니, 이 결과만으로 시효 완성을 단정하지 마세요.", "checklist": ["발생일 특정: 사유가 발생했다고 보는 시점을 날짜로 적으세요.", "적용기간 확정: 사유에 맞는 3년·5년·10년 중 하나를 특정하세요.", "계산 문서화: 시효 완성 계산을 문서로 정리해 절차에서 제시하세요."], "share_summary": "판단 이유: 적용 기간(3년·5년·10년)을 넘겼다고 답하셨어요.\n지금 할 일: 발생일 특정: 사유가 발생했다고 보는 시점을 날짜로 적으세요. / 적용기간 확정: 사유에 맞는 3년·5년·10년 중 하나를 특정하세요. / 계산 문서화: 시효 완성 계산을 문서로 정리해 절차에서 제시하세요.\n주의: 발생일이나 통보 이력이 다르면 계산이 달라질 수 있으니, 이 결과만으로 시효 완성을 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "정지기간 계산 필요", "title": "개시·종료 통보와 종료 뒤 시효 규칙을 함께 계산해야 해요.", "why": "감사·수사 개시 통보가 있었거나, 통보 여부가 불분명하다고 답하셨어요.", "fact": "조사·수사 기간을 단순히 빼는 방식이 아니라, 종료 통보와 법정 추가 기간을 반영해야 해요.", "basis": "국가공무원법 제83조 제1항은 감사원 조사 중에는 징계 절차를 진행하지 못하게 하고, 제2항은 수사기관 수사 중에는 진행하지 아니할 수 있다고 정합니다. 제83조의2 제2항은 그 때문에 시효가 지났거나 남은 기간이 1개월 미만인 경우 종료 통보를 받은 날부터 1개월이 지난 날에 끝나는 것으로 봅니다.", "caution": "감사원 조사와 수사기관 수사는 멈춤의 문구가 달라요. 어느 기관의 어느 단계였는지 구분하세요.", "checklist": ["날짜 수집: 사유 발생일, 개시 통보일, 조사·수사 종료일, 종료 통보일을 적으세요.", "시효 계산: 제83조의2 제2항의 종료 통보 뒤 1개월 규정이 적용되는지 확인하세요.", "통보 확보: 통보 시점과 절차가 확인되는 문서를 확보하세요."], "share_summary": "판단 이유: 감사원 조사나 수사기관 수사가 있었거나 있었는지 모른다고 답하셨어요.\n지금 할 일: 날짜 수집: 사유 발생일, 개시 통보일, 조사·수사 종료일, 종료 통보일을 적으세요. / 시효 계산: 제83조의2 제2항의 종료 통보 뒤 1개월 규정이 적용되는지 확인하세요. / 통보 확보: 통보 시점과 절차가 확인되는 문서를 확보하세요.\n주의: 감사원 조사와 수사기관 수사는 멈춤의 문구가 달라요. 어느 기관의 어느 단계였는지 구분하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "적용기간 특정 필요", "title": "사유나 발생 시점을 모르면, 적용 기간부터 특정해야 해요.", "why": "무엇으로 문제 삼는지, 또는 발생 시점을 모른다고 답하셨어요.", "fact": "기간은 사유에 따라 3년·5년·10년으로 갈리니, 특정 없이는 계산이 안 서요.", "basis": "제78조는 법령·명령 위반, 직무상 의무 위반·태만, 체면·위신 손상 행위를 징계 사유로 정합니다. 제83조의2의 기간은 사유가 무엇인지에 따라 정해져요.", "caution": "사유 특정이 틀리면 기간 계산 전체가 틀어져요. 통지서 문구를 기준으로 하세요.", "checklist": ["통지서 확인: 징계 통지서에 적힌 사유를 그대로 옮겨 적으세요.", "발생일 좁히기: 사유가 발생했다고 보는 시점을 최대한 좁히세요."], "share_summary": "판단 이유: 무엇으로 문제 삼는지, 또는 발생 시점을 모른다고 답하셨어요.\n지금 할 일: 통지서 확인: 징계 통지서에 적힌 사유를 그대로 옮겨 적으세요. / 발생일 좁히기: 사유가 발생했다고 보는 시점을 최대한 좁히세요.\n주의: 사유 특정이 틀리면 기간 계산 전체가 틀어져요. 통지서 문구를 기준으로 하세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "통보자료 확보 필요", "title": "통보 자료를 확보해 시효 계산부터 다시 확인하세요.", "why": "개시·종료 통보 날짜를 확인하지 못했거나 절차가 아직 진행 중이라고 답하셨어요.", "fact": "통보 날짜와 종료 시점을 확인하기 전에는 최종 만료일을 단정하기 어려워요.", "basis": "국가공무원법 제83조 제3항은 조사·수사의 시작과 종료를 10일 내 소속 기관의 장에게 통보하도록 합니다. 제83조의2 제2항의 계산을 적용하려면 종료 통보를 받은 날도 확인해야 합니다.", "caution": "자료가 없다는 사실만으로 통보가 없었다고 결론 내리지 마세요.", "checklist": ["자료 요청: 통보 시점·방식을 확인할 문서를 확보하세요.", "부재 기록: 없는 자료는 '없음'으로 명시해 두세요.", "통보 확인: 개시·종료 통보가 있었는지 문서로 확인하세요."], "share_summary": "판단 이유: 통보일·종료일 자료가 일부만 있거나 없다고 답하셨어요.\n지금 할 일: 자료 요청: 통보 시점·방식을 확인할 문서를 확보하세요. / 부재 기록: 없는 자료는 '없음'으로 명시해 두세요. / 통보 확인: 개시·종료 통보가 있었는지 문서로 확인하세요.\n주의: 자료가 없다는 사실만으로 통보가 없었다고 결론 내리지 마세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "기간 내 대응 준비", "title": "적용 기간 안으로 보이고 통보 이력도 없다면, 사유 대응을 준비하세요.", "why": "적용 기간은 아직 지나지 않은 것으로 보이고, 개시 통보는 없었다고 답하셨어요.", "fact": "시효 다툼보다 사유 자체에 대한 소명이 중심이 되는 단계예요.", "basis": "정지 구간이 없으면 사유 발생일부터 적용 기간까지가 그대로 기한이에요. 이 경우 시효 완성 계산보다 통지서 사유에 대한 자료 정리가 먼저입니다.", "caution": "기간 안이라고 안심하지 말고, 제출 기한을 놓치지 마세요.", "checklist": ["사유 소명: 통지서 사유에 대한 경위와 자료를 정리하세요.", "날짜 보관: 발생일과 통지일을 달력에 표시해 두세요.", "절차 확인: 앞으로의 절차 일정과 제출 기한을 확인하세요."], "share_summary": "판단 이유: 감사·수사 개시 통보는 없었다고 답하셨어요.\n지금 할 일: 사유 소명: 통지서 사유에 대한 경위와 자료를 정리하세요. / 날짜 보관: 발생일과 통지일을 달력에 표시해 두세요. / 절차 확인: 앞으로의 절차 일정과 제출 기한을 확인하세요.\n주의: 기간 안이라고 안심하지 말고, 제출 기한을 놓치지 마세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "적용 기간 3년·5년·10년이 지났다면, 조사·수사 통보가 있었는지와 관계없이 언제나 징계의결 요구가 막힌다.", "answer": false, "why": "감사·수사 때문에 절차를 진행하지 못한 경우에는 종료 통보 뒤 1개월 규정 등 별도 계산이 필요해요."}, {"id": "C2", "statement": "감사원 조사개시 통보를 받은 뒤에는 징계 절차를 진행할 수 없고, 수사기관 수사개시 통보 뒤에는 진행하지 않을 수 있다고 법이 구분한다.", "answer": true, "why": "개시 통보를 받은 뒤 감사원 조사와 수사기관 수사에서 징계 절차를 진행할 수 있는 범위를 다르게 정해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261010-090-wdbk.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
