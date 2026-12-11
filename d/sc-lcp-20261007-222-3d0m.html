@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
-<title>내가 고소한 사건, 그 뒤에 챙길 것들</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<title>1심 판결 뒤에도 고소인이 챙길 절차가 있을까?</title>
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "내가 고소한 사건, 그 뒤에 챙길 것들", "myth": "상대가 항소하면 형이 무거워진다", "teaser": "고소 뒤 절차를 정리 중이라면 — 남은 절차의 순서와 챙길 것을 1분이면 점검합니다.", "icon": "⚖️", "time": "약 1분", "start": "Q1", "nq_min": 3, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "1심 판결을 받은 뒤, 지금 신경 쓰이는 상황은?", "why": "상대의 움직임에 따라 챙길 절차가 갈려서요.", "options": [{"label": "상대가 항소해 2심이 진행 중이다", "next": "Q2"}, {"label": "보복성 협박·회유를 받고 있다", "next": "Q2"}, {"label": "상대가 사망했다는 말을 들었다", "next": "Q3"}, {"label": "외국인 상대라 나가버릴까 걱정된다", "next": "Q3"}]}, "Q2": {"text": "그 상황에서 지금 가장 확인하고 싶은 것은?", "why": "확인할 것이 정해져야 준비가 순서대로 돼요.", "options": [{"label": "형량과 남은 절차가 어떻게 되는지", "next": "Q4"}, {"label": "보복 협박을 어떻게 기록하고 대응할지", "next": "Q4"}, {"label": "받을 손해배상을 어디까지 챙길 수 있는지", "next": "Q4"}]}, "Q3": {"text": "그 소식으로 지금 확인하려는 것은?", "why": "사망하면 손해배상 채무는 상속인에게 승계되고, 외국인이면 출국 시점이 먼저예요.", "options": [{"label": "상속인이 누구이고 어디까지 책임지나", "next": "Q4"}, {"label": "출국을 막으려면 지금 무엇을 해야 하나", "next": "Q4"}, {"label": "사건이 국적과 상관없이 어떻게 진행되나", "next": "Q4"}]}, "Q4": {"text": "마지막으로, 지금까지의 기록과 남은 걱정은 어떤가요?", "why": "판결문·협박 기록·출국정지 요청 자료를 한곳에 모아야 다음 절차에서 그대로 쓸 수 있어요.", "options": [{"label": "항소 여부와 형량 걱정이 남아 있다", "next": "A"}, {"label": "상대 사망·상속인 확인이 남았다", "next": "B"}, {"label": "출국정지 요청 여부를 확인해야 한다", "next": "C"}, {"label": "보복 협박 기록을 정리해야 한다", "next": "D"}, {"label": "집행유예·보호관찰 준수사항이 걸린다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "항소·형량 확인 완료", "title": "항소 여부와 형량 걱정은 정리됐어요.", "why": "상대의 항소 여부와 형량, 남은 절차를 중심으로 확인했다고 답하셨어요.", "fact": "상대가 항소하면 형이 무거워진다는 걱정과 달리, 법은 상대 쪽 항소에서 1심 형보다 무거운 형을 막아 두었어요.", "basis": "형사소송법 제368조는 피고인이 항소한 사건과 피고인을 위하여 항소한 사건에서 원심판결의 형보다 무거운 형을 선고할 수 없다고 정합니다(불이익변경의 금지). 민법 제1005조에 따라 상속인은 피상속인의 재산에 관한 포괄적 권리의무를 승계하므로, 받을 손해배상은 상속인을 상대로 이어집니다.", "caution": "불이익변경금지는 형량에만 걸리는 원칙이에요. 손해배상이나 사건 절차는 따로 챙겨야 해요.", "checklist": ["판결문 보관: 1심 판결문과 사건 기록을 한곳에 모으세요.", "항소 확인: 항소 여부와 접수 사건 번호를 확인하세요.", "기한 적기: 통지가 오면 받은 날짜를 달력에 적으세요.", "손해배상 정리: 입은 손해와 증빙을 따로 목록화하세요."], "share_summary": "판단 이유: 상대의 항소 여부와 형량, 남은 절차를 중심으로 확인했다고 답하셨어요.\n지금 할 일: 1심 판결문과 사건 기록을 한곳에 모으세요 / 항소 여부와 접수 사건 번호를 확인하세요 / 입은 손해와 증빙을 목록화하세요.\n주의: 불이익변경금지는 형량에만 걸리는 원칙이에요. 손해배상이나 사건 절차는 따로 챙겨야 해요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "check", "tag": "사망·상속인 확인", "title": "상대가 사망해도 받을 배상은 남아 있어요.", "why": "상대 사망 소식에 상속인이 누구이고 어디까지 책임지나 확인하려 한다고 답하셨어요.", "fact": "사망하면 사건이 그냥 사라진다고 생각하기 쉽지만, 형사 절차만 닫히고 손해배상 채무는 상속으로 이어져요.", "basis": "상대가 사망하면 형사사건은 공소권 없음으로 닫히지만, 민사상 손해배상 채무는 민법 제1005조에 따라 상속인이 상속개시된 때부터 포괄적 권리의무를 승계합니다. 일신에 전속한 것은 승계되지 않으므로, 채무의 범위는 재산 관계를 기준으로 따집니다.", "caution": "공소권 없음으로 형사 절차가 닫혀도 민사 청구가 없어지는 것은 아니에요. 다만 기간이 길어지면 불리해질 수 있어요.", "checklist": ["상속인 확인: 상속인이 있는지 어디서 확인할지 적으세요.", "손해 내역: 입은 손해와 증빙 자료를 날짜순으로 모으세요.", "사건 기록: 형사 사건이 어떻게 닫혔는지 기록을 남기세요.", "상담 예약: 청구 대상과 범위는 상담으로 확인하세요."], "share_summary": "판단 이유: 상대 사망 소식에 상속인이 누구이고 어디까지 책임지나 확인하려 한다고 답하셨어요.\n지금 할 일: 상속인이 있는지 어디서 확인할지 적으세요 / 입은 손해와 증빙을 날짜순으로 모으세요 / 형사 사건이 어떻게 닫혔는지 기록을 남기세요.\n주의: 공소권 없음으로 형사 절차가 닫혀도 민사 청구가 없어지는 것은 아니에요. 다만 기간이 길어지면 불리해질 수 있어요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "출국정지 요청 점검", "title": "출국 여부부터 확인하고 요청 순서를 잡아 보세요.", "why": "출국정지 요청 여부를 확인해야 한다고 답셨고, 사건이 국적과 상관없이 진행된다는 점도 함께 확인했어요.", "fact": "상대가 외국인이라면 사건 중에 나가버릴 수 있어서, 절차보다 요청 시점이 먼저 가려져야 해요.", "basis": "출입국관리법 제29조는 법무부장관이 제4조제1항·제2항 각 호에 해당하는 외국인에 대하여 출국을 정지할 수 있다고 정합니다. 형법 제2조는 대한민국 영역 내에서 죄를 범한 내국인과 외국인 모두에게 본법을 적용하므로, 국적과 상관없이 절차가 이어집니다.", "caution": "출국정지 요청은 요건이 있어요. 나간 뒤에는 절차가 달라지니 이른 편이 낫습니다.", "checklist": ["요청 시점: 고소·수사 단계에서 출국정지 요청을 검토하세요.", "접수 확인: 요청 접수 여부와 결과를 확인하세요.", "신상 기록: 상대의 국적과 체류 정보를 기록해 두세요.", "창구 확인: 진행 담당 수사기관 창구를 적어 두세요."], "share_summary": "판단 이유: 출국정지 요청 여부를 확인해야 한다고 답셨고, 사건이 국적과 상관없이 진행된다는 점도 확인했어요.\n지금 할 일: 고소·수사 단계에서 출국정지 요청을 검토하세요 / 요청 접수 여부와 결과를 확인하세요 / 상대의 국적과 체류 정보를 기록해 두세요.\n주의: 출국정지 요청은 요건이 있어요. 나간 뒤에는 절차가 달라지니 이른 편이 낫습니다.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "보복 협박 기록 정리", "title": "보복 협박은 기록이 곧 대응이에요.", "why": "보복 협박 기록을 정리해야 한다고 답하셨어요.", "fact": "협박은 참고 넘어간다고 잊히는 통념과 달리, 보복 목적의 협박은 법이 별도로 무겁게 보는 범죄예요.", "basis": "특정범죄 가중처벌 등에 관한 법률 제5조의9는 자기 또는 타인의 형사사건의 수사·재판과 관련해 고소·고발, 진술, 증언, 자료제출에 대한 보복의 목적으로 형법 제250조제1항의 죄를 범한 사람을 사형·무기 또는 10년 이상의 징역에 처한다고 정합니다. 고소·고발을 취소하게 하는 목적인 경우도 마찬가지입니다.", "caution": "기록은 사실에 기초해야 해요. 과장이나 왜곡은 기록의 신뢰를 떨어뜨려 오히려 불리해질 수 있어요.", "checklist": ["날짜·내용: 협박이 온 날짜와 말한 내용을 그대로 적으세요.", "수단 기록: 전화·문자·대면 여부와 함께 남기세요.", "원본 보존: 메시지와 녹음은 원본 그대로 보관하세요.", "추가 피해 대비: 더 나아가면 즉시 신고 창구로 알리세요."], "share_summary": "판단 이유: 보복 협박 기록을 정리해야 한다고 답하셨어요.\n지금 할 일: 협박이 온 날짜와 내용을 그대로 적으세요 / 전화·문자·대면 여부와 함께 남기세요 / 메시지와 녹음은 원본 그대로 보관하세요.\n주의: 기록은 사실에 기초해야 해요. 과장이나 왜곡은 기록의 신뢰를 떨어뜨려 불리해질 수 있어요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "준수사항 이행 확인", "title": "준수사항 이행 여부를 확인해서 처분 흔들림을 줄이세요.", "why": "집행유예·보호관찰 준수사항이 걸린다고 답하셨어요.", "fact": "집행유예면 끝이라고 생각하기 쉽지만, 준수사항 위반은 선고 자체가 취소로 이어질 수 있어요.", "basis": "형법 제64조 제2항은 보호관찰이나 사회봉사 또는 수강을 명한 집행유예를 받은 자가 준수사항이나 명령을 위반하고 그 정도가 무거운 때에는 집행유예의 선고를 취소할 수 있다고 정합니다.", "caution": "위반 판단은 정도를 따져요. 일정이 어려우면 미리 연락해서 조정하는 편이 낫습니다.", "checklist": ["이행 확인: 보고 일정과 이행 여부를 달력에 적으세요.", "연락 창구: 담당 보호관찰소 연락처를 확인하세요.", "증거 보관: 이행한 내용의 확인 자료를 모으세요.", "문의 경로: 어려우면 담당 기관에 미리 상담하세요."], "share_summary": "판단 이유: 집행유예·보호관찰 준수사항이 걸린다고 답하셨어요.\n지금 할 일: 보고 일정과 이행 여부를 달력에 적으세요 / 담당 보호관찰소 연락처를 확인하세요 / 이행한 내용의 확인 자료를 모으세요.\n주의: 위반 판단은 정도를 따져요. 일정이 어려우면 미리 연락해서 조정하는 편이 낫습니다.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "1심 판결 뒤에도 고소인이 챙길 절차가 있을까?", "myth": "상대가 항소하면 형이 무거워진다", "teaser": "고소 뒤 절차를 정리 중이라면 — 남은 절차의 순서와 챙길 것을 1분이면 점검합니다.", "icon": "⚖️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 2, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "1심 판결을 받은 사건에서 지금 확인할 것은 무엇인가요?", "why": "상대의 항소, 사망, 출국 우려 등 상황에 따라 확인할 기록과 절차가 달라요.", "options": [{"label": "피고인만 항소한 것이 확인돼 형량이 걱정된다", "next": "A"}, {"label": "상대가 사망해 손해배상 채무가 걱정된다", "next": "B"}, {"label": "외국인 상대의 출국정지 요건과 요청 경로가 궁금하다", "next": "C"}, {"label": "보복 협박 또는 집행유예 준수사항을 확인하려 한다", "next": "Q2"}, {"label": "항소 주체를 모르거나 다른 상황이다", "next": "F"}]}, "Q2": {"text": "지금 우선 확인할 사안은 무엇인가요?", "why": "보복 목적의 협박과 집행유예 준수사항은 확인할 기록과 창구가 달라요.", "options": [{"label": "보복 목적의 협박·회유를 받고 있다", "next": "D"}, {"label": "집행유예·보호관찰 준수사항을 이행 중이다", "next": "E"}, {"label": "어느 쪽인지 모르거나 다른 사안이다", "next": "F"}]}}, "outcomes": {"A": {"grade": "high", "tag": "피고인 단독 항소 확인", "title": "피고인만 항소했다면 1심보다 무거운 형은 선고할 수 없어요.", "why": "피고인만 항소한 것이 확인됐다고 답하셨어요.", "fact": "상대가 항소하면 형이 무거워진다는 걱정과 달리, 법은 상대 쪽 항소에서 1심 형보다 무거운 형을 막아 두었어요.", "basis": "형사소송법 제368조는 피고인이 항소한 사건과 피고인을 위하여 항소한 사건에서 원심판결의 형보다 무거운 형을 선고할 수 없다고 정합니다(불이익변경의 금지).", "caution": "불이익변경금지는 형량에만 걸리는 원칙이에요. 손해배상이나 사건 절차는 따로 챙겨야 해요.", "checklist": ["판결문 보관: 1심 판결문과 사건 기록을 한곳에 모으세요.", "항소 확인: 항소장과 사건기록에서 항소한 사람이 누구인지 확인하세요.", "기한 적기: 통지가 오면 받은 날짜를 달력에 적으세요.", "손해배상 정리: 입은 손해와 증빙을 따로 목록화하세요."], "share_summary": "판단 이유: 피고인만 항소한 것이 확인됐다고 답하셨어요.\n지금 할 일: 1심 판결문과 사건 기록을 한곳에 모으세요 / 항소장과 사건기록에서 항소한 사람이 누구인지 확인하세요 / 통지가 오면 받은 날짜를 달력에 적으세요.\n주의: 불이익변경금지는 형량에만 걸리는 원칙이에요. 손해배상이나 사건 절차는 따로 챙겨야 해요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "check", "tag": "사망·상속인 확인", "title": "상대의 사망만으로 손해배상 채무가 자동으로 사라지는 것은 아니에요.", "why": "상대 사망 소식에 상속인이 누구이고 어디까지 책임지나 확인하려 한다고 답하셨어요.", "fact": "민사상 손해배상 채무는 상속과 함께 승계될 수 있어, 상대의 사망만으로 바로 결론 내릴 수 없어요.", "basis": "민법 제1005조에 따라 상속인은 상속개시된 때부터 피상속인의 재산에 관한 포괄적 권리·의무를 승계하지만, 일신에 전속한 것은 승계하지 않습니다.", "caution": "상속인과 실제 채무 범위는 상속 관련 기록과 재산 관계를 확인해야 해요.", "checklist": ["상속인 확인: 상속인이 있는지 어디서 확인할지 적으세요.", "손해 내역: 입은 손해와 증빙 자료를 날짜순으로 모으세요.", "사건 기록: 형사 사건이 어떻게 닫혔는지 기록을 남기세요.", "상담 예약: 청구 대상과 범위는 상담으로 확인하세요."], "share_summary": "판단 이유: 상대 사망 소식에 상속인이 누구이고 어디까지 책임지나 확인하려 한다고 답하셨어요.\n지금 할 일: 상속인이 있는지 어디서 확인할지 적으세요 / 입은 손해와 증빙을 날짜순으로 모으세요 / 형사 사건이 어떻게 닫혔는지 기록을 남기세요.\n주의: 상속인과 실제 채무 범위는 상속 관련 기록과 재산 관계를 확인해야 해요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "출국정지 요건·경로 확인", "title": "출국정지 요건과 요청 경로를 확인할 단계예요.", "why": "외국인 상대의 출국정지 요건과 요청 경로가 궁금하다고 답하셨어요.", "fact": "외국인에 대한 출국정지는 법에 정한 요건을 충족하는지 확인해야 해요.", "basis": "출입국관리법 제29조는 법무부장관이 제4조제1항·제2항 각 호에 해당하는 외국인에 대하여 출국을 정지할 수 있다고 정합니다. 형법 제2조는 대한민국 영역 내에서 죄를 범한 내국인과 외국인 모두에게 본법을 적용하므로, 국적과 상관없이 절차가 이어집니다.", "caution": "출국정지는 법무부장관이 법정 요건에 따라 할 수 있으므로, 자동으로 적용된다고 생각하지 마세요.", "checklist": ["요건 확인: 출입국관리법 제29조가 정한 출국정지 요건을 확인하세요.", "자료 정리: 상대의 국적·체류 상황과 사건 진행 기록을 모으세요.", "요청 경로: 담당 수사기관이나 변호인에게 신청 경로를 물어보세요."], "share_summary": "판단 이유: 외국인 상대의 출국정지 요건과 요청 경로가 궁금하다고 답하셨어요.\n지금 할 일: 출입국관리법 제29조가 정한 출국정지 요건을 확인하세요 / 상대의 국적·체류 상황과 사건 진행 기록을 모으세요 / 담당 수사기관이나 변호인에게 신청 경로를 물어보세요.\n주의: 출국정지는 법무부장관이 법정 요건에 따라 할 수 있으므로, 자동으로 적용된다고 생각하지 마세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "보복 협박 기록 정리", "title": "보복 협박은 기록이 곧 대응이에요.", "why": "보복 협박 기록을 정리해야 한다고 답하셨어요.", "fact": "협박은 참고 넘어간다고 잊히는 통념과 달리, 보복 목적의 협박은 법이 별도로 무겁게 보는 범죄예요.", "basis": "특정범죄 가중처벌 등에 관한 법률 제5조의9는 자기 또는 타인의 형사사건의 수사·재판과 관련해 고소·고발, 진술, 증언, 자료제출에 대한 보복의 목적으로 형법 제250조제1항의 죄를 범한 사람을 사형·무기 또는 10년 이상의 징역에 처한다고 정합니다. 고소·고발을 취소하게 하는 목적인 경우도 마찬가지입니다.", "caution": "기록은 사실에 기초해야 해요. 과장이나 왜곡은 기록의 신뢰를 떨어뜨려 오히려 불리해질 수 있어요.", "checklist": ["날짜·내용: 협박이 온 날짜와 말한 내용을 그대로 적으세요.", "수단 기록: 전화·문자·대면 여부와 함께 남기세요.", "원본 보존: 메시지와 녹음은 원본 그대로 보관하세요.", "추가 피해 대비: 더 나아가면 즉시 신고 창구로 알리세요."], "share_summary": "판단 이유: 보복 협박 기록을 정리해야 한다고 답하셨어요.\n지금 할 일: 협박이 온 날짜와 내용을 그대로 적으세요 / 전화·문자·대면 여부와 함께 남기세요 / 메시지와 녹음은 원본 그대로 보관하세요.\n주의: 기록은 사실에 기초해야 해요. 과장이나 왜곡은 기록의 신뢰를 떨어뜨려 불리해질 수 있어요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "준수사항 이행 확인", "title": "준수사항 이행 여부를 확인해서 처분 흔들림을 줄이세요.", "why": "집행유예·보호관찰 준수사항이 걸린다고 답하셨어요.", "fact": "집행유예면 끝이라고 생각하기 쉽지만, 준수사항 위반은 선고 자체가 취소로 이어질 수 있어요.", "basis": "형법 제64조 제2항은 보호관찰이나 사회봉사 또는 수강을 명한 집행유예를 받은 자가 준수사항이나 명령을 위반하고 그 정도가 무거운 때에는 집행유예의 선고를 취소할 수 있다고 정합니다.", "caution": "위반 판단은 정도를 따져요. 일정이 어려우면 미리 연락해서 조정하는 편이 낫습니다.", "checklist": ["이행 확인: 보고 일정과 이행 여부를 달력에 적으세요.", "연락 창구: 담당 보호관찰소 연락처를 확인하세요.", "증거 보관: 이행한 내용의 확인 자료를 모으세요.", "문의 경로: 어려우면 담당 기관에 미리 상담하세요."], "share_summary": "판단 이유: 집행유예·보호관찰 준수사항이 걸린다고 답하셨어요.\n지금 할 일: 보고 일정과 이행 여부를 달력에 적으세요 / 담당 보호관찰소 연락처를 확인하세요 / 이행한 내용의 확인 자료를 모으세요.\n주의: 위반 판단은 정도를 따져요. 일정이 어려우면 미리 연락해서 조정하는 편이 낫습니다.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "check", "tag": "사건 기록과 쟁점 확인", "title": "상황이 분명하지 않다면 판결문과 사건 기록부터 확인하세요.", "why": "이 진단의 갈래와 현재 상황을 연결하기 어렵다고 답하셨어요.", "fact": "항소·사망·출국정지·보복·준수사항은 각각 확인할 내용이 달라요.", "basis": "이 진단은 고소 사건의 몇 가지 사후 상황을 나누어 확인합니다. 현재 절차와 걱정되는 내용을 판결문·통지서·사건 기록과 함께 변호인에게 보여주고 해당 쟁점을 확인하세요.", "caution": "사건 기록을 확인하기 전에는 이 진단 결과만으로 법적 결론을 내리지 마세요.", "checklist": ["1심 판결문과 최근 사건 통지서를 모으세요.", "현재 걱정되는 일과 발생한 시점을 적으세요.", "해당 절차를 변호인이나 담당 기관에 확인하세요."], "share_summary": "판단 이유: 이 진단의 갈래와 현재 상황을 연결하기 어렵다고 답하셨어요.\n지금 할 일: 1심 판결문과 최근 사건 통지서를 모으세요 / 현재 걱정되는 일과 발생한 시점을 적으세요 / 해당 절차를 변호인이나 담당 기관에 확인하세요.\n주의: 사건 기록을 확인하기 전에는 이 진단 결과만으로 법적 결론을 내리지 마세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "피고인만 항소해도 항소심에서 1심보다 더 무거운 형이 선고될 수 있다.", "answer": false, "why": "피고인이 항소한 사건과 피고인을 위해 항소한 사건에는 1심보다 무거운 형을 선고할 수 없어요."}, {"id": "C2", "statement": "상속인은 피상속인의 재산상 권리·의무를 승계하지만, 일신에 전속한 것은 승계하지 않는다.", "answer": true, "why": "민법은 재산상 권리·의무의 승계를 정하면서 일신에 전속한 것은 예외로 두고 있어요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261007-222-3d0m.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
