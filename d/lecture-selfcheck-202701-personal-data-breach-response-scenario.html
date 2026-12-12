@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-21 | 회사 개인정보 유출 대응 — 상황 대응 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  .scene{border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}.scene .role{font-size:13px;color:#6b7280;margin-bottom:6px}.scene .step{font-weight:700;margin:8px 0 4px}
+  .choice{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:8px 0;background:#fff}input[type=radio]{margin-top:2px;margin-right:10px}.choice .txt{flex:1;font-size:14px}
+  .err{color:#dc2626;font-size:13px;margin:6px 0;display:none}.note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+  .path{font-size:13px;color:#4b5563;background:#f9fafb;border-radius:6px;padding:8px 12px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-21 · 회사 개인정보 유출 대응</h1>
+    <div class="small">상황 대응 자가점검 · 약 7~9분 · 법무팀·CPO·보안·홍보 대상</div>
+    <p>개인정보 유출 대응의 실제 압박 장면입니다. 장면마다 역할·시점·제약을 읽고 첫 행동과 뒤따르는 선택을 골라주세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1(인지·초동)·모듈 3(72시간 통지·신고)·모듈 4(수탁사·SaaS)의 실제 압박 장면을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="small" id="progbar"></div>
+    <div id="scene"></div>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전 장면</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">상황 대응 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const SCENES=[
+{sid:'b1',role:'역할: 법무팀 담당자 | 시점: 직원이 고객정보를 외부 AI에 붙여 넣은 사실을 알게 됨 | 제약: 보안팀은 이상 접속 경보를 이미 받음',
+ title:'장면 1 — 언제 알았는가',
+ text:'직원이 고객 목록을 외부 생성형 AI 서비스에 붙여 넣었다는 사실을 팀장이 다음 날 알았다. 보안팀은 이상 접속 경보를 이미 받았다. 첫 행동으로 가장 적절한 것은?',
+ opts:['증거를 남기지 않기 위해 서버와 계정을 즉시 삭제한다','경보 시각·내부 보고 시각·유출 확정 시각을 단계별로 기록해 인지 시각 0h를 잠그고, 차단 조치와 증거보존 순서를 정한다(전문가 호출, 접속 기록 보존)','유출이 확정될 때까지 기다린다','직원에게만 조용히 처리하라고 한다'],
+ nextText:'법 제34조 제1항의 72시간 기산점은 “알게 되었을 때”다. 가장 이른 시각(경보 시각)을 기준으로 보수적으로 잠그고, 끄거나 삭제하기 전에 보존 지시를 먼저 한다. 생성형 AI 입력의 법적 성질은 단정하지 않고 사실 서사로 다룬다.',
+ wrong:'삭제·방치·은폐는 72시간 기산점과 증거를 잃게 하고 확산을 키운다.'},
+{sid:'b2',role:'역할: 법무팀 담당자 | 시점: 72시간 만료 임박 | 제약: 유출 규모 미확정, 담당자는 “조사 끝나고 한번에” 선호',
+ title:'장면 2 — 72시간이 다가온다',
+ text:'유출 규모가 확정되지 않았는데 72시간 만료가 다가온다. 담당자는 "조사가 끝난 뒤 한 번에 알리자"고 한다. 어떻게 대응해야 하는가?',
+ opts:['확정될 때까지 통지를 미룬다','원칙적으로 72시간 이내 통지하되, 제1·2호를 확인하지 못하면 확인된 내용과 제3~6호를 우선 통지하고 추가 확인 사항은 즉시 통지한다. 연락처를 모르면 홈페이지 30일 이상 게시로 갈음하고, 해킹 등 침해사고는 정보통신서비스 제공자에 한해 정보통신망법 24시간 신고를 별도 검토한다','모든 항목이 확정될 때까지 통지를 보류한다','통지 후에는 보완하지 않는다'],
+ nextText:'완벽한 통지문을 기다리면 기한을 놓친다. 법정 구조는 확인된 것부터 알리고(우선 통지) 보완하는 것이다(시행령 제39조). 침해사고 24시간 신고는 정보통신서비스 제공자에 한하며, 개인정보법 신고와 대체 관계는 별도 판단이 필요하다.',
+ wrong:'“확정 뒤 한 번에”로 미루면 72시간을 놓쳐 과태료 위험을 키운다.'},
+{sid:'b3',role:'역할: 법무팀 담당자 | 시점: 외부 AI 수탁사에서 접속 이상 통보가 늦게 도착 | 제약: “수탁사가 책임진다”는 인식',
+ title:'장면 3 — 수탁사 사고 통보',
+ text:'고객 문의 분류에 쓰던 외부 AI 서비스 수탁사에서 접속 이상이 발생했다는 통보가 위탁 회사에 늦게 도착했다. 어떻게 대응해야 하는가?',
+ opts:['수탁사가 책임지므로 위탁 회사는 아무것도 하지 않는다','수탁사 통보 요청서로 사실·시점·범위·조치를 확보하고, 위탁 문서(목적·범위·재위탁·안전조치·감독·손해배상)와 위탁자의 감독 의무를 확인한다. 수탁사가 책임을 지더라도 위탁 회사의 독자적 통지·신고 의무와 평판 부담은 줄지 않는다','수탁사 통보를 기다리기만 한다','기한을 넘겨도 무관하다'],
+ nextText:'법 제26조는 위탁 문서·교육·점검·감독 의무를 정한다. 수탁자에게 준용되는 규정과 위탁자의 독자 통지·신고 의무는 별개다. 수탁사 통보는 도달 시각 기준으로 기산하고, 사실·범위·조치를 문서로 받아 위탁자 스스로 통지·신고를 판단한다.',
+ wrong:'수탁사 책임에 기대면 위탁자의 독자 의무와 기한을 놓쳐 과징금·평판 위험이 커진다.'}
+];
+let idx=0,sel=[];
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('progbar').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const s=SCENES[idx];document.getElementById('progbar').textContent=`장면 ${idx+1} / 3`;document.getElementById('scene').innerHTML=`<div class="scene"><div class="role">${s.role}</div><div class="step">${s.title}</div><p>${s.text}</p></div>`;document.getElementById('opts').innerHTML=s.opts.map((o,i)=>`<label class="choice"><input type="radio" name="o" value="${i}"><span class="txt">${o}</span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';const r=sel[idx];if(r!==undefined){Array.from(document.getElementById('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from(document.getElementById('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<SCENES.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;SCENES.forEach((s,i)=>{if(sel[i]===0)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('progbar').textContent='3 / 3 장면';
+let summary='';if(ok>=2){summary='유출 대응의 첫 행동과 기한·위탁자 의무를 잘 구분하고 있습니다. 기산점 잠금과 우선 통지가 강점입니다.';}else if(ok===1){summary='일부 장면에서 대응 순서를 놓칠 수 있습니다. 0h 기산점 기록, 우선 통지, 위탁자 독자 의무를 보완하세요.';}else{summary='압박 상황에서 첫 행동을 잘못 잡을 위험이 있습니다. 기록→기한 판단→통지 순서를 다시 점검하세요.';}$('rsummary').textContent=summary;
+let gaps='';SCENES.forEach((s,i)=>{if(sel[i]!==0){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${s.sid.toUpperCase()}</strong><br>${s.wrong}<br><strong>[실무 차이]</strong> ${s.nextText}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">모든 장면에서 적절한 첫 행동을 선택했습니다. 응용 과제: 가상 유출로 인지 시점 기록표와 우선 통지 판단표를 작성해 보세요.</div>`;
+let advice='<h3>장면별 해설과 연결 실습</h3>';SCENES.forEach((s,i)=>{const mine=sel[i]!==undefined?s.opts[sel[i]]:`미응답 (정답: ${s.opts[0]})`;advice+=`<div class="path"><strong>${s.title}</strong><br>내 선택: ${mine}<br>해설: ${s.nextText}</div>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
