@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-16 | 중대재해 사전준비·사후대응 — 상황 대응 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  .scene{border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}.scene .role{font-size:13px;color:#6b7280;margin-bottom:6px}.scene .step{font-weight:700;margin:8px 0 4px}
+  .choice{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:8px 0;background:#fff}input[type=radio]{margin-top:2px;margin-right:10px}.choice .txt{flex:1;font-size:14px}
+  .err{color:#dc2626;font-size:13px;margin:6px 0;display:none}.note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+  .path{font-size:13px;color:#4b5563;background:#f9fafb;border-radius:6px;padding:8px 12px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-16 · 중대재해 사전준비·사후대응</h1>
+    <div class="small">상황 대응 자가점검 · 약 7~9분 · 법무팀(EHS·인사·사업부 협업) 대상</div>
+    <p>중대재해 사전·사후의 실제 압박 장면입니다. 장면마다 역할·시점·제약을 읽고 첫 행동과 뒤따르는 선택을 골라주세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 5(사고 직후 조치)·모듈 6(기록·조사 대응)·모듈 7(재발방지·시정)의 실제 압박 장면을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="small" id="progbar"></div>
+    <div id="scene"></div>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전 장면</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">상황 대응 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const SCENES=[
+{sid:'b1',role:'역할: 사내 법무팀 담당자 | 시점: 중대재해 발생 직후 | 제약: 현장이 혼란하고 기억이 엇갈림',
+ title:'장면 1 — 사고 직후의 첫 시간',
+ text:'작업 중 중대재해가 발생했다. 현장관리자가 "원인부터 조사하자"며 현장 정리를 제안한다. 법무팀의 첫 행동으로 가장 적절한 것은?',
+ opts:['원인 조사를 위해 현장을 먼저 정리한다','작업중지·대피 등 법정 조치가 이뤄졌는지 확인하고, 대장③에 시각·조치·근거·수행자·보고 상대·방식을 기록하며 지체 없이 보고가 이뤄지도록 챙긴다','보고는 상황 정리 후 하기로 한다','기록은 나중에 기억으로 정리한다'],
+ nextText:'산안법 제54조는 즉시 작업중지·대피 등 필요 조치 + 알게 된 때 지체 없이 보고를 정한다. 법무팀의 역할은 지시가 아니라 기록과 법정 조치 누락 확인이다. 현장 보존·은폐 금지 의무와도 연결된다.',
+ wrong:'현장을 먼저 정리하면 법정 조치·현장 보존·보고 시각 기록을 놓쳐 위기 대응의 기초를 무너뜨린다.'},
+{sid:'b2',role:'역할: 사내 법무팀 담당자 | 시점: 사고 후 산업재해조사표 제출 단계 | 제약: 근로자대표 확인·이견첨부 필요',
+ title:'장면 2 — 산재조사표 제출',
+ text:'산업재해조사표를 제출해야 한다. 담당자가 "빨리 내자"며 근로자대표 확인 절차를 생략하려 한다. 어떻게 해야 하는가?',
+ opts:['확인 없이 조사표만 제출한다','근로자대표 확인·이견첨부를 원칙대로 처리하고(시행규칙 제73조), 제출 기한(발생일부터 1개월 내)과 기록 보존 기한(원인기록 3년, 시행령 13조 서면 5년)을 달력에 표시한다','기한은 신경 쓰지 않는다','근로자 의견은 무시한다'],
+ nextText:'산업재해조사표는 근로자대표 확인·이견첨부가 원칙이다. 기록마다 기한·기산점이 달라(조사표 1개월, 원인기록 3년, 시행령 13조 서면 5년) 문서 유형별로 달력에 표시하고 담당을 정한다.',
+ wrong:'근로자대표 확인을 생략하거나 기한을 놓치면 절차상 하자와 기록 누락이 생긴다.'},
+{sid:'b3',role:'역할: 사내 법무팀 담당자 | 시점: 사고 후 재발방지 대책 수립 | 제약: 이행 확인 주체가 아직 없음',
+ title:'장면 3 — 재발방지 대책의 이행 확인',
+ text:'사고 후 재발방지 대책을 세웠다. 그런데 반년 뒤 점검에서 일부 조치가 여전히 미완료로 남아 있다. 처음부터 어떻게 관리했어야 하는가?',
+ opts:['대책 문서만 잘 만들어 두면 된다','미완료 항목마다 담당·자원·기한·확인자를 붙이고, 경영책임자 보고 일자·지시·이행 확인까지 대장②에 한 줄로 연결한다. 미이행 시 인력·예산 추가 편성 등 조치 구조를 둔다','이행 확인은 형식적으로 표시한다','예산은 요청하지 않는다'],
+ nextText:'법 제4조 제1항 제2·3호와 시행령 제5조 제2항 구조를 대장②의 “자원 요청·배정, 경영책임자 보고·지시, 이행 확인” 칸으로 옮긴다. 시정은 대책 수립이 아니라 이행 확인 기록까지 이어져야 증적이 된다.',
+ wrong:'대책만 세우고 이행 확인을 연결하지 않으면 반년 뒤에도 미완료가 남아, 사고 후 대장의 빈칸으로 드러난다.'}
+];
+let idx=0,sel=[];
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('progbar').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const s=SCENES[idx];document.getElementById('progbar').textContent=`장면 ${idx+1} / 3`;document.getElementById('scene').innerHTML=`<div class="scene"><div class="role">${s.role}</div><div class="step">${s.title}</div><p>${s.text}</p></div>`;document.getElementById('opts').innerHTML=s.opts.map((o,i)=>`<label class="choice"><input type="radio" name="o" value="${i}"><span class="txt">${o}</span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';const r=sel[idx];if(r!==undefined){Array.from(document.getElementById('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from(document.getElementById('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<SCENES.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;SCENES.forEach((s,i)=>{if(sel[i]===0)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('progbar').textContent='3 / 3 장면';
+let summary='';if(ok>=2){summary='사고 직후 조치와 기록·시정 루프의 순서를 잘 구분하고 있습니다. 기록과 이행 확인을 연결하는 점이 강점입니다.';}else if(ok===1){summary='일부 장면에서 대응 순서를 놓칠 수 있습니다. 사고 직후 작업중지·대피·지체없는 보고, 조사표 확인 절차, 이행 확인 연결을 보완하세요.';}else{summary='압박 상황에서 첫 행동을 잘못 잡을 위험이 있습니다. 법정 조치→기록→시정 루프 순서를 다시 점검하세요.';}$('rsummary').textContent=summary;
+let gaps='';SCENES.forEach((s,i)=>{if(sel[i]!==0){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${s.sid.toUpperCase()}</strong><br>${s.wrong}<br><strong>[실무 차이]</strong> ${s.nextText}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">모든 장면에서 적절한 첫 행동을 선택했습니다. 응용 과제: 가상 사고 1건으로 대장③ 조치 로그를 시각순으로 작성해 보세요.</div>`;
+let advice='<h3>장면별 해설과 연결 실습</h3>';SCENES.forEach((s,i)=>{const mine=sel[i]!==undefined?s.opts[sel[i]]:`미응답 (정답: ${s.opts[0]})`;advice+=`<div class="path"><strong>${s.title}</strong><br>내 선택: ${mine}<br>해설: ${s.nextText}</div>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
