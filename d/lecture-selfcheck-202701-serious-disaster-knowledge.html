@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-16 | 중대재해 사전준비·사후대응 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-16 · 중대재해 사전준비·사후대응</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀(EHS·인사·사업부 협업) 대상</div>
+    <p>이 과정은 조문 해설이 아니라 이행증적 대장 워크숍입니다. 경영책임자의 안전·보건 확보의무가 누구의 권한·예산으로, 어떤 서면 증적으로, 어떤 점검·시정 루프로 굴러가는지 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1(의무-증적 대장)·모듈 2(반기 점검)·모듈 3(위험성평가)·모듈 4(도급)·모듈 5(사고 직후 조치)·모듈 6(기록·조사)·모듈 7(재발방지·시정)의 판단 기준을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'모듈 1',q:'중대재해처벌법상 안전·보건 확보의무를 조직으로 번역한 대장을 만들 때, 가장 적절한 접근은?',
+ opts:['조문 번호를 외워서 목록으로 만든다','의무 항목마다 책임자(직위)·권한·예산 근거·증적(서면) 위치·점검 주기를 연결하고, 비어 있는 칸은 미완료로 표시해 시정 대장으로 넘긴다','증적은 나중에 필요할 때 만든다','5년 보관은 모든 회사 문서에 일률 적용된다'],
+ fb:['조문 암기만으로는 조직에 정착하지 않는다.','정답. 의무는 “책임자·권한·증적” 세 칸이 모두 찬 상태로 관리한다. 시행령 제13조는 조치 이행 사항 서면을 이행한 날부터 5년 보관하도록 정하지만, 모든 문서에 일률 확대하지 않는다.','증적은 이행 시점에 남겨야 한다.','시행령 제13조 서면의 5년 보관을 모든 문서로 확대 해석하지 않는다.'],
+ ans:1,gap:'의무를 조문 암기로만 두면 책임자·권한·증적 누락을 발견하지 못해 사고 후 빈칸이 드러난다.',
+ tool:'모듈 1 대장① 의무-증적 대장 뼈대'},
+{id:'a2',m:'모듈 2',q:'반기 1회 점검이 붙는 항목(시행령 제4조 제3·5·7·8·9호, 제5조)을 점검할 때 유의할 점은?',
+ opts:['점검 일자만 기록하면 충분하다','직접 점검과 보고 수령을 구분하고, 미이행 발견 시 조치 연결을 칸으로 두며, 직접 점검하지 않으면 점검 후 지체 없이 결과를 보고받는다','점검은 형식적으로 한 번 하면 된다','미이행은 기록하지 않는다'],
+ fb:['점검의 증적은 “했다”가 아니라 발견과 조치다.','정답. 직접 점검/보고 수령을 구분하고, 미이행 조치 연결을 대장에 두며, 직접 점검하지 않으면 점검 후 지체 없이 보고받는다.','형식적 점검은 미이행을 숨긴다.','미이행 기록이 시정 루프의 출발점이다.'],
+ ans:1,gap:'점검을 “일자만 남기는 형식”으로 하면 발견한 위험과 그 조치가 증적으로 남지 않는다.',
+ tool:'모듈 2 반기 점검 계획표·결과 보고 양식'},
+{id:'a3',m:'모듈 3',q:'위험성평가의 증적과 과태료 적용에 대한 설명으로 옳은 것은?',
+ opts:['위험성평가서 한 장만 있으면 된다','근로자 참여·결과 공유·기록(3년 보존)·경영책임자 보고·개선을 하나의 평가 건에 묶어 관리한다. 과태료 적용은 50인 이상(건설공사 50억원 이상) 2027-01-01, 미만 2028-01-01로 구분한다','근로자 참여는 필요 없다','과태료 적용일은 규모와 무관하다'],
+ fb:['평가서 한 장으로는 부족하다.','정답. 참여·공유·기록(3년)·보고·개선을 묶어 관리하고, 과태료 적용일은 규모별로 구분한다(산안법 제36조, 시행규칙 제37조의4).','산안법 제36조는 근로자 참여를 정한다.','과태료 적용일은 규모별로 다르다.'],
+ ans:1,gap:'위험성평가를 평가서 한 장으로 보면 참여·공유·기록 증적을 놓치고, 규모별 과태료 적용일도 혼동한다.',
+ tool:'모듈 3 위험성평가 증적 묶음 점검표'},
+{id:'a4',m:'모듈 4',q:'중대재해처벌법 제5조(도급)에 따른 점검에서 유의할 점은?',
+ opts:['도급인이면 모든 제3자 종사자 재해에 무조건 책임진다','제3자 종사자 재해 방지를 위해 제4조 조치를 하되, 시설·장비·장소 등에 대한 실질적 지배·운영·관리 책임이 있는 경우에 한정된다. 산안법 도급인 판결(2023도14674·2024도5902)은 참고 견해로만 소개하고 직접 판결로 단정하지 않는다','계약서에 안전 조항이 있으면 점검은 불필요하다','도급 점검은 계약서 검토로 끝난다'],
+ fb:['도급인 책임은 실질적 지배·운영·관리 책임에 한정된다.','정답. 제5조는 실질적 지배·운영·관리 책임이 있는 경우로 한정하고, 산안법 도급인 판결은 참고 견해로만 소개한다. 도급 점검은 시설·장비·장소 관리 사실과 기록의 확인이다.','계약서 조항만으로 도급 점검이 끝나지 않는다.','도급 점검은 계약서 검토가 아니라 관리 사실·기록 확인이다.'],
+ ans:1,gap:'제5조를 “도급인이면 무조건 책임”으로 오해하면 실질 지배 기준을 놓치고, 도급 점검을 계약서 검토로 축소한다.',
+ tool:'모듈 4 도급 기준·절차 점검표'},
+{id:'a5',m:'모듈 5',q:'중대재해가 발생했을 때 사업주의 법정 조치로 옳은 것은?',
+ opts:['사고 원인을 먼저 조사한 뒤 조치한다','즉시 작업을 중지시키고 근로자를 대피시키는 등 필요 조치를 하고(산안법 제54조 제1항), 알게 된 때 지체 없이 고용노동부장관에게 보고한다(제54조 제2항)','보고는 다음 날 하면 된다','현장을 정리한 뒤 보고한다'],
+ fb:['작업중지·대피가 우선이다.','정답. 즉시 작업중지·대피 등 필요 조치 + 알게 된 때 지체 없이 보고(제54조). 구체적 시간 기한은 조문에 없으므로 지어내지 않는다.','“지체 없이” 보고해야 한다.','현장 정리는 보고·조사와 충돌할 수 있다.'],
+ ans:1,gap:'조사·정리부터 하면 작업중지·대피·지체없는 보고라는 법정 조치를 놓치고 현장 보존 의무와도 충돌한다.',
+ tool:'모듈 5 대장③ 사고 직후 조치 로그'},
+{id:'a6',m:'모듈 6',q:'사고 관련 기록의 보존·제출 기한에 대한 설명으로 옳은 것은?',
+ opts:['모든 기록은 5년 보관이다','산업재해조사표는 사망·3일 이상 휴업 시 발생일부터 1개월 내 제출, 산안법 원인기록은 3년, 중처법 시행령 제13조 서면은 이행일부터 5년으로 기한·기산점·문서 목적이 서로 다르다','조사표는 기한이 없다','근로자대표 확인은 필요 없다'],
+ fb:['기록마다 기한·기산점이 다르다.','정답. 산재조사표 1개월 제출(시행규칙 제73조), 원인기록 3년(제164조), 시행령 제13조 서면 5년으로 구분한다. 조사표는 근로자대표 확인·이견첨부가 원칙이다.','조사표는 1개월 내 제출이다.','근로자대표 확인 절차가 있다.'],
+ ans:1,gap:'기록을 모두 “5년”으로 뭉치면 조사표 1개월 제출, 원인기록 3년 같은 기한·기산점을 놓친다.',
+ tool:'모듈 6 기록 패키지 점검표'},
+{id:'a7',m:'모듈 7',q:'사고 후 재발방지·시정 조치를 증적으로 남기려면 어떻게 해야 하는가?',
+ opts:['대책을 세우면 끝이다','미완료 항목마다 담당·자원·기한·확인자를 붙이고 경영책임자 보고 일자, 보고를 받은 뒤의 지시, 이행 확인까지 한 줄로 이어지게 한다(법 제4조 제1항 제2·3호, 시행령 제5조 제2항 구조)','이행 확인은 생략한다','예산 요청은 하지 않는다'],
+ fb:['대책 수립만으로는 증적이 되지 않는다.','정답. 담당·자원·기한·확인자 + 보고·지시·이행 확인을 한 줄로 연결한다. 미이행 시 인력·예산 추가 편성 등 조치(시행령 제5조 제2항)로 구조화한다.','이행 확인이 증적의 핵심이다.','예산·자원 배정 근거가 필요하다.'],
+ ans:1,gap:'대책만 세우고 이행 확인을 연결하지 않으면 반년 뒤에도 미완료가 남아 사고 후 빈칸으로 드러난다.',
+ tool:'모듈 7 대장② 상향보고·시정 대장'},
+{id:'a8',m:'모듈 8',q:'사고 후 대응의 품질, 그리고 중처법 적용 단위에 대한 설명으로 옳은 것은?',
+ opts:['사고 후 대응만 잘하면 된다','사고 후 대응의 품질은 사고 전 대장의 칸이 얼마나 채워져 있었는지로 드러난다. 적용 단위는 “경영상의 일체를 이루는 활동단위”로 판단한 대법원 2025도15060을 짧게 참고하되, 이를 모든 기업의 “50인 기준”으로 일반화하지 않는다','적용 단위는 항상 법인 전체다','사전 대장은 사후와 무관하다'],
+ fb:['사후 대응은 사전 대장과 연결된다.','정답. 사고 후 대응 품질은 사고 전 대장의 충실도로 드러난다. 적용 단위는 경영상 일체를 이루는 활동단위(2025도15060)로 판단하며, 이를 모든 기업의 50인 기준으로 일반화하지 않는다.','적용 단위를 법인 전체로 단정하지 않는다.','사전 대장이 사후 대응의 토대다.'],
+ ans:1,gap:'사후 대응만 준비하거나 적용 단위를 잘못 잡으면 사고 전 빈칸과 적용 범위 판단에서 흔들린다.',
+ tool:'모듈 8 가상 사고 역추적 시뮬레이션'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='중대재해 대응의 판단 기준을 잘 확인하고 있습니다. 대장 3종의 법적 뼈대와 기한 구분이 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 의무-증적 대장, 사고 직후 조치, 기록 기한 구분이 보완 대상입니다.';}else{summary='기본 판단 기준 확인이 필요합니다. 대장 3종 구조와 사고 직후 조치부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 자기 회사 의무 항목 하나를 골라 책임자·권한·증적 대장을 채워 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
