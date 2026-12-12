@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-12 한 조항의 위력 — 고급 거래구조·국제계약 지식·판단 기준 자가점검</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Nanum Gothic", "Malgun Gothic", sans-serif; line-height: 1.6; color: #1a1a1a; background:#f7f8fa; margin:0; padding:0; }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 16px; background:#ffffff; min-height:100vh; }
+  .screen { display:none; animation: fadeIn 0.25s ease; }
+  .screen.active { display:block; }
+  @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+  .card { border:1px solid #d7dbe0; border-radius:12px; padding:20px; margin-bottom:16px; background:#fff; }
+  h1 { font-size:20px; margin:0 0 8px 0; color:#0f3d66; }
+  h2 { font-size:16px; margin:16px 0 8px 0; color:#0f3d66; border-bottom:2px solid #0f3d66; padding-bottom:4px;}
+  p { margin:8px 0; }
+  .muted { color:#6b7280; font-size:14px; }
+  .tag { display:inline-block; font-size:11px; background:#eef2f7; color:#2c5f8a; padding:2px 8px; border-radius:10px; margin-right:6px;}
+  .btn { background:#0f3d66; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-size:15px; cursor:pointer; width:100%; margin-top:8px; }
+  .btn:disabled { background:#b9c4d0; cursor:not-allowed; }
+  .btn.secondary { background:#eef2f7; color:#0f3d66; border:1px solid #b9c4d0; }
+  .btn-row { display:flex; gap:8px; margin-top:12px; }
+  .btn-row .btn { flex:1; }
+  .progress { height:6px; background:#e2e6ea; border-radius:3px; margin:10px 0; overflow:hidden;}
+  .progress-bar { height:100%; background:#0f3d66; width:0%; transition:width 0.3s; }
+  .q-num { display:inline-block; background:#0f3d66; color:#fff; border-radius:50%; width:24px; height:24px; line-height:24px; text-align:center; font-size:13px; margin-right:8px; vertical-align:middle;}
+  .question { font-size:16px; font-weight:600; margin:12px 0 14px 0; }
+  .choices { display:flex; flex-direction:column; gap:8px; }
+  .choice { display:flex; align-items:center; padding:12px 14px; border:1.5px solid #c9d1db; border-radius:10px; background:#fbfdff; cursor:pointer; transition:all .15s; }
+  .choice:hover { border-color:#0f3d66; background:#eef6fc; }
+  .choice.selected { border-color:#0f3d66; background:#dbeafe; }
+  .choice input { margin-right:12px; width:20px; height:20px; accent-color:#0f3d66; }
+  .choice-text { flex:1; font-size:15px; }
+  .feedback { margin-top:10px; padding:10px 14px; border-radius:8px; display:none; font-size:14px; }
+  .feedback.ok { background:#e7f7ec; border:1px solid #4caf50; color:#1e5a2e; }
+  .feedback.no { background:#fdecec; border:1px solid #ef5350; color:#b3282d; }
+  .result { display:none; }
+  .result.active { display:block; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:12px; font-size:12px; font-weight:700; }
+  .badge.s { background:#e7f7ec; color:#1e5a2e; }
+  .badge.m { background:#fff9e6; color:#7a6200; }
+  .badge.w { background:#fdecec; color:#b3282d; }
+  .gap-item { border-left:3px solid #ef5350; padding:8px 12px; margin:8px 0; background:#fdecec; border-radius:0 8px 8px 0; font-size:14px;}
+  .gap-item .step { color:#b3282d; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; display:block;}
+  .strength { border-left:3px solid #4caf50; padding:8px 12px; margin:8px 0; background:#e7f7ec; border-radius:0 8px 8px 0; font-size:14px;}
+  .restart-note { margin-top:14px; font-size:13px; color:#6b7280; border-top:1px solid #e2e6ea; padding-top:10px;}
+  .lecture-guide { margin-top:18px; border:1px solid #d7dbe0; border-radius:10px; padding:14px; background:#fbfdff;}
+  .lecture-guide h3 { margin:0 0 8px 0; font-size:15px; color:#0f3d66;}
+  .lecture-guide ul { margin:6px 0 0 18px; padding:0;}
+  .lecture-guide li { margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="screen-start" class="screen active">
+    <h1>법무팀-12 | 한 조항의 위력 — 고급 거래구조·국제계약</h1>
+    <p class="muted tag">지식·판단 기준 자가점검 (A)</p>
+    <p class="muted">영문 조항의 동사·조건·예외·우선순위가 만드는 의무 강도, 권한·서명·전자기록의 증거 리스크, 국제 준거법·관할·중재의 집행가능성, COC·MAC·양도·투자자 동의권, IP·노무·데이터·AI 조항의 권리 귀속을 점검합니다. </p>
+    <div class="card">
+      <h2>이 점검의 목적</h2>
+      <p>거래 문구를 번역하는 데서 멈추지 않고, 조항의 기능을 권리·위험·통제·운영 증거로 바꾸어 거래 선택지를 설계하는 능력을 점검합니다. 정답을 외우는 문제가 아니라, 내가 놓친 조건을 실제 거래 장면으로 확인하는 도구입니다.</p>
+      <p>문항 수: <b>8문항</b> | 예상 소요: 약 6~8분 | 강의 연결: 법무팀-12 전체 차시(모듈 1~8)</p>
+    </div>
+    <button class="btn" id="btn-start">시작하기</button>
+    <div class="restart-note">선택은 이 화면(tab) 메모리에만 유지됩니다. 이름·연락처·사건 내용을 입력하지 않으며, 응답을 외부로 저장·전송하지 않습니다.</div>
+  </div>
+
+  <div id="screen-quiz" class="screen">
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="qCounter" class="muted"></div>
+    <h2 id="qTheme" class="muted"></h2>
+    <div class="question" id="qText"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="btn-row" id="btnNav" style="display:none;">
+      <button class="btn secondary" id="btn-prev">이전</button>
+      <button class="btn" id="btn-next">다음</button>
+    </div>
+  </div>
+
+  <div id="screen-result" class="screen result">
+    <h1 id="resultTitle">점검 결과</h1>
+    <div id="resultBadge"></div>
+    <p id="resultSummary" class="muted"></p>
+    <h2>발견된 공백</h2>
+    <div id="gaps"></div>
+    <h2>확인할 강의 차시</h2>
+    <div id="relatedModules"></div>
+    <div class="btn-row" style="margin-top:16px;">
+      <button class="btn secondary" id="btn-restart">처음부터 다시 풀기</button>
+    </div>
+    <div class="lecture-guide">
+      <h3>강의 안내 — 법무팀-12 한 조항의 위력 — 고급 거래구조·국제계약</h3>
+      <p class="muted">이 점검은 법무팀-12 강의의 핵심 차시와 연결됩니다.</p>
+      <ul>
+        <li><b>모듈 1~8:</b> English drafting(의무·재량·노력·해석), 권한·서명·전자·완전합의, 국제 준거법·관할·중재, COC·MAC·양도 제한, 투자·주주·통제권, IP·라이선스·기술이전, 고용·프리랜서·경업금지, 디지털·데이터·AI 조항</li>
+      </ul>
+      <p class="muted" style="margin-top:10px;"><b>공개 소개·신청 링크:</b> 확인되지 않음. 위 차시명과 실습 내용을 법무팀 강의 담당자에게 문의하시기 바랍니다.</p>
+    </div>
+    <div class="restart-note">평가 근거는 응답과 문제에 주어진 조건뿐입니다. 개인·회사의 위험도나 법적 결론을 단정하지 않으며, 수강을 유도하기 위한 불안 조장 문구는 포함하지 않습니다.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const QUIZ = [
+    {
+      id: "A01",
+      theme: "모듈 1 · English drafting",
+      q: "계약서에 'B shall use commercially reasonable efforts'라고만 적혀 있습니다. 이 조항의 의무 강도를 판단할 때 가장 먼저 확인해야 할 것은?",
+      choices: [
+        {t:"'best efforts'보다 강하므로 자동으로 강한 의무가 생긴다.", ok:false, fb:"오답. 단어 하나로 자동 결론을 내리지 않고 계약 전체·준거법·사실을 확인한다."},
+        {t:"노력의 기준·비용·기간·예외·증거 의무 등을 계약 전체와 함께 확인한다.", ok:true, fb:"정확. 의무 동사뿐 아니라 조건·기한·예외·증거·구제의 연결을 본다. (강의 모듈 1)"},
+        {t:"번역본이 원문과 다르면 번역본을 우선한다.", ok:false, fb:"오답. 계약의 언어 우선 조항과 체결본을 먼저 확인한다."},
+        {t:"상대방이 성실하게 이행하면 의무를 다한 것이다.", ok:false, fb:"오답. 'commercially reasonable efforts'의 기준과 비용 상한을 구체화해야 한다."}
+      ]
+    },
+    {
+      id: "A02",
+      theme: "모듈 2 · 권한·서명·전자·완전합의",
+      q: "이메일 담당자가 합의한 부속조건과 서명본의 완전합의(entire agreement) 조항이 충돌합니다. 가장 올바른 대응은?",
+      choices: [
+        {t:"완전합의 조항이 있으므로 이메일 합의는 모두 무효이다.", ok:false, fb:"오답. 완전합의는 과거 대화를 지우는 문장이 아니라 어떤 기록을 남길지 정하는 문장이다."},
+        {t:"서명자 권한, 문서 버전, 첨부·보존 경로를 확인하고, 완전합의 조항이 보존해야 할 문서를 문서 목록에 포함시킨다.", ok:true, fb:"정확. 권한·승인→서명본→첨부·버전→변경 통제→보존·검색 순서로 검토한다. (강의 모듈 2)"},
+        {t:"서명본만 유효하므로 이메일은 무시한다.", ok:false, fb:"오답. 이메일 교섭 경위와 서명자 권한을 함께 확인해야 한다."},
+        {t:"전자서명이 있으면 권한 확인이 불필요하다.", ok:false, fb:"오답. 전자서명과 대표권·위임장·이사회 승인은 별도로 확인해야 한다."}
+      ]
+    },
+    {
+      id: "A03",
+      theme: "모듈 3 · 국제 준거법·관할·중재",
+      q: "한국 준거법을 선택했지만 해외 법원 전속관할을 택한 계약입니다. 분쟁 시 가장 먼저 확인해야 할 것은?",
+      choices: [
+        {t:"한국 준거법이므로 한국 법원에서만 다툴 수 있다.", ok:false, fb:"오답. 준거법과 재판관할은 별개의 문제다."},
+        {t:"준거법·관할·중재지·언어·집행국가를 분리해 분쟁 경로 의사결정표를 만든다.", ok:true, fb:"정확. 법률선택을 당사자·자산·증거·집행지 지도와 함께 검토한다. (강의 모듈 3)"},
+        {t:"중재합의만 있으면 모든 국가에서 자동 집행된다.", ok:false, fb:"오답. 국가별 승인·집행 요건이 있다."},
+        {t:"해외 법원 전속관할이면 한국 법원은 관할이 없다.", ok:false, fb:"오답. 국제재판관할 합의의 요건 구조와 예외를 확인해야 한다."}
+      ]
+    },
+    {
+      id: "A04",
+      theme: "모듈 4 · COC·MAC·양도 제한",
+      q: "계약에 'prior written consent' (사전 서면 동의) 조항이 있습니다. 내부 조직 개편 시 이 조항이 적용될지 판단할 때 가장 먼저 확인해야 할 것은?",
+      choices: [
+        {t:"모든 조직 개편에 동의가 필요하다.", ok:false, fb:"오답. 직접/간접 COC, 계열사 예외, 경쟁사, 내부개편 여부를 구분해야 한다."},
+        {t:"양도 금지의 범위(직접·간접 COC, 계열사 예외, 경쟁사, 내부개편)와 통지·동의 기간을 확인한다.", ok:true, fb:"정확. '양도 금지는 상대방이 누구와 계약하게 되는지 통제하는 장치'로 본다. (강의 모듈 4)"},
+        {t:"조직 개편은 내부 사항이므로 계약 상대방에게 알릴 필요가 없다.", ok:false, fb:"오답. 통제권 변경 트리거에 내부개편이 포함되는지 확인해야 한다."},
+        {t:"동의 조항이 있으면 모든 변경이 자동으로 무효이다.", ok:false, fb:"오답. 동의 요건과 예외, 대체구제를 확인해야 한다."}
+      ]
+    },
+    {
+      id: "A05",
+      theme: "모듈 5 · 투자·주주·통제권",
+      q: "투자계약서에 'investor consent required' 조항이 있습니다. 이 동의권의 강도를 판단할 때 가장 중요한 것은?",
+      choices: [
+        {t:"투자자가 모든 사항에 동의권을 가진다.", ok:false, fb:"오답. 동의권의 범위가 너무 넓으면 운영 지연·희석·청산우선의 누적이 생긴다."},
+        {t:"대상행위·금액 threshold·동의기간·의견협의·교착 해소·희석산식·청산순위를 확인한다.", ok:true, fb:"정확. 권리의 존재보다 발동요건·기간·교착해소·정보권의 운영을 표시한다. (강의 모듈 5)"},
+        {t:"동의권 조항만 있으면 투자자가 항상 유리하다.", ok:false, fb:"오답. 동의권의 강도와 범위를 거래 단계와 통제권의 문제로 검토해야 한다."},
+        {t:"지분율만 보면 동의권의 강도를 알 수 있다.", ok:false, fb:"오답. 지분율보다 의사결정 속도와 종료 시 배분이 중요하다."}
+      ]
+    },
+    {
+      id: "A06",
+      theme: "모듈 6 · IP·라이선스·기술이전",
+      q: "계약에 'all rights belong to A'라고만 적혀 있습니다. 이 귀속 조항의 위험을 점검할 때 가장 먼저 확인해야 할 것은?",
+      choices: [
+        {t:"모든 권리가 A에게 있으므로 문제가 없다.", ok:false, fb:"오답. '모든'이라는 단어는 기존기술·개량·납품물·오픈소스 예외로 분해해야 한다."},
+        {t:"Background/Foreground, 소유권·라이선스·개량·재허여·에스크로·보증을 구분해 표로 만든다.", ok:true, fb:"정확. 기술거래에서 가장 위험한 단어는 '모든'이며, 모든 권리는 운영할 수 있는 권리목록으로 바꿔야 한다. (강의 모듈 6)"},
+        {t:"소스코드 접근권은 기본으로 포함된다.", ok:false, fb:"오답. 소스코드·빌드·라이선스·개량·제3자 권리·보안·반환·에스크로를 확인해야 한다."},
+        {t:"귀속 조항 하나만으로 기술이전 권리를 확정한다.", ok:false, fb:"오답. 권리의 대상·지역·기간·매체·목적·종료 후를 표로 만들어야 한다."}
+      ]
+    },
+    {
+      id: "A07",
+      theme: "모듈 7 · 고용·프리랜서·경업금지",
+      q: "프리랜서 계약서에 지휘·근태·전속·경업금지가 누적되어 있습니다. 가장 먼저 확인해야 할 것은?",
+      choices: [
+        {t:"계약서 문구대로 프리랜서를 대한다.", ok:false, fb:"오답. 계약상 명칭과 실제 인력 운영의 차이를 먼저 찾아야 한다."},
+        {t:"지휘·시간·장소·도구·대체가능성·보수·전속·종료·경업을 실제 운영과 함께 확인한다.", ok:true, fb:"정확. 법률 결론을 미리 정하지 않고 사실 질문·운영 체크를 먼저 한다. (강의 모듈 7)"},
+        {t:"프리랜서이므로 근로자성 문제가 없다.", ok:false, fb:"오답. 실제 운영이 문구보다 더 강한 증거가 된다."},
+        {t:"경업금지 조항만 있으면 충분하다.", ok:false, fb:"오답. 제한의 범위와 기간, 결과물 귀속, 비밀정보를 확인해야 한다."}
+      ]
+    },
+    {
+      id: "A08",
+      theme: "모듈 8 · 디지털·데이터·AI 조항",
+      q: "계약에 '서비스 개선을 위해 사용'이라고만 적힌 데이터 조항이 있습니다. 가장 먼저 확인해야 할 것은?",
+      choices: [
+        {t:"'서비스 개선'이므로 모든 데이터 사용이 허용된다.", ok:false, fb:"오답. 목적·금지목록·보존·감사·사고통지로 구체화해야 한다."},
+        {t:"데이터 역할, 목적·범위, 보안, 재위탁, 국외이전, 보존·삭제, AI 학습·출력을 구분해 확인한다.", ok:true, fb:"정확. AI 조항은 소유권 논쟁보다 입력·처리·출력·학습·로그를 분리할 때 안전해진다. (강의 모듈 8)"},
+        {t:"개인정보만 동의받으면 데이터 사용에 문제가 없다.", ok:false, fb:"오답. 처리위탁·국외이전·AI 학습·출력물·감사를 모두 확인해야 한다."},
+        {t:"비식별 처리했으니 자유롭게 학습에 사용할 수 있다.", ok:false, fb:"오답. 처리·결합 가능성, 계약, 다른 법령을 확인해야 한다. 자동 허용이 아니다."}
+      ]
+    }
+  ];
+
+  let state = { idx: 0, answers: {}, started: false };
+
+  const elStart = document.getElementById('screen-start');
+  const elQuiz = document.getElementById('screen-quiz');
+  const elResult = document.getElementById('screen-result');
+  const elProgress = document.getElementById('progressBar');
+  const elCounter = document.getElementById('qCounter');
+  const elTheme = document.getElementById('qTheme');
+  const elQText = document.getElementById('qText');
+  const elChoices = document.getElementById('choices');
+  const elFeedback = document.getElementById('feedback');
+  const elNav = document.getElementById('btnNav');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const btnStart = document.getElementById('btn-start');
+  const btnRestart = document.getElementById('btn-restart');
+
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function render(){
+    const q = QUIZ[state.idx];
+    elCounter.textContent = `문항 ${state.idx + 1} / ${QUIZ.length}`;
+    elTheme.textContent = q.theme;
+    elQText.textContent = q.q;
+    elProgress.style.width = ((state.idx + 1) / QUIZ.length * 100) + '%';
+    elChoices.innerHTML = '';
+    q.choices.forEach((c,i)=>{
+      const div = document.createElement('div');
+      div.className = 'choice';
+      div.innerHTML = `<input type="radio" name="q" id="c${i}" value="${i}"><span class="choice-text">${c.t}</span>`;
+      const inp = div.querySelector('input');
+      if(state.answers[state.idx]===i) inp.checked=true, div.classList.add('selected');
+      inp.addEventListener('change',()=>{
+        document.querySelectorAll('.choice').forEach(x=>x.classList.remove('selected'));
+        div.classList.add('selected');
+        state.answers[state.idx] = i;
+        elFeedback.style.display='none';
+        btnNext.disabled = false;
+      });
+      elChoices.appendChild(div);
+    });
+    btnPrev.disabled = (state.idx===0);
+    btnNext.disabled = !(state.idx in state.answers);
+    elNav.style.display = 'flex';
+    elFeedback.style.display = 'none';
+  }
+
+  function showFeedback(idx){
+    const q = QUIZ[idx];
+    const ans = state.answers[idx];
+    const c = q.choices[ans];
+    elFeedback.className = c.ok ? 'feedback ok' : 'feedback no';
+    elFeedback.textContent = (c.ok?'정답: ':'다시 확인: ') + c.fb;
+    elFeedback.style.display = 'block';
+  }
+
+  btnStart.addEventListener('click',()=>{
+    state.started = true;
+    showScreen('screen-quiz');
+    render();
+  });
+
+  btnPrev.addEventListener('click',()=>{
+    if(state.idx>0){ state.idx--; render(); }
+  });
+
+  btnNext.addEventListener('click',()=>{
+    showFeedback(state.idx);
+    if(state.idx < QUIZ.length-1){
+      setTimeout(()=>{ state.idx++; render(); }, 900);
+    } else {
+      finish();
+    }
+  });
+
+  function finish(){
+    let correct = 0;
+    QUIZ.forEach((q,i)=>{ if(q.choices[state.answers[i]]?.ok) correct++; });
+    const gaps = [];
+    QUIZ.forEach((q,i)=>{
+      const c = q.choices[state.answers[i]];
+      if(!c?.ok){
+        gaps.push({
+          id: q.id,
+          theme: q.theme,
+          answer: c?t(c.t):'미응답',
+          correct: q.choices.find(x=>x.ok).t,
+          fb: q.choices.find(x=>x.ok).fb,
+          module: q.theme
+        });
+      }
+    });
+
+    const badge = document.getElementById('resultBadge');
+    const summary = document.getElementById('resultSummary');
+    const title = document.getElementById('resultTitle');
+
+    if(correct === QUIZ.length){
+      badge.className='badge s'; badge.textContent='전체 정답 — 확인된 강점';
+      title.textContent='모든 항목을 정확히 판정했습니다';
+      summary.textContent=`${correct}/${QUIZ.length} 정답. 한 조항의 위력 핵심 판단 기준을 정확히 이해하고 있습니다.`;
+      document.getElementById('gaps').innerHTML = '<div class="strength"><span class="step">강점</span>영문 drafting, 권한·서명·완전합의, 국제 준거법·관할·중재, COC·MAC·양도, 투자·통제권, IP·라이선스, 고용·프리랜서, 디지털·데이터·AI 등 강의의 핵심 판단 기준을 빠짐없이 확인했습니다.</div>';
+    } else if(correct >= QUIZ.length*0.6){
+      badge.className='badge m'; badge.textContent='대부분 정답 — 보완 필요';
+      title.textContent='대부분을 정확히 판정했지만, 놓친 기준이 있습니다';
+      summary.textContent=`${correct}/${QUIZ.length} 정답. 아래 '발견된 공백'을 실무 장면과 연결해 보강하시기 바랍니다.`;
+    } else {
+      badge.className='badge w'; badge.textContent='확인 필요 — 기초 보강';
+      title.textContent='놓친 판단 기준이 여러 개입니다';
+      summary.textContent=`${correct}/${QUIZ.length} 정답. 강의 차시를 다시見て, 적용 대입 시 반드시 확인해야 할 조건을 정리하시기 바랍니다.`;
+    }
+
+    const gapEl = document.getElementById('gaps');
+    if(gaps.length===0){
+      gapEl.innerHTML = '<div class="strength"><span class="step">공백 없음</span>모든 문항에서 핵심 판단 기준을 정확히 확인했습니다.</div>';
+    } else {
+      gapEl.innerHTML = gaps.map(g=>`
+        <div class="gap-item">
+          <span class="step">${g.id} · ${g.theme}</span>
+          내 응답: <b>${g.answer}</b><br>
+          빠뜨린 조건: ${g.correct}<br>
+          실무에서 생기는 차이: ${g.fb}<br>
+          관련 차시에서 연습할 판단·도구: ${g.theme}의 실습과 체크리스트에서 해당 조건을 계약서에 대입해 판정 연습
+        </div>
+      `).join('');
+    }
+
+    const modSet = [...new Set(gaps.map(g=>g.module))];
+    const modEl = document.getElementById('relatedModules');
+    if(modSet.length===0){
+      modEl.innerHTML = '<p class="muted">모든 차시를 정확히 이해했습니다. 심화 적용 사례로 넘어가시기 바랍니다.</p>';
+    } else {
+      modEl.innerHTML = '<ul>' + modSet.map(m=>`<li><b>${m}</b> — 해당 모듈의 실습과 체크리스트를 다시 수행하고, 계약서에 대입해 판정 연습하십시오.</li>`).join('') + '</ul>';
+    }
+
+    showScreen('screen-result');
+  }
+
+  btnRestart.addEventListener('click',()=>{
+    state = { idx: 0, answers: {}, started: true };
+    showScreen('screen-quiz');
+    render();
+  });
+
+  document.addEventListener('keydown',(e)=>{
+    if(document.getElementById('screen-quiz').classList.contains('active') && elNav.style.display!=='none'){
+      const map = {'1':0,'2':1,'3':2,'4':3,'ArrowLeft':'prev','ArrowRight':'next','ArrowUp':'prev','ArrowDown':'next','Enter':'next',' ':'next'};
+      const act = map[e.key];
+      if(act==='prev'||act==='next'){
+        e.preventDefault();
+        if(act==='prev'){ if(state.idx>0){state.idx--; render();} }
+        else if(act==='next'){ if(state.idx in state.answers){ showFeedback(state.idx); if(state.idx<QUIZ.length-1){setTimeout(()=>{state.idx++;render();},900);} else {finish();} } }
+      } else if(typeof act==='number'){
+        const r = elChoices.querySelectorAll('input[type=radio]')[act];
+        if(r){ r.checked=true; r.dispatchEvent(new Event('change')); btnNext.disabled=false; }
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>
