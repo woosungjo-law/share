@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-14 | 거래처 회생·파산 대응 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-14 · 거래처 회생·파산 대응</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀·재무팀(매출채권 큰 B2B) 대상</div>
+    <p>우리 회사는 멀쩡한데 거래처가 회생·파산 절차에 들어가는 상황입니다. “이 돈, 받을 수 있나요?”라는 질문에 순서대로 답하기 위한 판단 기준을 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1(도산 징후)·모듈 2(회생채권 vs 공익채권)·모듈 3(담보·상계)·모듈 4(확답최고권)·모듈 5(채권신고·실권)·모듈 6(부인권 방어)·모듈 7(연대보증)·모듈 8(인가·매각)의 판단 기준을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns">
+      <button class="secondary" id="prev">이전</button>
+      <button id="next">다음</button>
+    </div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'모듈 1',q:'거래처 대표가 "회생절차를 준비 중"이라 구두 통보해 왔다. 다음 날 출고 예정 물량이 있다. 가장 적절한 초기 대응은?',
+ opts:['즉시 거래를 완전 중단한다','완전 중단은 최후 수단이다. 물량 축소·결제주기 단축·현금 결제 전환을 먼저 검토하고, 통보 사실과 미수금·출고 대기 물량을 24시간 안에 기록한다','신청 전 미지급을 이유로 공급을 거절한다','아무 조치 없이 정상 거래를 계속한다'],
+ fb:['완전 중단은 거래처를 더 빨리 쓰러뜨려 기존 채권 회수 가능성을 낮출 수 있다.','정답. 완전 중단은 마지막 카드다. 신청 전 미지급을 이유로 한 공급 거절은 제한되고(제122조), 통보 순간의 사실을 24시간 안에 기록하는 것이 선의/악의 판단의 기초가 된다.','신청 전 미지급을 이유로 한 공급 거절은 제한된다(채무자회생법 제122조 제1항).','무대응은 채권 보전과 부인권 대응 기록을 놓친다.'],
+ ans:1,gap:'완전 중단을 첫 카드로 쓰면 회수율이 떨어지고, 통보 시점 기록을 놓치면 부인권 분쟁에서 선의 입증이 어려워진다.',
+ tool:'모듈 1 도산 징후 스코어카드 · 내부 보고 메모'},
+{id:'a2',m:'모듈 2',q:'미수금을 회생채권과 공익채권으로 나눌 때, 다음 중 공익채권으로 취급되는 것은?',
+ opts:['개시결정 전에 발생한 모든 미수금','개시신청 전 20일 이내의 계속적·정상적 영업활동으로 공급한 물건 대금(제179조 제1항 제8호의2)','개시결정 이후 발생한 모든 채권을 무조건 회생채권으로 본다','신고하지 않은 채권은 모두 공익채권이 된다'],
+ fb:['개시결정 전 채권은 원칙적으로 회생채권이다.','정답. 개시신청 전 20일 이내의 계속적·정상적 영업활동 공급분은 공익채권이다(제179조 제1항 제8호의2).','개시 후 공급분도 공익채권이 될 수 있다. 구간별로 나눠야 한다.','공익채권은 신고 없이 수시 변제 대상이고, 회생채권은 신고가 필수다.'],
+ ans:1,gap:'채권을 “1.99억 하나”로 뭉치면 개시 전·후, 20일 이내 구간을 나누지 못해 협상 카드와 회수 전략을 놓친다.',
+ tool:'모듈 2 4구간 채권 분류 워크시트 · 변제율 계산표'},
+{id:'a3',m:'모듈 3',q:'담보권(별제권)과 상계권에 대한 설명으로 옳은 것은?',
+ opts:['별제권자는 파산절차 안에서만 담보를 실행할 수 있다','별제권은 파산절차 밖에서 독자적으로 실행할 수 있고, 부족액은 별도 파산채권 신고가 필요하다','개시 후에 취득한 채권으로도 자유롭게 상계할 수 있다','뒤늦게 설정한 담보는 항상 유효하다'],
+ fb:['별제권은 절차 밖에서 독자 실행이 가능하다.','정답. 별제권은 절차 밖 독자 실행이 가능하고 부족액은 별도 파산채권 신고가 필요하다. 상계는 원칙 허용이나 개시 후 취득 채권 등은 제한되고, 뒤늦은 담보는 부인권 대상이 될 수 있다.','개시 후 취득 채권 등은 상계가 제한된다.','뒤늦은 담보 설정은 오히려 부인권 대상이 될 수 있다.'],
+ ans:1,gap:'담보·상계의 실행 범위와 부인권 위험을 구분하지 못하면 회수 우선순위를 높이려다 오히려 되돌려받는 위험을 키운다.',
+ tool:'모듈 3 담보·상계 점검표 · 상계 의사표시문'},
+{id:'a4',m:'모듈 4',q:'계약서에 "회생·파산 신청 시 자동해지" 조항을 넣어두었다. 관리인이 이행 여부를 미루며 계속 물건만 받아갈 때 법무팀이 취할 수 있는 조치는?',
+ opts:['자동해지 조항만 믿고 기다린다','확답최고권(상당한 기간을 정한 최고)을 행사한다. 관리인이 확답하지 않으면 해제·해지권을 포기한 것으로 본다(제119조 제2항)','스스로 공급을 즉시 중단한다','관리인의 결정을 무기한 기다린다'],
+ fb:['도산해지조항은 관리인의 쌍방미이행 선택권과 충돌해 그대로 작동하지 않을 수 있다.','정답. 확답최고권을 행사하면 관리인의 침묵을 계약 유지·공익채권 취득으로 전환할 수 있다(제119조 제2항).','신청 전 미지급을 이유로 한 중단은 제한될 수 있다.','무기한 대기는 신규 채권이 공익채권으로 확정될 기회를 놓친다.'],
+ ans:1,gap:'자동해지 조항만 믿으면 관리인의 선택권 앞에서 무력해지고, 신규 공급분을 공익채권으로 확정할 기회를 놓친다.',
+ tool:'모듈 4 확답최고 공문 템플릿 · 공익채권 변제 요청서'},
+{id:'a5',m:'모듈 5',q:'채권신고 기간을 놓쳤다. 어떤 구제 수단이 있는가?',
+ opts:['신고기간이 지나면 어떤 경우에도 회수할 수 없다','책임질 수 없는 사유로 신고하지 못한 경우 사유 종료 후 1개월 내 추완신고가 가능하다(제152조). 관리인이 채권자목록에서 누락한 경우도 실권 예외 요건을 검토한다','관리인에게 구두로 알리면 신고한 것으로 본다','추완신고에는 기간 제한이 없다'],
+ fb:['추완신고와 관리인 누락 예외가 있다.','정답. 추완신고(책임질 수 없는 사유 + 1개월 내 불변기간, 제152조)와 관리인 채권자목록 누락에 따른 실권 예외 요건을 검토한다.','구두 통지는 신고로 갈음되지 않는다.','추완신고는 불변기간(1개월)이 있어 기한을 지켜야 한다.'],
+ ans:1,gap:'신고기간·추완신고의 불변기간·관리인 누락 예외를 모르면 회수 기회를 영구히 잃을 수 있다.',
+ tool:'모듈 5 채권신고서 체크리스트 · 절차 달력'},
+{id:'a6',m:'모듈 6',q:'파산 직전에 적극적으로 독촉해 받아낸 변제에 파산관재인이 부인권을 주장한다. 방어 전략으로 옳은 것은?',
+ opts:['독촉해서 받았으므로 무조건 정당하다','고의부인·위기부인의 요건 차이를 확인하고, 선의 항변·실질적 대가관계·사회적 상당성 항변을 입증 자료로 준비한다','부인권은 어떤 경우에도 인정되지 않는다','받은 돈은 즉시 반환해야 한다'],
+ fb:['적극적 독촉은 오히려 위기부인의 표적이 되기 쉽다.','정답. 고의부인(주관적 요건)·위기부인(60일/1년 기간)의 요건 차이를 확인하고, 선의·대가관계·사회적 상당성 항변을 증거로 준비한다.','부인권은 요건이 충족되면 인정된다.','방어 논리 없이 반환부터 하면 회수 기회를 잃는다.'],
+ ans:1,gap:'“독촉해서 받았으니 정당”으로 단정하면 위기부인의 표적이 되고, 선의·대가관계 입증 자료를 놓친다.',
+ tool:'모듈 6 부인권 방어 논리 시트 · 증거 팩 목록'},
+{id:'a7',m:'모듈 7',q:'회생계획이 인가되어 법인 채무가 대폭 감면되었다. 대표이사 개인 연대보증은 어떻게 되는가?',
+ opts:['법인 채무 감면과 함께 자동으로 소멸한다','회생계획 인가의 효력은 보증인에게 미치지 않아 개인 연대보증은 원칙적으로 그 효력에 영향받지 않는다(제250조 제2항)','보증인도 감면된 금액만 갚으면 된다','개인보증은 처음부터 무효다'],
+ fb:['회생계획 인가 효력은 보증인에게 미치지 않는다.','정답. 제250조 제2항 구조상 보증인은 회생계획 인가에 영향받지 않는다. 다만 보증한도가 회생채권분만 커버해 공익채권이 빠지는 실수에 주의한다.','보증인은 감면의 영향을 받지 않는다.','개인보증은 유효하다.'],
+ ans:1,gap:'연대보증이 회생계획 감면에 영향받지 않는 점을 모르면 이중 안전망을 설계하지 못하고, 보증한도 누락으로 공익채권을 놓친다.',
+ tool:'모듈 7 연대보증서 점검 체크리스트 · 한도 산식'},
+{id:'a8',m:'모듈 8',q:'회생계획 인가 후 신고하지 않은 채권과 감면된 부분은 어떻게 되는가?',
+ opts:['인가 후에도 언제든 다시 청구할 수 있다','신고하지 않은 채권은 실권되고, 감면된 부분은 신시작 원칙상 원칙적으로 재청구할 수 없다. M&A 매각형에서는 채권자가 개입할 마일스톤을 모니터링한다','감면 부분은 나중에 별도 소송으로 회복된다','인가는 채권자에게 아무 영향이 없다'],
+ fb:['신고하지 않은 채권은 실권되고 감면분은 재청구가 어렵다.','정답. 인가 후 미신고 채권은 실권되고, 감면분은 신시작 원칙상 원칙적으로 재청구 불가다. M&A 매각에서는 매각주관사 선정부터 인수계약·회생계획변경안 반영까지 개입 지점을 모니터링한다.','감면분 회복은 원칙적으로 어렵다.','인가는 채권 회수에 결정적 영향을 준다.'],
+ ans:1,gap:'인가·신시작 원칙을 모르면 신고·모니터링 시점을 놓쳐 회수 기회를 영구히 상실한다.',
+ tool:'모듈 8 회수 모니터링 로그 · 구두 약속 서면화 문안'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='거래처 도산 대응의 판단 기준을 잘 확인하고 있습니다. 채권 구간 분해와 시점별 기한 관리가 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 공익채권 구간·확답최고권·부인권 방어가 보완 대상입니다.';}else{summary='기본 판단 기준 확인이 필요합니다. 개시결정 전후 채권 분해와 기한 통합표부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 실제 거래처 한 곳에 4구간 채권 분류와 절차 달력을 작성해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
