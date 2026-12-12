@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서명 직전에 깨진 협상 — 신뢰손해의 범위와 한계</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 계약교섭 파기와 신뢰손해</div>
+    <h1>서명 직전에 깨진 협상 — 신뢰손해의 범위와 한계</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 계약이 체결되지 않았어도, 협상이 상당히 진행되어 상대가 성사를 신뢰할 만한 상태였는데 정당한 이유 없이 깨면 신의칙 위반이 문제됩니다. 다만 배상 범위는 이행이익이 아니라 <b>신뢰손해</b>, 즉 협상·준비에 실제 든 비용과 상실한 기회입니다. 계약서가 없다는 사실이 곧 패소를 뜻하지는 않습니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      이사 날짜를 잡고 새 집 계약서 초안까지 받아 둔 상태에서, 집주인이 서명 직전에 "다른 사람에게 주기로 했다"며 연락을 끊은 상황을 떠올려 보십시오. 이삿짐센터 예약금, 인테리어 견적, 학교 전학 준비까지 이미 진행했다면 그 지출은 허공에 뜹니다. 여기서 청구할 수 있는 것은 "그 집에 살았더라면 얻었을 이익"이 아니라, <b>준비에 실제로 든 비용과 놓친 기회</b>입니다. 계약교섭 파기의 신뢰손해도 이 구조입니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      기본 원칙은 민법 제2조에 있습니다. 제1항은 권리의 행사와 의무의 이행을 신의에 좇아 성실히 하여야 한다고 정하고, 제2항은 권리를 남용하지 못한다고 정합니다. 계약을 체결할 자유가 있다고 해도 협상 과정에서 형성된 신뢰를 함부로 무너뜨리는 행위는 이 원칙의 심사를 받습니다. 계약 자체는 성립하지 않았지만, 협상이라는 관계에서 발생한 의무는 별개로 존재한다는 구조입니다.
+    </p>
+    <p>
+      이 원칙이 적용되는 전형이 계약교섭의 부당 파기입니다. 협상이 상당히 진행되어 상대방이 계약이 성사될 것으로 신뢰할 만한 상태에 이르렀는데, 정당한 이유 없이 교섭을 깨면 신의칙 위반이 문제됩니다. 이때 배상이 인정되는 것은 이행이익이 아니라 <b>신뢰손해</b>, 즉 협상과 준비에 실제로 든 비용과 상실한 기회입니다. 계약이 체결되었다면 얻었을 이익을 청구하는 것과는 범위가 다릅니다.
+    </p>
+    <p>
+      계약체결상의 과실에 관한 민법 제535조도 함께 검토 대상이 됩니다. 제1항은 목적이 불능한 계약을 체결할 때 그 불능을 알았거나 알 수 있었을 자가 상대방이 그 계약의 유효를 믿었음으로 인하여 받은 손해를 배상하여야 한다고 정하고, 배상액은 계약이 유효함으로 인하여 생길 이익액을 넘지 못한다고 정합니다. 제2항은 상대방이 그 불능을 알았거나 알 수 있었을 경우에는 적용하지 아니합니다. 계약이 성립한 뒤 목적의 불능이 드러난 경우와, 협상 단계에서 깨진 경우는 적용 요건이 다르므로 사안을 구분해야 합니다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외 — 배상이 인정되는 경계</h2>
+    <ul class="points">
+      <li><b>① 협상의 진행 정도</b> — 단순한 탐색 단계인지, 조건이 구체적으로 정리되어 서명만 남은 단계인지에 따라 신뢰 보호의 정도가 달라집니다. 계약서 초안, 조건 합의서, 내부 승인 자료가 판단의 근거가 됩니다.</li>
+      <li><b>② 파기의 이유</b> — 정당한 사유가 있는지가 핵심입니다. 상대의 신뢰를 깨면서까지 중단할 만한 사정이 있었는지, 그 사정이 상대에게 제때 고지되었는지가 문제됩니다.</li>
+      <li><b>③ 손해의 범위</b> — 준비 비용과 기회 손실로 나누어 계산합니다. 계약이 유효했다면 얻었을 이익은 신뢰손해의 범위를 넘습니다.</li>
+      <li><b>④ 상대의 요청과 승인</b> — 출장이나 설계 작업을 상대가 요청했는지, 비용 부담을 어떻게 다루기로 했는지가 기록으로 남아 있어야 합니다.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> 방어하는 입장도 기준은 같습니다. 우리가 협상을 중단해야 할 때는 ① 중단 사유가 객관적으로 존재하는지 ② 그 사유를 상대에게 알렸는지 ③ 상대가 추가 비용을 쓰지 않도록 적절한 시점에 통지했는지를 확인해야 합니다.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">계약교섭 파기 대응은 <b>협상 기록과 지출을 맞출 때</b> 논리가 단단해집니다. 아래 여섯 가지를 점검하십시오.</p>
+    <ol>
+      <li><b>① 협상 경과를 시간순으로 정리한다</b> — 회의, 조건 합의, 문서 교환을 날짜별로 적습니다.</li>
+      <li><b>② 상대의 요청을 증명한다</b> — 출장, 설계, 분석을 요청한 메일과 메시지를 모읍니다.</li>
+      <li><b>③ 지출을 항목화한다</b> — 인건비, 외주비, 출장비를 증빙과 함께 정리합니다.</li>
+      <li><b>④ 기회 손실을 검토한다</b> — 다른 제안을 거절한 사실이 있다면 그 근거를 남깁니다.</li>
+      <li><b>⑤ 파기 사유를 확인한다</b> — 상대가 제시한 이유와 그 시점의 고지 여부를 살핍니다.</li>
+      <li><b>⑥ 청구 범위를 정한다</b> — 신뢰손해와 이행이익을 구분해 주장합니다.</li>
+    </ol>
+    <p style="margin-top:16px;">손해 계산도 정교해야 합니다. 지출 항목은 실제로 지불했는지, 상대의 요청에 따라 발생했는지, 계약이 성사되었더라도 들어갔을 비용인지에 따라 인정 범위가 달라집니다. 계약이 성사되었어도 지출했을 비용은 손실로 보기 어렵고, 기회 손실은 다른 거래를 거절한 사실과 그 가액으로 입증해야 합니다. 협상 기록과 지출 증빙이 갖추어져 있으면 계약서가 없다는 사실이 곧 패소를 뜻하지는 않습니다.</p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
