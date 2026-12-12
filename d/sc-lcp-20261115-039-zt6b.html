@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>항소를 앞두고, 반성문은 어떻게 준비할까?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "항소를 앞두고, 반성문은 어떻게 준비할까?", "myth": "피고인만 항소해도 형이 무거워질 수 있다", "teaser": "인터넷 문구를 옮기기보다 판결문과 자신의 입장을 먼저 확인하세요.", "icon": "⚖️", "time": "약 1분", "start": "Q1", "nq_min": 3, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "누가 항소했나요?", "why": "항소 주체에 따라 형이 달라질 수 있기 때문입니다.", "options": [{"label": "피고인만 항소했다", "next": "Q2"}, {"label": "검사도 항소했다", "next": "Q2"}, {"label": "항소 상황을 모르겠다", "next": "Q2"}]}, "Q2": {"text": "판결문과 기간은 확인했나요?", "why": "기억이 아니라 문서로 확인해야 합니다.", "options": [{"label": "판결문과 집행유예 기간을 확인했다", "next": "Q3"}, {"label": "아직 못 찾았다", "next": "Q3"}, {"label": "무엇을 봐야 할지 모르겠다", "next": "Q3"}]}, "Q3": {"text": "본인의 입장은 정리됐나요?", "why": "인정하는 사실과 다투는 사실을 나눠야 합니다.", "options": [{"label": "인정·다툼을 나눠 변호인과 상의 중이다", "next": "A"}, {"label": "아직 정하지 못했다", "next": "B"}, {"label": "무엇을 해야 할지 모르겠다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "입장 정리", "title": "기록과 입장을 맞출 상황이에요", "why": "인정·다툼을 나눠 변호인과 상의 중이라고 답했어요.", "fact": "이 경우엔 통념과 달리 피고인만 항소했는지 먼저 확인해야 합니다. 모든 항소에서 형이 무거워지지 않는 것은 아닙니다.", "basis": "형사소송법 제368조는 피고인이 항소한 사건에는 원심보다 무거운 형을 선고할 수 없다고 정합니다. 실제로 피고인만 항소했는지 접수 자료로 확인해야 합니다.", "caution": "결과를 확신하기보다 현재 단계와 다음 일정부터 정리하세요. 이 결과는 형이 낮아진다는 뜻이 아니에요.", "checklist": ["항소 주체를 접수 자료로 확인하세요.", "인정하는 사실과 다투는 사실을 구분해 설명하세요.", "제출 기록에 날짜·출처를 표시하고 사본을 보관하세요."], "share_summary": "판단 이유: 인정·다툼을 나눠 변호인과 상의 중이라고 답했어요.\n지금 할 일: 항소 주체를 접수 자료로 확인하세요. / 인정·다툼 사실을 구분해 설명하세요. / 제출 기록에 날짜·출처를 표시하세요.\n주의: 단계와 일정부터 정리하고, 형이 낮아진다는 뜻이 아니에요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "반성문 준비", "title": "사실대로 쓸 준비를 할 상황이에요", "why": "아직 입장을 정하지 못했다고 답했어요.", "fact": "명백한 증거가 있는데 혐의를 부인하면서 형식적인 글만 내면 진정성이 의심될 수 있습니다. 잘 보이기 위해 사실과 다른 내용을 쓰면 안 됩니다.", "basis": "형법 제65조는 집행유예 기간을 무사히 경과하면 형의 선고가 효력을 잃는다고 정합니다. 기간이 어떻게 계산되는지는 판결 자료로 확인하고 변호인에게 물어보세요.", "caution": "중요한 사실을 감추면 안 됩니다. 이 결과는 선처가 확정된다는 뜻이 아니에요.", "checklist": ["본인이 확인한 사실과 생각을 자신의 말로 정리하세요.", "반성문은 사실과 입장을 맞추어 쓰세요.", "회사·가족 문장을 그대로 내기보다 본인이 확인하세요."], "share_summary": "판단 이유: 아직 입장을 정하지 못했다고 답했어요.\n지금 할 일: 확인한 사실과 생각을 자신의 말로 정리하세요. / 반성문은 사실·입장에 맞추어 쓰세요. / 남의 문장을 그대로 내지 마세요.\n주의: 사실을 감추지 말고, 선처 확정이라는 뜻이 아니에요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "판결 확인", "title": "판결문부터 찾을 상황이에요", "why": "무엇을 해야 할지 모른다고 답했어요.", "fact": "선고 내용과 집행유예 기간이 적힌 판결 자료를 확보하는 것이 첫 단계입니다. 집행유예 기간을 확인할 때에는 기억에 의존하지 말고 문서를 찾으세요.", "basis": "형사소송법 제368조는 항소 주체에 따른 형의 한계를, 형법 제65조는 기간 경과의 효과를 정합니다. 현재 단계와 다음 일정부터 정리하면 상담도 구체적으로 할 수 있습니다.", "caution": "서로 다른 쟁점을 한 문장으로 단정하면 확인을 놓칩니다. 이 결과는 권리가 없다는 판단이 아니에요.", "checklist": ["판결문과 확정 자료를 확보하세요.", "항소 진행 상태와 제출 서류 날짜를 확인하세요.", "받은 문서와 직접 쓴 설명을 구분해 두세요."], "share_summary": "판단 이유: 무엇을 해야 할지 모른다고 답했어요.\n지금 할 일: 판결문과 확정 자료를 확보하세요. / 항소 진행 상태·서류 날짜를 확인하세요. / 받은 문서와 직접 쓴 설명을 구분하세요.\n주의: 쟁점을 단정하지 말고, 권리가 없다는 판단이 아니에요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "항소를 앞두고, 반성문은 어떻게 준비할까?", "myth": "피고인만 항소해도 형이 무거워질 수 있다", "teaser": "인터넷 문구를 옮기기보다 판결문과 자신의 입장을 먼저 확인하세요.", "icon": "⚖️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 1, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "누가 항소했나요?", "why": "피고인 또는 피고인을 위한 항소인지 확인해야 적용되는 보호 규칙을 알 수 있어요.", "options": [{"label": "피고인만 항소했다", "next": "A"}, {"label": "검사도 항소했다", "next": "B"}, {"label": "누가 항소했는지 아직 확인하지 못했다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "항소 기록 확인", "title": "불이익변경 금지 규칙을 확인할 상황이에요", "why": "피고인만 항소했다고 답했어요.", "fact": "피고인만 항소한 사건이라면 원심판결보다 무거운 형을 선고할 수 없어요. 항소 접수 기록에서 다른 항소가 없는지 확인하세요.", "basis": "형사소송법 제368조는 피고인이 항소한 사건과 피고인을 위하여 항소한 사건에서 원심판결보다 무거운 형을 선고할 수 없다고 정합니다.", "caution": "이 규칙은 형이 낮아진다는 뜻이나 사건 결과를 보장하지 않아요.", "checklist": ["항소 접수 자료에서 항소인과 접수 날짜를 확인하세요.", "항소이유서에 적을 사실과 자료를 변호인과 점검하세요.", "반성문을 낸다면 자신의 입장과 확인된 사실에 맞게 쓰세요."], "share_summary": "판단 이유: 피고인만 항소했다고 답했어요.\n지금 할 일: 항소 접수 자료에서 항소인과 날짜를 확인하세요. / 항소이유서의 사실·자료를 변호인과 점검하세요. / 반성문은 확인된 사실과 자신의 입장에 맞게 쓰세요.\n주의: 형이 낮아지거나 결과가 보장된다는 뜻은 아니에요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "항소 기록 확인", "title": "검사 항소 이유도 확인할 상황이에요", "why": "검사도 항소했다고 답했어요.", "fact": "형사소송법 제368조의 불이익변경 금지 규칙은 피고인 또는 피고인을 위한 항소 사건에 적용돼요. 검사 항소가 있다면 그 항소이유와 쟁점을 별도로 확인하세요.", "basis": "형사소송법 제368조는 피고인이 항소한 사건과 피고인을 위하여 항소한 사건에서 원심판결보다 무거운 형을 선고할 수 없다고 정합니다. 검사 항소의 구체적 효과는 사건 기록과 항소이유를 확인해야 합니다.", "caution": "검사가 항소했다는 사실만으로 형이 높아진다고 단정할 수 없어요. 기록 검토와 변호인 상담이 필요합니다.", "checklist": ["검사 항소장과 항소이유서의 쟁점을 확인하세요.", "다투는 사실과 근거 자료를 변호인과 정리하세요.", "반성문을 낸다면 확인된 사실과 자신의 입장을 정확히 담으세요."], "share_summary": "판단 이유: 검사도 항소했다고 답했어요.\n지금 할 일: 검사 항소장·항소이유서 쟁점을 확인하세요. / 다투는 사실과 자료를 변호인과 정리하세요. / 반성문은 사실과 자신의 입장에 맞게 쓰세요.\n주의: 형이 높아진다고 단정할 수 없고, 기록 검토가 필요해요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "항소 주체 확인", "title": "누가 항소했는지 먼저 확인할 상황이에요", "why": "항소 주체를 아직 확인하지 못했다고 답했어요.", "fact": "항소장과 접수 자료에서 피고인, 피고인을 위한 항소, 검사 항소 여부를 확인해야 적용 규칙을 살필 수 있어요.", "basis": "형사소송법 제368조는 피고인이 항소한 사건과 피고인을 위하여 항소한 사건에서 원심판결보다 무거운 형을 선고할 수 없다고 정합니다.", "caution": "항소 주체와 기록을 확인하기 전에는 결과를 단정하기 어려워요.", "checklist": ["항소장과 접수 자료에서 항소인·접수일을 확인하세요.", "판결문과 항소이유서를 함께 확보하세요.", "기한이 임박했다면 문서 확인과 변호인 상담을 서두르세요."], "share_summary": "판단 이유: 항소 주체를 아직 확인하지 못했다고 답했어요.\n지금 할 일: 항소장·접수 자료에서 항소인과 날짜를 확인하세요. / 판결문과 항소이유서를 확보하세요. / 기한이 임박했다면 상담을 서두르세요.\n주의: 기록 확인 전에는 결과를 단정하기 어려워요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "피고인이 항소한 사건에는 원심판결보다 무거운 형을 선고할 수 없다.", "answer": true, "why": "피고인이나 피고인을 위해 항소한 사건에는 더 무거운 형을 선고할 수 없어요."}, {"id": "C2", "statement": "집행유예는 유예기간을 지나도 형의 선고 효력이 계속 남는다.", "answer": false, "why": "집행유예가 실효·취소되지 않고 기간이 지나면 형의 선고는 효력을 잃어요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261115-039-zt6b.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
