@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-17 | 민사소송 진행 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-17 · 민사소송 진행</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 기업 법무팀 초급·중급 실무자 대상</div>
+    <p>분쟁 감지부터 소송·협상·조정 경로 선택, 직접 수행·로펌 위임, 판결·불복·집행·회수까지. 기업 사건관리의 판단 기준을 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: M1(사건 접수)·M2(경로 선택)·M3(제소 전 준비·보전)·M4(수행방식)·M5(절차 통제)·M6(증거·협업)·M7(합의·불복)·M8(집행·회수)의 판단 기준을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'M1',q:'거래처의 내용증명과 미지급 통지가 법무팀에 전달됐다. 자료가 여러 메일함·ERP·현장 담당자에게 흩어져 있고 답변 시한이 불분명하다. 첫 대응으로 가장 적절한 것은?',
+ opts:['내용증명을 받았으니 바로 제소 여부를 결정한다','당사자·청구·계약·일정·자료 위치·사업영향 등 사건 접수 최소 정보를 등록하고, 보존 범위를 임시 설정하며 법적 기한과 내부 목표일을 분리해 타임라인을 만든다','답변 시한이 불분명하므로 기다린다','자료는 나중에 모은다'],
+ fb:['접수 사실만으로 제소·승패를 결론내리지 않는다.','정답. 사건 접수 최소 정보를 등록하고 보존 범위를 임시 설정하며, 법적 기한과 내부 SLA를 분리한다. 누가·언제·무엇을 보았는지 기록한다.','기다리는 사이 보존·기한을 놓칠 수 있다.','보존은 초기에 해야 증거가 지켜진다.'],
+ ans:1,gap:'접수 단계에서 보존·기한 분리를 놓치면 이후 절차와 증거에서 주도권을 잃는다.',
+ tool:'M1 사건 접수 카드·24시간 초동 카드'},
+{id:'a2',m:'M2',q:'채권 일부는 다툼이 없고 일부는 품질 클레임·상계 주장이 섞여 있다. 경로 선택(협상·조정·지급명령·제소)에서 옳은 접근은?',
+ opts:['무조건 소송이 가장 확실하다','회수 목표·증거 공백·상대 자산·사업관계를 기준으로 선택지를 비교하고, 사실이 더 필요하면 판단을 유보하되 담당자·회신일을 부여한다. 소송을 택하지 않는 결정도 근거·권한·재검토 시점을 기록한다','지급명령은 항상 최선이다','경로는 나중에 바꿔도 무관하다'],
+ fb:['소송이 항상 최선은 아니다.','정답. 회수 목표·증거 공백·상대 자산·사업관계로 경로를 비교하고, 판단 유보 시 담당·회신일을 둔다. 소송을 안 하는 결정도 근거·권한·재검토 시점을 남긴다.','지급명령도 다툼이 있으면 이의·소송으로 이어질 수 있다.','경로 변경은 비용·기회를 좌우하므로 근거를 남겨야 한다.'],
+ ans:1,gap:'경로를 감으로 고르면 회수 목표·증거 공백·상대 자산을 반영하지 못하고, 소송 안 함 결정의 근거도 남기지 못한다.',
+ tool:'M2 제소 전 의사결정표·경로 비교표'},
+{id:'a3',m:'M3',q:'거래처 재산 처분 징후가 제보됐다. 가압류 등 보전 조치 검토에서 옳은 것은?',
+ opts:['가압류를 하면 3년 안에 반드시 본안 제소해야 하므로 그 기한을 달력에 넣는다','가압류는 집행곤란 위험과 연결된 법정 요건·담보·비용·반대 위험을 사업 판단과 분리해 검토한다. 민사집행법 제288조 제1항 제3호의 3년은 취소신청 사유이지 “3년 내 제소 의무”가 아니다','보전은 필요성 검토 없이 신청한다','재산 처분 징후는 무시한다'],
+ fb:['제288조의 3년은 취소신청 사유이지 제소 의무가 아니다.','정답. 가압류는 법정 요건·담보·비용·반대 위험을 검토하고, 제288조 제1항 제3호의 3년은 취소신청 사유로 이해한다. “3년 내 제소 의무”로 바꾸어 말하지 않는다.','보전 필요성·담보 검토가 선행돼야 한다.','징후를 무시하면 회수 기회를 잃는다.'],
+ ans:1,gap:'“가압류 후 3년 내 제소 의무”로 오해하면 제288조의 취소신청 사유 구조를 잘못 적용한다.',
+ tool:'M3 보전 검토 의뢰서·1차 증거 맵'},
+{id:'a4',m:'M4',q:'직접 수행·로펌 위임·혼합형을 정할 때 옳은 것은?',
+ opts:['위임하면 사건 책임이 로펌으로 완전히 넘어간다','복잡성·시급성·전문성·내부역량·이해상충·기밀·총비용·사업영향으로 배분하고, 법인 대표자의 당사자 본인 수행과 직원의 소송대리 자격(민사소송법 제88조·민사소송규칙 제15조)을 구분한다. 위임은 책임 이전이 아니라 역할·산출물 분담이다','직원은 누구나 소송대리할 수 있다','무조건 외부 로펌에 맡긴다'],
+ fb:['위임은 책임을 넘기는 것이 아니다.','정답. 복수 기준으로 배분하고, 대표자 본인 수행과 직원 소송대리 자격을 구분한다. 위임은 역할·산출물을 나누는 일이다.','직원 소송대리는 관계·허가·사건 범위 요건이 있다.','총비용·사업영향 등 기준 없이 외부 위임은 비효율적이다.'],
+ ans:1,gap:'위임을 “책임 이전”으로 보거나 직원 소송대리 자격을 오해하면 역할·책임 분담이 어긋난다.',
+ tool:'M4 직접/로펌 배분표·업무지시서'},
+{id:'a5',m:'M5',q:'피고 회사에 소장 부본이 송달됐다. 답변서 30일과 관련된 설명으로 옳은 것은?',
+ opts:['30일이 지나면 어떤 답변서든 자동 무효다','민사소송법 제256조의 30일 답변서 규정과 제257조의 무변론 판결 요건을 구분한다. 30일을 넘겼다는 사실만으로 제출한 답변서가 당연히 무효·절차상 하자가 되지는 않는다','30일은 내부 목표일일 뿐 법정기한이 아니다','답변서는 내지 않아도 된다'],
+ fb:['30일 경과만으로 자동 무효가 아니다.','정답. 제256조(30일 답변서)와 제257조(무변론 판결)를 구분한다. 30일을 넘겼다는 사실만으로 답변서가 당연히 무효가 되지 않는다. 법정기한과 내부 작업기한을 연결해 누락을 막는다.','30일은 법정기한이다.','답변서를 내지 않으면 무변론 판결 위험이 있다.'],
+ ans:1,gap:'“30일 지나면 무효”로 오해하면 제256·257조의 요건·효과를 잘못 적용하고 내부 기한 관리도 어긋난다.',
+ tool:'M5 소장 수령 로그·기일·담당자 대장'},
+{id:'a6',m:'M6',q:'증거·사업부·로펌 협업 관리에서 옳은 것은?',
+ opts:['로펌에 보내면 미국식 attorney-client privilege가 생긴다','원본/사본·출처·시각·수집자·변경 여부·접근 이력의 내부관리와 제3자·개인정보·영업비밀 통제, 로펌 지시·검토 루프를 관리한다. 한국법 근거·범위를 확인하지 않은 미국식 privilege 용어나 체인 오브 커스터디의 법정 필수의무화는 피한다','체인 오브 커스터디는 법정 필수다','자료 출처는 기록하지 않아도 된다'],
+ fb:['미국식 privilege를 그대로 적용하지 않는다.','정답. 원본·출처·시각·수집자·변경·접근 이력을 내부관리하고, 개인정보·영업비밀을 통제한다. 미국식 privilege 용어와 체인 오브 커스터디의 법정 필수의무화는 피하고 내부통제 권고로 다룬다.','체인 오브 커스터디는 확인된 법정 형식이 아니다.','출처 기록이 증거 신뢰성의 기초다.'],
+ ans:1,gap:'미국식 privilege·체인 오브 커스터디를 법정 필수로 오해하면 한국법 근거와 다른 대응을 하게 된다.',
+ tool:'M6 증거관리 인벤토리·자료 인벤토리'},
+{id:'a7',m:'M7',q:'조정기일에서 합의안이 왔고, 판결로 넘어갈 경우 항소도 검토해야 한다. 옳은 것은?',
+ opts:['합의는 금액만 비교하면 된다','재판상 화해·조정조서·사적 합의 효과를 구분하고, 소송대리인의 특별수권(민사소송법 제90조 제2항)과 내부 전결·대외 대표권을 분리한다. 판결 뒤 항소는 송달일부터 2주 불변기간을 관리하고, 항소이유서 40일 제도는 적용 사건·통지일·연장에 따라 다르므로 일반화하지 않는다','항소는 기간 제한이 없다','항소이유서는 항상 40일이다'],
+ fb:['합의액만으로 판단하지 않는다.','정답. 화해·조정조서·사적 합의 효과 구분, 특별수권과 대표권 분리, 항소 2주 불변기간 관리, 항소이유서 40일 제도의 적용례 확인. 권리 포기 범위·집행성·총비용을 함께 기록한다.','항소는 2주 불변기간이 있다.','항소이유서 40일은 적용례에 따라 다르다.'],
+ ans:1,gap:'합의액만 보고 특별수권·대표권·불복 기간을 놓치면 승인·절차상 하자가 생긴다.',
+ tool:'M7 합의·항소 승인 메모'},
+{id:'a8',m:'M8',q:'승소판결을 받았다. 집행·회수·종료 단계에서 옳은 것은?',
+ opts:['승소하면 자동으로 돈이 들어온다','집행권원·집행절차·회수 가능성·추가 비용의 선택지를 검토하고, 재산정보·회수 대안·비용 승인을 거쳐 회수/미회수 종료를 기록한다. 생계비계좌 관련 시행령 개정(2027-01-01 시행)은 최신성 체크 사례로 다룬다','KPI는 승패만 본다','집행은 비용을 고려하지 않는다'],
+ fb:['승소는 회수의 출발선이다.','정답. 집행권원·절차·회수 가능성·비용을 검토하고 종료를 기록한다. 생계비계좌 개정은 최신성 체크 사례로 다룬다. KPI는 회수·기간·총비용·사업영향·조직 학습을 포함한다.','KPI는 승패만이 아니다.','집행 비용 대비 회수가능성을 검토해야 한다.'],
+ ans:1,gap:'승소를 회수로 착각하면 집행 가능성·비용·회수 종료 기록을 놓쳐 실제 회수에서 실패한다.',
+ tool:'M8 집행·회수·종료표'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='민사소송 사건관리의 판단 기준을 잘 확인하고 있습니다. 법정기한과 내부 기한 분리, 승인·회수 관리가 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 답변서 30일의 효과, 가압류 3년의 성격, 합의·불복 승인 절차가 보완 대상입니다.';}else{summary='기본 판단 기준 확인이 필요합니다. 사건 접수 초동과 기한 분리부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 가상 사건 하나로 사건 접수 카드와 기일·담당자 대장을 작성해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
