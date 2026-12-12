@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-13 | 상업용 임대차 점포 운영·철수 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}
+  .progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}.grid{display:grid;gap:8px}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+  .link{color:#2563eb;text-decoration:none}.link:visited{color:#2563eb}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-13 · 상업용 임대차 점포 운영·철수</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 사내 법무팀·점포 운영 담당자 대상</div>
+    <p>점포를 운영하는 주체와 계약상 권리·의무 주체가 다를 수 있습니다. 익숙한 업무 장면에서 빠뜨린 판단 기준, 사실관계, 예외를 직접 확인해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1(리스크 지도·자료 수집)·모듈 3(운영 중 차임·관리비·수선)·모듈 4(만료·중도 철수)·모듈 5(임대인 위반·매각·재건축)·모듈 7(원상회복·인도·정산)의 판단 기준을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns">
+      <button class="secondary" id="prev">이전</button>
+      <button id="next">다음</button>
+    </div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px">
+      <button class="secondary" id="restart">다시 시작</button>
+    </div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'모듈 1',q:'점포에 본사 법인이 임차인으로 계약돼 있지만, 실제 영업·사업자등록과 시설 공사비 지급 주체가 다릅니다. 종료 통지와 보증금 청구를 하려면 먼저 무엇을 확인해야 하나?',
+ opts:['계약서에 적힌 임차인 명의만 보고 통지한다','계약 당사자·실제 운영자·비용 지급자·사업자등록 주체를 각각 확인해 권리 주체를 가린다','임대인이 연락해 온 담당자 말만 따른다','시설 공사비를 낸 계열사가 자동으로 임차인이다'],
+ fb:['계약상 임차인이 아니라도 실제 영업자가 권리를 주장할 수 있으므로 주체 구조부터 분리해야 한다.','정답. 계약 당사자, 실제 운영자, 사업자등록 명의, 비용 지급자를 관계도로 분리한 뒤 종료·권리금·보증금 주체를 정한다.','담당자 말만으로는 계약상 종료권 행사 주체를 확정하기 어렵다.','시설 투자 주체만으로 임차인 지위가 자동 인정되지 않는다. 계약 문언과 증거를 함께 본다.'],
+ ans:1,gap:'계약 당사자와 실제 운영 주체의 불일치를 확인하지 않으면 종료 통지·권리금·보증금 청구 주체가 혼동된다.',
+ tool:'모듈 1 점포 기본정보표 · 계약 당사자/운영자/비용 지급자 관계도'},
+{id:'a2',m:'모듈 1',q:'환산보증금(보증금+월차임×100)이 서울 지역 한도(9억원)를 초과한 상가 임대차는 상가건물 임대차보호법 전체가 적용되지 않는다. 맞는가?',
+ opts:['맞다. 한도 초과면 법 전체가 배제된다','아니다. 한도 초과여도 법 제2조 제3항에 열거된 조항(제3조·제10조 제1·2항·제3항 본문 등)은 적용된다','환산보증금이 초과하면 계약 자체가 무효다','한도 초과는 갱신요구권만 사라진다'],
+ fb:['한도 초과여도 법 전체가 배제되는 것은 아니다. 적용 조항 범위를 조문별로 확인해야 한다.','정답. 제2조 제3항의 열거 조항을 기준으로 적용 범위를 나눈다.','환산보증금 초과는 계약 효력 문제와 별개다.','갱신요구권 외에도 여러 조항이 적용될 수 있다.'],
+ ans:1,gap:'환산보증금 한도 초과를 “법 전면 배제”로 오해하면 갱신·종료·권리금 관련 적용 조항을 놓친다.',
+ tool:'모듈 1 적용 범위 스크리닝 · 시행령 제2조 지역별 한도 대조'},
+{id:'a3',m:'모듈 3',q:'차임이 3기분 연체된 점포에 대해 임대인이 해지권을 행사하려면 어떤 확인이 필요한가?',
+ opts:['3기 연체 사실이 확인되면 바로 계약이 종료된다','연체액·해지 통지 도달·지급 시점·별도 해지 사유를 타임라인으로 관리하고 해지권 발생과 행사를 구분한다','차임 감액 구두 합의만으로 해지권이 소멸한다','임차인이 일부 변제하면 해지권이 자동 사라진다'],
+ fb:['해지권 발생과 해지 의사표시는 별개다. 통지 도달과 행사 절차를 확인해야 한다.','정답. 3기 연체는 해지권 발생 요건일 뿐, 자동 종료는 아니다. 사후 일부 변제 등으로 이미 발생한 해지권이 당연히 사라지지도 않는다.','구두 감액 합의만으로 법적 해지권이 소멸하지 않는다.','일부 변제만으로 해지권이 자동 소멸하지 않는다(대법원 2024다320215의 사건 범위 내에서 참조).'],
+ ans:1,gap:'“3기 연체=자동 종료”로 단정하면 해지 통지 도달·행사 시점과 이의 가능성을 놓친다.',
+ tool:'모듈 3 운영 이슈 로그 · 차임 연체 해지권 발생/행사 구분'},
+{id:'a4',m:'모듈 4',q:'매출 부진으로 점포를 닫기로 했다. 영업종료일·임대차 종료일·점포 인도일·열쇠 반환일·보증금 정산일은 같은 날로 보아도 되는가?',
+ opts:['같은 날로 보아도 무방하다','서로 다른 날짜와 절차로 관리해야 한다. 종료 원인 확인→통지→영업 종료→인도→정산 순이다','임대차 종료일이면 영업도 자동 끝난다','열쇠를 반환하면 보증금 정산도 함께 끝난다'],
+ fb:['날짜를 합치면 종료 시점과 책임 범위가 불분명해진다.','정답. 폐점 결정, 임대차 종료, 점포 인도는 서로 다른 날짜와 절차로 관리한다. 역산표로 일정을 잡는다.','임대차 종료일과 실제 영업 종료일은 다를 수 있다.','열쇠 반환은 인도 절차의 일부일 뿐, 보증금 정산은 별도 항목별 이의·증빙 절차를 거친다.'],
+ ans:1,gap:'종료 관련 날짜를 한 날짜로 합치면 통지 기한과 인도·정산 시점을 놓친다.',
+ tool:'모듈 4 종료 시나리오 비교표 · 통지·도달 증거 체크표'},
+{id:'a5',m:'모듈 5',q:'임대인이 건물 매각·재건축 계획을 통보했다. 이 통보만으로 임대차가 바로 종료된다고 볼 수 있는가?',
+ opts:['매각·재건축 통보만으로 종료가 확정된다','아니다. 임대인 통보, 하자 통지, 갱신 시점, 소유권 변경, 공사 계획을 시간순으로 분리해 계약·법령상 종료 요건을 각각 확인한다','임대인이 직접 사용하겠다는 계획만으로 정당한 거절 사유가 된다','건물 매각 시 임차인은 자동으로 퇴거해야 한다'],
+ fb:['통보만으로 종료가 확정되지 않는다. 구체 요건과 판례를 확인해야 한다.','정답. 상대방이 말한 사유와 법률상 종료 요건을 구별하고, 확인되지 않은 사실로 결론 내지 않는다.','직접 사용 계획만으로 정당한 거절 사유가 되지 않는다(대법원 2024다305605·305612 참조).','매각은 건물 소유권 이전이지 임대차 자동 해지가 아니다.'],
+ ans:1,gap:'임대인 위반·매각·재건축을 하나로 뭉뚱그리면 종료 경로와 권리금·보증금 영향을 잘못 판단한다.',
+ tool:'모듈 5 종료 원인 판단표 · 통지 타임라인 · 사실관계 요청목록'},
+{id:'a6',m:'모듈 6',q:'신규 임차인을 주선해 점포를 넘기려는 중이다. 권리금 회수 기회 보호 기간은 언제인가?',
+ opts:['계약 만료일부터 종료일까지','계약 종료 6개월 전부터 종료일까지','신규 임차인을 찾으면 언제든 보호된다','권리금은 임대인 동의 없이 자동 회수된다'],
+ fb:['보호기간은 종료 6개월 전부터 종료일까지다.','정답. 법 제10조의4 보호기간은 종료 6개월 전부터 종료일까지다.','주선 시점만으로 보호되지 않는다. 기간과 증거를 분리해 기록한다.','권리금 회수는 임대인 협의·권리금 계약·시설 인수 등 별도 절차를 거친다.'],
+ ans:1,gap:'권리금 회수 기회를 “신규 임차인만 데려오면 보장된 금액”으로 단순화하면 보호 기간과 증거 책임을 놓친다.',
+ tool:'모듈 6 신규 임차인 협의 로그 · 권리금 구성·지급시점 체크리스트'},
+{id:'a7',m:'모듈 7',q:'원상회복 범위를 정할 때 공통 자동 규칙(예: 통상손모는 무조건 제외)을 적용해도 되는가?',
+ opts:['통상손모는 무조건 원상회복 대상에서 제외된다','아니다. 계약과 인도 당시 상태, 임차인의 변경 등 구체 사정에 따라 판단한다(대법원 2017다268142)','임대인이 낸 복구 견적대로 원상회복해야 한다','원상회복은 보증금 전액 공제 사유가 된다'],
+ fb:['단일 자동 규칙으로 일반화하지 않는다. 입점·공사·변경·승인·퇴거 사진과 합의 내역을 기준으로 쟁점화한다.','정답. 원상회복 범위는 계약 내용·임대 당시 상태·임차인의 변경 등 구체적 사정에 따라 판단한다.','견적은 참고 자료일 뿐, 원상회복 범위를 단정하지 않는다.','보증금 공제는 항목별 발생 근거·계산·증빙을 분리해 다퉈야 한다.'],
+ ans:1,gap:'원상회복 범위를 자동 규칙으로 단정하면 공제 항목별 이의와 증빙 책임을 놓친다.',
+ tool:'모듈 7 입점/퇴거 상태 비교표 · 항목별 보증금 정산표'},
+{id:'a8',m:'모듈 7',q:'보증금 정산서에 차임·관리비·복구비가 한꺼번에 공제돼 있다. 어떻게 대응해야 하는가?',
+ opts:['총액만 다퉈서 이의한다','각 공제 항목의 발생 근거·계산·증빙을 분리해 항목별 이의·지급일을 대조한다','임대인이 정산서 내린 대로 받아들여야 한다','보증금이 반환될 때까지 무상 점유해도 된다'],
+ fb:['총액만 다투면 각 항목의 책임과 증빙을 가려내기 어렵다.','정답. 총액만 다투지 말고 각 공제 항목의 발생 근거·계산·증빙을 분리한다. 열쇠·잔존물 인수인계도 함께 기록한다.','이의 제기 없이 받아들이면 항목별 책임을 확인할 기회를 잃는다.','보증금 미반환이 무상 점유를 뜻하지 않는다. 약정 차임·인도·점유를 구별한다.'],
+ ans:1,gap:'보증금 정산을 총액 단위로만 보면 차임·관리비·공과금·원상회복비·인도일 항목별 책임을 놓친다.',
+ tool:'모듈 7 보증금 정산표 · 열쇠·잔존물 인수인계 확인서 · 이의 통지·증거'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});} $('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent=`8 / 8 문항`;
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='점포 운영 전후의 판단 기준을 잘 확인하고 있습니다. 종료 경로와 날짜 분리, 항목별 정산 습관이 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 만료·중도 철수와 임대인 위반 구분, 보증금 항목별 공제 확인이 보완 대상입니다.';}else{summary='기본 판단 기준 확인이 필요합니다. 계약 당사자 구조와 종료 경로별 날짜부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 실제 점포 한 곳에 종료 실행계획 1장을 작성해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';const correct=Q[i].opts[Q[i].ans];advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${correct}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
