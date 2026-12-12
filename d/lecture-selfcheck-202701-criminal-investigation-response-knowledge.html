@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-19 | 형사수사대응 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-19 · 형사수사대응</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀·컴플라이언스·인사·보안·경영지원 대상</div>
+    <p>수사기관 방문이나 임직원 피의자 전환이 발생했을 때, 법무팀이 첫 72시간에 무엇을 확인하고 누구에게 어떤 순서로 지시하는지 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1(리스크 탐지)·모듈 2(72시간 지휘)·모듈 3(증거보존)·모듈 4(진술·이해충돌)·모듈 5(압수수색)·모듈 6(임의제출)·모듈 7(사후·인사)·모듈 8(재발방지)의 판단 기준을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'모듈 1',q:'민사 계약분쟁으로 관리하던 사건에서 상대방이 고소를 예고했다. 법무팀의 대응으로 가장 적절한 것은?',
+ opts:['민사 사건이므로 형사는 신경 쓰지 않는다','“민사니까”라는 분류를 잠정 판단으로 낮추고, 금전·계약·노무·규제 신호와 고의성·반복성·중대성을 점검해 형사 전환 가능성을 별도 확인한다','고소장이 오면 그때 대응한다','횡령·배임 같은 표현은 무시한다'],
+ fb:['민사 분류만으로 형사 가능성을 배제하지 않는다.','정답. 민사 분류를 잠정 판단으로 낮추고, 고소 언급·수사기관 연락·횡령·배임·사기 표현·내부감사 이상징후를 확인해 형사 리스크를 스크리닝한다.','늦으면 증거보존·대응이 어려워진다.','죄명 판단은 사실관계·최신 법령 검토를 전제로 한다.'],
+ ans:1,gap:'“민사니까”로 일축하면 형사 전환 신호와 증거보존 시점을 놓친다.',
+ tool:'모듈 1 형사 리스크 스크리닝표'},
+{id:'a2',m:'모듈 2',q:'직원이 경찰 연락을 받고도 법무팀에 보고하지 않은 상태임을 뒤늦게 알았다. 72시간 지휘체계에서 가장 먼저 할 일은?',
+ opts:['완벽한 사실관계 결론부터 확정한다','사고 인지 시각을 0h로 잠그고, 사실확인·경영진 보고·보존·변호인 선임·커뮤니케이션 순서로 0~6h·6~24h·24~48h·48~72h 책임자를 지정한다','모든 정보를 숨긴다','직원만 개인적으로 해결하게 둔다'],
+ fb:['첫 72시간은 결론이 아니라 손실·훼손 방지가 목표다.','정답. 인지 시각을 0h로 잠그고 시간대별 책임자를 배정한다. 첫 72시간의 목표는 추가 손실과 기록 훼손을 막는 것이다.','은폐는 위험을 키운다.','회사 차원의 지휘체계가 필요하다.'],
+ ans:1,gap:'결론부터 확정하려 하거나 은폐하면 손실·기록 훼손을 막지 못한다.',
+ tool:'모듈 2 사건 지휘판·시간대별 액션 카드'},
+{id:'a3',m:'모듈 3',q:'IT팀이 서버를 "정리"하려 한다. 증거보존(Legal Hold)에 대한 설명으로 옳은 것은?',
+ opts:['관련 자료를 무차별로 모두 수집한다','보존대상·기간·방식·접근권한·개인정보·영업비밀 통제를 분리하고, 삭제·변경 중지 지시를 문서로 발령해 수신확인·예외·보존 해제를 기록한다. 보존은 무차별 수집이 아니라 변경·손실 통제다','보존은 IT팀에 맡기면 된다','서버 정리는 자유롭게 한다'],
+ fb:['보존은 무차별 수집이 아니라 변경·손실 통제다.','정답. 보존대상·기간·방식·접근권한을 분리하고 삭제·변경 중지 지시를 문서로 발령해 수신확인·예외·해제를 기록한다.','법무팀이 통제해야 한다.','서버 정리는 자료 손실 위험을 만든다.'],
+ ans:1,gap:'보존을 “무차별 수집”으로 오해하거나 IT에 방치하면 삭제·변경으로 증거를 잃는다.',
+ tool:'모듈 3 Legal Hold·증거목록·보존 확인 회신'},
+{id:'a4',m:'모듈 4',q:'회사와 직원에게 같은 변호사를 선임하자는 제안이 나왔다. 임직원 진술·이해충돌에 대한 설명으로 옳은 것은?',
+ opts:['회사와 직원은 같은 변호사로 해결하는 게 효율적이다','회사 이익과 개인 방어의 차이를 인식하고, 진술 전 권리 고지·변호인 동석·비밀정보와 조사범위를 구분한다. 회사 변호인·개인 변호인·공동 대응 가능성을 이해충돌 관점에서 검토한다','“사실대로 말하면 된다”고 조언한다','직원에게 변호인을 붙이면 안 된다'],
+ fb:['이해충돌을 검토해야 한다.','정답. 회사 이익과 개인 방어의 차이를 인식하고, 권리 고지·변호인 동석·조사범위를 구분하며 이해충돌을 검토한다.','단순 조언 대신 권리·역할·기록을 명확히 한다.','변호인 조력은 직원의 권리다.'],
+ ans:1,gap:'회사·개인 변호인의 이해충돌을 구분하지 못하면 진술과 방어에 하자가 생긴다.',
+ tool:'모듈 4 진술 전 안내문·이해충돌 확인서'},
+{id:'a5',m:'모듈 5',q:'수사관이 프론트데스크에 도착했고 법무팀은 30분 뒤 도착 예정이다. 현장 대응으로 가장 적절한 것은?',
+ opts:['일단 모든 문을 열어주고 협조한다','신분·영장 원본·범위·장소·대상·임의 제출 여부를 확인하고, 접수·호출·확인·입회·기록·제출 역할을 배정한다. 현장 대응은 협조 대립의 선택이 아니라 권리·절차를 확인하며 진행하는 통제업무다','수사관을 무조건 거부한다','영장은 확인하지 않아도 된다'],
+ fb:['무조건 협조도 무조건 거부도 통제업무가 아니다.','정답. 신분·영장·범위·임의제출 여부를 확인하고 역할을 배정한다. 신분증·영장 원본·범위·참여자·압수물·사본·이의사항을 기록한다.','무조건 거부는 적법 절차와 충돌할 수 있다.','영장 확인은 기본이다(제215조 제2항).'],
+ ans:1,gap:'영장·범위를 확인하지 않고 허용하면 압수 범위를 통제하지 못한다.',
+ tool:'모듈 5 프론트데스크 카드·영장 확인표·현장 로그'},
+{id:'a6',m:'모듈 6',q:'수사관이 "협조 차원"으로 이메일 전체 제출을 요청한다. 임의 제출·압수물에 대한 설명으로 옳은 것은?',
+ opts:['임의 제출이면 무조건 적법하다','임의 제출과 강제처분을 문서상 구분하고, 제출 범위·방법·원본성·개인정보·비밀정보를 검토한다. 정보저장매체는 범위를 정해 출력·복제하는 것이 원칙이고(제106조 제3항), 매체 압수는 예외다. 2016도348은 임의제출에도 같은 원칙을 적용했다','임의 제출이면 무조건 위법이다','제출물 목록은 만들지 않는다'],
+ fb:['임의 제출이면 무조건 적법/위법이 아니다.','정답. 임의제출과 강제처분을 구분하고 제출 범위·원본성·개인정보·비밀정보를 검토한다. 매체는 범위 정한 출력·복제가 원칙(제106조 제3항), 2016도348은 임의제출에도 적용. 최소 범위·목록·영수증을 남긴다.','임의 제출도 범위·절차에 따라 갈린다.','제출물 목록·영수증이 필수다.'],
+ ans:1,gap:'“임의 제출이면 적법/위법”으로 단정하면 범위·권한·절차 확인을 건너뛰어 위법수집증거 위험을 키운다.',
+ tool:'모듈 6 제출물 목록·영수증·압수물 환부 기록'},
+{id:'a7',m:'모듈 7',q:'직원이 조서에 서명했고 경영진이 즉시 해고를 요구한다. 사후관리·인사에 대한 설명으로 옳은 것은?',
+ opts:['조서에 서명했으니 해고 사유가 확정된다','형사 절차·인사조치·외부 커뮤니케이션·내부통제를 별도 트랙으로 관리한다. 형사 의혹의 존재만으로 인사·대외 결론을 자동화하지 않고, 조서 검토·직무분리·사실조사·재발방지를 병렬화한다','경영진 요구대로 즉시 해고한다','무죄추정은 민사에만 적용된다'],
+ fb:['형사와 인사는 평행선이다.','정답. 형사·인사·대외·내부통제를 별도 트랙으로 관리하고, 형사 의혹 존재만으로 인사 결론을 자동화하지 않는다.','즉시 해고는 인사규정·무죄추정과 충돌할 수 있다.','무죄추정 원칙이 관련된다.'],
+ ans:1,gap:'조서 서명을 곧바로 징계·해고 확정으로 보면 형사와 인사 트랙을 혼동해 인사분쟁 위험을 키운다.',
+ tool:'모듈 7 사후관리 대시보드·인사 검토 메모'},
+{id:'a8',m:'모듈 8',q:'수사기관 방문, 직원 피의자 전환, 언론 문의가 같은 날 발생했다. 통합 대응으로 옳은 것은?',
+ opts:['각 부서가 따로 대응한다','단일 사건대장과 부서별 실행카드로 의사결정권과 정보흐름을 정리하고, 팀별 브리핑·의사결정·보존·72시간 완료 보고를 반복한다. 재발방지는 원인·통제·교육·감사·책임자·기한·효과측정으로 시스템을 고친다','언론 문의는 무시한다','재발방지는 사건을 잊는 것이다'],
+ fb:['단일 사건대장으로 정보흐름을 정리해야 한다.','정답. 단일 사건대장·부서별 실행카드로 의사결정권·정보흐름을 정리하고, 재발방지는 원인·통제·교육·감사·책임자·기한·효과측정으로 시스템을 고친다.','언론 문의는 대외 트랙으로 관리해야 한다.','재발방지는 다음 트리거에 더 빨리 반응하도록 시스템을 고치는 일이다.'],
+ ans:1,gap:'부서별 분산 대응은 정보흐름과 의사결정을 어지럽혀 혼선과 추가 손실을 만든다.',
+ tool:'모듈 8 72시간 실행계획·통제 개선 로드맵'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='형사수사 대응의 판단 기준을 잘 확인하고 있습니다. 72시간 지휘체계와 임의제출·인사 분리가 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 형사 전환 신호, 영장·범위 확인, 임의제출 원칙, 형사·인사 분리가 보완 대상입니다.';}else{summary='기본 판단 기준 확인이 필요합니다. 리스크 스크리닝과 72시간 우선순위부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 가상 사건 하나로 72시간 지휘판과 Legal Hold 발령문을 작성해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
