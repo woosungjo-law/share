@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-15 | 불법파견·위장도급 리스크 — 상황 대응 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  .scene{border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}.scene .role{font-size:13px;color:#6b7280;margin-bottom:6px}.scene .step{font-weight:700;margin:8px 0 4px}
+  .choice{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:8px 0;background:#fff}input[type=radio]{margin-top:2px;margin-right:10px}.choice .txt{flex:1;font-size:14px}
+  .err{color:#dc2626;font-size:13px;margin:6px 0;display:none}.note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+  .path{font-size:13px;color:#4b5563;background:#f9fafb;border-radius:6px;padding:8px 12px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-15 · 불법파견·위장도급 리스크</h1>
+    <div class="small">상황 대응 자가점검 · 약 7~9분 · 법무팀·인사팀(HR) 대상</div>
+    <p>아웃소싱·용역·협업 인력 활용의 실제 압박 장면입니다. 장면마다 역할·시점·제약을 읽고 첫 행동과 뒤따르는 선택을 골라주세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1·2(실질 진단·문면과 실질)·모듈 7(운영 실무)·모듈 8(위기 대응)의 실제 압박 장면을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="small" id="progbar"></div>
+    <div id="scene"></div>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전 장면</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">상황 대응 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const SCENES=[
+{sid:'b1',role:'역할: 사내 법무팀 담당자 | 시점: 신규 사업 추진, 계약 검토 의뢰 | 제약: 세무팀은 “세무 리스크 없음”이라 답함, 노무사 의견 없음',
+ title:'장면 1 — "공동 영업협력계약서" 검토 의뢰',
+ text:'같은 건물을 쓰는 우호 관계사 A사와 B사가 "공동 영업협력계약"을 맺으려 한다. A사 영업사원 1명이 B사 인증중고차 판매지원을 병행하고, B사가 고객 배정·판매정책을 전달하며 인건비를 분담한다. 첫 행동으로 가장 적절한 것은?',
+ opts:['계약서 제목이 "협력계약"이니 그대로 진행한다','계약 명칭이 아니라 실질을 5요소(제3자 지휘·명령, 사업 편입, 인사권 소재, 업무 전문성·구별성, 독립적 조직·설비)로 진단하고, 파견 허용 업무 여부도 함께 확인한다','세무 리스크가 없으니 노무 검토는 생략한다','인건비를 분담하면 도급이 확정된다'],
+ nextText:'파견법 제2조 제1호 정의에는 계약 명칭이 없다. 이 사례는 제3자 직접 지휘 구조·같은 건물·동질 업무·소수 인원으로 파견 해당 가능성이 상당히 높다. 실질 5요소 진단과 파견 허용 업무(시행령 별표1) 확인이 먼저다.',
+ wrong:'계약서 제목만 믿으면 직접 지휘·사업 편입이라는 핵심 위험 신호를 놓친다.'},
+{sid:'b2',role:'역할: 사내 법무팀 담당자 | 시점: 사업부서가 계약 문구 수정을 요청 | 제약: 현장 운영은 그대로인 상태',
+ title:'장면 2 — "문구만 바꾸면 되지 않나요?"',
+ text:'1차 의견서에서 위험을 경고하자 사업부서가 "을이 협조를 요청하고 갑이 독립 판단해 지시한다"는 간접 지시 문구로 계약서를 고치겠다고 한다. 현장에서는 여전히 같은 공간에서 같은 지시가 이뤄진다. 어떻게 대응해야 하는가?',
+ opts:['문구를 고쳤으니 위험이 해소됐다고 본다','문구 수정의 긍정 효과는 인정하되, 판례는 실무상 직접 지시 관행이 형성되면 불법파견을 인정하므로 운영 실천(지시 경로·공간·근태·기록)을 함께 바꿔야 한다고 안내한다','문구와 운영은 무관하다고 답한다','인력 교체를 일률적 규칙으로 단정한다'],
+ nextText:'문구와 운영의 괴리가 리스크의 본질이다. 계약서 개정과 함께 실제 지시 경로·공간 분리·근태 기록·업무평가 방식을 점검해야 “선언과 실행”이 일치한다.',
+ wrong:'문구만 고치고 운영을 그대로 두면 “선언과 실행의 괴리”가 남아 여전히 불법파견으로 판단될 수 있다.'},
+{sid:'b3',role:'역할: 사내 법무팀 담당자 | 시점: 근로감독관이 사업장을 방문 | 제약: 도급계약서·근태기록·업무지시 자료 요구',
+ title:'장면 3 — 근로감독이 나왔다',
+ text:'관할 노동청 근로감독관이 방문해 도급·용역 인력의 지휘·명령 관계와 근태 기록을 요구한다. 당황한 현장관리자가 "일단 관련 기록을 정리하자"고 한다. 어떻게 대응해야 하는가?',
+ opts:['현장 기록을 폐기하고 구두로 답한다','사실관계 타임라인과 계약서·근태·업무지시·평가 기록을 보존하고, 쟁점별로 도급의 실질(인사권·독립성·업무 구별성)을 입증할 자료를 정리한다. 인접 리스크(노조법·산재보험)는 별도로 구분한다','모든 인력을 즉시 직접고용으로 전환한다','감독관 요구를 거부한다'],
+ nextText:'기록 폐기는 오히려 불리하다. 계약서·근태·업무지시·평가 기록으로 도급의 실질을 입증하고, 사실관계 타임라인을 정리한다. 노조법상 사용자·산재보험 특례는 파견법 판단과 구분해 인접 영역으로 관리한다.',
+ wrong:'기록을 폐기하거나 요구를 거부하면 위기 대응의 기초를 스스로 무너뜨린다.'}
+];
+let idx=0,sel=[];
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('progbar').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const s=SCENES[idx];document.getElementById('progbar').textContent=`장면 ${idx+1} / 3`;document.getElementById('scene').innerHTML=`<div class="scene"><div class="role">${s.role}</div><div class="step">${s.title}</div><p>${s.text}</p></div>`;document.getElementById('opts').innerHTML=s.opts.map((o,i)=>`<label class="choice"><input type="radio" name="o" value="${i}"><span class="txt">${o}</span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';const r=sel[idx];if(r!==undefined){Array.from(document.getElementById('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from(document.getElementById('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<SCENES.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;SCENES.forEach((s,i)=>{if(sel[i]===0)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('progbar').textContent='3 / 3 장면';
+let summary='';if(ok>=2){summary='실질 진단과 운영 증거 확보의 순서를 잘 구분하고 있습니다. 문면과 실질의 괴리를 인식하는 점이 강점입니다.';}else if(ok===1){summary='일부 장면에서 대응 순서를 놓칠 수 있습니다. 계약 명칭이 아닌 실질 진단, 문구+운영 동시 개선, 기록 보존을 보완하세요.';}else{summary='압박 상황에서 첫 행동을 잘못 잡을 위험이 있습니다. 실질 5요소 진단·운영 증거·위기 대응 순서를 다시 점검하세요.';}$('rsummary').textContent=summary;
+let gaps='';SCENES.forEach((s,i)=>{if(sel[i]!==0){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${s.sid.toUpperCase()}</strong><br>${s.wrong}<br><strong>[실무 차이]</strong> ${s.nextText}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">모든 장면에서 적절한 첫 행동을 선택했습니다. 응용 과제: 실제 도급 계약 한 건에 5요소 진단과 운영 점검표를 작성해 보세요.</div>`;
+let advice='<h3>장면별 해설과 연결 실습</h3>';SCENES.forEach((s,i)=>{const mine=sel[i]!==undefined?s.opts[sel[i]]:`미응답 (정답: ${s.opts[0]})`;advice+=`<div class="path"><strong>${s.title}</strong><br>내 선택: ${mine}<br>해설: ${s.nextText}</div>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
