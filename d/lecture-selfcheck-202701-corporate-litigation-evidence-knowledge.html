@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-18 | 기업 소송 증거전 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-18 · 기업 소송 증거전</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀 소송 담당자·사업부 증거 협조 담당자 대상</div>
+    <p>소장이 도착한 날부터 회사는 증거로 말하는 싸움에 들어갑니다. 피고(방어 측) 관점에서 진술·서증·전자증거·증인·감정을 어떻게 다루는지 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1(입증 지도)·모듈 2(진술 관리)·모듈 3(서증 인부)·모듈 4(전자·음성영상)·모듈 5(문서제출·증거보전)·모듈 6(증인)·모듈 7(감정)·모듈 8(증거 시한)의 판단 기준을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'모듈 1',q:'소장을 받은 A사 사업부가 "증거는 다 있다"며 서랍과 메신저를 통째로 보내왔다. 증거를 어떻게 정리해야 하는가?',
+ opts:['일단 많이 모아서 다 제출한다','청구원인과 우리 항변을 요건 단위로 나눠 쟁점→요건사실→보유 증거→부족 증거→확보 방법 순으로 증거 설계표를 만든다. 입증책임 분배 기준은 확인 전이므로 요건 구조 설명에 그친다','상대가 내는 증거만 보면 된다','증거는 재판 직전에 모은다'],
+ fb:['많이 모으는 것이 아니라 쟁점에 맞춰 설계한다.','정답. 쟁점→요건사실→증거→부족분→확보 방법으로 설계표를 채운다. 입증책임 분배는 기준 확인 전이라 요건 구조 설명에 그친다.','우리 항변 증거도 설계해야 한다.','증거는 이른 시점에 보존·설계해야 한다.'],
+ ans:1,gap:'증거를 무작정 모으면 쟁점·요건에 맞는 증거와 부족분을 가려내지 못한다.',
+ tool:'모듈 1 증거 설계표·사업부 증거 협조 요청서'},
+{id:'a2',m:'모듈 2',q:'소장 부본 송달 후 답변서와 자백간주에 대한 설명으로 옳은 것은?',
+ opts:['답변서 30일이 지나면 어떤 답변서든 자동 무효다','소장 부본 송달일부터 30일 이내 답변서를 내야 하고, 미제출 시 자백간주로 변론 없이 판결될 수 있으나 선고 전까지 다투는 답변서를 내면 무변론 판결을 할 수 없다. 침묵·추상적 부인은 자백간주 위험을 키운다','자백간주가 되면 그대로 진다','입증책임은 언제나 원고에게 있다'],
+ fb:['30일 경과만으로 자동 무효가 아니다.','정답. 30일 내 답변서, 미제출 시 자백간주 가능하나 선고 전 다투는 답변서 제출 시 무변론 판결 불가(제256·257조). 사실별로 구체적으로 다툰다.','자백간주도 변론 전체 취지로 배제될 수 있다.','입증책임 분배는 사안별이며 단정하지 않는다.'],
+ ans:1,gap:'“30일 지나면 무효”·“자백간주면 끝”으로 오해하면 다툴 기회와 사실별 인부 관리를 놓친다.',
+ tool:'모듈 2 답변서 사실별 인부표·진술 일관성 점검표'},
+{id:'a3',m:'모듈 3',q:'상대가 이메일 출력본을 냈고 우리는 계약서 스캔본만 있다. 서증 인부·원본에 대한 설명으로 옳은 것은?',
+ opts:['사본은 언제나 원본을 대신한다','문서는 원본·정본·인증등본으로 제출하는 것이 원칙이고, 사본에 이의가 있으면 사본으로 원본을 대신할 수 없으며 원본 부제출은 구체적 사유를 주장·증명해야 한다','출력본에는 항상 제358조 진정 추정이 적용된다','서증은 인부하지 않아도 된다'],
+ fb:['사본 이의가 있으면 원본을 대신할 수 없다.','정답. 원본 제출 원칙, 사본 이의 시 원본 대체 불가·부제출 사유 증명(제355조, 2000다66133). 서명·날인 있는 사문서는 진정 추정(제358조).','서명·날인 없는 출력본에 제358조 추정 적용은 추론 수준이다.','서증마다 성립 인부를 정리해야 한다.'],
+ ans:1,gap:'사본 이의와 원본 부제출 사유를 정리하지 않으면 입증 책임에서 불리해진다.',
+ tool:'모듈 3 서증 목록·성립 인부 정리표'},
+{id:'a4',m:'모듈 4',q:'전자증거·음성영상 증거에 대한 설명으로 옳은 것은?',
+ opts:['제3자가 몰래 녹음한 대화도 그대로 증거가 된다','문자정보는 입력자·일시를 밝히고, 녹음·녹화는 관련자·일시·장소를 밝혀 재생·검증한다. 타인 간 공개되지 않은 대화의 제3자 녹음은 증거능력이 없고(통비법 제3조·제14조), 동영상은 검증 대상이라 문서제출명령 대상이 아니다','동영상도 문서제출명령으로 받는다','위법수집증거는 일률 배제된다'],
+ fb:['제3자 비공개 대화 녹음은 증거능력이 없다.','정답. 문자정보 입력자·일시, 녹음·녹화 관련자·일시·장소, 제3자 비공개 대화 녹음 증거능력 없음, 동영상은 검증 대상. 그 밖의 위법수집증거는 비교형량한다.','동영상은 검증 대상이다(2009마2105).','위법수집증거는 일률 배제가 아니라 비교형량한다.'],
+ ans:1,gap:'전자증거의 만든 사람·시각·경로와 제3자 녹음의 증거능력을 구분하지 못하면 핵심 방어선을 놓친다.',
+ tool:'모듈 4 증거능력 소명서·녹음·전자증거 제출 점검표'},
+{id:'a5',m:'모듈 5',q:'상대가 우리 내부 보고서에 대한 문서제출신청을 냈다. 방어 측 대응으로 옳은 것은?',
+ opts:['제출명령이 떨어져도 요증사실이 바로 증명된다','거부 사유(자기이용문서·직업의 비밀)와 필요성·특정성 부족을 의견서로 낸다. 법원은 필요성·대체 가능성·부담을 비교형량하며, 제349조 불응 시 문서 기재에 관한 주장만 진실로 인정될 뿐 요증사실이 바로 증명되지는 않는다','무조건 다 제출한다','문서의 존재·소지는 상대가 증명할 필요가 없다'],
+ fb:['제349조 불응은 요증사실을 대신 입증하지 않는다.','정답. 거부 사유·특정성 부족을 의견서로 내고 비교형량 자료를 제시한다. 제349조 불응은 문서에 관한 주장만 진실 인정. 문서 존재·소지는 신청인이 증명한다.','무조건 제출은 자기이용문서 보호기회를 포기한다.','문서 존재·소지는 신청인이 증명한다(2007마725).'],
+ ans:1,gap:'제349조 불응의 효과를 “요증사실 증명”으로 오해하면 방어 전략을 잘못 설계한다.',
+ tool:'모듈 5 문서제출신청서·거부 사유 의견서·증거보전 신청서'},
+{id:'a6',m:'모듈 6',q:'증인 준비와 반대신문에 대한 설명으로 옳은 것은?',
+ opts:['증언거부권은 아무 이유로나 행사할 수 있다','법원은 특별한 규정이 없으면 누구든 증인으로 신문할 수 있고, 원거리·심리적 부담이 있으면 비디오 중계·화상 신문이 가능하다. 증언거부권은 직무상·기술·직업의 비밀에 한정되고, 증인 사전 면담 허용 범위는 근거 확인 전이라 일반 원칙만 설명한다','증인은 우리 편으로 만들어야 한다','원거리 증인은 신문할 수 없다'],
+ fb:['증언거부권은 한정된 사유에만 인정된다.','정답. 원칙적으로 누구든 증인 신문, 비디오 중계·화상 가능(제327조의2), 증언거부권은 직무·기술·직업 비밀 한정. 사전 면담 범위는 [검증대기].','증인은 본 것을 일관되게 말하게 하는 사람이다.','원거리 증인도 화상으로 신문할 수 있다.'],
+ ans:1,gap:'증언거부권·화상신문·사전면담 범위를 잘못 알면 증인 준비와 반대신문 전략이 어긋난다.',
+ tool:'모듈 6 증인 준비 질문지'},
+{id:'a7',m:'모듈 7',q:'법원 감정인이 보수비를 크게 산정했고 우리는 사감정서를 따로 받아 두었다. 감정 대응으로 옳은 것은?',
+ opts:['감정은 통째로 부정해야 한다','감정결과는 현저한 잘못이 없는 한 존중되므로 항목별로 오류 가능 부분을 특정하고 객관 자료를 붙인다. 상반·모순 감정은 보완·증인신문 등 적극 조치가 필요하고 오류 부분만 배척할 수 있다. 사감정서는 서증으로 낼 수 있으나 임의 의뢰는 신중히 채용된다','사감정서는 증거로 쓸 수 없다','감정결과는 아무리 틀려도 배척되지 않는다'],
+ fb:['감정은 항목별로 흠을 특정해야 한다.','정답. 감정결과 존중을 전제로 항목별 오류 특정·객관 자료 부착, 상반·모순 감정 시 적극 조치, 일부 배척 가능, 사감정서는 신중 채용(2010다6222).','사감정서도 서증으로 낼 수 있다.','오류 있는 부분만 배척할 수 있다.'],
+ ans:1,gap:'감정을 “통째로 못 이긴다” 또는 “통째로 부정”으로 보면 항목별 배척 기회를 놓친다.',
+ tool:'모듈 7 감정사항 서면·감정결과 탄핵 체크표'},
+{id:'a8',m:'모듈 8',q:'재판부가 증거 신청 기간을 정했고 핵심 증거는 상대 문서제출 절차가 끝나야 확보된다. 증거 시한 관리로 옳은 것은?',
+ opts:['기간이 지나도 언제나 증거를 낼 수 있다','재판장이 정한 증거신청 기간을 넘기면 신청할 수 없고(정당한 사유 소명 시 예외), 고의·중대한 과실로 늦게 낸 공격·방어방법은 각하될 수 있다. 기일·기간과 의존 관계(문서제출→증인→감정)를 정리해 경영진에 1페이지로 보고한다','증거 계획은 증거 목록이면 충분하다','의존 관계는 고려하지 않는다'],
+ fb:['기간을 넘기면 신청이 제한된다.','정답. 증거신청 기간(제147조), 실기한 각하(제149조)를 관리하고 의존 관계를 정리해 보고한다. 증거 계획은 목록이 아니라 시한과 의존 관계의 지도다.','증거 계획은 시한·의존 관계의 지도다.','의존 관계를 고려해야 순서가 선다.'],
+ ans:1,gap:'증거 시한과 의존 관계를 관리하지 않으면 핵심 증거를 제때 확보·신청하지 못해 각하될 수 있다.',
+ tool:'모듈 8 증거 계획 대시보드'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='증거전의 판단 기준을 잘 확인하고 있습니다. 쟁점-증거 설계와 자백간주·서증 인부가 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 제3자 녹음 증거능력, 문서제출 거부·불응 효과, 감정 항목별 배척이 보완 대상입니다.';}else{summary='기본 판단 기준 확인이 필요합니다. 증거 설계표와 답변서·자백간주부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 가상 사건 하나로 증거 설계표와 서증 인부표를 작성해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
