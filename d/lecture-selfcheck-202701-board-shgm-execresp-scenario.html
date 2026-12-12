@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>이사회·주주총회 운영과 임원 책임 대응 — 상황 대응 자가점검 B</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Malgun Gothic, "Nanum Gothic", sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 700px; margin: 0 auto; padding: 16px; background: #ffffff; }
+  .badge { display: inline-block; font-size: 0.85rem; padding: 2px 8px; border-radius: 10px; background: #eef2ff; color: #2563eb; margin-bottom: 8px; }
+  h1 { font-size: 1.25rem; margin: 8px 0 4px 0; }
+  .sub { font-size: 0.95rem; color: #4b5563; margin-bottom: 16px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 16px; background: #fafafa; }
+  .scene { border-left: 4px solid #2563eb; padding: 12px 16px; background: #f0f7ff; margin-bottom: 12px; }
+  .scene-title { font-weight: 700; font-size: 1rem; color: #1e3a8a; margin-bottom: 6px; }
+  .scene-meta { font-size: 0.85rem; color: #4b5563; margin-bottom: 8px; }
+  .question { font-weight: 700; font-size: 1rem; margin-bottom: 10px; color: #111827; }
+  .options { margin-bottom: 12px; }
+  .option { display: block; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; margin: 6px 0; background: #fff; cursor: pointer; transition: all 0.15s; }
+  .option:hover { border-color: #2563eb; background: #f0f7ff; }
+  .option.selected { border-color: #2563eb; background: #eff6ff; }
+  .option.correct { border-color: #059669; background: #f0fdf4; }
+  .option.wrong { border-color: #dc2626; background: #fef2f2; }
+  .feedback { margin-top: 8px; font-size: 0.9rem; color: #374151; display: none; padding: 8px 12px; border-radius: 6px; background: #f3f4f6; }
+  .feedback strong { color: #111827; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 16px 0; overflow: hidden; }
+  .progress-bar { height: 100%; background: #2563eb; width: 0%; transition: width 0.3s; }
+  .btn { display: inline-block; border: none; padding: 10px 20px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
+  .btn:hover { background: #1d4ed8; }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+  .nav { display: flex; gap: 8px; margin-top: 16px; }
+  .btn-secondary { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }
+  .btn-secondary:hover { background: #e5e7eb; }
+  .hidden { display: none !important; }
+  .result-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-top: 16px; background: #fff; }
+  .result-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+  .score { font-size: 1.5rem; font-weight: 700; color: #2563eb; }
+  .gap-item { margin: 10px 0; padding: 10px; background: #fef3c7; border-radius: 8px; border-left: 4px solid #d97706; font-size: 0.9rem; }
+  .gap-item strong { color: #92400e; }
+  .footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #6b7280; }
+  .no-index { font-size: 0.75rem; color: #9ca3af; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="no-index">메타 태그: robots noindex, nofollow — 검색엔진 수집 제외</div>
+
+<div class="badge">강의 자가점검 B — 상황 대응</div>
+<h1>이사회·주주총회 운영과 임원 책임 대응</h1>
+<p class="sub">실제 압박 속에서 먼저 할 일, 미룰 일, 확인할 사람·자료·조건을 고르는 장면입니다. 첫 선택이 다음 상황에 영향을 줍니다.</p>
+
+<div class="progress" id="progressBar"><div class="progress-bar" id="progressFill"></div></div>
+
+<div id="startScreen" class="card">
+  <p>준비가 되면 <strong>시작하기</strong>를 누르세요. 답변은 브라우저 메모리에만 남고, 외부로 전송되지 않습니다.</p>
+  <button class="btn" id="startBtn">시작하기</button>
+</div>
+
+<div id="quizScreen" class="hidden">
+  <div id="sceneBlock"></div>
+  <div id="questionBlock"></div>
+  <div id="optionsBlock"></div>
+  <div class="nav">
+    <button class="btn btn-secondary" id="prevBtn" disabled>이전</button>
+    <button class="btn" id="nextBtn">다음</button>
+  </div>
+</div>
+
+<div id="resultScreen" class="hidden result-card">
+  <div class="result-title" id="resultTitle"></div>
+  <div class="score" id="scoreText">0 / 6</div>
+  <div id="gapsBlock"></div>
+  <div class="nav" style="margin-top: 16px;">
+    <button class="btn btn-secondary" onclick="location.reload()">처음부터 다시 풀기</button>
+  </div>
+</div>
+
+<div class="footer">
+  출처 근거: 강의진행안.md 모듈 1·2·6, _커리큘럼.md, 핸드북.md, _근거대장.md. 가상 장면은 공개 가능한 요소로 재구성했으며 실제 회사·사건을 반영하지 않습니다. 확인 일자와 상세 근거는 로컬 제작기록(_자가점검_제작기록.md)에 남겼습니다.
+</div>
+
+<script>
+const SCENES = [
+  {
+    id: 'B-1',
+    title: '장면 1 | 이사회 소집과 의사록 (모듈 1)',
+    meta: '역할: 법무팀 실무자 | 제약: 의사록 서명 전, 30분 모듈',
+    story: '비상장 A사 이사회가 자회사 지원 안건을 전날 메신저로 소집했습니다. 감사에게는 연락이 없었고, 이해관계가 있는 이사를 포함한 3명이 모여 "전원 찬성" 한 줄 의사록을 만들었습니다. 당신은 법무팀 실무자로서 자금 집행 결재를 받기 전에 의사록을 검토 중입니다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '한 줄 의사록 그대로 결재를 올린다',
+          '출석·정족수·이해관계 관계를 확인한 뒤 다시 소집을 건의한다',
+          '대표이사에게 "문제없다"고 회신한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 출석·정족수·이해관계 관계를 확인한 뒤 다시 소집을 건의한다. 재적 6명 중 3명 출석은 과반 미달로 무효(대법원 94다33903 정족수 부분), 소집 절차 위반도 따로 짚어야 한다(상법 제390조).'
+      },
+      {
+        q: '다시 소집하기로 결정했다. 두 번째로 먼저 할 일은?',
+        opts: [
+          '이사 6명 전원에게 1주 전 통지를 발송하고 감사에도 통지한다',
+          '정관 단축 규정을 먼저 확인하고, 없으면 이사·감사 전원 동의를 받아 단축 소집한다',
+          '의사록만 새로 쓰고 서명을 받는다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 정관 단축 규정을 먼저 확인하고, 없으면 이사·감사 전원 동의를 받아 단축 소집한다(상법 제390조 제3항·제4항). 원칙은 회일 1주 전 통지이며, 감사 통지 누락도 바로잡아야 한다.'
+      }
+    ]
+  },
+  {
+    id: 'B-2',
+    title: '장면 2 | 주주총회 준비와 주주제안 (모듈 2)',
+    meta: '역할: 총회 담당자 | 제약: 전자주총 시행 첫해, 접수 시각 마감 임박',
+    story: '자산총액 2조원 이상 상장사 B사가 첫 의무 전자주주총회를 앞두고 있습니다. 기관투자자가 이사 선임 제안을 보내왔고, 직전 연도 정기총회일에 해당하는 날에서 6주 전이 임박했습니다. 접수 시각을 확인할 칸이 없었던 전례가 있습니다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '접수 시각을 기록하고 3% 보유 요건 및 거부 사유를 함께 검토한다',
+          '6개월 미달이니 거절 검토서를 작성한다',
+          '기관투자자에게 전화로 거절 의사를 밝힌다',
+          '잘 모르겠다'
+        ],
+        correct: 0,
+        explain: '정답: 접수 시각을 기록하고 3% 보유 요건 및 거부 사유를 함께 검토한다. 보유기간과 무관한 3% 요건을 갖추고 거부 사유가 없으면 상정한다(상법 제363조의2, 제542조의6⑩). 6개월 미달만으로 거절하지 않는다.'
+      },
+      {
+        q: '제안을 상정하기로 했다. 전자주총 통지에 추가로 기재해야 할 사항은?',
+        opts: [
+          '전자 출석 신청 기간과 출석 방법',
+          '기관투자자 이름과 지분율',
+          '이사 후보의 학력과 경력만',
+          '잘 모르겠다'
+        ],
+        correct: 0,
+        explain: '정답: 전자 출석 신청 기간과 출석 방법을 통지에 기재한다(상법 제542조의14, 시행령 제42조의2·3·5·7·8, 2027-01-01 시행). 2027년 3월 총회라면 2026-12-31 현재 자산총액을 기준으로 의무 대상을 판단한다([재확인] R-02·03).'
+      }
+    ]
+  },
+  {
+    id: 'B-3',
+    title: '장면 3 | 사고 인지 후 72시간 (모듈 6)',
+    meta: '역할: 법무팀장 | 제약: 금요일 오후, 감사인 질의 중, 대표이사 신원 요구',
+    story: '금요일 오후 F사에 가격 산정 자료가 빠진 거래가 먼저 집행됐다는 제보가 들어왔고 외부감사인의 질의가 겹쳤습니다. 관련 대표이사는 제보자의 신원을 요구합니다. 당신은 법무팀장으로서 첫 대응을 설계해야 합니다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '대표이사에게 제보자의 신원을 즉시 공유한다',
+          '당일에 자료를 보존하고 감사에게 보고하며, 대표이사는 보고선에서 뺀다',
+          '월요일 이사회가 열릴 때까지 기다린다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 당일에 자료를 보존하고 감사에게 보고하며, 대표이사는 보고선에서 빼고 신원을 공유하지 않는다(상법 제412조의2, 외부감사법 제22조). 0~72시간 판서는 운영 예시이고 법정 의무가 우선한다.'
+      },
+      {
+        q: '감사인의 질의와 위반 통보를 구분해야 합니다. 공시 해당 여부를 판정할 시점은?',
+        opts: [
+          '조사가 끝난 후',
+          '당일에 판정한다',
+          '주주총회 전',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 당일에 판정한다. 사업보고서 제출대상법인의 열거 사실은 발생 다음 날까지가 원칙이며(자본시장법 제161조), 제보 자체는 열거 사유가 아니다. 거래소 공시 항목·시한은 규정 원문으로 당일 확인한다([재확인] R-18).'
+      }
+    ]
+  }
+];
+
+let sceneIndex = 0;
+let stepIndex = 0;
+const answers = {};
+
+function renderStart() {
+  document.getElementById('startScreen').classList.remove('hidden');
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('progressFill').style.width = '0%';
+}
+
+function renderScene() {
+  const s = SCENES[sceneIndex];
+  const step = s.steps[stepIndex];
+  const totalSteps = SCENES.reduce((sum, sc) => sum + sc.steps.length, 0);
+  const currentStepNo = sceneIndex * 2 + stepIndex + 1;
+
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+
+  document.getElementById('progressFill').style.width = Math.round(currentStepNo / totalSteps * 100) + '%';
+
+  document.getElementById('sceneBlock').innerHTML = `
+    <div class="scene">
+      <div class="scene-title">${s.title}</div>
+      <div class="scene-meta">${s.meta}</div>
+      <div>${s.story}</div>
+    </div>
+  `;
+
+  document.getElementById('questionBlock').innerHTML = `
+    <div class="card">
+      <div class="question">선택 ${stepIndex + 1} / 2 (장면 ${sceneIndex + 1} / 3)</div>
+      <div>${step.q}</div>
+    </div>
+    <div id="optionsBlock"></div>
+  `;
+
+  const optsHtml = step.opts.map((o, i) => `
+    <div class="option" onclick="selectOption(${i})">${o}</div>
+  `).join('');
+  document.getElementById('optionsBlock').innerHTML = optsHtml;
+
+  const key = s.id + '-' + stepIndex;
+  if (answers[key] !== undefined) {
+    document.querySelectorAll('.option').forEach((el, i) => {
+      el.classList.add(i === step.correct ? 'correct' : 'wrong');
+      if (i === answers[key] && i !== step.correct) el.classList.add('wrong');
+      el.style.cursor = 'default';
+    });
+    insertFeedback(step.explain);
+  }
+
+  document.getElementById('prevBtn').disabled = (sceneIndex === 0 && stepIndex === 0);
+  document.getElementById('nextBtn').textContent = (sceneIndex === SCENES.length - 1 && stepIndex === 1) ? '결과 보기' : '다음';
+}
+
+function insertFeedback(text) {
+  let fb = document.getElementById('feedbackEl');
+  if (!fb) {
+    fb = document.createElement('div');
+    fb.id = 'feedbackEl';
+    fb.className = 'feedback';
+    document.getElementById('optionsBlock').appendChild(fb);
+  }
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>해설 및 피드백:</strong> ' + text;
+}
+
+function selectOption(i) {
+  const key = SCENES[sceneIndex].id + '-' + stepIndex;
+  if (answers[key] !== undefined) return;
+  answers[key] = i;
+  const step = SCENES[sceneIndex].steps[stepIndex];
+  document.querySelectorAll('.option').forEach((el, idx) => {
+    el.classList.add(idx === step.correct ? 'correct' : 'wrong');
+    if (idx === i && i !== step.correct) el.classList.add('wrong');
+    el.style.cursor = 'default';
+  });
+  insertFeedback(step.explain);
+}
+
+document.getElementById('startBtn').addEventListener('click', () => { sceneIndex = 0; stepIndex = 0; renderScene(); });
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (stepIndex > 0) { stepIndex--; }
+  else if (sceneIndex > 0) { sceneIndex--; stepIndex = 1; }
+  renderScene();
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (sceneIndex === SCENES.length - 1 && stepIndex === 1) { showResult(); return; }
+  if (stepIndex < 1) { stepIndex++; }
+  else { sceneIndex++; stepIndex = 0; }
+  renderScene();
+});
+
+function showResult() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  let correctCount = 0;
+  SCENES.forEach((s, si) => {
+    s.steps.forEach((step, ti) => {
+      const key = s.id + '-' + ti;
+      if (answers[key] === step.correct) correctCount++;
+    });
+  });
+
+  document.getElementById('scoreText').textContent = correctCount + ' / 6';
+
+  const gaps = [];
+  SCENES.forEach((s, si) => {
+    s.steps.forEach((step, ti) => {
+      const key = s.id + '-' + ti;
+      if (answers[key] !== step.correct) {
+        gaps.push({ id: s.id + '-' + (ti + 1), explain: step.explain });
+      }
+    });
+  });
+
+  const title = correctCount >= 5 ?
+    '확인된 강점: 압박 상황에서도 올바른 대응 순서를 잡고 있습니다.' :
+    correctCount >= 3 ?
+    '부분 숙지: 몇 가지 대응 순서를 다시 확인하면 좋습니다.' :
+    '확인 필요: 초동 대응 순서와 보고선 분리를 차시에서 다시 학습하세요.';
+
+  document.getElementById('resultTitle').innerHTML = title + '<br>' +
+    (correctCount === 6 ? '모든 선택이 적절했습니다. 관련 차시의 실습·도구를 응용 과제로 연결하세요.' : '');
+
+  const gapsHtml = gaps.map(g => `
+    <div class="gap-item">
+      <strong>${g.id} — 놓친 조건:</strong> ${g.explain.split('정답:')[1] || g.explain}
+      <div style="margin-top:4px; font-size:0.85rem; color:#4b5563;">관련 차시에서 해당 판단·도구를 연습하세요.</div>
+    </div>
+  `).join('');
+
+  document.getElementById('gapsBlock').innerHTML = gapsHtml ||
+    '<div style="color:#059669;">놓친 판단 기준이 없습니다. 강의의 심화 사례와 응용 과제를 검토하세요.</div>';
+
+  if (gaps.length > 0) {
+    document.getElementById('gapsBlock').insertAdjacentHTML('afterend', '<div style="margin-top:12px; font-size:0.85rem; color:#4b5563;">답을 몰랐던 항목은 위 확인이 필요한 영역으로 표시됩니다. 각 항목의 ID(B-1-1~B-3-2)를 근거로 해당 차시를 다시 볼 수 있습니다.</div>');
+  }
+}
+
+renderStart();
+</script>
+</body>
+</html>
