@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>조사보고서를 세 개의 층으로 나누는 이유</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead {
+    background: var(--accent-tint); border-left: 3px solid var(--accent);
+    padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px;
+  }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 {
+    font-size: 19px; color: var(--accent); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: #fff; font-size: 13px; flex-shrink: 0;
+  }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy {
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; font-size: 15px; color: var(--ink2);
+  }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li {
+    position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2);
+  }
+  ul.points li::before {
+    content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700;
+  }
+  .callout {
+    background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px;
+    padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px;
+  }
+  .callout b { color: var(--warn); }
+  .checklist {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px 24px;
+  }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing {
+    margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: 15px; color: var(--muted); text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 사내조사와 징계</div>
+    <h1>조사보고서를 세 개의 층으로 나누는 이유</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 조사보고서는 사실인정·법적 평가·징계 판단을 한 문단에 섞지 말고 세 개의 층으로 나눠야 합니다. 층이 분리되면 사실이 다투어지면 1층을, 요건 판단이 다투어지면 2층을, 조치의 수준이 다투어지면 3층을 방어하면 됩니다. 결론이 흔들려도 조사의 신뢰성은 지킬 수 있습니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      요리를 한 냄비에 다 몰아넣고 "맛있다"고 결론 내린 경우를 떠올려 보십시오. 손님이 "왜 싱거운가"라고 물으면 어느 재료가 문제인지 집어낼 수가 없습니다. 재료 손질(사실), 간 맞추기(평가), 플레이팅(최종 판단)을 단계별로 나눠 두면, 문제가 생겼을 때 어느 단계만 다시 손보면 됩니다. <b>조사보고서</b>도 같습니다. 사실인정, 법적 평가, 징계 판단을 한 문단에 섞으면, 어디까지가 조사에서 확인된 사실이고 어디부터가 판단인지 구분되지 않아 조사 자체의 신뢰성까지 의심받습니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+    <p>
+      먼저 징계의 법적 틀입니다. 근로기준법 제23조 제1항은 사용자가 근로자에게 정당한 이유 없이 해고, 휴직, 정직, 전직, 감봉, 그 밖의 징벌을 하지 못한다고 정합니다. 이 조문이 요구하는 것은 <b>결론의 정당성</b>이고, 그 정당성은 확인된 사실 위에서만 성립합니다. 같은 조 제2항은 업무상 부상이나 질병의 요양을 위한 휴업기간과 그 후 30일, 산전·산후의 여성이 법에 따라 휴업한 기간과 그 후 30일 동안은 해고하지 못한다고 정하고, 일시보상을 하였거나 사업을 계속할 수 없게 된 경우를 예외로 둡니다. 시기와 사유를 함께 보아야 하는 조문입니다.
+    </p>
+    <p>
+      다음이 직장 내 괴롭힘 사안의 절차입니다. 근로기준법 제76조의3은 누구든지 직장 내 괴롭힘 발생 사실을 알게 되면 사용자에게 신고할 수 있다고 정하고, 사용자는 신고를 접수하거나 발생 사실을 인지한 경우 지체 없이 당사자 등을 대상으로 그 사실 확인을 위하여 <b>객관적으로 조사</b>를 실시하여야 한다고 정합니다. 같은 조는 조사 기간 동안 피해를 입은 근로자 또는 피해를 입었다고 주장하는 근로자를 보호하기 위하여 필요한 경우 근무장소의 변경, 유급휴가 명령 등 적절한 조치를 하여야 하고, 그 경우 피해근로자의 의사에 반하는 조치를 하여서는 아니 된다고 정합니다. 조사 결과 발생 사실이 확인된 때에는 지체 없이 행위자에 대한 징계나 근무장소 변경 등 필요한 조치로 이어집니다.
+    </p>
+    <p>
+      이 구분을 문서 구조로 옮기면 세 개의 층이 됩니다. <b>첫째 층은 사실인정</b>입니다. 누가, 언제, 어디서, 무엇을 했는지를 진술과 자료로 정리하고, 이 층에는 평가를 넣지 않습니다. "부당한 언행이 있었다"가 아니라 "특정 일시에 특정 발언이 있었고, 목격자 두 명이 같은 취지로 진술했다"고 적습니다. <b>둘째 층은 법적 평가</b>입니다. 확인된 사실이 제23조의 정당한 이유를 갖추었는지, 제76조의3의 조사와 보호 조치 요건을 지켰는지를 따로 적습니다. <b>셋째 층은 징계 판단</b>입니다. 취업규칙의 근거 조항, 절차, 비례 원칙을 검토해 어떤 수준의 조치가 가능한지 범위를 제시합니다. 징계는 조사보고서가 아니라 별도의 기구가 결정한다는 점을 문서 구조로 보여 주는 것이 이 층의 역할입니다.
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>중요한 조건과 예외 — 실무에서 갈리는 지점</h2>
+    <ul class="points">
+      <li><b>① 조사의 객관성</b> — 제76조의3이 요구하는 것은 형식이 아니라 객관적 조사입니다. 조사자와 이해관계가 겹치면 조사 자체가 흔들립니다.</li>
+      <li><b>② 피해자 보호 조치의 방향</b> — 근무장소 변경이나 유급휴가 명령은 피해근로자의 의사에 반해서는 안 됩니다. 보호를 명분으로 본인의 의사를 무시하면 절차 위반이 됩니다.</li>
+      <li><b>③ 조사 기간의 조치와 결과 이후의 조치</b> — 조사 중에는 보호가 중심이고, 사실이 확인된 뒤에는 행위자에 대한 조치가 문제됩니다.</li>
+      <li><b>④ 시기</b> — 제23조 제2항의 해고 제한 기간과 겹치는 사안이라면 징계 시점 자체가 쟁점이 될 수 있습니다.</li>
+      <li><b>⑤ 조사 기록의 보존</b> — 진술서, 참석자 명단, 제출 자료, 조사 일시를 한 묶음으로 보관해야 합니다. 나중에 사실인정이 다투어질 때 이를 뒷받침하는 것은 기억이 아니라 기록입니다.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> 조사 단계에서 남긴 기록이 없으면 2층의 법적 평가와 3층의 징계 판단이 모두 근거를 잃습니다. 반대로 기록이 남아 있으면 어느 층에서 공격받아도 대응할 수 있습니다.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">조사보고서는 <b>세 층을 분리해 문서화</b>할 때 방어력이 생깁니다. 아래 여섯 가지를 점검하십시오.</p>
+    <ol>
+      <li><b>① 사실 층을 먼저 확정한다</b> — 진술과 자료만으로 서술하고 평가 표현을 넣지 않습니다.</li>
+      <li><b>② 조사 주체와 범위를 기록한다</b> — 조사자, 조사 기간, 대상자를 첫 장에 적습니다.</li>
+      <li><b>③ 보호 조치를 검토한다</b> — 조사 기간 중 필요한 조치와 피해근로자의 의사를 함께 남깁니다.</li>
+      <li><b>④ 법적 평가를 분리한다</b> — 근로기준법 제23조와 제76조의3의 요건 충족 여부를 별도 항으로 씁니다.</li>
+      <li><b>⑤ 징계 근거를 확인한다</b> — 취업규칙의 조항과 절차, 비례 판단의 근거를 제시합니다.</li>
+      <li><b>⑥ 결정 주체를 구분한다</b> — 조사보고서는 판단 자료이고 징계 결정은 별도 절차임을 문서에 표시합니다.</li>
+    </ol>
+    <p style="margin-top:16px;">보고서를 세 층으로 나누면 다툼의 지점이 좁아집니다. 제23조의 정당한 이유와 제76조의3의 조사·보호 절차를 각각의 층에 배치해 두면, 결론이 흔들려도 조사의 신뢰성은 지킬 수 있습니다.</p>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
