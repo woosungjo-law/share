@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-20 | 공정위조사대응 — 상황 대응 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  .scene{border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}.scene .role{font-size:13px;color:#6b7280;margin-bottom:6px}.scene .step{font-weight:700;margin:8px 0 4px}
+  .choice{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:8px 0;background:#fff}input[type=radio]{margin-top:2px;margin-right:10px}.choice .txt{flex:1;font-size:14px}
+  .err{color:#dc2626;font-size:13px;margin:6px 0;display:none}.note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+  .path{font-size:13px;color:#4b5563;background:#f9fafb;border-radius:6px;padding:8px 12px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-20 · 공정위조사대응</h1>
+    <div class="small">상황 대응 자가점검 · 약 7~9분 · 법무팀·컴플라이언스·영업·구매·홍보·경영지원 대상</div>
+    <p>공정위 조사 대응의 실제 압박 장면입니다. 장면마다 역할·시점·제약을 읽고 첫 행동과 뒤따르는 선택을 골라주세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 2(첫 3시간 현장)·모듈 3(자료 범위)·모듈 7(감면·불복)의 실제 압박 장면을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="small" id="progbar"></div>
+    <div id="scene"></div>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전 장면</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">상황 대응 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const SCENES=[
+{sid:'b1',role:'역할: 법무팀 담당자 | 시점: 예고 없는 현장조사 방문 | 제약: 프론트데스크가 즉시 안내를 요청',
+ title:'장면 1 — 공정위 조사관이 문 앞에 섰다',
+ text:'공정위 조사관이 예고 없이 현장조사를 나왔다고 한다. 프론트데스크가 즉시 사무실 안내를 요청한다. 첫 행동으로 가장 적절한 것은?',
+ opts:['조사관을 모든 사무실에 바로 안내한다','프론트·법무·현업·IT·홍보의 역할을 배정하고, 현장 방해 없이 신분·문서·범위·자료·기록을 확인한다. 단독 대응을 금지하고, 현장조사 중 제출명령·일시보관은 증거인멸 우려가 있는 경우로 한정됨을 확인한다','출입을 전면 봉쇄한다','현업 직원들이 즉석에서 답하게 한다'],
+ nextText:'현장 대응은 통제업무다. 조사공무원의 출입·조사는 최소 범위이고(제84조), 현장조사 중 제출명령·일시보관은 증거인멸 우려가 있는 경우로 한정된다(시행령 제75조 제3항). 보관조서·범위·기록을 남기고 원보이스를 유지한다.',
+ wrong:'무조건 안내하거나 봉쇄하거나 단독 대응하면 범위 통제·기록·일관된 진술을 잃는다.'},
+{sid:'b2',role:'역할: 법무팀 담당자 | 시점: 자료 제출 요청 수령 | 제약: 요청 범위가 넓고 민감정보가 섞여 있음',
+ title:'장면 2 — 자료 제출 요청서가 왔다',
+ text:'공정위가 자료 제출을 요청했다. 범위가 넓고 계약서·가격·구매자료에 민감정보가 섞여 있다. 어떻게 대응해야 하는가?',
+ opts:['요청받은 자료를 전부 즉시 제출한다','보존과 제출을 분리하고, 요청 원문·자료 권한·범위·민감정보·원본성을 기록한다. 필요한 최소 범위 조사 원칙(제84조)을 확인하고, 제출명령 불이행 시 재차 제출명령·이행강제금 가능성(제86조)을 고려해 일정·범위를 협의한다','자료 제출을 영구 거부한다','원본성은 확인하지 않는다'],
+ nextText:'공정위는 필요한 최소 범위에서 조사해야 하고(제84조), 제출명령 불이행 시 재차 제출명령·이행강제금이 문제될 수 있다(제86조). 요청서의 제출기간·사유·서류·반환 여부·거부 제재 근거(행정조사기본법 제10조)를 확인해 범위를 협의한다.',
+ wrong:'전부 즉시 제출하거나 영구 거부하면 범위 통제와 절차 협의 기회를 잃는다.'},
+{sid:'b3',role:'역할: 법무팀 담당자 | 시점: 공동행위 의혹, 자진신고 기회 검토 | 제약: 경영진이 “자진신고하면 전액 면제된다”고 기대',
+ title:'장면 3 — 자진신고를 할 것인가',
+ text:'공동행위 의혹이 제기됐고 자진신고 기회를 검토한다. 경영진이 "자진신고하면 전액 면제된다더라"고 한다. 어떻게 대응해야 하는가?',
+ opts:['자진신고하면 자동 전액 면제된다고 확인해 준다','자진신고·협조는 시정조치·과징금 감경·면제 및 고발 면제가 "가능"한 것이지 자동 전액 면제가 아님을 설명한다(제44조). 신청 순위·성실협조·증거인멸 여부·5년 내 재위반 등에 따라 달라지므로 사건자료와 고시를 함께 본다','자진신고는 의미가 없다','자진신고 사실을 외부에 알린다'],
+ nextText:'제44조는 감경·면제·고발 면제가 가능한 구조이고, 5년 내 새 위반 시 감면 불가 등 제한이 있다. 신청 순위·감면 정도·성실협조·취소 여부는 사건별 판단이다. 불복은 처분 통지 후 30일 이내 이의신청(제96조)이 가능하다.',
+ wrong:'“자동 전액 면제”로 기대하게 하거나 자진신고를 무의미하다고 하면 감면 전략과 경영진 기대를 모두 어긋나게 한다.'}
+];
+let idx=0,sel=[];
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('progbar').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const s=SCENES[idx];document.getElementById('progbar').textContent=`장면 ${idx+1} / 3`;document.getElementById('scene').innerHTML=`<div class="scene"><div class="role">${s.role}</div><div class="step">${s.title}</div><p>${s.text}</p></div>`;document.getElementById('opts').innerHTML=s.opts.map((o,i)=>`<label class="choice"><input type="radio" name="o" value="${i}"><span class="txt">${o}</span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';const r=sel[idx];if(r!==undefined){Array.from(document.getElementById('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from(document.getElementById('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<SCENES.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;SCENES.forEach((s,i)=>{if(sel[i]===0)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('progbar').textContent='3 / 3 장면';
+let summary='';if(ok>=2){summary='공정위 조사 대응의 첫 행동과 범위·감면 판단을 잘 구분하고 있습니다. 현장 통제와 최소 범위 원칙이 강점입니다.';}else if(ok===1){summary='일부 장면에서 대응 순서를 놓칠 수 있습니다. 현장 역할 배치, 제출 범위 협의, 자진신고 구조를 보완하세요.';}else{summary='압박 상황에서 첫 행동을 잘못 잡을 위험이 있습니다. 통제→범위→감면 판단 순서를 다시 점검하세요.';}$('rsummary').textContent=summary;
+let gaps='';SCENES.forEach((s,i)=>{if(sel[i]!==0){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${s.sid.toUpperCase()}</strong><br>${s.wrong}<br><strong>[실무 차이]</strong> ${s.nextText}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">모든 장면에서 적절한 첫 행동을 선택했습니다. 응용 과제: 가상 조사로 현장 지휘판과 제출 검토표를 작성해 보세요.</div>`;
+let advice='<h3>장면별 해설과 연결 실습</h3>';SCENES.forEach((s,i)=>{const mine=sel[i]!==undefined?s.opts[sel[i]]:`미응답 (정답: ${s.opts[0]})`;advice+=`<div class="path"><strong>${s.title}</strong><br>내 선택: ${mine}<br>해설: ${s.nextText}</div>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
