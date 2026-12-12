@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-18 | 기업 소송 증거전 — 상황 대응 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  .scene{border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}.scene .role{font-size:13px;color:#6b7280;margin-bottom:6px}.scene .step{font-weight:700;margin:8px 0 4px}
+  .choice{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:8px 0;background:#fff}input[type=radio]{margin-top:2px;margin-right:10px}.choice .txt{flex:1;font-size:14px}
+  .err{color:#dc2626;font-size:13px;margin:6px 0;display:none}.note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+  .path{font-size:13px;color:#4b5563;background:#f9fafb;border-radius:6px;padding:8px 12px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-18 · 기업 소송 증거전</h1>
+    <div class="small">상황 대응 자가점검 · 약 7~9분 · 법무팀 소송 담당자 대상</div>
+    <p>피고(방어 측) 관점의 증거전 실제 압박 장면입니다. 장면마다 역할·시점·제약을 읽고 첫 행동과 뒤따르는 선택을 골라주세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1(증거 설계)·모듈 5(문서제출·증거보전)·모듈 4(전자·음성영상)의 실제 압박 장면을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="small" id="progbar"></div>
+    <div id="scene"></div>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전 장면</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">상황 대응 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const SCENES=[
+{sid:'b1',role:'역할: 법무팀 소송 담당자 | 시점: 소장 부본 송달 직후 | 제약: 사업부가 자료를 무더기로 보내옴',
+ title:'장면 1 — 소장이 도착했다',
+ text:'피고 A사가 하자 보수비 손해배상 소장을 받았다. 사업부가 "증거는 다 있다"며 서랍과 메신저를 통째로 보내왔다. 첫 행동으로 가장 적절한 것은?',
+ opts:['일단 다 제출한다','청구원인과 우리 항변을 요건 단위로 나눠 쟁점→요건사실→보유 증거→부족 증거→확보 방법으로 증거 설계표를 만들고, 사업부에 목적·범위를 적어 협조 요청한다','상대 증거만 기다린다','답변서는 나중에 쓴다'],
+ nextText:'증거는 쟁점에 맞춰 설계한다. 청구원인(하자·손해·인과관계)과 우리 항변(인과관계 단절·과실상계·반소)을 요건으로 나눠 매핑한다. 답변서 기한(30일)을 관리하며 사실별 인부를 준비한다.',
+ wrong:'자료를 무작정 모으면 쟁점·요건에 맞는 증거와 부족분을 가려내지 못하고 답변서 기한도 놓친다.'},
+{sid:'b2',role:'역할: 법무팀 소송 담당자 | 시점: 상대가 우리 내부 보고서에 문서제출신청 | 제약: 핵심 문서라 자기이용문서·비밀 주장 가능',
+ title:'장면 2 — 문서제출신청이 왔다',
+ text:'상대 B사가 A사의 내부 검토 보고서에 대한 문서제출신청을 냈다. 우리 쪽에도 상대 보유 문서를 받아야 할 게 있다. 어떻게 대응해야 하는가?',
+ opts:['제출명령이 떨어져도 요증사실이 바로 증명되니 신경 쓰지 않는다','상대 신청에는 거부 사유(자기이용문서·직업의 비밀)·필요성·특정성 부족을 의견서로 내고 비교형량 자료를 제시한다. 우리가 신청할 때는 문서 표시·취지·소지자·증명할 사실·제출의무 원인을 구체적으로 적는다','무조건 다 제출한다','문서 존재·소지는 우리가 증명할 필요가 없다'],
+ nextText:'법원은 필요성·대체 가능성·부담을 비교형량한다. 제349조 불응 시 문서 기재에 관한 주장만 진실로 인정되고 요증사실이 바로 증명되지는 않는다. 문서 존재·소지는 신청인이 증명하고, 거부 사유는 자기이용문서·직업의 비밀 등으로 한정된다.',
+ wrong:'거부 사유·특정성 부족을 주장하지 않거나 제349조 효과를 오해하면 방어와 신청 양쪽에서 불리해진다.'},
+{sid:'b3',role:'역할: 법무팀 소송 담당자 | 시점: 상대가 제3자 녹음과 동영상을 증거로 제출 | 제약: 녹음의 당사자·경로 불명',
+ title:'장면 3 — 제3자 녹음이 나왔다',
+ text:'상대 B사가 제3자가 찍은 영상과 녹취록을 증거로 냈다. 우리 현장소장의 녹음도 있다. 증거능력을 어떻게 다퉈야 하는가?',
+ opts:['상대가 낸 증거는 그대로 인정한다','제3자가 한 비공개 대화 녹음은 증거능력이 없음을 확인하고(통비법 제3조·제14조), 동영상은 검증 대상임을 확인한다. 우리 녹음은 녹음자·일시·장소·경로를 소명하고, 그 밖의 위법수집증거는 비교형량으로 다툰다','동영상은 문서제출명령으로 빼앗는다','녹음은 무조건 증거능력이 없다'],
+ nextText:'타인 간 공개되지 않은 대화의 제3자 녹음은 증거능력이 없다. 동영상은 검증 대상이라 문서제출명령 대상이 아니다(2009마2105). 그 밖의 위법수집증거는 일률 배제가 아니라 비교형량한다(2024다222212). 우리 증거는 만든 사람·시각·경로를 먼저 입증한다.',
+ wrong:'제3자 녹음과 위법수집증거를 같은 기준으로 보거나 증거능력 다툼을 생략하면 핵심 방어선을 잃는다.'}
+];
+let idx=0,sel=[];
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('progbar').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const s=SCENES[idx];document.getElementById('progbar').textContent=`장면 ${idx+1} / 3`;document.getElementById('scene').innerHTML=`<div class="scene"><div class="role">${s.role}</div><div class="step">${s.title}</div><p>${s.text}</p></div>`;document.getElementById('opts').innerHTML=s.opts.map((o,i)=>`<label class="choice"><input type="radio" name="o" value="${i}"><span class="txt">${o}</span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';const r=sel[idx];if(r!==undefined){Array.from(document.getElementById('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from(document.getElementById('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<SCENES.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;SCENES.forEach((s,i)=>{if(sel[i]===0)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('progbar').textContent='3 / 3 장면';
+let summary='';if(ok>=2){summary='증거전의 첫 행동과 방어 논리를 잘 구분하고 있습니다. 증거 설계와 거부 사유·증거능력 다툼이 강점입니다.';}else if(ok===1){summary='일부 장면에서 대응 순서를 놓칠 수 있습니다. 증거 설계, 문서제출 거부·불응 효과, 제3자 녹음 다툼을 보완하세요.';}else{summary='압박 상황에서 첫 행동을 잘못 잡을 위험이 있습니다. 설계→인부→증거능력 순서를 다시 점검하세요.';}$('rsummary').textContent=summary;
+let gaps='';SCENES.forEach((s,i)=>{if(sel[i]!==0){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${s.sid.toUpperCase()}</strong><br>${s.wrong}<br><strong>[실무 차이]</strong> ${s.nextText}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">모든 장면에서 적절한 첫 행동을 선택했습니다. 응용 과제: 가상 사건 하나로 증거 설계표와 증거능력 소명서를 작성해 보세요.</div>`;
+let advice='<h3>장면별 해설과 연결 실습</h3>';SCENES.forEach((s,i)=>{const mine=sel[i]!==undefined?s.opts[sel[i]]:`미응답 (정답: ${s.opts[0]})`;advice+=`<div class="path"><strong>${s.title}</strong><br>내 선택: ${mine}<br>해설: ${s.nextText}</div>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
