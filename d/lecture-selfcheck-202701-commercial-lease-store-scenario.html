@@ -74,7 +74,7 @@ const SCENES=[
  wrong:'정산서 총액에 무조건 동의하거나 점유를 무단 연장하면 항목별 책임과 보증금 반환 시점을 놓친다.'}
 ];
 let idx=0,sel=[];
-const $=id=>document.getElementById(el);
+const $=id=>document.getElementById(id);
 function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('progbar').textContent='0 / 3 장면';idx=0;sel=[];}
 function showQ(){const s=SCENES[idx];$('progbar').textContent=`장면 ${idx+1} / 3`;document.getElementById('scene').innerHTML=`<div class="scene"><div class="role">${s.role}</div><div class="step">${s.title}</div><p>${s.text}</p></div>`;document.getElementById('opts').innerHTML=s.opts.map((o,i)=>`<label class="choice"><input type="radio" name="o" value="${i}"><span class="txt">${o}</span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';const r=sel[idx];if(r!==undefined){Array.from(document.getElementById('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
 function next(){const radios=Array.from(document.getElementById('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<SCENES.length-1){idx++;showQ();}else{finish();}}
