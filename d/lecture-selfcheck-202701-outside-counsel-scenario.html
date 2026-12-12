@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>외부 로펌 비용 통제와 감사·면책용 법률의견서 200% 활용 기술 — 상황 대응 자가점검 B</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Malgun Gothic, "Nanum Gothic", sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 700px; margin: 0 auto; padding: 16px; background: #ffffff; }
+  .badge { display: inline-block; font-size: 0.85rem; padding: 2px 8px; border-radius: 10px; background: #eef2ff; color: #2563eb; margin-bottom: 8px; }
+  h1 { font-size: 1.25rem; margin: 8px 0 4px 0; }
+  .sub { font-size: 0.95rem; color: #4b5563; margin-bottom: 16px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 16px; background: #fafafa; }
+  .scene { border-left: 4px solid #2563eb; padding: 12px 16px; background: #f0f7ff; margin-bottom: 12px; }
+  .scene-title { font-weight: 700; font-size: 1rem; color: #1e3a8a; margin-bottom: 6px; }
+  .scene-meta { font-size: 0.85rem; color: #4b5563; margin-bottom: 8px; }
+  .question { font-weight: 700; font-size: 1rem; margin-bottom: 10px; color: #111827; }
+  .options { margin-bottom: 12px; }
+  .option { display: block; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; margin: 6px 0; background: #fff; cursor: pointer; transition: all 0.15s; }
+  .option:hover { border-color: #2563eb; background: #f0f7ff; }
+  .option.selected { border-color: #2563eb; background: #eff6ff; }
+  .option.correct { border-color: #059669; background: #f0fdf4; }
+  .option.wrong { border-color: #dc2626; background: #fef2f2; }
+  .feedback { margin-top: 8px; font-size: 0.9rem; color: #374151; display: none; padding: 8px 12px; border-radius: 6px; background: #f3f4f6; }
+  .feedback strong { color: #111827; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 16px 0; overflow: hidden; }
+  .progress-bar { height: 100%; background: #2563eb; width: 0%; transition: width 0.3s; }
+  .btn { display: inline-block; border: none; padding: 10px 20px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
+  .btn:hover { background: #1d4ed8; }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+  .nav { display: flex; gap: 8px; margin-top: 16px; }
+  .btn-secondary { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }
+  .btn-secondary:hover { background: #e5e7eb; }
+  .hidden { display: none !important; }
+  .result-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-top: 16px; background: #fff; }
+  .result-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+  .score { font-size: 1.5rem; font-weight: 700; color: #2563eb; }
+  .gap-item { margin: 10px 0; padding: 10px; background: #fef3c7; border-radius: 8px; border-left: 4px solid #d97706; font-size: 0.9rem; }
+  .gap-item strong { color: #92400e; }
+  .footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #6b7280; }
+  .no-index { font-size: 0.75rem; color: #9ca3af; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="no-index">메타 태그: robots noindex, nofollow — 검색엔진 수집 제외</div>
+
+<div class="badge">강의 자가점검 B — 상황 대응</div>
+<h1>외부 로펌 비용 통제와 감사·면책용 법률의견서 200% 활용 기술</h1>
+<p class="sub">실제 압박 속에서 먼저 할 일, 미룰 일, 확인할 사람·자료·조건을 고르는 장면입니다. 첫 선택이 다음 상황에 영향을 줍니다.</p>
+
+<div class="progress" id="progressBar"><div class="progress-bar" id="progressFill"></div></div>
+
+<div id="startScreen" class="card">
+  <p>준비가 되면 <strong>시작하기</strong>를 누르세요. 답변은 브라우저 메모리에만 남고, 외부로 전송되지 않습니다.</p>
+  <button class="btn" id="startBtn">시작하기</button>
+</div>
+
+<div id="quizScreen" class="hidden">
+  <div id="sceneBlock"></div>
+  <div id="questionBlock"></div>
+  <div id="optionsBlock"></div>
+  <div class="nav">
+    <button class="btn btn-secondary" id="prevBtn" disabled>이전</button>
+    <button class="btn" id="nextBtn">다음</button>
+  </div>
+</div>
+
+<div id="resultScreen" class="hidden result-card">
+  <div class="result-title" id="resultTitle"></div>
+  <div class="score" id="scoreText">0 / 6</div>
+  <div id="gapsBlock"></div>
+  <div class="nav" style="margin-top: 16px;">
+    <button class="btn btn-secondary" onclick="location.reload()">처음부터 다시 풀기</button>
+  </div>
+</div>
+
+<div class="footer">
+  출처 근거: _커리큘럼.md 모듈 1·4·6, 강의진행안.md, _근거대장.md. 가상 장면은 공개 가능한 요소로 재구성했으며 실제 회사·사건을 반영하지 않습니다. 확인 일자와 상세 근거는 로컬 제작기록(_자가점검_제작기록.md)에 남겼습니다.
+</div>
+
+<script>
+const SCENES = [
+  {
+    id: 'B-1',
+    title: '장면 1 | 위임계약과 담당 변호사 (모듈 1)',
+    meta: '역할: 법무 실무자 | 제약: 위임계약에 담당자와 제외 업무 없음',
+    story: '거래 분쟁과 임원 형사고소를 한 장의 위임계약으로 로펌에 맡겼습니다. 계약에 "무혐의 시 추가 보수"를 넣었고, 담당자 이름과 제외 업무는 없습니다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '계약서 그대로 진행한다',
+          '형사 성공보수 조항을 빼고 담당·제외 작업을 서면으로 고친다',
+          '로펌에 전화로 담당자를 정해달라고 한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 형사 성공보수 조항은 무효이므로 빼고, 담당·제외 작업을 서면으로 고칩니다(변호사법 제50조, 대법원 2015다200111).'
+      },
+      {
+        q: '두 번째로 먼저 할 일은?',
+        opts: [
+          '보수 금액을 정한다',
+          '이해충돌 확인 대상과 기준일을 정한다',
+          '계약서에 서명만 한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 이해충돌 확인 대상과 기준일을 정합니다. 범위·담당·보수·이해충돌 조건을 착수 문서에 고정해야 합니다.'
+      }
+    ]
+  },
+  {
+    id: 'B-2',
+    title: '장면 2 | 의견서 전제 검증 (모듈 4)',
+    meta: '역할: 실무자 | 제약: "문제없음" 요약과 전제 불일치',
+    story: '사업부가 "문제없음"이라고 줄인 의견서를 받았습니다. 본문 전제는 "검수 승인 뒤 정산"인데, 지급 파일에는 승인 전 선지급이 있습니다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '"문제없음"을 그대로 받아들인다',
+          '선지급 건에는 "문제없음"을 쓰지 않고 최종본 여부와 상충 자료를 확인한다',
+          '사업부 담당자에게 확인만 한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 선지급 건에는 "문제없음"을 쓰지 않습니다. 최종본인지 확인하고, 문단 위치·상충 자료를 붙여 "결론·조건이 달라집니까"라고 묻습니다.'
+      },
+      {
+        q: '전제가 틀렸을 때 대응 방식은?',
+        opts: [
+          '전부를 못 쓴다',
+          '영향받는 문단을 특정해 묻는다',
+          '의견서를 버린다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 영향받는 문단을 특정해 묻습니다. 전제가 틀려도 전부 못 쓰는 것은 아닙니다.'
+      }
+    ]
+  },
+  {
+    id: 'B-3',
+    title: '장면 3 | 의견서 인용 vs AI 입력 (모듈 6)',
+    meta: '역할: 법무 담당자 | 제약: 조사 통보와 소송이 겹침',
+    story: '조사 통보와 소송이 겹쳤습니다. 임원은 의견서를 답변서에 인용하자고 하고, 담당자는 AI에 넣어 요약하자고 합니다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '의견서를 답변서에 인용한다',
+          'AI에 넣어 요약한다',
+          '회사 승인·저장 조건 확인까지 AI 입력을 보류하고, 소송 대리인 결정 전 인용을 하지 않는다',
+          '잘 모르겠다'
+        ],
+        correct: 2,
+        explain: '정답: AI 입력은 승인·저장 조건 확인까지 보류합니다. 인용은 문서 제출로 이어질 수 있어 소송 대리인 결정 전에는 하지 않습니다.'
+      },
+      {
+        q: '두 번째로 먼저 할 일은?',
+        opts: [
+          '사건을 마무리한다',
+          '자문 종료 뒤 남길 기록을 작성한다',
+          '임원에게 보고만 한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 자문 종료 뒤 남길 기록을 작성합니다. 실행·재검토 추적표를 남겨야 합니다.'
+      }
+    ]
+  }
+];
+
+let sceneIndex = 0;
+let stepIndex = 0;
+const answers = {};
+
+function renderStart() {
+  document.getElementById('startScreen').classList.remove('hidden');
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('progressFill').style.width = '0%';
+}
+
+function renderScene() {
+  const s = SCENES[sceneIndex];
+  const step = s.steps[stepIndex];
+  const totalSteps = SCENES.reduce((sum, sc) => sum + sc.steps.length, 0);
+  const currentStepNo = sceneIndex * 2 + stepIndex + 1;
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('progressFill').style.width = Math.round(currentStepNo / totalSteps * 100) + '%';
+  document.getElementById('sceneBlock').innerHTML = `
+    <div class="scene">
+      <div class="scene-title">${s.title}</div>
+      <div class="scene-meta">${s.meta}</div>
+      <div>${s.story}</div>
+    </div>
+  `;
+  document.getElementById('questionBlock').innerHTML = `
+    <div class="card">
+      <div class="question">선택 ${stepIndex + 1} / 2 (장면 ${sceneIndex + 1} / 3)</div>
+      <div>${step.q}</div>
+    </div>
+    <div id="optionsBlock"></div>
+  `;
+  const optsHtml = step.opts.map((o, i) => `
+    <div class="option" onclick="selectOption(${i})">${o}</div>
+  `).join('');
+  document.getElementById('optionsBlock').innerHTML = optsHtml;
+  const key = s.id + '-' + stepIndex;
+  if (answers[key] !== undefined) {
+    document.querySelectorAll('.option').forEach((el, i) => {
+      el.classList.add(i === step.correct ? 'correct' : 'wrong');
+      if (i === answers[key] && i !== step.correct) el.classList.add('wrong');
+      el.style.cursor = 'default';
+    });
+    insertFeedback(step.explain);
+  }
+  document.getElementById('prevBtn').disabled = (sceneIndex === 0 && stepIndex === 0);
+  document.getElementById('nextBtn').textContent = (sceneIndex === SCENES.length - 1 && stepIndex === 1) ? '결과 보기' : '다음';
+}
+
+function insertFeedback(text) {
+  let fb = document.getElementById('feedbackEl');
+  if (!fb) {
+    fb = document.createElement('div');
+    fb.id = 'feedbackEl';
+    fb.className = 'feedback';
+    document.getElementById('optionsBlock').appendChild(fb);
+  }
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>해설 및 피드백:</strong> ' + text;
+}
+
+function selectOption(i) {
+  const key = SCENES[sceneIndex].id + '-' + stepIndex;
+  if (answers[key] !== undefined) return;
+  answers[key] = i;
+  const step = SCENES[sceneIndex].steps[stepIndex];
+  document.querySelectorAll('.option').forEach((el, idx) => {
+    el.classList.add(idx === step.correct ? 'correct' : 'wrong');
+    if (idx === i && i !== step.correct) el.classList.add('wrong');
+    el.style.cursor = 'default';
+  });
+  insertFeedback(step.explain);
+}
+
+document.getElementById('startBtn').addEventListener('click', () => { sceneIndex = 0; stepIndex = 0; renderScene(); });
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (stepIndex > 0) { stepIndex--; }
+  else if (sceneIndex > 0) { sceneIndex--; stepIndex = 1; }
+  renderScene();
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (sceneIndex === SCENES.length - 1 && stepIndex === 1) { showResult(); return; }
+  if (stepIndex < 1) { stepIndex++; }
+  else { sceneIndex++; stepIndex = 0; }
+  renderScene();
+});
+
+function showResult() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  let correctCount = 0;
+  SCENES.forEach((s, si) => {
+    s.steps.forEach((step, ti) => {
+      const key = s.id + '-' + ti;
+      if (answers[key] === step.correct) correctCount++;
+    });
+  });
+  document.getElementById('scoreText').textContent = correctCount + ' / 6';
+  const gaps = [];
+  SCENES.forEach((s, si) => {
+    s.steps.forEach((step, ti) => {
+      const key = s.id + '-' + ti;
+      if (answers[key] !== step.correct) {
+        gaps.push({ id: s.id + '-' + (ti + 1), explain: step.explain });
+      }
+    });
+  });
+  const title = correctCount >= 5 ?
+    '확인된 강점: 압박 상황에서도 올바른 대응 순서를 잡고 있습니다.' :
+    correctCount >= 3 ?
+    '부분 숙지: 몇 가지 대응 순서를 다시 확인하면 좋습니다.' :
+    '확인 필요: 초동 대응 순서와 보고선 분리를 차시에서 다시 학습하세요.';
+  document.getElementById('resultTitle').innerHTML = title + '<br>' +
+    (correctCount === 6 ? '모든 선택이 적절했습니다. 관련 차시의 실습·도구를 응용 과제로 연결하세요.' : '');
+  const gapsHtml = gaps.map(g => `
+    <div class="gap-item">
+      <strong>${g.id} — 놓친 조건:</strong> ${g.explain.split('정답:')[1] || g.explain}
+      <div style="margin-top:4px; font-size:0.85rem; color:#4b5563;">관련 차시에서 해당 판단·도구를 연습하세요.</div>
+    </div>
+  `).join('');
+  document.getElementById('gapsBlock').innerHTML = gapsHtml ||
+    '<div style="color:#059669;">놓친 판단 기준이 없습니다. 강의의 심화 사례와 응용 과제를 검토하세요.</div>';
+  if (gaps.length > 0) {
+    document.getElementById('gapsBlock').insertAdjacentHTML('afterend', '<div style="margin-top:12px; font-size:0.85rem; color:#4b5563;">답을 몰랐던 항목은 위 확인이 필요한 영역으로 표시됩니다. 각 항목의 ID(B-1-1~B-3-2)를 근거로 해당 차시를 다시 볼 수 있습니다.</div>');
+  }
+}
+
+renderStart();
+</script>
+</body>
+</html>
