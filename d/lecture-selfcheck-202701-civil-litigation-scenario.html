@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-17 | 민사소송 진행 — 상황 대응 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  .scene{border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}.scene .role{font-size:13px;color:#6b7280;margin-bottom:6px}.scene .step{font-weight:700;margin:8px 0 4px}
+  .choice{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:8px 0;background:#fff}input[type=radio]{margin-top:2px;margin-right:10px}.choice .txt{flex:1;font-size:14px}
+  .err{color:#dc2626;font-size:13px;margin:6px 0;display:none}.note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+  .path{font-size:13px;color:#4b5563;background:#f9fafb;border-radius:6px;padding:8px 12px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-17 · 민사소송 진행</h1>
+    <div class="small">상황 대응 자가점검 · 약 7~9분 · 기업 법무팀 초급·중급 실무자 대상</div>
+    <p>민사소송 사건관리의 실제 압박 장면입니다. 장면마다 역할·시점·제약을 읽고 첫 행동과 뒤따르는 선택을 골라주세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: M5(절차 통제)·M7(합의·불복 승인)·M8(집행·회수)의 실제 압박 장면을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="small" id="progbar"></div>
+    <div id="scene"></div>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전 장면</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">상황 대응 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const SCENES=[
+{sid:'b1',role:'역할: 기업 법무팀 담당자 | 시점: 소장 부본 송달 직후 | 제약: 대표실 수신 후 법무팀 공유가 지연됨',
+ title:'장면 1 — 소장 부본이 늦게 전달됐다',
+ text:'피고 회사에 소장 부본이 송달됐는데, 대표실이 수신한 뒤 법무팀에 공유하기까지 며칠이 지났다. 첫 행동으로 가장 적절한 것은?',
+ opts:['며칠 늦었으니 답변서는 효과가 없다고 본다','송달일을 확인해 답변서 기한을 다시 계산하고, 내부 2중 기일 등록·사업부 사실 마감·법률검토·결재 버퍼를 두어 기일을 관리한다. 30일을 넘긴 사실만으로 답변서가 자동 무효는 아니다','답변서를 내지 않고 무변론을 기다린다','포털 알림만 믿고 기일을 관리한다'],
+ nextText:'민사소송법 제256조(30일 답변서)와 제257조(무변론 판결)를 구분한다. 30일을 넘겼다는 사실만으로 답변서가 당연히 무효·절차상 하자가 되지 않는다. 포털 알림만 단일 진실원천으로 두지 않고 담당자·백업·원문을 함께 남긴다.',
+ wrong:'기한을 포기하거나 포털 알림만 믿으면 답변 기회와 기일 관리에서 누락이 생긴다.'},
+{sid:'b2',role:'역할: 기업 법무팀 담당자 | 시점: 조정기일 | 제약: 원금 일부 지급 + 잔여 청구 포기 조건 제시',
+ title:'장면 2 — 조정안이 왔다',
+ text:'조정기일에서 원금 일부 지급과 잔여 청구 포기 조건이 제시됐다. 금액 외에 무엇을 먼저 확인해야 하는가?',
+ opts:['금액만 비교해 바로 수락한다','재판상 화해·조정조서·사적 합의의 효과 차이, 소송대리인의 특별수권과 내부 전결·대외 대표권, 권리 포기 범위·집행성·총비용·사업영향을 확인한 승인 메모를 만든다','조정조서와 사적 합의는 같다','조정은 권한 확인 없이 진행한다'],
+ nextText:'합의는 금액 하나만 비교하지 않는다. 재판상 화해·조정조서·사적 합의의 효력 차이와 소송대리인 특별수권(민사소송법 제90조 제2항), 내부 전결·대표권을 분리해 검토한다. 권리 포기 범위·집행성·총비용을 함께 기록한다.',
+ wrong:'금액만 보고 수락하면 권리 포기 범위·집행성·승인권한을 놓쳐 나중에 되돌리기 어려운 결과를 낳는다.'},
+{sid:'b3',role:'역할: 기업 법무팀 담당자 | 시점: 승소판결 확정 후 | 제약: 상대 재산·우선권·회수비용 미확정',
+ title:'장면 3 — 승소했는데 회수가 남았다',
+ text:'승소판결을 받았지만 상대 회사의 재산·우선권·회수비용이 확정되지 않았다. 다음 행동으로 가장 적절한 것은?',
+ opts:['승소했으니 자동으로 회수된다고 본다','집행권원·집행절차·회수 가능성·추가 비용의 선택지를 검토하고, 재산정보 확보 담당·회수 대안·비용 승인을 거쳐 회수/미회수 종료를 기록한다. 생계비계좌 관련 시행령 개정(2027-01-01 시행) 등 최신성도 확인한다','집행은 비용을 고려하지 않는다','KPI는 승패만 기록한다'],
+ nextText:'승소는 회수의 출발선이다. 집행권원·절차·회수 가능성·비용을 검토하고 재산정보 확보 담당을 정한다. KPI는 승패만이 아니라 회수·기간·총비용·사업영향·조직 학습을 남긴다.',
+ wrong:'승소를 회수로 착각하면 집행 가능성·비용·종료 기록을 놓쳐 실제 회수에서 실패한다.'}
+];
+let idx=0,sel=[];
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('progbar').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const s=SCENES[idx];document.getElementById('progbar').textContent=`장면 ${idx+1} / 3`;document.getElementById('scene').innerHTML=`<div class="scene"><div class="role">${s.role}</div><div class="step">${s.title}</div><p>${s.text}</p></div>`;document.getElementById('opts').innerHTML=s.opts.map((o,i)=>`<label class="choice"><input type="radio" name="o" value="${i}"><span class="txt">${o}</span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';const r=sel[idx];if(r!==undefined){Array.from(document.getElementById('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from(document.getElementById('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<SCENES.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;SCENES.forEach((s,i)=>{if(sel[i]===0)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('progbar').textContent='3 / 3 장면';
+let summary='';if(ok>=2){summary='소송 절차 통제·승인·회수의 순서를 잘 구분하고 있습니다. 기한 이중관리와 승인 메모가 강점입니다.';}else if(ok===1){summary='일부 장면에서 대응 순서를 놓칠 수 있습니다. 30일 답변서 효과, 합의 승인권한, 승소 후 회수 관리를 보완하세요.';}else{summary='압박 상황에서 첫 행동을 잘못 잡을 위험이 있습니다. 기한 관리→승인→회수 순서를 다시 점검하세요.';}$('rsummary').textContent=summary;
+let gaps='';SCENES.forEach((s,i)=>{if(sel[i]!==0){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${s.sid.toUpperCase()}</strong><br>${s.wrong}<br><strong>[실무 차이]</strong> ${s.nextText}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">모든 장면에서 적절한 첫 행동을 선택했습니다. 응용 과제: 가상 사건 하나로 소장 수령 로그와 합의·항소 승인 메모를 작성해 보세요.</div>`;
+let advice='<h3>장면별 해설과 연결 실습</h3>';SCENES.forEach((s,i)=>{const mine=sel[i]!==undefined?s.opts[sel[i]]:`미응답 (정답: ${s.opts[0]})`;advice+=`<div class="path"><strong>${s.title}</strong><br>내 선택: ${mine}<br>해설: ${s.nextText}</div>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
