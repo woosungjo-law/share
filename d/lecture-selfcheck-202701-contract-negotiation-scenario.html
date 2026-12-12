@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>계약협상실전 — 상황 대응 자가점검 B</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Malgun Gothic, "Nanum Gothic", sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 700px; margin: 0 auto; padding: 16px; background: #ffffff; }
+  .badge { display: inline-block; font-size: 0.85rem; padding: 2px 8px; border-radius: 10px; background: #eef2ff; color: #2563eb; margin-bottom: 8px; }
+  h1 { font-size: 1.25rem; margin: 8px 0 4px 0; }
+  .sub { font-size: 0.95rem; color: #4b5563; margin-bottom: 16px; }
+  .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 16px; background: #fafafa; }
+  .scene { border-left: 4px solid #2563eb; padding: 12px 16px; background: #f0f7ff; margin-bottom: 12px; }
+  .scene-title { font-weight: 700; font-size: 1rem; color: #1e3a8a; margin-bottom: 6px; }
+  .scene-meta { font-size: 0.85rem; color: #4b5563; margin-bottom: 8px; }
+  .question { font-weight: 700; font-size: 1rem; margin-bottom: 10px; color: #111827; }
+  .options { margin-bottom: 12px; }
+  .option { display: block; border: 1px solid #d1d5db; border-radius: 8px; padding: 10px 12px; margin: 6px 0; background: #fff; cursor: pointer; transition: all 0.15s; }
+  .option:hover { border-color: #2563eb; background: #f0f7ff; }
+  .option.selected { border-color: #2563eb; background: #eff6ff; }
+  .option.correct { border-color: #059669; background: #f0fdf4; }
+  .option.wrong { border-color: #dc2626; background: #fef2f2; }
+  .feedback { margin-top: 8px; font-size: 0.9rem; color: #374151; display: none; padding: 8px 12px; border-radius: 6px; background: #f3f4f6; }
+  .feedback strong { color: #111827; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 16px 0; overflow: hidden; }
+  .progress-bar { height: 100%; background: #2563eb; width: 0%; transition: width 0.3s; }
+  .btn { display: inline-block; border: none; padding: 10px 20px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; cursor: pointer; background: #2563eb; color: #fff; }
+  .btn:hover { background: #1d4ed8; }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+  .nav { display: flex; gap: 8px; margin-top: 16px; }
+  .btn-secondary { background: #f3f4f6; color: #111827; border: 1px solid #d1d5db; }
+  .btn-secondary:hover { background: #e5e7eb; }
+  .hidden { display: none !important; }
+  .result-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-top: 16px; background: #fff; }
+  .result-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+  .score { font-size: 1.5rem; font-weight: 700; color: #2563eb; }
+  .gap-item { margin: 10px 0; padding: 10px; background: #fef3c7; border-radius: 8px; border-left: 4px solid #d97706; font-size: 0.9rem; }
+  .gap-item strong { color: #92400e; }
+  .footer { margin-top: 24px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 0.8rem; color: #6b7280; }
+  .no-index { font-size: 0.75rem; color: #9ca3af; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="no-index">메타 태그: robots noindex, nofollow — 검색엔진 수집 제외</div>
+
+<div class="badge">강의 자가점검 B — 상황 대응</div>
+<h1>계약협상실전</h1>
+<p class="sub">실제 압박 속에서 먼저 할 일, 미룰 일, 확인할 사람·자료·조건을 고르는 장면입니다. 첫 선택이 다음 상황에 영향을 줍니다.</p>
+
+<div class="progress" id="progressBar"><div class="progress-bar" id="progressFill"></div></div>
+
+<div id="startScreen" class="card">
+  <p>준비가 되면 <strong>시작하기</strong>를 누르세요. 답변은 브라우저 메모리에만 남고, 외부로 전송되지 않습니다.</p>
+  <button class="btn" id="startBtn">시작하기</button>
+</div>
+
+<div id="quizScreen" class="hidden">
+  <div id="sceneBlock"></div>
+  <div id="questionBlock"></div>
+  <div id="optionsBlock"></div>
+  <div class="nav">
+    <button class="btn btn-secondary" id="prevBtn" disabled>이전</button>
+    <button class="btn" id="nextBtn">다음</button>
+  </div>
+</div>
+
+<div id="resultScreen" class="hidden result-card">
+  <div class="result-title" id="resultTitle"></div>
+  <div class="score" id="scoreText">0 / 6</div>
+  <div id="gapsBlock"></div>
+  <div class="nav" style="margin-top: 16px;">
+    <button class="btn btn-secondary" onclick="location.reload()">처음부터 다시 풀기</button>
+  </div>
+</div>
+
+<div class="footer">
+  출처 근거: 강의진행안.md 모듈 1·4·8, _커리큘럼.md, _소스.md, _검증결과.md. 가상 장면은 공개 가능한 요소로 재구성했으며 실제 회사·사건을 반영하지 않습니다. 확인 일자와 상세 근거는 로컬 제작기록(_자가점검_제작기록.md)에 남겼습니다.
+</div>
+
+<script>
+const SCENES = [
+  {
+    id: 'B-1',
+    title: '장면 1 | 협상 브리핑과 목표선 (모듈 1)',
+    meta: '역할: 법무 실무자 | 제약: 금요일 오후 서명 요청',
+    story: '금요일 오후, 사업팀이 이미 거래처에 가격·납기·기능을 약속했다고 한다. 법무팀으로 협상 요청이 들어왔다. 상대방에게 이미 나간 약속과 내부 목표를 분리해야 한다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '사업팀의 약속을 그대로 계약서에 반영한다',
+          '상대에게 이미 보낸 가격·납기·기능 약속과 내부 목표·필수조건·양보선·승인자를 한 장에 분리한다',
+          '이미 약속했으므로 협상은 끝난 것으로 본다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 상대에게 이미 보낸 가격·납기·기능 약속과 내부 목표·필수조건·양보선·승인자를 한 장에 분리한다.'
+      },
+      {
+        q: '두 번째로 먼저 할 일은?',
+        opts = [
+          '즉시 협상을 시작한다',
+          '빠진 증빙 한 개를 표시하고 담당자·기한을 확인한다',
+          '상대방에게 재협상을 요구한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 빠진 증빙 한 개를 표시하고 담당자·기한을 확인한다. 미확인 칸을 질문과 담당자·기한으로 바꾼다.'
+      }
+    ]
+  },
+  {
+    id: 'B-2',
+    title: '장면 2 | 가격·일정·책임 교환 설계 (모듈 4)',
+    meta: '역할: 실무자 | 제약: 가격 외 조건 교환',
+    story: '거래처가 가격 인하를 요구한다. 가격만 깎으면 전체 거래가 위험해진다. 선급금·최소구매·기간·검수·지원범위·갱신옵션 중 교환 가능한 조건을 묶어야 한다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '가격을 바로 깎아 준다',
+          '양보마다 받을 것과 미이행 시 처리를 묶어 패키지로 제안한다',
+          '가격만 내리고 나머지는 나중에 논의한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 양보마다 받을 것과 미이행 시 처리를 묶어 패키지로 제안한다. 양보는 대가·조건·기한·승인과 교환해 기록한다.'
+      },
+      {
+        q: '상대가 내부 승인 후 대가를 주겠다고 한다면?',
+        opts: [
+          '믿고 기다린다',
+          '발효 조건·기한·미이행 시 처리·재협상 시점을 계약 또는 회의 기록에 남길 수 있는지 검토한다',
+          '승인 없이는 아무것도 안 한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 발효 조건·기한·미이행 시 처리·재협상 시점을 계약 또는 회의 기록에 남길 수 있는지 검토한다.'
+      }
+    ]
+  },
+  {
+    id: 'B-3',
+    title: '장면 3 | 서명 후 인계와 조기경보 (모듈 8)',
+    meta: '역할: 법무 담당자 | 제약: 서명 후 72시간',
+    story: '계약이 서명되었다. 운영팀에 인계해야 한다. 서명 후 72시간 안에 누가 무엇을 받아야 하는지, 최초 이행일·갱신일·통지 주소를 누가 확인하는지 정해야 한다.',
+    steps: [
+      {
+        q: '첫 행동으로 가장 적절한 것은?',
+        opts: [
+          '계약서만 운영팀에 보낸다',
+          '핵심 의무·예외·담당·기한·증빙·통지 경로를 함께 전달하고 인계 확인서를 만든다',
+          '운영팀이 알아서 하도록 한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 핵심 의무·예외·담당·기한·증빙·통지 경로를 함께 전달하고 인계 확인서를 만든다.'
+      },
+      {
+        q: '조기경보가 발생하면?',
+        opts: [
+          '바로 해지한다',
+          '사실·계약 기준·시정 절차·사업 영향을 확인하고 단계적 대응과 승인선을 따른다',
+          '법무에만 보고한다',
+          '잘 모르겠다'
+        ],
+        correct: 1,
+        explain: '정답: 사실·계약 기준·시정 절차·사업 영향을 확인하고 단계적 대응과 승인선을 따른다.'
+      }
+    ]
+  }
+];
+
+let sceneIndex = 0;
+let stepIndex = 0;
+const answers = {};
+
+function renderStart() {
+  document.getElementById('startScreen').classList.remove('hidden');
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('progressFill').style.width = '0%';
+}
+
+function renderScene() {
+  const s = SCENES[sceneIndex];
+  const step = s.steps[stepIndex];
+  const totalSteps = SCENES.reduce((sum, sc) => sum + sc.steps.length, 0);
+  const currentStepNo = sceneIndex * 2 + stepIndex + 1;
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('progressFill').style.width = Math.round(currentStepNo / totalSteps * 100) + '%';
+  document.getElementById('sceneBlock').innerHTML = `
+    <div class="scene">
+      <div class="scene-title">${s.title}</div>
+      <div class="scene-meta">${s.meta}</div>
+      <div>${s.story}</div>
+    </div>
+  `;
+  document.getElementById('questionBlock').innerHTML = `
+    <div class="card">
+      <div class="question">선택 ${stepIndex + 1} / 2 (장면 ${sceneIndex + 1} / 3)</div>
+      <div>${step.q}</div>
+    </div>
+    <div id="optionsBlock"></div>
+  `;
+  const optsHtml = step.opts.map((o, i) => `
+    <div class="option" onclick="selectOption(${i})">${o}</div>
+  `).join('');
+  document.getElementById('optionsBlock').innerHTML = optsHtml;
+  const key = s.id + '-' + stepIndex;
+  if (answers[key] !== undefined) {
+    document.querySelectorAll('.option').forEach((el, i) => {
+      el.classList.add(i === step.correct ? 'correct' : 'wrong');
+      if (i === answers[key] && i !== step.correct) el.classList.add('wrong');
+      el.style.cursor = 'default';
+    });
+    insertFeedback(step.explain);
+  }
+  document.getElementById('prevBtn').disabled = (sceneIndex === 0 && stepIndex === 0);
+  document.getElementById('nextBtn').textContent = (sceneIndex === SCENES.length - 1 && stepIndex === 1) ? '결과 보기' : '다음';
+}
+
+function insertFeedback(text) {
+  let fb = document.getElementById('feedbackEl');
+  if (!fb) {
+    fb = document.createElement('div');
+    fb.id = 'feedbackEl';
+    fb.className = 'feedback';
+    document.getElementById('optionsBlock').appendChild(fb);
+  }
+  fb.style.display = 'block';
+  fb.innerHTML = '<strong>해설 및 피드백:</strong> ' + text;
+}
+
+function selectOption(i) {
+  const key = SCENES[sceneIndex].id + '-' + stepIndex;
+  if (answers[key] !== undefined) return;
+  answers[key] = i;
+  const step = SCENES[sceneIndex].steps[stepIndex];
+  document.querySelectorAll('.option').forEach((el, idx) => {
+    el.classList.add(idx === step.correct ? 'correct' : 'wrong');
+    if (idx === i && i !== step.correct) el.classList.add('wrong');
+    el.style.cursor = 'default';
+  });
+  insertFeedback(step.explain);
+}
+
+document.getElementById('startBtn').addEventListener('click', () => { sceneIndex = 0; stepIndex = 0; renderScene(); });
+document.getElementById('prevBtn').addEventListener('click', () => {
+  if (stepIndex > 0) { stepIndex--; }
+  else if (sceneIndex > 0) { sceneIndex--; stepIndex = 1; }
+  renderScene();
+});
+document.getElementById('nextBtn').addEventListener('click', () => {
+  if (sceneIndex === SCENES.length - 1 && stepIndex === 1) { showResult(); return; }
+  if (stepIndex < 1) { stepIndex++; }
+  else { sceneIndex++; stepIndex = 0; }
+  renderScene();
+});
+
+function showResult() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  let correctCount = 0;
+  SCENES.forEach((s, si) => {
+    s.steps.forEach((step, ti) => {
+      const key = s.id + '-' + ti;
+      if (answers[key] === step.correct) correctCount++;
+    });
+  });
+  document.getElementById('scoreText').textContent = correctCount + ' / 6';
+  const gaps = [];
+  SCENES.forEach((s, si) => {
+    s.steps.forEach((step, ti) => {
+      const key = s.id + '-' + ti;
+      if (answers[key] !== step.correct) {
+        gaps.push({ id: s.id + '-' + (ti + 1), explain: step.explain });
+      }
+    });
+  });
+  const title = correctCount >= 5 ?
+    '확인된 강점: 압박 상황에서도 올바른 대응 순서를 잡고 있습니다.' :
+    correctCount >= 3 ?
+    '부분 숙지: 몇 가지 대응 순서를 다시 확인하면 좋습니다.' :
+    '확인 필요: 초동 대응 순서와 보고선 분리를 차시에서 다시 학습하세요.';
+  document.getElementById('resultTitle').innerHTML = title + '<br>' +
+    (correctCount === 6 ? '모든 선택이 적절했습니다. 관련 차시의 실습·도구를 응용 과제로 연결하세요.' : '');
+  const gapsHtml = gaps.map(g => `
+    <div class="gap-item">
+      <strong>${g.id} — 놓친 조건:</strong> ${g.explain.split('정답:')[1] || g.explain}
+      <div style="margin-top:4px; font-size:0.85rem; color:#4b5563;">관련 차시에서 해당 판단·도구를 연습하세요.</div>
+    </div>
+  `).join('');
+  document.getElementById('gapsBlock').innerHTML = gapsHtml ||
+    '<div style="color:#059669;">놓친 판단 기준이 없습니다. 강의의 심화 사례와 응용 과제를 검토하세요.</div>';
+  if (gaps.length > 0) {
+    document.getElementById('gapsBlock').insertAdjacentHTML('afterend', '<div style="margin-top:12px; font-size:0.85rem; color:#4b5563;">답을 몰랐던 항목은 위 확인이 필요한 영역으로 표시됩니다. 각 항목의 ID(B-1-1~B-3-2)를 근거로 해당 차시를 다시 볼 수 있습니다.</div>');
+  }
+}
+
+renderStart();
+</script>
+</body>
+</html>
