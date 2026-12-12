@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>개인 휴대폰을 내놓으라고 한다면, 정하는 사람은 누구일까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "개인 휴대폰을 내놓으라고 한다면, 정하는 사람은 누구일까?", "myth": "회사 일이 들어 있는 폰이니 회사 말대로 내놓는 게 낫다", "teaser": "기기의 주인이 나라면 내놓을지 정하는 사람도 나예요. 영장과 범위, 무엇을 확인해야 하는지 1분 만에 점검해 보세요.", "icon": "📱", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260929-009-i4s9.html", "questions": {"Q1": {"text": "지금 상황은 어디에 가장 가까운가요?", "why": "영장이 있는 집행인지, 회사 등 사적 요구인지에 따라 대응의 첫마디가 달라져요.", "options": [{"label": "압수수색 등 영장 집행 현장에서 제출을 요구받았다", "next": "Q2"}, {"label": "회사(또는 조사 담당자)가 구두로만 내놓으라고 한다", "next": "A"}, {"label": "아직 요구받은 적은 없지만 대비하고 싶다", "next": "N"}, {"label": "어떤 상황인지 잘 모르겠다", "next": "S"}]}, "Q2": {"text": "영장을 보여 달라고 요청해 압수할 물건·수색할 장소를 확인했나요?", "why": "영장에는 무엇을 가져갈지 적혀 있고, 압수는 그 범위에 한정돼요.", "options": [{"label": "영장을 확인했고, 내 폰이 적혀 있다", "next": "Q3"}, {"label": "영장을 확인했고, 내 폰은 적혀 있지 않다", "next": "B"}, {"label": "영장 확인을 아직 하지 못했다", "next": "S"}]}, "Q3": {"text": "제출 방식은 어떤 모습인가요?", "why": "정보저장매체는 원칙적으로 범위를 정해 출력·복제하는 방식이에요. 통째 반출은 예외의 문제예요.", "options": [{"label": "관련 정보만 범위를 정해 출력·복제하는 방식이다", "next": "R"}, {"label": "폰을 통째로 가져가자는 요구다", "next": "Q4"}, {"label": "방식이 아직 정해지지 않았다", "next": "S"}]}, "Q4": {"text": "통째로 가져가는 이유(범위 지정이 불가능한 사정)에 대한 설명이 있나요?", "why": "예외로 기기 자체를 압수하려면 그 사정이 뒷받침돼야 해요.", "options": [{"label": "설명이 있고, 그 내용을 기록으로 남길 수 있다", "next": "R"}, {"label": "설명이 없거나 불분명하다", "next": "B"}]}}, "outcomes": {"R": {"grade": "high", "tag": "절차 안에서 권리 행사", "title": "영장 확인·범위 확인까지 마쳤다면, 절차 안에서 내 권리를 지키는 준비가 된 상태로 보여요.", "why": "영장의 범위와 제출 방식을 확인하고, 예외 사유 설명까지 기록하려 하고 있어요.", "fact": "'주는 게 낫다'는 통념과 달리, 기기의 주인이 나라면 내놓을지 정하는 사람도 나예요. 영장 범위 안에서는 기록을 남기며 대응하면 돼요.", "basis": "압수·수색에는 적법한 절차에 따라 법관이 발부한 영장이 제시되어야 하고(헌법 제12조 제1항·제3항), 영장에는 압수할 물건과 수색할 장소 등이 기재됩니다(형사소송법 제114조 제1항). 정보저장매체는 기억된 정보의 범위를 정해 출력·복제하여 제출받는 것이 원칙입니다(같은 법 제106조 제3항). 검사·피고인 또는 변호인은 영장 집행에 참여할 수 있습니다(같은 법 제121조).", "caution": "절차 적법성 다툼은 사후 배제 규칙과 연결되지만, 현장에서 결과를 단정할 수는 없어요.", "checklist": ["압수목록과 일시, 요구한 문장을 그대로 기록·보관하세요(체크포인트 ⑤).", "변호사가 집행과 복제 과정을 지켜볼 수 있게 요청하세요(체크포인트 ④).", "정보 제공받은 사실의 통지 내역을 나중에 확인할 수 있게 남겨 두세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "범위 밖·요건 미확인 대응", "title": "영장에 없거나 예외 설명이 없다면, '제출 대상이 아니다'라고 말할 근거가 있는 상황이에요.", "why": "내 폰이 영장에 적혀 있지 않거나, 통째 반출의 사정 설명이 없다고 답하셨어요.", "fact": "'회사가 내놓으라면 내야 한다'는 통념과 달리, 영장 범위 밖의 기기를 회사가 내주도록 요구할 권한은 없어요.", "basis": "압수는 피고사건과 관계가 있다고 인정할 수 있는 것에 한정되고(형사소송법 제106조 제1항), 영장에 기재된 압수할 물건이 범위를 이룹니다(제114조 제1항). 정보저장매체를 통째로 압수하려면 범위 지정이 불가능하거나 목적 달성이 현저히 곤란하다는 사정이 있어야 합니다(제106조 제3항).", "caution": "현장 대응만으로 절차가 끝나지 않으니, 이후 통지·목록을 확인하며 대응을 이어가세요.", "checklist": ["'영장에 없으니 이 기기는 제출 대상이 아니다, 필요한 범위가 있으면 서면으로 알려 달라'는 문장을 남기세요(마더).", "요구·응답은 문자나 메모로 기록해 두세요(체크포인트 ③).", "개인 소유임을 먼저 밝히고, 제출 여부를 내가 정한다는 점을 말하세요(체크포인트 ②)."], "disclaimer": "", "cta": ""}, "A": {"grade": "mid", "tag": "사적 요구 구분", "title": "영장 없는 요구라면, 그것은 압수수색 집행이 아니에요. 요구의 성격부터 구분하는 게 순서예요.", "why": "영장 없이 회사·담당자가 구두로 내놓으라고 요구하는 상황을 골랐어요.", "fact": "'조사 담당자 말이니 따라야 한다'는 통념과 달리, 압수·수색은 영장이 없으면 받지 않을 수 있는 영역이에요.", "basis": "누구든지 법률에 의하지 아니하고는 압수·수색을 받지 아니하며, 압수·수색을 할 때에는 적법한 절차에 따라 법관이 발부한 영장을 제시하여야 합니다(헌법 제12조 제1항·제3항). 압수할 물건을 지정해 소유자·소지자에게 제출을 명하는 것도 법원의 권한입니다(형사소송법 제106조 제2항).", "caution": "자발적으로 넘긴 기기는 이후 통제가 어려워질 수 있어, 판단 전에 시간을 갖는 편이 안전해요.", "checklist": ["요구자의 신분과 요구의 근거(영장 여부)를 확인해 기록하세요(체크포인트 ①).", "기기가 개인 소유임을 밝히고, 회사가 처분권자가 아니라는 점을 정리하세요.", "자발적 제출 여부를 판단하기 전에 변호사 등 조력을 받는 경로를 확인하세요."], "disclaimer": "", "cta": ""}, "N": {"grade": "check", "tag": "사전 대비 상태", "title": "아직 요구가 없다면, 개인·회사 자료를 분리해 두는 사전 정비가 가장 확실한 준비예요.", "why": "요구받은 적은 없지만 대비하고 싶다고 답하셨어요.", "fact": "문제는 보통 '무엇을 줄지'가 아니라 '누구 것인지'에서 시작해요. 소유 구조가 분명하면 대응도 단순해져요.", "basis": "압수·수색은 영장에 기재된 범위에 한정되고(헌법 제12조 제3항, 형사소송법 제114조 제1항), 정보저장매체는 범위를 정한 출력·복제가 원칙입니다(형사소송법 제106조 제3항). 기기의 소유자가 제출 명령의 상대가 됩니다(제106조 제2항).", "caution": "사전 정비는 법률 위반을 피하기 위한 것이 아니라, 내 권리와 회사 업무를 모두 지키기 위한 준비예요.", "checklist": ["개인 기기의 회사 업무 사용 범위를 문서·계정 구조로 정리해 두세요.", "회사 자산 기기와 개인 기기를 분리하고, 개인 계정 잠금을 유지하세요.", "집행 참여 요청 등 대응 문장을 미리 준비해 두세요(체크포인트 ④)."], "disclaimer": "", "cta": ""}, "S": {"grade": "check", "tag": "확인이 먼저", "title": "영장 확인이 이뤄지기 전에는, 판단보다 '영장을 보여 주세요'가 첫마디가 되는 상황이에요.", "why": "영장 확인이나 상황 파악이 아직 안 됐다고 답하셨어요.", "fact": "영장에는 무엇을 가져갈지 적혀 있어요. 확인 전에 어떤 결론도 내리지 않는 것이 안전해요.", "basis": "압수·수색 시에는 적법한 절차에 따라 법관이 발부한 영장이 제시되어야 하고(헌법 제12조 제3항), 영장의 기재사항(압수할 물건·수색할 장소·유효기간 등)으로 범위를 확인합니다(형사소송법 제114조 제1항). 영장 집행에는 검사·피고인·변호인이 참여할 수 있습니다(제121조).", "caution": "유효기간이 지난 영장으로는 집행에 착수할 수 없다는 취지도 영장에 기재돼 있으니, 기재사항 전체를 확인하세요.", "checklist": ["신분증과 영장을 요구하고 압수할 물건·수색할 장소를 직접 읽으세요(체크포인트 ①).", "확인 내용과 일시를 메모로 남기세요.", "변호사 연락 등 조력 경로를 먼저 확보하세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "개인 휴대폰을 내놓으라고 한다면, 정하는 사람은 누구일까?", "myth": "회사 일이 들어 있는 폰이니 회사 말대로 내놓는 게 낫다", "teaser": "기기의 주인이 나라면 내놓을지 정하는 사람도 나예요. 영장과 범위, 무엇을 확인해야 하는지 1분 만에 점검해 보세요.", "icon": "📱", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260929-009-i4s9.html", "questions": {"Q1": {"text": "지금 상황은 어디에 가장 가까운가요?", "why": "영장이 있는 집행인지, 회사 등 사적 요구인지에 따라 대응의 첫마디가 달라져요.", "options": [{"label": "압수수색 등 영장 집행 현장에서 제출을 요구받았다", "next": "Q2"}, {"label": "회사(또는 조사 담당자)가 구두로만 내놓으라고 한다", "next": "A"}, {"label": "아직 요구받은 적은 없지만 대비하고 싶다", "next": "N"}, {"label": "어떤 상황인지 잘 모르겠다", "next": "S"}]}, "Q2": {"text": "영장을 보여 달라고 요청해 압수할 물건·수색할 장소를 확인했나요?", "why": "영장에는 무엇을 가져갈지 적혀 있고, 압수는 그 범위에 한정돼요.", "options": [{"label": "영장을 확인했고, 내 폰이 적혀 있다", "next": "Q3"}, {"label": "영장을 확인했고, 내 폰은 적혀 있지 않다", "next": "B"}, {"label": "영장 확인을 아직 하지 못했다", "next": "S"}]}, "Q3": {"text": "제출 방식은 어떤 모습인가요?", "why": "정보저장매체는 원칙적으로 범위를 정해 출력·복제하는 방식이에요. 통째 반출은 예외의 문제예요.", "options": [{"label": "관련 정보만 범위를 정해 출력·복제하는 방식이다", "next": "R"}, {"label": "폰을 통째로 가져가자는 요구다", "next": "Q4"}, {"label": "방식이 아직 정해지지 않았다", "next": "S"}]}, "Q4": {"text": "통째로 가져가는 이유(범위 지정이 불가능한 사정)에 대한 설명이 있나요?", "why": "예외로 기기 자체를 압수하려면 그 사정이 뒷받침돼야 해요.", "options": [{"label": "설명이 있고, 그 내용을 기록으로 남길 수 있다", "next": "R"}, {"label": "설명이 없거나 불분명하다", "next": "B"}]}}, "outcomes": {"R": {"grade": "high", "tag": "절차 안에서 권리 행사", "title": "영장 확인·범위 확인까지 마쳤다면, 절차 안에서 내 권리를 지키는 준비가 된 상태로 보여요.", "why": "영장의 범위와 제출 방식을 확인하고, 예외 사유 설명까지 기록하려 하고 있어요.", "fact": "'주는 게 낫다'는 통념과 달리, 기기의 주인이 나라면 내놓을지 정하는 사람도 나예요. 영장 범위 안에서는 기록을 남기며 대응하면 돼요.", "basis": "압수·수색에는 적법한 절차에 따라 법관이 발부한 영장이 제시되어야 하고(헌법 제12조 제1항·제3항), 영장에는 압수할 물건과 수색할 장소 등이 기재됩니다(형사소송법 제114조 제1항). 정보저장매체는 기억된 정보의 범위를 정해 출력·복제하여 제출받는 것이 원칙입니다(같은 법 제106조 제3항). 검사·피고인 또는 변호인은 영장 집행에 참여할 수 있습니다(같은 법 제121조).", "caution": "절차 적법성 다툼은 사후 배제 규칙과 연결되지만, 현장에서 결과를 단정할 수는 없어요.", "checklist": ["압수목록과 일시, 요구한 문장을 그대로 기록·보관하세요(체크포인트 ⑤).", "변호사가 집행과 복제 과정을 지켜볼 수 있게 요청하세요(체크포인트 ④).", "정보 제공받은 사실의 통지 내역을 나중에 확인할 수 있게 남겨 두세요."], "share_summary": "판단 이유: 영장의 범위와 제출 방식을 확인하고, 예외 사유 설명까지 기록하려 하고 있어요.\n지금 할 일: 압수목록과 일시, 요구한 문장을 그대로 기록·보관하세요. / 변호사가 집행과 복제 과정을 지켜볼 수 있게 요청하세요. / 정보 제공받은 사실의 통지 내역을 나중에 확인할 수 있게 남겨 두세요.\n주의: 절차 적법성 다툼은 사후 배제 규칙과 연결되지만, 현장에서 결과를 단정할 수는 없어요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "범위 밖·요건 미확인 대응", "title": "영장에 없거나 예외 설명이 없다면, '제출 대상이 아니다'라고 말할 근거가 있는 상황이에요.", "why": "내 폰이 영장에 적혀 있지 않거나, 통째 반출의 사정 설명이 없다고 답하셨어요.", "fact": "'회사가 내놓으라면 내야 한다'는 통념과 달리, 영장 범위 밖의 기기를 회사가 내주도록 요구할 권한은 없어요.", "basis": "압수는 피고사건과 관계가 있다고 인정할 수 있는 것에 한정되고(형사소송법 제106조 제1항), 영장에 기재된 압수할 물건이 범위를 이룹니다(제114조 제1항). 정보저장매체를 통째로 압수하려면 범위 지정이 불가능하거나 목적 달성이 현저히 곤란하다는 사정이 있어야 합니다(제106조 제3항).", "caution": "현장 대응만으로 절차가 끝나지 않으니, 이후 통지·목록을 확인하며 대응을 이어가세요.", "checklist": ["'영장에 없으니 이 기기는 제출 대상이 아니다, 필요한 범위가 있으면 서면으로 알려 달라'는 문장을 남기세요(기존 설명).", "요구·응답은 문자나 메모로 기록해 두세요(체크포인트 ③).", "개인 소유임을 먼저 밝히고, 제출 여부를 내가 정한다는 점을 말하세요(체크포인트 ②)."], "share_summary": "판단 이유: 내 폰이 영장에 적혀 있지 않거나, 통째 반출의 사정 설명이 없다고 답하셨어요.\n지금 할 일: '영장에 없으니 이 기기는 제출 대상이 아니다, 필요한 범위가 있으면 서면으로 알려 달라'는 문장을 남기세요. / 요구·응답은 문자나 메모로 기록해 두세요. / 개인 소유임을 먼저 밝히고, 제출 여부를 내가 정한다는 점을 말하세요.\n주의: 현장 대응만으로 절차가 끝나지 않으니, 이후 통지·목록을 확인하며 대응을 이어가세요.\n", "disclaimer": "", "cta": ""}, "A": {"grade": "mid", "tag": "사적 요구 구분", "title": "영장 없는 요구라면, 그것은 압수수색 집행이 아니에요. 요구의 성격부터 구분하는 게 순서예요.", "why": "영장 없이 회사·담당자가 구두로 내놓으라고 요구하는 상황을 골랐어요.", "fact": "'조사 담당자 말이니 따라야 한다'는 통념과 달리, 압수·수색은 영장이 없으면 받지 않을 수 있는 영역이에요.", "basis": "누구든지 법률에 의하지 아니하고는 압수·수색을 받지 아니하며, 압수·수색을 할 때에는 적법한 절차에 따라 법관이 발부한 영장을 제시하여야 합니다(헌법 제12조 제1항·제3항). 압수할 물건을 지정해 소유자·소지자에게 제출을 명하는 것도 법원의 권한입니다(형사소송법 제106조 제2항).", "caution": "자발적으로 넘긴 기기는 이후 통제가 어려워질 수 있어, 판단 전에 시간을 갖는 편이 안전해요.", "checklist": ["요구자의 신분과 요구의 근거(영장 여부)를 확인해 기록하세요(체크포인트 ①).", "기기가 개인 소유임을 밝히고, 회사가 처분권자가 아니라는 점을 정리하세요.", "자발적 제출 여부를 판단하기 전에 변호사 등 조력을 받는 경로를 확인하세요."], "share_summary": "판단 이유: 영장 없이 회사·담당자가 구두로 내놓으라고 요구하는 상황을 골랐어요.\n지금 할 일: 요구자의 신분과 요구의 근거(영장 여부)를 확인해 기록하세요. / 기기가 개인 소유임을 밝히고, 회사가 처분권자가 아니라는 점을 정리하세요. / 자발적 제출 여부를 판단하기 전에 변호사 등 조력을 받는 경로를 확인하세요.\n주의: 자발적으로 넘긴 기기는 이후 통제가 어려워질 수 있어, 판단 전에 시간을 갖는 편이 안전해요.\n", "disclaimer": "", "cta": ""}, "N": {"grade": "check", "tag": "사전 대비 상태", "title": "아직 요구가 없다면, 개인·회사 자료를 분리해 두는 사전 정비가 가장 확실한 준비예요.", "why": "요구받은 적은 없지만 대비하고 싶다고 답하셨어요.", "fact": "문제는 보통 '무엇을 줄지'가 아니라 '누구 것인지'에서 시작해요. 소유 구조가 분명하면 대응도 단순해져요.", "basis": "압수·수색은 영장에 기재된 범위에 한정되고(헌법 제12조 제3항, 형사소송법 제114조 제1항), 정보저장매체는 범위를 정한 출력·복제가 원칙입니다(형사소송법 제106조 제3항). 기기의 소유자가 제출 명령의 상대가 됩니다(제106조 제2항).", "caution": "사전 정비는 법률 위반을 피하기 위한 것이 아니라, 내 권리와 회사 업무를 모두 지키기 위한 준비예요.", "checklist": ["개인 기기의 회사 업무 사용 범위를 문서·계정 구조로 정리해 두세요.", "회사 자산 기기와 개인 기기를 분리하고, 개인 계정 잠금을 유지하세요.", "집행 참여 요청 등 대응 문장을 미리 준비해 두세요(체크포인트 ④)."], "share_summary": "판단 이유: 요구받은 적은 없지만 대비하고 싶다고 답하셨어요.\n지금 할 일: 개인 기기의 회사 업무 사용 범위를 문서·계정 구조로 정리해 두세요. / 회사 자산 기기와 개인 기기를 분리하고, 개인 계정 잠금을 유지하세요. / 집행 참여 요청 등 대응 문장을 미리 준비해 두세요.\n주의: 사전 정비는 법률 위반을 피하기 위한 것이 아니라, 내 권리와 회사 업무를 모두 지키기 위한 준비예요.\n", "disclaimer": "", "cta": ""}, "S": {"grade": "check", "tag": "확인이 먼저", "title": "영장 확인이 이뤄지기 전에는, 판단보다 '영장을 보여 주세요'가 첫마디가 되는 상황이에요.", "why": "영장 확인이나 상황 파악이 아직 안 됐다고 답하셨어요.", "fact": "영장에는 무엇을 가져갈지 적혀 있어요. 확인 전에 어떤 결론도 내리지 않는 것이 안전해요.", "basis": "압수·수색 시에는 적법한 절차에 따라 법관이 발부한 영장이 제시되어야 하고(헌법 제12조 제3항), 영장의 기재사항(압수할 물건·수색할 장소·유효기간 등)으로 범위를 확인합니다(형사소송법 제114조 제1항). 영장 집행에는 검사·피고인·변호인이 참여할 수 있습니다(제121조).", "caution": "유효기간이 지난 영장으로는 집행에 착수할 수 없다는 취지도 영장에 기재돼 있으니, 기재사항 전체를 확인하세요.", "checklist": ["신분증과 영장을 요구하고 압수할 물건·수색할 장소를 직접 읽으세요(체크포인트 ①).", "확인 내용과 일시를 메모로 남기세요.", "변호사 연락 등 조력 경로를 먼저 확보하세요."], "share_summary": "판단 이유: 영장 확인이나 상황 파악이 아직 안 됐다고 답하셨어요.\n지금 할 일: 신분증과 영장을 요구하고 압수할 물건·수색할 장소를 직접 읽으세요. / 확인 내용과 일시를 메모로 남기세요. / 변호사 연락 등 조력 경로를 먼저 확보하세요.\n주의: 유효기간이 지난 영장으로는 집행에 착수할 수 없다는 취지도 영장에 기재돼 있으니, 기재사항 전체를 확인하세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "경찰은 전자정보가 담긴 휴대전화를 압수할 때 예외 없이 기기 전체를 압수해야 한다.", "answer": false, "why": "경찰의 압수·수색에도 필요한 정보의 범위를 정해 출력·복제하는 것이 원칙이고, 한정이 불가능하거나 목적 달성이 현저히 곤란한 때에는 매체 압수가 허용돼요."}, {"id": "C2", "statement": "경찰의 압수·수색에도 정보저장매체의 범위 지정 규칙이 준용된다.", "answer": true, "why": "형사소송법은 제106조의 정보 범위 규칙을 사법경찰관의 압수·수색에도 준용해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20260929-009-pmsq.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
