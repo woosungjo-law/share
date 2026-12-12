@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-21 | 회사 개인정보 유출 대응 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-21 · 회사 개인정보 유출 대응</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀·CPO·보안·홍보 대상</div>
+    <p>유출을 알게 된 순간부터 72시간, 그리고 이후 30일. 누구에게 무엇을 어떤 순서로 지시해야 회사의 손해(과징금·과태료·민사배상·평판)를 줄일 수 있는지 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 모듈 1(인지·초동)·모듈 2(범위·확산 방지)·모듈 3(통지·신고)·모듈 4(수탁사·SaaS)·모듈 5(대외 커뮤니케이션)·모듈 6(조사·책임)·모듈 7(보상·보험)·모듈 8(사전 준비)의 판단 기준을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'모듈 1',q:'마케팅 직원이 고객 목록을 외부 생성형 AI에 붙여 넣은 사실을 팀장이 다음 날 알았다. 인지·초동 대응으로 가장 적절한 것은?',
+ opts:['증거를 남기지 않기 위해 서버와 계정을 즉시 삭제한다','경보·내부 보고·유출 확정을 단계별로 시각 기록해 인지 시각 0h를 잠그고, 차단 조치와 증거보존의 순서를 정한다(끄거나 삭제하기 전에 보존 지시). 72시간 기산점은 “알게 되었을 때”다','유출이 확정될 때까지 아무것도 하지 않는다','직원을 먼저 징계한다'],
+ fb:['차단 전에 보존이 먼저일 수 있다.','정답. 경보·보고·확정을 시각으로 기록해 0h를 잠그고, 차단과 증거보존 순서를 정한다. 법 제34조 제1항은 “알게 되었을 때”를 통지 시작으로 하고 72시간을 정한다(시행령 제39·40조).','방치하면 기한과 확산 방지를 놓친다.','징계보다 인지·기록·보존이 먼저다.'],
+ ans:1,gap:'기산점 기록 없이 삭제·차단부터 하면 72시간 기산과 증거를 모두 잃고 확산을 키운다.',
+ tool:'모듈 1 사고 지휘판·인지 시점 기록표'},
+{id:'a2',m:'모듈 2',q:'유출 범위가 아직 확정되지 않았다. 범위·확산 방지에 대한 설명으로 옳은 것은?',
+ opts:['암호화되어 있으면 통지·신고가 자동 면제된다','회수·삭제 등 피해 확산 방지 조치를 하면서, 불법 접근이 있으나 정보주체 특정이 곤란하거나 일부 유출 후 다른 정보주체도 의심되는 경우 가능성 통지를 검토한다. “암호화됨”만으로 자동 면제되는 규정은 없다','범위가 확정될 때까지 통지는 미룬다','회수·삭제 기록은 남기지 않는다'],
+ fb:['암호화만으로 자동 면제되지 않는다.','정답. 확산 방지 조치와 함께 가능성 통지(시행령 제39조의2)를 검토하고, 암호화만으로 자동 면제 규정은 없다. 회수·삭제 기록은 이후 신고·감경의 근거다.','범위 미확정은 통지를 미루는 사유가 아니다.','회수·삭제 기록은 감경 근거가 된다.'],
+ ans:1,gap:'“암호화=면제”로 오해하거나 기록을 남기지 않으면 통지·신고 판단과 감경 근거를 잃는다.',
+ tool:'모듈 2 범위 확정표·회수·삭제 확인서'},
+{id:'a3',m:'모듈 3',q:'72시간 만료가 다가오는데 유출 규모가 확정되지 않았다. 통지·신고에 대한 설명으로 옳은 것은?',
+ opts:['조사가 끝난 뒤 한 번에 알린다','원칙적으로 72시간 이내 통지하고, 제1·2호를 확인하지 못하면 확인된 내용과 제3~6호를 우선 통지한 뒤 추가 확인 사항은 즉시 통지한다. 연락처를 모르면 홈페이지 30일 이상 게시로 갈음한다. 해킹 등 침해사고는 정보통신서비스 제공자에 한해 정보통신망법 24시간 신고가 별도 문제될 수 있다','범위가 확정되지 않으면 영원히 통지하지 않아도 된다','정보통신망법 신고가 모든 사업자에게 적용된다'],
+ fb:['완벽한 통지를 기다리면 기한을 놓친다.','정답. 72시간 이내 통지, 우선 통지 후 보완, 홈페이지 30일 게시 구조다(시행령 제39조). 침해사고 24시간 신고는 정보통신서비스 제공자에 한한다.','범위 미확정은 미루는 사유가 아니다.','정보통신망법 신고는 제공자에 한한다.'],
+ ans:1,gap:'“확정 뒤 한 번에”로 미루면 72시간을 놓치고, 이중 신고 구조(제공자 한정)도 혼동한다.',
+ tool:'모듈 3 통지문·보호위(KISA) 신고서·우선 통지 판단표'},
+{id:'a4',m:'모듈 4',q:'외부 AI 서비스 수탁사에서 접속 이상이 발생했다는 통보가 위탁 회사에 늦게 도착했다. 수탁사·SaaS 사고 대응으로 옳은 것은?',
+ opts:['수탁사가 책임지므로 위탁 회사는 아무 의무가 없다','위탁 문서(목적·범위·재위탁·안전조치·감독·손해배상)와 위탁자의 감독 의무를 확인하고, 수탁사가 책임을 지더라도 위탁 회사의 독자적 통지·신고 의무와 평판 부담은 줄지 않는다. 수탁사 통보 요청서로 사실·시점·범위·조치를 받는다','수탁사 통보를 기다리기만 한다','위탁 문서는 확인하지 않는다'],
+ fb:['수탁사 책임만으로 위탁자 의무가 사라지지 않는다.','정답. 위탁 문서·감독 의무를 확인하고, 수탁사가 책임져도 위탁자의 독자 통지·신고 의무와 평판 부담은 남는다. 통보 요청서로 사실·범위·조치를 확보한다.','기다리기만 하면 기한을 놓친다.','위탁 문서 확인이 기본이다.'],
+ ans:1,gap:'수탁사 책임에 기대면 위탁자 독자 의무와 기한을 놓쳐 과징금·평판 위험이 커진다.',
+ tool:'모듈 4 위탁자 점검표·수탁사 통보 요청서'},
+{id:'a5',m:'모듈 5',q:'언론이 유출 사실을 먼저 보도했다. 대외 커뮤니케이션에 대한 설명으로 옳은 것은?',
+ opts:['법정 통지와 무관하게 홍보팀이 독자적으로 메시지를 만든다','법정 통지 항목(법 제34조 제1항)과 대외 메시지가 어긋나지 않게 하고, 법무→CPO→대표의 승인 순서·금지 표현 목록을 두며, 확인된 것과 미확인을 구분한다. “확정 뒤 통지”가 아니라 같은 사실 위에서 일관되게 말한다','추측성 사실을 그대로 전한다','내부 함구령만 내린다'],
+ fb:['대외 메시지는 법정 통지와 같은 사실 위에 서야 한다.','정답. 법정 통지 항목과 대외 메시지를 일치시키고, 승인 순서·금지 표현·확인/미확인 구분으로 일관성을 유지한다.','추측 전파는 혼란과 위험을 키운다.','함구령보다 내부 안내문이 낫다.'],
+ ans:1,gap:'법정 통지와 다른 대외 메시지는 신뢰와 법적 일관성을 훼손한다.',
+ tool:'모듈 5 사과문·고객 안내문·언론 Q&A'},
+{id:'a6',m:'모듈 6',q:'신고 후 개인정보보호위원회가 자료 제출을 요구하고, 일부 팀이 불리한 로그를 정리하려 한다. 조사 대응으로 옳은 것은?',
+ opts:['불리한 로그를 정리·삭제한다','행정·민사·형사·인사 책임을 트랙별로 나눠 관리하고, 조사 대응 로그를 남긴다. 은폐·축소 목적의 자료 제출 거부·거짓 제출, 자료의 은닉·폐기는 별도 문제가 되므로 정리와 증거 훼손의 경계를 지킨다','조사에 협조하지 않는다','모든 책임을 임직원 개인에게 돌린다'],
+ fb:['로그 정리는 증거 훼손 위험을 만든다.','정답. 책임을 트랙별로 관리하고 조사 로그를 남긴다. 은폐·축소 목적의 거부·거짓 제출·은닉·폐기는 별도 문제다.','불협조는 위험을 키운다.','책임 트랙을 분리해 봐야 한다.'],
+ ans:1,gap:'조사 단계에서 로그를 정리·삭제하면 은닉·폐기 문제로 번져 과징금·형사 위험이 커진다.',
+ tool:'모듈 6 조사 대응 로그·책임 트랙 관리표'},
+{id:'a7',m:'모듈 7',q:'유출 통지 후 정보주체 일부가 손해배상을 요구한다. 보상·민사·보험에 대한 설명으로 옳은 것은?',
+ opts:['법정손해배상은 아무 요건 없이 자동 지급된다','법 제39조의2의 300만원 이하 법정손해배상은 유출 사실만 증명하면 청구할 수 있지만, 처리자가 위자료로 배상할 정신적 손해가 없음을 증명하면 면책될 수 있다(2023다311184). 고의·중대한 과실 유출은 손해액의 5배 이내(제39조 제3·4항). 보험은 약관 점검표로 담보 범위·과징금 담보·통지 기한·자기부담금을 확인한다','법정손해배상은 금액 산정이 필요 없다','보험은 사고 후 가입하면 소급 적용된다'],
+ fb:['법정손해배상도 면책 증명 여지가 있다.','정답. 유출 사실만으로 청구 가능하나 정신적 손해 없음 증명 시 면책 가능(2023다311184), 5배 이내(제39조 제3·4항). 보험은 약관 점검표로 확인한다.','법정손해배상도 요건·면책 다툼이 있다.','사고 후 가입의 소급은 약관 확인 사항이다.'],
+ ans:1,gap:'법정손해배상을 “무조건 지급”으로 오해하거나 보험을 확인하지 않으면 보상·방어 설계가 어긋난다.',
+ tool:'모듈 7 보상 기준표·법정손해배상 대응·보험 청구 체크리스트'},
+{id:'a8',m:'모듈 8',q:'같은 유출을 겪은 두 회사 중 한 곳은 투자·교육·점검 기록을 한 번에 제출했고, 다른 곳은 기록을 찾지 못했다. 사전 준비에 대한 설명으로 옳은 것은?',
+ opts:['사고 후 방어는 사고 후에 만든다','평시에 내부 관리계획·접속기록·교육·점검·위탁 점검·모의훈련·대표 보고를 “보호기록 금고”로 쌓아 두면, 과징금 감경(투자·인력·설비·지속성)과 면책 주장의 근거가 된다. 안전성 확보조치를 다한 경우의 단서도 기록으로 증명한다','안전성 확보조치는 필요 없다','모의훈련은 형식으로 한 번 한다'],
+ fb:['사고 후 방어는 사전 기록이 만든다.','정답. 보호기록 금고로 내부 관리계획·접속기록·교육·점검·위탁·훈련·대표 보고를 쌓아 감경·면책 근거로 쓴다. 안전조치를 다한 경우 단서도 기록으로 증명한다.','안전조치는 법정 의무다.','모의훈련은 실질적으로 운영해야 한다.'],
+ ans:1,gap:'사전 기록 없이 사고 후에만 대응하면 과징금 감경·면책 주장의 근거를 잃는다.',
+ tool:'모듈 8 보호기록 금고 목차·통합 시뮬레이션 카드'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='개인정보 유출 대응의 판단 기준을 잘 확인하고 있습니다. 기산점·우선 통지·위탁자 독자 의무가 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 72시간 기산점, 우선 통지, 암호화 면제 오해, 위탁자 의무가 보완 대상입니다.';}else{summary='기본 판단 기준 확인이 필요합니다. 인지 시점 0h 잠금과 72시간 통지 구조부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 가상 유출 사건으로 사고 지휘판과 우선 통지 판단표를 작성해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
