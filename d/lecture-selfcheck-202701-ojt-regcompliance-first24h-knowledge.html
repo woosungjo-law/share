@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-25 | OJT-03 규제·컴플라이언스·위기대응 신입 첫 24시간 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-25 · OJT-03 규제·컴플라이언스·위기대응 신입 첫 24시간</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀 1~3년차 대상</div>
+    <p>수사관이 왔다, 제보가 왔다, 유출이 의심된다. 영장을 처음 본 자리에서 하지 말아야 할 것을 지키고, 제보를 사건으로 받고, 인지 시점을 판정하고, 서면 발급을 판단하는 기준을 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: A(수사기관 방문·영장)·B(제보 접수)·C(개인정보 유출 의심)·D(하도급 서면)의 판단 기준을 점검합니다. 담합 자진신고·양벌 면책 같은 판단은 다루지 않습니다. <strong>유효기간 2027-03-08</strong>(2027-03-09 개인정보 보호법 개정 시행).</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'A',q:'오전 9시, 로비에서 "수사관인데 담당자 좀 만나자"고 한다. 안내 데스크가 법무팀에 전화를 주고, 신입인 내가 제일 먼저 나간다. 가장 먼저 할 일은?',
+ opts:['바로 담당자실로 안내한다','신분·소속·용건을 확인하고, 영장이 있으면 사본을 사진으로 남겨 법무팀에 전송하고, 지정 장소로 안내한 뒤 정해진 연락 순서를 실행하며 시각을 기록한다','자료부터 건넨다','"모르겠습니다"라고 답한다'],
+ fb:['절차를 밟지 않고 안내하면 응대를 혼자 떠안게 된다.','정답. 신입의 역할은 판단이 아니라 절차다. 영장은 처분받는 자에게 반드시 제시해야 하고(형사소송법 제118조), 사본을 남겨 법무팀에 전송·연락·기록한다.','자료를 건네는 것은 하지 말아야 할 일이다.','"모릅니다"는 무능으로 읽힌다. 권한 밖이라는 답이 정확하다.'],
+ ans:1,gap:'바로 안내·자료 건네기·"모른다"로 처리하면, 영장 제시 확인·연락·기록이라는 초동 절차를 놓친다.',
+ tool:'A 응대 스크립트(확인·안내·대기)·타임로그'},
+{id:'a2',m:'A',q:'수사관이 "자료 좀 보여 달라"고 한다. 신입이 가장 정확하게 답하는 말은?',
+ opts:['"모르겠습니다"','"제가 결정권자가 아닙니다. 담당자를 모시고 오겠습니다"','"네, 다 보여드리겠습니다"','아무 말 없이 자리를 피한다'],
+ fb:['"모른다"는 무능으로 읽힌다.','정답. 권한 밖이라는 답은 절차로 읽힌다. 넘기는 말이지 거절하는 말이 아니다(aha 3).','자료를 임의로 넘기면 하지 말아야 할 일을 한 것이다.','자리 회피는 응대가 아니다.'],
+ ans:1,gap:'"모른다"·"다 드리겠다"·회피는 권한 밖이라는 절차적 답과 자료 건네기의 경계를 흐린다.',
+ tool:'A 응대 3문장(확인/안내/대기) — 실제 소리 내어 말하기'},
+{id:'a3',m:'A',q:'수사관이 신분증을 보여준다. "확인했다"고 볼 수 있는 기준은?',
+ opts:['신분증을 보면 확인 끝이다','소속·직책·연락처를 남기는 것까지 해야 확인이다. 이름만 듣고 안내하면 나중에 확인할 방법이 없다','명함을 받으면 충분하다','안내 데스크가 봤으면 됐다'],
+ fb:['신분증 확인만으로는 부족하다.','정답. 신분 확인은 소속·직책·연락처를 남기는 것까지다(aha 2). 기록이 없으면 나중에 검증할 방법이 없다.','명함만으로는 소속·직책·연락처를 남긴 것과 다르다.','안내 데스크의 목격은 응대 기록을 대신하지 않는다.'],
+ ans:1,gap:'신분증·명함만으로 확인했다고 처리하면, 소속·직책·연락처를 남기는 검증 기록을 놓친다.',
+ tool:'A 신분 확인 4항(소속·직책·성명·연락처)'},
+{id:'a4',m:'B',q:'익명 제보 메일 1통, 복도에서 들은 소문 1건, 임원의 "좀 알아봐 달라"는 요청 1건이 같은 날 들어왔다. 접수로 옳은 것은?',
+ opts:['소문은 증거가 아니니 무시한다','제보는 상담이 아니라 사건 수탁이다. 접수 즉시 기록하고, 사실·주장·추측을 분리해 범위·목적·보전·보고를 결정하고, 그날 결정한 것을 기록으로 남긴다','임원 요청만 처리한다','결론이 날 때까지 아무것도 기록하지 않는다'],
+ fb:['소문이라도 기록하지 않으면 대조할 기준이 사라진다.','정답. 제보는 사건 수탁이다(aha 4). 접수한 날 범위·목적·보전·보고를 결정하고 기록으로 남긴다.','임원 요청만 보면 나머지 제보의 최초 기록을 놓친다.','결론 전 기록을 안 하면 나중에 "그렇게 하기로 한 적 없다"가 된다.'],
+ ans:1,gap:'소문 무시·임원 요청만·기록 없이 대기하면, 접수 당일 결정(범위·목적·보전·보고)을 남기지 못한다.',
+ tool:'B 제보 접수 기록지·범위 결정 메모'},
+{id:'a5',m:'B',q:'제보를 접수·처리하는 방식으로 옳은 것은?',
+ opts:['사실과 주장을 한 칸에 적어도 나중에 구분된다','사실과 주장을 물리적으로 다른 칸에 두고, 제보 유형(직장 내 괴롭힘·공익신고·일반)을 분기한다. 괴롭힘이면 근로기준법 제76조의3 조사 의무, 공익신고 가능성이면 공익신고자 보호법 제12조 비밀보장, 그 외는 운영 설계로 사수에게 올린다','제보는 법령상 규정이 전혀 없다','익명이면 기록하지 않는다'],
+ fb:['한 칸에 섞으면 6개월 뒤 사실로 읽힌다.','정답. 사실·주장을 다른 칸에 두고(aha 5), 유형을 분기한다. 괴롭힘=근로기준법 제76조의3, 공익신고=공익신고자 보호법 제12조, 일반=운영 설계. 어느 유형인지 단정하지 않고 사수에게 올린다.','"법령상 규정이 전혀 없다"는 과도한 일반화다. 유형에 따라 의무가 있을 수 있다.','익명이어도 최초 접수 기록은 자산이다(aha 6).'],
+ ans:1,gap:'한 칸 기록·"규정 없음" 단정·익명 미기록은 사실/주장 분리와 제보 유형 분기라는 핵심을 놓친다.',
+ tool:'B 2칸 기록지·제보 유형 분기(근로기준법 제76조의3 / 공익신고자 보호법 제12조)'},
+{id:'a6',m:'C',q:'개인정보 유출 신고 기한 "72시간"은 어디에 규정되어 있는가?',
+ opts:['본법(개인정보 보호법) 제34조에 72시간이 있다','본법 제34조는 "지체 없이"만 정하고, 구체적 72시간은 시행령 제39조(정보주체 통지)·제40조(신고)에 있다','24시간이며 현행법에 있다','정보통신망법에 72시간이 있다'],
+ fb:['본법에 72시간은 없다.','정답. 본법 제34조 제1항은 "지체 없이"만 규정하고, 제34조 제5항이 대통령령에 위임한다. 72시간은 시행령 제39조 제1항·제40조 제1항에 있다(aha 8). "24시간"은 2020-02-04 삭제된 구 정보통신망법 제27조의3으로 현행법 근거가 없다. 72시간은 상한이지 목표가 아니다.','24시간은 폐지된 구법에 근거한다.','현행 정보통신망법에 24시간 규정은 없다.'],
+ ans:1,gap:'"본법에 72시간"·"24시간"으로 이해하면, 본법→시행령 위임 구조와 폐지된 구법의 함정을 놓친다.',
+ tool:'C 본법→시행령 위계 추적 3단(제34조①→제34조⑤→시행령 제39·40조)'},
+{id:'a7',m:'C',q:'금요일 오후, 보안팀이 "외부 접속 기록이 이상한데 아직 규모는 모르겠습니다"라고 한다. 사업부는 "아직 확인 안 됐으니 나중에 보고하죠"라고 한다. 옳은 판단은?',
+ opts:['규모가 확정될 때까지 신고를 미룬다','"아직 인지가 아니다"라며 미루는 것이 가장 흔한 오판이다. 규모·항목이 미확정이어도 우선 통지·보고하고 추가 확인분은 확인되는 즉시 보완한다(시행령 제39조 제2항·제40조 제2항)','24시간 안에 반드시 처리한다','개인정보가 아니면 신고하지 않아도 된다'],
+ fb:['미루는 것이 가장 흔한 오판이다.','정답. "아직 인지가 아니다"가 가장 흔한 오판이다(aha 7). 시행령 제39조 제2항·제40조 제2항은 항목·시점·경위를 확인하지 못한 경우에도 확인된 내용을 우선 통지·신고하고 추가 확인분을 즉시 통지하도록 정한다. 보고는 확인/확인중/미확인 3칸이면 지금 올릴 수 있다(aha 9).','24시간은 현행법 근거가 없다.','유출 여부 판단은 개인정보 여부만으로 갈리지 않는다.'],
+ ans:1,gap:'"아직 인지가 아니다"·24시간·개인정보 여부로 미루면, 우선 통지·보고 후 보완이라는 순서를 놓친다.',
+ tool:'C 인지 시점 3단계·3칸 보고(확인/확인중/미확인)'},
+{id:'a8',m:'D',q:'구매팀이 "협력사가 내일부터 작업해야 하는데 계약서는 다음 주에 쓰기로 했습니다. 일단 시작하라고 했어요. 문제 없죠?"라고 묻는다. 옳은 판단은?',
+ opts:['서면이 나중에라도 있으면 된다','하도급 서면은 작업 시작 전 발급이 원칙이다(하도급법 제3조 제1항). 이미 시작했으면 실제 날짜와 경위를 사실대로 기록하고 서면을 지금이라도 발급한다. 백데이트(소급 날짜)는 서면의 의미를 없앤다','날짜를 착수일 전으로 소급해 쓰면 된다','건설업만 해당하니 제조는 상관없다'],
+ fb:['서면은 나중에 만들 수 없다(aha 10).','정답. 서면 발급 기한은 작업 시작 전이다(제3조 제1항). 늦었으면 늦은 대로 실제 날짜와 경위를 남긴다. 백데이트는 서면의 의미를 없앤다. 제3조 제1항은 제조·수리·건설·용역 4유형을 규정한다(적용 요건은 별도 확인).','소급 날짜는 사후 대응을 어렵게 한다.','제조위탁도 제3조 제1항 대상이다.'],
+ ans:1,gap:'서면 나중·날짜 소급·건설업만이라는 이해는 작업 시작 전 발급 원칙과 백데이트 금지를 놓친다.',
+ tool:'D 서면 발급 요구·경위 기록 메모(실제 일자)'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='규제·위기 초동의 판단 기준을 잘 갖추고 있습니다. 영장 절차·제보 사건수탁·위계 추적·서면 발급 인식이 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 영장 사본·연락, 제보 유형 분기, 72시간 위계(본법→시행령), 작업 시작 전 서면을 보완하세요.';}else{summary='기본 판단 기준 확인이 필요합니다. 절차와 기록, 기한의 출처를 아는 습관부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 가상 영장 사본으로 타임로그를 작성하고, 인지 시점 판정표와 3칸 보고 문안을 만들어 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
