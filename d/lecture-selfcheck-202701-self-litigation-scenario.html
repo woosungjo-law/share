@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>본인소송전략 자가점검 B편 — 상황 대응</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Nanum Gothic", sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0; background: #f7f8fa; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px; min-height: 100vh; }
+  .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0 0 8px 0; color: #0f3d77; }
+  h2 { font-size: 16px; margin: 16px 0 8px 0; color: #1a1a1a; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  p { margin: 8px 0; font-size: 15px; }
+  .subtitle { color: #4b5563; font-size: 14px; margin-bottom: 16px; }
+  .btn { display: inline-block; background: #0f3d77; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; width: 100%; text-align: center; border: none; cursor: pointer; font-size: 16px; }
+  .btn:hover { background: #164e97; }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+  .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; }
+  .opt:hover { border-color: #0f3d77; background: #eff6ff; }
+  .opt.selected { border-color: #0f3d77; background: #dbeafe; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 12px 0; overflow: hidden; }
+  .progress-bar { height: 100%; background: #0f3d77; width: 0%; transition: width 0.3s; }
+  .nav { display: flex; gap: 8px; margin-top: 16px; }
+  .nav .btn { width: auto; flex: 1; font-size: 14px; padding: 10px 14px; }
+  .hidden { display: none !important; }
+  .result { padding: 16px 0; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-gap { background: #fef2f2; color: #991b1b; }
+  .gap-item { background: #f9fafb; border-left: 4px solid #f59e0b; padding: 10px 14px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+  .tag { font-size: 12px; color: #6b7280; margin-left: 6px; }
+  .muted { color: #6b7280; font-size: 13px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .scene { background: #f3f4f6; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .scene-title { font-weight: 700; color: #0f3d77; margin-bottom: 8px; font-size: 15px; }
+  .scene-meta { font-size: 13px; color: #6b7280; margin-bottom: 10px; }
+  .disclaimer { font-size: 13px; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 12px; margin-top: 20px; }
+  .flow-step { display: flex; gap: 8px; align-items: center; margin: 8px 0; font-size: 14px; }
+  .flow-dot { width: 24px; height: 24px; border-radius: 50%; background: #0f3d77; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
+  .flow-line { flex: 1; height: 2px; background: #e5e7eb; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 시작 화면 -->
+  <section id="start" class="card">
+    <h1>본인소송전략 자가점검 B편</h1>
+    <div class="subtitle">상황 대응 | 실제 압박 속에서 먼저 할 일, 미룰 일, 확인할 사람·자료·조건을 고릅니다.</div>
+    <p>세 가지 가상 장면(차용증 없는 대여금, 소장 부본 수령 후 대응, 판결 후 집행)에서 각 상황의 첫 행동과 뒤따르는 선택을 고릅니다. 앞선 선택이 뒤 상황에 영향을 주는 경우만 분기를 적용하며, 각 장면은 끝까지 연결됩니다. 답변은 이 화면(tab 메모리)에만 남기고 외부로 전송하지 않습니다.</p>
+    <button class="btn" id="btn-start">시작하기</button>
+    <div class="disclaimer">
+      본 결과는 일반 정보이며, 개별 사건의 승패 예측이나 법적 결론이 아닙니다. 실제 소장·답변서 작성 및 재판 대응은 변호사 등 전문가와 상담하십시오.
+    </div>
+  </section>
+
+  <!-- 질문 화면 -->
+  <section id="quiz" class="card hidden">
+    <h2 id="q-title">장면 <span id="q-num">1</span> / 3</h2>
+    <div class="progress"><div class="progress-bar" id="q-progress"></div></div>
+    <div class="scene">
+      <div class="scene-title" id="q-scene-title">장면 제목</div>
+      <div class="scene-meta" id="q-scene-meta">역할·시점·제약</div>
+      <p id="q-text">질문 내용이 여기에 표시됩니다.</p>
+      <div id="q-flow"></div>
+    </div>
+    <div id="q-options"></div>
+    <div class="muted" id="q-hint"></div>
+    <div class="nav hidden" id="q-nav">
+      <button class="btn" id="btn-prev">이전</button>
+      <button class="btn" id="btn-next">다음</button>
+    </div>
+    <div class="muted" id="q-missed">미응답 문항이 있습니다. 모두 답한 후 결과를 확인하세요.</div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section id="result" class="card hidden">
+    <h2 id="r-title">점검 결과</h2>
+    <div class="result" id="r-summary"></div>
+    <div id="r-badges"></div>
+    <div id="r-gaps"></div>
+    <div id="r-strengths"></div>
+    <button class="btn" id="btn-restart">처음부터 다시 풀기</button>
+    <div class="disclaimer">
+      판단을 내리는 데 도움이 되는 강의 차시와 연습 도구는 아래 <strong>강의 안내</strong>에서 확인할 수 있습니다.
+    </div>
+    <h2>강의 안내</h2>
+    <p><strong>일반인-01 본인소송전략 — 3.5시간 강의</strong></p>
+    <ul>
+      <li><b>모듈 1 사건 위치·위험도 진단</b> — 내 사건이 소송 전·지급명령·소장 받음·판결 후 중 어디에 있는지 표시하고, 이번에 닫아야 할 결정 하나를 고른다.</li>
+      <li><b>모듈 2 목표·상대방·기한·증거 잠금</b> — 청구 금액과 회수 목표를 구분하고, 기산점·시효 종류·상대방 정보를 사건 브리핑 시트 한 장에 잠근다.</li>
+      <li><b>모듈 3 소송 전 선택지와 증거 보전</b> — 협상·내용증명·지급명령·소송을 시간·비용·회수 가능성으로 비교하고, 원본·전후 맥락이 보이는 증거를 보존한다.</li>
+      <li><b>모듈 4 소장 구조와 청구 설계</b> — 당사자·청구취지·청구원인·사실·증거를 하나의 논리로 연결해 소장을 구성한다.</li>
+      <li><b>모듈 5 접수·송달·보정·전자소송</b> — 소장 부본 송달일부터 30일 기한을 관리하고, 보정명령·송달 상태·다음 기한을 캘린더에 기록한다.</li>
+      <li><b>모듈 6 답변·준비서면·기일·증거</b> — 상대방 문서를 인정·부인·모름·새 주장으로 분류해 쟁점·증거 매트릭스를 만든다.</li>
+      <li><b>모듈 7 조정·판결·불복·집행</b> — 이겼다와 돈이 들어온다 사이(확정·집행문·재산 정보)를 별도 단계로 읽고, 항소 2주 기한을 확인한다.</li>
+      <li><b>모듈 8 특화사건 실습과 상담 분기</b> — 대여금·용역대금·하자 등 사건 유형별 쟁점·필수 증거·상담 신호 카드를 만든다.</li>
+    </ul>
+    <p class="muted">이 강의는 공식 소개·수강 신청 링크가 확인되면 버튼으로 연결되며, 현재는 차시 안내만 제공합니다.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const scenes = [
+    {
+      id: 'B-01',
+      title: '장면 1 — 차용증 없이 빌려준 돈, 연락이 두절되다',
+      meta: '역할: 채권자(개인) | 시점: 소송 전 | 제약: 차용증 없음, 상대방 연락 두절',
+      text: '친구 A에게 300만 원을 빌려줬지만 차용증이 없습니다. 이체 내역과 카카오톡 대화 캡처는 있습니다. 최근 A가 연락을 끊었습니다. 지금 가장 먼저 해야 할 일은 무엇인가요?',
+      choices: [
+        { key: 'a1', text: '내용증명으로 변제 독촉을 보내고, 원본 이체 내역과 대화 캡처를 날짜·작성시각이 보이는 상태로 보존한다', ok: true, feedback: '사실 확인과 증거 보존을 먼저 하는 것이 올바른 첫 행동입니다.' },
+        { key: 'a2', text: '바로 소장을 작성해 법원에 접수한다', ok: false, feedback: '증거 상태와 상대방 소재를 확인하지 않고 바로 소송하면 기각이나 각하 위험이 있습니다.' },
+        { key: 'a3', text: '상대방 SNS에 미지급 사실을 공개한다', ok: false, feedback: '감정적 공개는 명예훼손 등 새로운 법적 리스크를 만들고 증거를 훼손할 수 있습니다.' },
+        { key: 'a4', text: '잘 모르겠다', ok: 'check', feedback: '첫 행동을 모르면 증거 보존 타이밍을 놓칠 수 있습니다. 커리큘럼 모듈 1·3을 확인하세요.' }
+      ],
+      nextChoices: [
+        { key: 'b1', text: '내용증명 발송 후 상대방이 답변이 없으면 지급명령 신청을 검토한다', ok: true, feedback: '내용증명은 전달 기록 수단이며, 미응답 시 다음 단계로 넘어가는 구조입니다.' },
+        { key: 'b2', text: '내용증명을 여러 차례 반복 발송해 압박한다', ok: false, feedback: '반복 발송은 협상 효과보다 상대방 반발만 키울 수 있습니다.' },
+        { key: 'b3', text: '상대방이 답변하면 바로 합의서를 작성해 서명받는다', ok: false, feedback: '합의서 내용과 기한, 불이행 대응 조항을 먼저 검토해야 합니다.' },
+        { key: 'b4', text: '잘 모르겠다', ok: 'check', feedback: '뒤따르는 선택을 모르면 첫 행동의 의미를 살리기 어렵습니다. 커리큘럼 모듈 3을 확인하세요.' }
+      ],
+      hint: '첫 행동은 증거 보존과 사실 확인, 뒤따르는 선택은 상대방 반응에 따른 분기입니다.'
+    },
+    {
+      id: 'B-02',
+      title: '장면 2 — 소장 부본을 받았다, 답변서 기한 30일',
+      meta: '역할: 피고(개인) | 시점: 소장 부본 송달 후 | 제약: 받은 날짜를 메모해 두지 않음',
+      text: '법원에서 소장 부본을 받았습니다. 봉투에 받은 날짜를 적어 두지 않았고, 언제 받았는지 기억이 불확실합니다. 답변서 제출 기한은 30일입니다. 지금 가장 먼저 해야 할 일은 무엇인가요?',
+      choices: [
+        { key: 'a1', text: '법원 전자소송 시스템이나 법원 안내로 실제 송달일(수령일)을 확인하고, 그 날부터 30일을 기산해 답변서를 준비한다', ok: true, feedback: '기산점은 송달받은 날이며, 받은 날을 모르면 30일을 셀 수 없습니다.' },
+        { key: 'a2', text: '오늘 날짜를 기준으로 30일을 세고 답변서를 쓴다', ok: false, feedback: '오늘이 송달일이 아닐 수 있어 기한 산정이 틀어질 수 있습니다.' },
+        { key: 'a3', text: '상대방에게 먼저 전화해 합의 얘기를 나눈다', ok: false, feedback: '합의 논의는 기한 산정과 무관하며, 기한을 놓치면 자백간주나 각하 위험이 있습니다.' },
+        { key: 'a4', text: '잘 모르겠다', ok: 'check', feedback: '기산점을 모르면 답변서 기한을 놓칠 수 있습니다. 커리큘럼 모듈 5를 확인하세요.' }
+      ],
+      nextChoices: [
+        { key: 'b1', text: '답변서에서 상대방 각 주장을 인정·부인·모름·새 주장으로 분류해 쟁점·증거 매트릭스를 만든다', ok: true, feedback: '감정적 반박보다 4가지 분류로 반박 우선순위를 세우는 것이 핵심입니다.' },
+        { key: 'b2', text: '답변서에 상대방 주장을 전부 반박하는 긴 서면을 쓴다', ok: false, feedback: '전부 반박은 쟁점을 흐리고 입증 책임을 잘못 짊어질 수 있습니다.' },
+        { key: 'b3', text: '침묵하면 상대방 주장을 자백한 것으로 본다고 알고 무시한다', ok: false, feedback: '답변서를 내지 않으면 청구원인 사실을 자백한 것으로 보아 변론 없이 판결될 수 있습니다(민사소송법 제257조 제1항).' },
+        { key: 'b4', text: '잘 모르겠다', ok: 'check', feedback: '답변서 분류법을 모르면 쟁점별 대응이 어렵습니다. 커리큘럼 모듈 6을 확인하세요.' }
+      ],
+      hint: '소장 부본을 받았을 때 제목·사건번호·받은 날·기한부터 기록하세요.'
+    },
+    {
+      id: 'B-03',
+      title: '장면 3 — 판결을 받았는데 돈이 들어오지 않는다',
+      meta: '역할: 원고(채권자) | 시점: 판결 선고 후 | 제약: 상대방 재산 정보 없음, 집행 비용 부담',
+      text: '법원에서 승소 판결을 받았지만 상대방이 돈을 지불하지 않습니다. 상대방 재산 정보도 없고, 집행 비용도 부담됩니다. 지금 가장 먼저 해야 할 일은 무엇인가요?',
+      choices: [
+        { key: 'a1', text: '판결 주문과 확정 여부를 확인하고, 집행권원·집행문 준비와 재산 정보 확보를 위해 상담을 검토한다', ok: true, feedback: '이겼다와 돈이 들어온다 사이에는 확정·집행문·송달·재산이라는 별도 단계가 있습니다.' },
+        { key: 'a2', text: '판결문만 들고 상대방 은행에 가서 돈을 요구한다', ok: false, feedback: '판결문만으로 자동 회수되지 않으며, 집행권원과 집행문, 재산조회 등 절차가 필요합니다.' },
+        { key: 'a3', text: '상대방 workplace에 찾아가 항의한다', ok: false, feedback: '물리적 압박은 새로운 분쟁을 만들고 법적 효력이 없습니다.' },
+        { key: 'a4', text: '잘 모르겠다', ok: 'check', feedback: '집행 절차를 모르면 판결 후 실제로 돈을 받지 못할 수 있습니다. 커리큘럼 모듈 7을 확인하세요.' }
+      ],
+      nextChoices: [
+        { key: 'b1', text: '상대방 재산(예금·부동산·차량 등)을 확인하고, 압류·추심 등 집행 수단과 비용·회수 가능성을 비교한다', ok: true, feedback: '집행 대상 재산과 비용을 미리考え면 무리한 집행을 피할 수 있습니다.' },
+        { key: 'b2', text: '집행 비용이 부담되니 그냥 기다리기로 한다', ok: false, feedback: '기다리는 동안 채권 소멸시효가 지날 수 있고, 재산이 은닉될 수 있습니다.' },
+        { key: 'b3', text: '판결이 확정되지 않았으니 항소 기간만 체크한다', ok: false, feedback: '확정 여부와 집행 절차를 함께 봐야 하며, 항소만으로 집행이 보류되는 것은 아닙니다.' },
+        { key: 'b4', text: '잘 모르겠다', ok: 'check', feedback: '집행 단계를 모르면 판결의 실효성을 확보하기 어렵습니다. 커리큘럼 모듈 7·8을 확인하세요.' }
+      ],
+      hint: '판결 후 집행은 별도의 프로젝트이며, 재산 정보와 비용이 핵심 변수입니다.'
+    }
+  ];
+
+  let sceneIndex = 0;
+  let step = 0; // 0: first choice, 1: second choice
+  const answers = {}; // sceneIndex -> {first: key, second: key}
+
+  const elStart = document.getElementById('start');
+  const elQuiz = document.getElementById('quiz');
+  const elResult = document.getElementById('result');
+  const elQNum = document.getElementById('q-num');
+  const elQTitle = document.getElementById('q-title');
+  const elQSceneTitle = document.getElementById('q-scene-title');
+  const elQSceneMeta = document.getElementById('q-scene-meta');
+  const elQText = document.getElementById('q-text');
+  const elQFlow = document.getElementById('q-flow');
+  const elQOptions = document.getElementById('q-options');
+  const elQHint = document.getElementById('q-hint');
+  const elQNav = document.getElementById('q-nav');
+  const elQPrev = document.getElementById('btn-prev');
+  const elQNext = document.getElementById('btn-next');
+  const elQMissed = document.getElementById('q-missed');
+  const elProgress = document.getElementById('q-progress');
+
+  function showStart(){ elStart.classList.remove('hidden'); elQuiz.classList.add('hidden'); elResult.classList.add('hidden'); }
+  function showQuiz(){
+    elStart.classList.add('hidden'); elQuiz.classList.remove('hidden'); elResult.classList.add('hidden');
+    render();
+  }
+  function showResult(){
+    elStart.classList.add('hidden'); elQuiz.classList.add('hidden'); elResult.classList.remove('hidden');
+    renderResult();
+  }
+
+  function currentScene(){ return scenes[sceneIndex]; }
+
+  function render(){
+    const s = currentScene();
+    const isFirst = step === 0;
+    elQNum.textContent = (sceneIndex+1) + ' / ' + scenes.length;
+    elQTitle.textContent = isFirst ? '장면 ' + (sceneIndex+1) + ' — 첫 행동' : '장면 ' + (sceneIndex+1) + ' — 뒤따르는 선택';
+    elQSceneTitle.textContent = s.title;
+    elQSceneMeta.textContent = s.meta;
+    elQText.textContent = s.text;
+    elQFlow.innerHTML = '';
+    // flow visualization
+    const steps = ['1단계: 상황 확인', '2단계: 첫 행동', '3단계: 뒤따르는 선택'];
+    steps.forEach(function(label,i){
+      if(i>0){
+        elQFlow.innerHTML += '<div class="flow-line"></div>';
+      }
+      elQFlow.innerHTML += '<div class="flow-dot">'+(i+1)+'</div>';
+    });
+    elQFlow.innerHTML = '<div style="display:flex;flex-direction:column;gap:4px;">' + elQFlow.innerHTML + '</div>';
+    // Actually rebuild flow horizontally
+    const flowContainer = document.createElement('div');
+    flowContainer.style.display = 'flex';
+    flowContainer.style.gap = '8px';
+    flowContainer.style.alignItems = 'center';
+    steps.forEach(function(label,i){
+      if(i>0){
+        const line = document.createElement('div');
+        line.className = 'flow-line';
+        flowContainer.appendChild(line);
+      }
+      const dot = document.createElement('div');
+      dot.className = 'flow-dot';
+      dot.textContent = (step===0 && i<=1) || (step===1 && i===2) ? (i+1) : '';
+      dot.style.background = (i===step+1 || (step===0 && i<=1)) ? '#0f3d77' : '#e5e7eb';
+      dot.style.color = (i===step+1 || (step===0 && i<=1)) ? '#fff' : '#9ca3af';
+      flowContainer.appendChild(dot);
+    });
+    elQFlow.innerHTML = '';
+    elQFlow.appendChild(flowContainer);
+
+    elQOptions.innerHTML = '';
+    const choices = isFirst ? s.choices : s.nextChoices;
+    const saved = answers[sceneIndex];
+    const savedKey = isFirst ? (saved ? saved.first : undefined) : (saved ? saved.second : undefined);
+    choices.forEach(function(ch){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const selected = savedKey === ch.key;
+      btn.className = 'opt' + (selected ? ' selected' : '');
+      btn.textContent = ch.text;
+      btn.onclick = function(){
+        if(isFirst){
+          if(!answers[sceneIndex]) answers[sceneIndex] = {};
+          answers[sceneIndex].first = ch.key;
+        } else {
+          if(!answers[sceneIndex]) answers[sceneIndex] = {};
+          answers[sceneIndex].second = ch.key;
+        }
+        render();
+      };
+      elQOptions.appendChild(btn);
+    });
+
+    elQHint.textContent = s.hint;
+    elQProgress.style.width = Math.round(((sceneIndex*2 + (step+1))/(scenes.length*2))*100) + '%';
+    elQPrev.disabled = (sceneIndex===0 && step===0);
+    const missed = scenes.filter(function(si,i){
+      const a = answers[i];
+      return !a || !a.first || !a.second;
+    }).length;
+    elQMissed.classList.toggle('hidden', missed === 0);
+    const last = (sceneIndex === scenes.length-1 && step === 1);
+    elQNext.textContent = last ? '결과 보기' : '다음';
+    elQNav.classList.remove('hidden');
+  }
+
+  elQPrev.onclick = function(){
+    if(step===1){ step=0; render(); }
+    else if(sceneIndex>0){ sceneIndex--; step=1; render(); }
+  };
+  elQNext.onclick = function(){
+    const a = answers[sceneIndex];
+    if(!a || !a.first){ alert('첫 선택지를 고른 후 진행하세요.'); return; }
+    if(step===0 && !a.second){ alert('두 번째 선택지를 고른 후 진행하세요.'); return; }
+    if(step===0){ step=1; render(); }
+    else if(sceneIndex < scenes.length-1){ sceneIndex++; step=0; render(); }
+    else { showResult(); }
+  };
+
+  function renderResult(){
+    let ok=0, gap=0, check=0;
+    const gapDetails = [];
+    scenes.forEach(function(s,i){
+      const a = answers[i];
+      if(!a){ gap++; gapDetails.push({s:i, reason:'미응답'}); return; }
+      const f = s.choices.find(function(c){ return c.key===a.first; });
+      const n = s.nextChoices.find(function(c){ return c.key===a.second; });
+      if(f && f.ok===true) ok++;
+      else if(f && f.ok==='check') { check++; gapDetails.push({s:i, reason:'첫 번째 선택 확인 필요', detail:f.feedback}); }
+      else { gap++; gapDetails.push({s:i, reason:'첫 번째 선택 공백', detail:f&&f.feedback}); }
+      if(n && n.ok===true) ok++;
+      else if(n && n.ok==='check') { check++; gapDetails.push({s:i, reason:'두 번째 선택 확인 필요', detail:n.feedback}); }
+      else { gap++; gapDetails.push({s:i, reason:'두 번째 선택 공백', detail:n&&n.feedback}); }
+    });
+
+    document.getElementById('r-title').textContent = '본인소송전략 자가점검 B편 — 결과';
+    document.getElementById('r-summary').innerHTML = '<p>총 <strong>'+(scenes.length*2)+'</strong> 선택 지점 중 적절한 대응 경로를 고른 항목은 <strong>'+ok+'</strong>개, 놓치기 쉬운 항목은 <strong>'+gap+'</strong>개, 확인이 필요한 항목은 <strong>'+check+'</strong>개입니다.</p>';
+
+    const badges = document.getElementById('r-badges');
+    badges.innerHTML = '';
+    if(ok>0) badges.innerHTML += '<span class="badge badge-ok">적절 '+ok+'개</span>';
+    if(gap>0) badges.innerHTML += '<span class="badge badge-gap">공백 '+gap+'개</span>';
+    if(check>0) badges.innerHTML += '<span class="badge badge-check">확인 필요 '+check+'개</span>';
+
+    const rg = document.getElementById('r-gaps');
+    if(gapDetails.length>0){
+      rg.innerHTML = '<h3 style="font-size:15px;margin-top:16px;">놓치기 쉬운 점과 다음 행동</h3>';
+      gapDetails.forEach(function(g){
+        rg.innerHTML += '<div class="gap-item">' +
+          '<strong>장면 '+(g.s+1)+'</strong> — '+g.reason+'<br>' +
+          (g.detail ? g.detail : '') +
+          '</div>';
+      });
+    } else {
+      rg.innerHTML = '<p style="color:#166534;">모든 선택 지점에서 적절한 대응 경로를 선택했습니다. 강의 안내의 차시를 복습하며 실제 사건에 적용해 보세요.</p>';
+    }
+
+    const rs = document.getElementById('r-strengths');
+    if(ok>0){
+      rs.innerHTML = '<h3 style="font-size:15px;margin-top:16px;">확인된 강점</h3><ul>' +
+        scenes.filter(function(_,i){ const a=answers[i]; if(!a) return false; const f=scenes[i].choices.find(function(c){return c.key===a.first;}); const n=scenes[i].nextChoices.find(function(c){return c.key===a.second;}); return (f&&f.ok===true) && (n&&n.ok===true); })
+        .map(function(s){ return '<li>'+s.title+' — 압박 상황에서도 올바른 대응 순서를 잡았습니다.</li>'; }).join('') +
+        '</ul>';
+    } else {
+      rs.innerHTML = '<p style="color:#6b7280;">적절한 대응 경로를 고른 지점이 없습니다. 강의 안내의 차시 1~3부터 차근히 복습하세요.</p>';
+    }
+  }
+
+  document.getElementById('btn-start').onclick = function(){ showQuiz(); };
+  document.getElementById('btn-restart').onclick = function(){
+    sceneIndex = 0; step = 0; answers = {};
+    showStart();
+  };
+
+  showStart();
+})();
+</script>
+</body>
+</html>
