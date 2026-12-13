@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-26 | OJT-04 법무팀 운영·조직 신입 첫 90일 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-26 · OJT-04 법무팀 운영·조직 신입 첫 90일</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀 1~3년차(팀 소속) 대상</div>
+    <p>전임자 PC는 포맷됐고, 카톡으로 "이거 돼요?"가 온다. 창구·대장·규정을 세우고, 계약의 출구를 관리하고, 인감·권한의 공백을 찾고, 로펌을 공급자로 검증하는 판단 기준을 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: A(접수 체계)·B(인수인계·계약 대장)·C(인감·위임 규정)·D(로펌 의뢰·인보이스)의 판단 기준을 점검합니다. 이 과정만 시간 축이 '첫 90일'입니다. 이 과정은 운영 설계이므로 숫자(일수·금액·할인율)는 각 회사가 정합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'전모듈',q:'신입 첫 주, 메신저·복도·이메일·회의 중간으로 요청이 쏟아진다. "우리 팀이 없어서 일이 엉망이다"라는 진단의 문제는?',
+ opts:['사람이 부족해서다','문제는 사람이 아니라 창구·대장·규정이 없어서다. 셋이 없으면 팀이 있어도 같은 일이 난다','팀장이 무능해서다','법무팀은 원래 그렇다'],
+ fb:['사람 수만 보면 구조 문제를 놓친다.','정답. 여기서 다루는 상태는 사람이 없는 상태가 아니라 창구·대장·규정이 없어 아무나 아무렇게나 하는 상태다(aha 1). 셋이 없으면 팀이 있어도 같은 일이 난다.','개인 탓으로 돌리면 구조를 못 본다.','체념은 진단이 아니다.'],
+ ans:1,gap:'"사람 부족"·"팀장 탓"·체념으로 진단하면, 창구·대장·규정이라는 3無 구조를 놓친다.',
+ tool:'전 모듈 도입 — 3無 진단(창구·대장·규정)'},
+{id:'a2',m:'A',q:'요청을 어떤 방식으로 받아야 하는가?',
+ opts:['들어오는 대로 다 즉시 받는다','입구를 좁히는 것이 운영이다. 기록이 남는 채널로 단일화하고, 요청서 4항·접수 대장 1행·우선순위로 받는다. 모든 질문을 즉시 받는 구조(소방수 함정)가 가장 위험하다','메신저로만 받는다','반려할 건은 무조건 반려한다'],
+ fb:['들어오는 대로 받으면 범위·기한·전제가 사라진다.','정답. 접수 체계의 목적은 법무팀을 지키는 것이 아니라 요청의 범위·기한·전제를 보존하는 것이다(aha 2). 채널 단일화→요청서 4항→접수 대장→우선순위→회신→사후 확인.','메신저만으로는 기록·증거가 약하다.','무조건 반려는 운영이 아니다.'],
+ ans:1,gap:'들어오는 대로 받기·메신저만·무조건 반려는 입구를 좁혀 범위·기한·전제를 보존한다는 원칙을 놓친다.',
+ tool:'A 채널 단일화·접수 대장·회신 3포맷'},
+{id:'a3',m:'A',q:'카톡으로 "이거 승인해 주세요"가 왔다. 내용만 정확하면 괜찮은가?',
+ opts:['내용만 정확하면 카톡도 괜찮다','카톡은 6개월 뒤 "승인했다"로 둔갑한다. 채널이 곧 증거다. 기록이 남는 채널(이메일 등)로 전환하고 접수 대장에 남긴다','카톡은 무조건 무시한다','구두로 답하면 된다'],
+ fb:['카톡은 증거로 약하다.','정답. 카톡은 6개월 뒤 "승인했다"로 둔갑한다(aha 3). 기록이 남는 채널로 전환하고 접수 대장 1행에 남긴다. 카톡→이메일 전환 템플릿을 쓴다.','무시는 처리 방향이 아니다.','구두 답은 기록이 남지 않는다.'],
+ ans:1,gap:'카톡 그대로·무시·구두로 처리하면, "채널이 곧 증거"라는 원칙과 기록 채널 전환을 놓친다.',
+ tool:'A 카톡→이메일 전환 템플릿·접수 대장'},
+{id:'a4',m:'A',q:'회신 포맷에 반드시 들어가야 하는 것은?',
+ opts:['결론 한 줄이면 된다','"검토하지 않은 범위"가 들어가야 한다. 이 칸이 없으면 회신이 만능 승인서가 된다','승인 도장','담당자 이름만'],
+ fb:['결론 한 줄은 만능 승인서가 된다.','정답. 회신에는 "검토하지 않은 범위" 칸이 반드시 있어야 한다(aha 4). 없으면 회신이 만능 승인서가 된다. OJT-01은 건 단위 회신, OJT-04는 팀 운영 포맷 — 같은 원칙의 다른 층이다.','도장은 범위를 말하지 않는다.','이름만으로는 범위가 없다.'],
+ ans:1,gap:'결론 한 줄·도장·이름만으로 회신하면, "검토하지 않은 범위" 칸이 빠져 만능 승인서가 된다.',
+ tool:'A 회신 3포맷(승인/조건부/불가) + 미검토 범위'},
+{id:'a5',m:'B',q:'자동갱신 조항이 있는 계약, 상대와 분쟁 중이다. 갱신거절 통보는?',
+ opts:['분쟁 중이니 갱신거절 통지는 하지 않아도 된다','갱신·연장 약정은 약정대로 작동한다(2010다30041). 막으려면 기한 내 서면 통보해야 하고, 도달해야 효력이 생긴다(민법 제111조 제1항). 분쟁 중이어도 갱신거절은 별도로 해야 한다','자동갱신 조항은 무효다','기한을 넘기면 무조건 갱신되지 않는다'],
+ fb:['분쟁 중에도 갱신거절은 별도로 해야 한다.','정답. 갱신·연장 약정은 약정대로 작동한다(2010다30041 — "분쟁 중 갱신거절 별도"는 운영 권고). 갱신거절 통지는 도달해야 효력이 생긴다(민법 제111조 제1항). 이 지점이 실무에서 가장 많이 놓친다(aha 5).','자동갱신이 원칙적으로 무효가 아니다.','기한을 넘기면 오히려 갱신될 수 있다.'],
+ ans:1,gap:'"분쟁 중 무통보"·"조항 무효"·"넘기면 안 됨"으로 이해하면, 약정대로 갱신 + 분쟁 중 별도 갱신거절을 놓친다.',
+ tool:'B 계약서 조항 해석 3요소(통보 기한·방법·도달 입증)'},
+{id:'a6',m:'C',q:'인감이 찍힌 계약서가 왔다. "찍혔으니 유효하다"고 볼 수 있는가?',
+ opts:['도장이 찍혔으면 계약은 유효하다','찍혔다는 사실과 그 사람의 권한은 다른 문제다. 인감도장·인감증명서는 대리권 인정의 하나의 자료일 뿐이고 입증책임은 효력을 주장하는 자에게 있다(2008다42195). 도장 보관만으로 포괄 대리권 위임은 아니다(84도1093). 권한 밖이어도 상대가 믿을 만한 정당한 이유가 있으면 회사가 책임질 수 있다(민법 제126조)','인감증명서가 있으면 권한도 증명된다','인감이 있으면 무조건 무효다'],
+ fb:['찍혔다고 유효가 아니다.','정답. 찍혔다는 사실과 그 사람의 권한은 다른 문제다(aha 7). 인감도장·증명서는 대리권 인정의 하나의 자료이고 입증책임은 주장자에게 있다(2008다42195). 도장 보관만으로 포괄 대리권 위임은 아니다(84도1093). 권한 밖이어도 정당한 이유가 있으면 본인 책임(민법 제126조).','인감증명서는 인감 동일성 증명이지 대표자 자격 증명이 아니다.','무조건 무효도 단정이 아니다.'],
+ ans:1,gap:'"찍혔으니 유효"·"증명서=권한"·"무조건 무효"로 보면, 도장과 권한의 구분·입증책임·민법 제126조를 놓친다.',
+ tool:'C 인감·권한 자가진단표(2008다42195·84도1093·민법 제126조)'},
+{id:'a7',m:'C',q:'인감 관리가 총무팀 금고에 있고, 불출 대장에는 요청자 이름만 적혀 있다. 법무 개선안으로 현실적인 것은?',
+ opts:['인감 관리를 법무팀으로 이관하자','법무가 불출 승인 단계에 들어가는 공동관리가 현실적 차선이다. "권한을 달라"가 아니라 "확인 단계를 넣자"로 쓴다','아무것도 하지 않는다','금액 기준을 임의로 정해 규정에 넣는다'],
+ fb:['이관은 현실적으로 어렵다.','정답. 인감 관리 이관은 현실적으로 어려우므로 공동관리(불출 시 법무 승인)가 차선책이다(aha 8). 개선안은 "권한을 달라"가 아니라 "확인 단계를 넣자"로 쓴다.','방치는 공백을 남긴다.','금액·기간·징계 수위는 회사 규정 확인 사항이다.'],
+ ans:1,gap:'이관·방치·임의 기준은 공동관리(불출 승인)라는 현실적 차선과 "확인 단계를 넣자"는 방향을 놓친다.',
+ tool:'C 자가진단 5문항·인감 불출 신청서(법무 확인란)·개선안 1장'},
+{id:'a8',m:'D',q:'사업부가 "로펌에 맡기자"고 한다. 한 달 뒤 착수금 외 시간청구가 붙은 인보이스가 왔고, 사전 예산 승인 기록이 없다. 옳은 것은?',
+ opts:['로펌은 전문가니 청구서는 그대로 지불한다','로펌은 파트너가 아니라 공급자다. 착수금만 보지 말고 총비용을 보고, 예산 승인은 선임의 선행 조건이다. 청구 항목 중 사전 합의 범위 밖을 짚어 "이 항목이 범위 밖"이라는 근거로 이의한다. 보수가 부당하게 과다하면 신의칙상 제한될 수 있고(2016다35833), 위임이 중도 종료되면 처리 비율에 따른 정산 문제가 남는다(민법 제686조 제3항)','착수금은 원칙적으로 반환되지 않으니 정산은 생각하지 않는다','무조건 다 깎아 달라고 한다'],
+ fb:['그대로 지불하면 초과 청구를 지불한다.','정답. 로펌은 공급자다(aha 9). 총비용을 보고 예산 승인을 선행 조건으로 둔다. 이의는 "비쌉니다"가 아니라 "이 항목이 사전 합의 범위 밖"으로 근거를 범위에 둔다. 착수금도 중도 종료 시 정산 문제가 남는다(민법 제686조 제3항). 형사 성공보수 약정 무효는 2015다200111.','"원칙적 반환 불가"는 과잉 단정이다.','무조건 깎아 달라는 항의는 근거를 범위 밖에 두지 못한다.'],
+ ans:1,gap:'그대로 지불·정산 무시·무조건 깎기는 총비용·예산 승인 선행·범위 밖 이의·착수금 정산을 놓친다.',
+ tool:'D 의뢰 전 체크리스트·인보이스 검증표·이의 메일'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='법무팀 운영의 판단 기준을 잘 갖추고 있습니다. 3無 진단·입구 좁히기·출구 관리·권한 추적·총비용 인식이 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 창구·대장·규정, 미검토 범위, 자동갱신, 도장≠권한, 로펌 총비용을 보완하세요.';}else{summary='기본 판단 기준 확인이 필요합니다. 법이 시키지 않아서 안 하는 일들로 무너진다는 관점부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 접수 대장 1행, 계약 마스터 대장 컬럼, 인감 자가진단표, 인보이스 검증표를 각각 만들어 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
