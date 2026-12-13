@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>소액 소송에 친구가 대신 나가주면 안 될까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "소액 소송에 친구가 대신 나가주면 안 될까?", "myth": "소액 소송은 누구든 대신 나갈 수 있다", "teaser": "대신 나갈 수 있는 사람은 법으로 정해져 있어요. 누가 나갈 수 있는지 1분 만에 확인해 보세요.", "icon": "⚖️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 2, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260930-123-4ts7.html", "questions": {"Q1": {"text": "받으려는 돈이 소액사건 범위에 드나요?", "why": "가족 대리 예외는 소액사건에서만 열려요.", "options": [{"label": "소액사건에 해당한다", "next": "Q2a"}, {"label": "소액을 넘는다(일반 소송이다)", "next": "Q2b"}, {"label": "금액 범위를 모르겠다", "next": "D"}]}, "Q2a": {"text": "대신 나가려는 사람은 누구인가요?", "why": "소액사건에서도 대신 나갈 수 있는 가족 범위가 정해져 있어요.", "options": [{"label": "배우자·부모·자녀·형제자매다", "next": "A"}, {"label": "친구·지인·동료 등 가족이 아니다", "next": "C"}, {"label": "본인이 직접 나간다", "next": "B"}]}, "Q2b": {"text": "일반 소송에서 대신 나가려는 사람은 누구인가요?", "why": "일반 소송에서는 변호사 대리 원칙이 그대로 적용돼요.", "options": [{"label": "변호사다", "next": "B"}, {"label": "가족·친구 등 변호사가 아니다", "next": "C2"}, {"label": "본인이 직접 나간다", "next": "B"}]}}, "outcomes": {"A": {"grade": "high", "tag": "가족 대리가 가능해 보이는 상황", "title": "소액사건이고 가족이라면, 법원 허가 없이 대신 나갈 수 있어 보여요.", "why": "소액사건이고 배우자·부모·자녀·형제자매라고 답하셨어요.", "fact": "친구가 아니라 가족이면 길이 열려요.", "basis": "소액사건심판법 제8조는 당사자의 배우자·직계혈족·형제자매는 법원의 허가 없이 소송대리인이 될 수 있다고 정합니다. 다만 당사자와의 신분관계와 수권관계를 서면으로 증명해야 합니다.", "caution": "서면 증명이 없으면 대리인으로 인정받지 못해요.", "checklist": ["가족관계증명서 등 신분관계 서류를 준비하세요.", "위임했다는 수권관계 서면도 갖추세요.", "청구 금액이 소액 범위에 드는지 다시 확인하세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "본인·변호사 두 길", "title": "본인이 직접 나가거나 변호사를 선임하는 두 길이 남았어요.", "why": "본인 출석 또는 변호사 선임이라고 답하셨어요.", "fact": "소액사건에서는 본인이 직접 나가는 일도 많아요.", "basis": "민사소송법 제87조는 변호사가 아니면 소송대리인이 될 수 없다고 정합니다. 가족에 해당하지 않는다면 본인이 직접 나가거나 변호사를 선임해야 합니다.", "caution": "시간이 없다고 남에게 맡기면 대리 자체가 무효가 될 수 있어요.", "checklist": ["본인 출석이면 소장·증거를 직접 챙기세요.", "변호사 선임이면 수임 범위와 비용을 확인하세요.", "청구 금액·증거를 정리해 가져가세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "친구 대리는 열려 있지 않아요", "title": "친구·지인은 소액사건에서도 대신 나갈 수 없어요.", "why": "가족이 아닌 사람이라고 답하셨어요.", "fact": "친구 부탁은 소액과 일반 어디에도 열려 있지 않아요.", "basis": "소액사건심판법 제8조의 예외는 배우자·직계혈족·형제자매로 엄격히 한정됩니다. 친구는 이 범위에 들어가지 않으므로, 가족 가운데 나갈 사람을 찾거나 변호사 선임을 알아봐야 합니다.", "caution": "친구가 나가면 대리권 문제로 절차가 흔들릴 수 있어요.", "checklist": ["친구 부탁은 세우지 마세요.", "가족 가운데 나갈 사람을 찾으세요.", "없으면 본인 출석·변호사 선임을 검토하세요."], "disclaimer": "", "cta": ""}, "C2": {"grade": "check", "tag": "일반 소송은 변호사만", "title": "일반 소송에서는 변호사가 아니면 대신 나갈 수 없어요.", "why": "일반 소송인데 변호사가 아니라고 답하셨어요.", "fact": "소액 예외는 일반 소송에 적용되지 않아요.", "basis": "청구 금액이 소액 범위를 넘으면 일반 소송의 길이 열리고, 거기서는 민사소송법 제87조의 변호사 대리 원칙이 그대로 적용됩니다.", "caution": "일반 소송에서는 소액사건의 가족 예외가 적용되지 않아요.", "checklist": ["변호사 선임을 알아보세요.", "어렵다면 본인 직접 출석을 준비하세요.", "소장·증거를 미리 정리하세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "금액 범위 확인이 먼저", "title": "지금은 청구 금액이 소액에 드는지부터 확인할 단계예요.", "why": "금액 범위를 모른다고 답하셨어요.", "fact": "금액이 어느 길로 갈지를 정해요.", "basis": "소액사건 해당 여부가 먼저 문제됩니다. 소를 내기 전에 청구 금액이 소액 범위에 드는지를 먼저 확인해야 합니다.", "caution": "금액을 키우면 일반 소송으로 넘어가 대리 규칙이 달라져요.", "checklist": ["청구 금액을 확정하세요.", "소액 범위에 드는지 확인하세요.", "확인이 끝나면 이 진단을 다시 해보세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "소액 소송에 친구가 대신 나가주면 안 될까?", "myth": "소액 소송은 누구든 대신 나갈 수 있다", "teaser": "대신 나갈 수 있는 사람은 법으로 정해져 있어요. 누가 나갈 수 있는지 1분 만에 확인해 보세요.", "icon": "⚖️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 2, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260930-123-4ts7.html", "questions": {"Q1": {"text": "받으려는 돈이 소액사건 범위에 드나요?", "why": "가족 대리 예외는 소액사건에서만 열려요.", "options": [{"label": "소액사건에 해당한다", "next": "Q2a"}, {"label": "소액을 넘는다(일반 소송이다)", "next": "Q2b"}, {"label": "금액 범위를 모르겠다", "next": "D"}]}, "Q2a": {"text": "대신 나가려는 사람은 누구인가요?", "why": "소액사건에서도 대신 나갈 수 있는 가족 범위가 정해져 있어요.", "options": [{"label": "배우자·부모·자녀·형제자매다", "next": "A"}, {"label": "친구·지인·동료 등 가족이 아니다", "next": "C"}, {"label": "본인이 직접 나간다", "next": "B"}]}, "Q2b": {"text": "일반 소송에서 대신 나가려는 사람은 누구인가요?", "why": "일반 소송에서는 변호사 대리 원칙이 그대로 적용돼요.", "options": [{"label": "변호사다", "next": "B"}, {"label": "가족·친구 등 변호사가 아니다", "next": "C2"}, {"label": "본인이 직접 나간다", "next": "B"}]}}, "outcomes": {"A": {"grade": "high", "tag": "가족 대리가 가능해 보이는 상황", "title": "소액사건이고 가족이라면, 법원 허가 없이 대신 나갈 수 있어 보여요.", "why": "소액사건이고 배우자·부모·자녀·형제자매라고 답하셨어요.", "fact": "친구가 아니라 가족이면 길이 열려요.", "basis": "소액사건심판법 제8조는 당사자의 배우자·직계혈족·형제자매는 법원의 허가 없이 소송대리인이 될 수 있다고 정합니다. 다만 당사자와의 신분관계와 수권관계를 서면으로 증명해야 합니다.", "caution": "서면 증명이 없으면 대리인으로 인정받지 못해요.", "checklist": ["가족관계증명서 등 신분관계 서류를 준비하세요.", "위임했다는 수권관계 서면도 갖추세요.", "청구 금액이 소액 범위에 드는지 다시 확인하세요."], "share_summary": "판단 이유: 소액사건이고 배우자·부모·자녀·형제자매라고 답하셨어요.\n지금 할 일: 가족관계증명서 등 신분관계 서류를 준비하세요. / 위임했다는 수권관계 서면도 갖추세요. / 청구 금액이 소액 범위에 드는지 다시 확인하세요.\n주의: 서면 증명이 없으면 대리인으로 인정받지 못해요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "본인·변호사 두 길", "title": "본인이 직접 나가거나 변호사를 선임하는 두 길이 남았어요.", "why": "본인 출석 또는 변호사 선임이라고 답하셨어요.", "fact": "소액사건에서는 본인이 직접 나가는 일도 많아요.", "basis": "민사소송법 제87조는 변호사가 아니면 소송대리인이 될 수 없다고 정합니다. 가족에 해당하지 않는다면 본인이 직접 나가거나 변호사를 선임해야 합니다.", "caution": "시간이 없다고 남에게 맡기면 대리 자체가 무효가 될 수 있어요.", "checklist": ["본인 출석이면 소장·증거를 직접 챙기세요.", "변호사 선임이면 수임 범위와 비용을 확인하세요.", "청구 금액·증거를 정리해 가져가세요."], "share_summary": "판단 이유: 본인 출석 또는 변호사 선임이라고 답하셨어요.\n지금 할 일: 본인 출석이면 소장·증거를 직접 챙기세요. / 변호사 선임이면 수임 범위와 비용을 확인하세요. / 청구 금액·증거를 정리해 가져가세요.\n주의: 시간이 없다고 남에게 맡기면 대리 자체가 무효가 될 수 있어요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "친구 대리는 열려 있지 않아요", "title": "친구·지인은 소액사건에서도 대신 나갈 수 없어요.", "why": "가족이 아닌 사람이라고 답하셨어요.", "fact": "친구 부탁은 소액과 일반 어디에도 열려 있지 않아요.", "basis": "소액사건심판법 제8조의 예외는 배우자·직계혈족·형제자매로 엄격히 한정됩니다. 친구는 이 범위에 들어가지 않으므로, 가족 가운데 나갈 사람을 찾거나 변호사 선임을 알아봐야 합니다.", "caution": "친구가 나가면 대리권 문제로 절차가 흔들릴 수 있어요.", "checklist": ["친구 부탁은 세우지 마세요.", "가족 가운데 나갈 사람을 찾으세요.", "없으면 본인 출석·변호사 선임을 검토하세요."], "share_summary": "판단 이유: 가족이 아닌 사람이라고 답하셨어요.\n지금 할 일: 친구 부탁은 세우지 마세요. / 가족 가운데 나갈 사람을 찾으세요. / 없으면 본인 출석·변호사 선임을 검토하세요.\n주의: 친구가 나가면 대리권 문제로 절차가 흔들릴 수 있어요.\n", "disclaimer": "", "cta": ""}, "C2": {"grade": "check", "tag": "일반 소송은 변호사만", "title": "일반 소송에서는 변호사가 아니면 대신 나갈 수 없어요.", "why": "일반 소송인데 변호사가 아니라고 답하셨어요.", "fact": "소액 예외는 일반 소송에 적용되지 않아요.", "basis": "청구 금액이 소액 범위를 넘으면 일반 소송의 길이 열리고, 거기서는 민사소송법 제87조의 변호사 대리 원칙이 그대로 적용됩니다.", "caution": "일반 소송에서는 소액사건의 가족 예외가 적용되지 않아요.", "checklist": ["변호사 선임을 알아보세요.", "어렵다면 본인 직접 출석을 준비하세요.", "소장·증거를 미리 정리하세요."], "share_summary": "판단 이유: 일반 소송인데 변호사가 아니라고 답하셨어요.\n지금 할 일: 변호사 선임을 알아보세요. / 어렵다면 본인 직접 출석을 준비하세요. / 소장·증거를 미리 정리하세요.\n주의: 일반 소송에서는 소액사건의 가족 예외가 적용되지 않아요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "금액 범위 확인이 먼저", "title": "지금은 청구 금액이 소액에 드는지부터 확인할 단계예요.", "why": "금액 범위를 모른다고 답하셨어요.", "fact": "금액이 어느 길로 갈지를 정해요.", "basis": "소액사건 해당 여부가 먼저 문제됩니다. 소를 내기 전에 청구 금액이 소액 범위에 드는지를 먼저 확인해야 합니다.", "caution": "금액을 키우면 일반 소송으로 넘어가 대리 규칙이 달라져요.", "checklist": ["청구 금액을 확정하세요.", "소액 범위에 드는지 확인하세요.", "확인이 끝나면 이 진단을 다시 해보세요."], "share_summary": "판단 이유: 금액 범위를 모른다고 답하셨어요.\n지금 할 일: 청구 금액을 확정하세요. / 소액 범위에 드는지 확인하세요. / 확인이 끝나면 이 진단을 다시 해보세요.\n주의: 금액을 키우면 일반 소송으로 넘어가 대리 규칙이 달라져요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "소액 소송은 누구든 대신 나갈 수 있다.", "answer": false, "why": "소액사건에서도 대신 나갈 수 있는 사람은 배우자·부모·자녀·형제자매로 정해져 있어요."}, {"id": "C2", "statement": "민사소송법 제87조에 따르면 민사소송은 원칙적으로 변호사만이 타인을 대리할 수 있다.", "answer": true, "why": "변호사가 아니면 소송대리인이 될 수 없어요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20260930-123-alk7.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
