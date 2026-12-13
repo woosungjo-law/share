@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-30 | AI 활용 계약서 검토 — 상황 대응 자기점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  .scene{background:#eef2ff;border-left:4px solid #4338ca;padding:12px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+  .opt{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]{margin:6px 8px 0 0}.opt .txt{flex:1}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .step{background:#f0fdf4;border-left:4px solid #16a34a;padding:8px 12px;margin:6px 0;border-radius:0 8px 8px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-30 · AI 활용 계약서 검토</h1>
+    <div class="small">상황 대응 자기점검 · 3개 장면 · 약 4~5분 · 법무팀 실무자·팀장·사내변호사 대상</div>
+    <p>AI가 "문제없음"이라 한 계약, 넓은 정의가 걸린 영문 계약, 국·영문이 어긋난 한 거래 — 각 장면에서 검토 순서를 직접 골라 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: M1·M3(AI 검토·특별법 신호)·M4·M5(영문 구조·주요 조항)·M6(통합) 장면입니다. 사례는 전부 합성입니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">장면 1 / 3</h2>
+    <div class="scene" id="scene"></div>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const S=[
+{id:'b1',m:'M1·M3 · AI 검토·특별법',scene:'문서 제목은 "용역위탁계약"이다. AI에 넣었더니 "중요한 문제 없음"이라고 답했다. 그런데 사업부 메일에는 "상주 인력이 우리 사무실에서 일하고, 팀장이 직접 지시한다"는 내용이 흩어져 있다.',
+ q:'이 검토를 어떻게 처리할 것인가?',
+ opts:['AI가 문제없다 했으니 그대로 승인한다','검토 범위를 정하고(거래 목적·회사 기준·출력 형식) AI 결과를 원문과 대조한다. 제목이 아니라 실질을 본다 — 지휘명령·업무 편입·인사/근태 권한이 보이면 파견 신호일 수 있어, 결론 대신 당사자·거래·운영 사실을 묻는 질문을 만든다. 적용 결론은 사실 확인 뒤 사람이 낸다','제목이 용역이니 넘어간다','무조건 파견법 위반으로 단정한다'],
+ fb:['"문제없음"과 제목에 속으면 실질을 놓친다.','정답. 범위를 정하고 AI 결과를 원문과 대조한다. 특별법 탐지의 좋은 출력은 결론보다 질문이다(aha 3·4). 상주·지휘·인사/근태 신호가 보이면 파견 검토 질문을 만들고, 적용 결론은 사실 확인 뒤 사람이 낸다.','제목만 보면 실질을 놓친다.','문구만으로 단정하는 것도 위험하다.'],
+ ans:1,steps:['검토 범위·기준·출력 형식 지정','AI "문제없음"을 원문과 대조(공백 탐지)','제목 아닌 실질: 지휘명령·업무편입·인사/근태·독립조직 확인','특별법 신호 → 결론 대신 사실 질문','적용 결론은 사실·공식 원문 확인 뒤 사람 판정']},
+{id:'b2',m:'M4·M5 · 영문 구조·주요 조항',scene:'영문 SaaS 계약. 정의 조항이 "Affiliate"를 넓게 정했는데 본문 의무가 계열사까지 미치는지 불명확하다. 본문은 간접손해를 제외하지만 indemnity 조항은 제3자 청구 변호사 비용을 별도 부담시킨다. 준거법은 외국법이다.',
+ q:'AI 검토 결과를 어떻게 다룰 것인가?',
+ opts:['번역만 해서 넘긴다','원문과 번역을 나란히 두고 정의·우선순위·별첨·교차참조·언어본 우선순위를 본다. liability cap과 indemnity의 충돌·예외·정의 의존성을 표시하게 한다. 외국법 결론은 공식 원문 검증 전까지 보류하고 CISG/Incoterms 확인 신호·준거법 검토 경로를 남긴다','AI 요약으로 결론을 닫는다','한국법으로 단정한다'],
+ fb:['번역만으로는 법적 동일성이 보증되지 않는다.','정답. 번역 검토만으로 끝나지 않는다(aha 5·9). 정의·우선순위·교차참조·언어본 우선순위를 원문과 함께 보고, liability cap·indemnity 충돌을 표시한다. 외국법 결론은 공식 원문 검증 전까지 보류한다.','한국어 요약으로 외국법을 닫을 수 없다.','한국법 단정은 위험하다.'],
+ ans:1,steps:['원문·번역 병치, 정의·교차참조 보존','문서 우선순위·언어본 우선순위 확인','liability cap vs indemnity 충돌·예외·정의 의존성 표시','CISG 해당성·배제 / Incoterms 편입·판본·장소 질문','외국법 결론 보류 + 준거법 검토 경로 표시']},
+{id:'b3',m:'M6 · 통합',scene:'한 거래의 국문 본계약과 영문 SaaS 부속합의가 있다. 데이터 보관 기간과 책임한도가 두 문서에서 다르게 적혀 있다. AI는 각 문서를 따로 검토해 "각각 문제없음"이라고 했다.',
+ q:'최종 검토 메모를 어떻게 만들 것인가?',
+ opts:['각 문서 "문제없음"을 그대로 합친다','문서 간 우선순위와 역할별 의무를 대조한다. 데이터 보관·책임한도가 어긋나는 지점을 찾아 원문 위치·근거를 적고, 특별법·외국법 질문은 보류 큐로 보낸다. 사람의 수정·채택 이유를 기록해 1쪽 검토 메모와 검수 흔적을 남긴다','AI 답변 두 개를 붙인다','결론 한 줄로 정리한다'],
+ fb:['문서를 따로 검토하면 충돌을 놓친다.','정답. 문서 간 우선순위·역할별 의무를 대조한다(aha 6·7·10). 보관·책임한도 충돌을 원문 위치·근거와 함께 적고, 특별법·외국법은 보류 큐로 보낸다. 사람의 수정·채택 이유를 기록한 검수 흔적이 최종 산출물이다.','답변을 붙이는 것은 대조가 아니다.','결론 한 줄은 검수 경로를 잃는다.'],
+ ans:1,steps:['문서 간 우선순위·역할별 의무 대조','데이터 보관·책임한도 충돌 지점·원문 위치·근거 기록','특별법·외국법 질문 → 보류 큐','사람 수정·채택 이유 기록','1쪽 검토 메모 + 검수 흔적']}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const q=S[idx];$('qtitle').textContent=`장면 ${idx+1} / 3`;$('scene').textContent=q.scene;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';$('prog').textContent=`${idx} / 3 장면`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<S.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;S.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='3 / 3 장면';
+$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${Math.round(ok/3*100)}%)`;
+let summary='';if(ok>=3){summary='세 장면 모두 검토 순서를 갖추고 있습니다. 실질 보기·정의 대조·문서 간 충돌 대조라는 핵심을 잡았습니다.';}else if(ok>=2){summary='대체로 갖추었으나 한 장면에서 순서가 어긋납니다. 아래 [빠뜨린 조건]을 보완하세요.';}else{summary='검토 순서 정리가 필요합니다. "AI 답변이 아니라 검수 경로가 산출물"이라는 관점부터 세우세요.';}$('rsummary').textContent=summary;
+let gaps='';S.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.fb[1]}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="step">놓친 순서가 없습니다. 응용: 우리 회사 표준계약 1건을 검토표(원문/위치/쟁점/근거/질문/수정안/사람 판정)로 정리해 보세요.</div>`;
+let advice='<h3>장면별 검토 순서</h3>';S.forEach((q,i)=>{advice+=`<p><strong>${q.m}</strong></p><ul>`+q.steps.map(s=>`<li>${s}</li>`).join('')+`</ul>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
