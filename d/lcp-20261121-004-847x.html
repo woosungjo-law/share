@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이행보증금을 청구하기 전에, 우리가 지급보증을 했는지부터 본다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px; }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 { font-size: 19px; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; flex-shrink: 0; }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 15px; color: var(--ink2); }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li { position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2); }
+  ul.points li::before { content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+  .callout { background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px; padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px; }
+  .callout b { color: var(--warn); }
+  .checklist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 건설하도급 이행보증 청구</div>
+    <h1>이행보증금을 청구하기 전에, 우리가 지급보증을 했는지부터 본다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 건설하도급에는 <b>두 방향의 보증</b>이 있고, 둘은 <b>대등한 교환 관계</b>에 놓여 있습니다(하도급거래 공정화에 관한 법률 제13조의2 제1항). 그래서 <b>원사업자가 공사대금 지급보증을 하지 않았다면, 원칙적으로 수급사업자의 계약이행보증에 대한 청구권을 행사할 수 없습니다</b>. 청구 전에 확인할 것은 <b>증권의 존재가 아니라 보증의 실질</b>입니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      <b>맞교환</b>과 비슷합니다. <b>상대가 물건을 줄 보증을 서지 않았는데 내 물건만 먼저 맡기고</b> 나중에 돌려달라고 청구할 수는 없습니다. 다만 <b>상대가 늦게라도 보증을 섰다면</b> 청구 자체가 막히지는 않습니다. 막히는 경우는 <b>그 보증이 형식만 갖춘 것</b>일 때입니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+        <p><b>① 두 방향의 보증이 있습니다.</b> <b>원사업자는 수급사업자에게 공사대금 지급을 보증</b>하고, <b>수급사업자는 원사업자에게 계약이행을 보증</b>합니다. 하도급거래 공정화에 관한 법률 제13조의2 제1항이 <b>이 두 보증을 한 조문에 담고 있습니다</b>.</p>
+    <p><b>② 조문의 내용.</b> 건설위탁의 경우 <b>원사업자는 계약체결일부터 30일 이내에 수급사업자에게 해당 금액의 공사대금 지급을 보증</b>하고, <b>수급사업자는 원사업자에게 계약금액의 100분의 10에 해당하는 금액의 계약이행을 보증</b>하여야 합니다.</p>
+    <p><b>③ 소규모 예외.</b> 다만 <b>1건 공사의 공사금액이 1천만원 이하인 경우에는 그러하지 아니합니다</b>.</p>
+    <p><b>④ 중요한 것은 두 보증이 대등한 교환 관계</b>에 놓여 있다는 점입니다. <b>수급사업자가 계약이행을 보증하는 것은 원사업자가 대금 지급을 보증한다는 전제 위에서</b> 의미를 갖습니다.</p>
+    <p><b>⑤ 그래서 원칙 명제가 나옵니다.</b> <b>원사업자가 지급보증을 하지 않았다면, 원칙적으로 수급사업자의 계약이행보증에 대한 청구권을 행사할 수 없습니다.</b> <b>대금을 떼일 위험을 안은 채 이행보증만 제공하라고 요구할 수는 없다</b>는 취지입니다.</p>
+    <p><b>⑥ 늦은 지급보증 — 대법원 2020다296451.</b> <b>제13조의2 제2항 본문이 정한 30일의 기간이 지나서 공사대금 지급보증을 한 경우에도</b> 수급사업자의 계약이행 보증에 대한 청구를 할 수 있는지에 대해 <b>원칙적 적극의 입장</b>을 취했습니다.</p>
+    <p><b>⑦ 이유.</b> <b>이미 지급보증이 이루어졌다면 수급사업자의 대금 회수 위험은 해소</b>되었으므로, <b>늦었다는 이유만으로 청구 자체를 봉쇄할 근거는 약해집니다</b>.</p>
+    <p><b>⑧ 예외도 함께 제시되었습니다.</b> <b>지급보증이 이루어졌더라도 계약이행 보증청구가 허용되지 않는 예외적인 경우</b>가 있고, 그 해당 여부를 판단할 때 고려해야 할 <b>주된 요소는 수급사업자 보호</b>입니다.</p>
+    <p><b>⑨ 기준은 형식이 아니라 기능입니다.</b> <b>형식적으로 지급보증서가 존재하는지가 아니라, 그 보증이 실제로 수급사업자를 보호하는 기능을 하는지</b>가 기준이 됩니다. <b>이행보증 청구만을 위한 형식적·악용적 지급보증이라면 청구가 제한</b>됩니다.</p>
+    <p><b>⑩ 헌법적 정당성도 확인되었습니다 — 헌법재판소 2024헌바322.</b> 같은 조 <b>제10항</b>에 관한 위헌소원에서 <b>이 제한 구조의 헌법적 정당성</b>을 확인했습니다. <b>위헌 항변으로 이 조항의 적용을 피해 가는 전략은 유효하지 않습니다.</b></p>
+    <p><b>⑪ 갈림길 하나 — 지급보증의 실재 여부.</b> <b>지급보증서 자체가 없다면 원칙 명제가 그대로 적용</b>됩니다. <b>이행보증증권을 확보했다는 사실만으로 청구가 가능하다고 판단하면 첫 단계에서 어긋납니다.</b></p>
+    <p><b>⑫ 둘 — 지급보증의 시점과 경위.</b> <b>늦게 제공되었다면 그 자체로는 청구를 막지 않습니다.</b> 다만 <b>언제, 어떤 금액으로, 어떤 방식으로 제공되었는지가 자료로 남아 있어야</b> 그 주장이 유지됩니다.</p>
+    <p><b>⑬ 셋 — 악용적 지급보증의 판단.</b> <b>청구 직전에 형식적으로 지급보증서만 갖춘 경우</b>, 수급사업자 보호라는 기준에 비추어 청구가 제한될 수 있습니다. <b>수급사업자가 실제로 대금을 회수할 수 있는 상태였는지</b>가 문제됩니다.</p>
+    <p><b>⑭ 넷 — 공사금액의 규모.</b> <b>1건 공사의 공사금액이 1천만원 이하이면 제1항의 보증 의무 자체가 배제</b>됩니다. <b>소규모 현장에 같은 잣대를 적용하면 판단이 틀어집니다.</b></p>
+    <p><b>⑮ 다섯 — 두 보증의 대칭성.</b> <b>계약금액의 100분의 10이라는 이행보증 금액</b>은 지급보증의 범위와 짝을 이룹니다. <b>청구 금액을 산정할 때 이 대응 관계를 확인</b>해야 합니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>이행보증 청구 전 체크포인트</h2>
+    <ul class="points">
+      <li><b>실재</b> — 지급보증서의 <b>발행 주체, 보증 금액, 보증 기간, 피보증인 표시</b>를 계약서와 대조합니다. <b>보증 기간이 청구 시점을 덮고 있는지</b>도 함께 봅니다.</li>
+      <li><b>시점</b> — <b>계약체결일, 지급보증서 발행일, 수급사업자에게 교부된 날짜</b>를 시간순으로 배열합니다. <b>30일 기간의 기산점</b>이 어디인지 확인하고, 지연이 있었다면 그 경위를 사실대로 기록합니다.</li>
+      <li><b>실질</b> — <b>청구 시점과 지급보증 시점이 지나치게 가깝다면</b> 그 간격을 설명할 자료를 준비합니다. <b>보증이 형식에 그쳤다는 의심을 받을 지점을 먼저 찾아 두는 것이 방어의 출발점</b>입니다.</li>
+      <li><b>보호</b> — <b>지급보증이 실제로 수급사업자의 대금 회수 위험을 낮추었는지</b> 확인합니다. <b>보증서가 있어도 사실상 회수가 어려운 구조였다면</b> 그 반대 논리가 청구를 흔듭니다.</li>
+      <li><b>규모</b> — <b>1건 공사금액 1천만원 이하 예외</b> 해당 여부를 확인합니다.</li>
+      <li><b>대응</b> — <b>이행보증 금액이 계약금액의 100분의 10</b>인지 산정합니다.</li>
+      <li><b>전략</b> — <b>제10항 위헌 항변은 배제</b>하고(헌법재판소 2024헌바322), 사실관계와 보증의 실질로 방어합니다.</li>
+      <li><b>전수</b> — <b>진행 중인 건설위탁 계약 전체</b>를 대상으로 지급보증서 유무, 제공 시점, 공사금액 규모를 표로 만듭니다. <b>한 현장의 청구가 문제 되면 같은 구조의 다른 현장도 같은 공격을 받습니다.</b></li>
+    </ul>
+    <div class="callout"><b>핵심.</b> <b>원사업자가 지급보증을 하지 않았다면 원칙적으로 이행보증 청구권은 행사될 수 없습니다.</b> 다만 <b>지급보증이 늦게 이루어졌더라도 원칙적으로 청구는 가능</b>하고, <b>이행보증 청구만을 위한 형식적·악용적 지급보증</b>으로 판단되면 제한됩니다(대법원 2020다296451).</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">증권이 아니라 보증의 실질부터 확인하십시오.</p>
+    <ol>
+      <li><b>① 실재</b> — 지급보증서의 발행 주체·금액·기간·피보증인을 계약서와 대조합니다.</li>
+      <li><b>② 시점</b> — 계약체결일부터 30일 기간의 기산점과 실제 교부일을 배열합니다.</li>
+      <li><b>③ 실질</b> — 청구 직전 형식적 보증인지, 수급사업자 보호 기능이 있었는지 봅니다.</li>
+      <li><b>④ 규모</b> — 1건 공사금액 1천만원 이하 예외 해당 여부를 확인합니다.</li>
+      <li><b>⑤ 대응</b> — 이행보증 금액이 계약금액의 100분의 10인지 산정합니다.</li>
+      <li><b>⑥ 전략</b> — 제10항 위헌 항변은 배제하고 사실관계로 방어합니다.</li>
+      <li><b>⑦ 전수</b> — 진행 현장 전체의 지급보증 현황을 표로 관리합니다.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
