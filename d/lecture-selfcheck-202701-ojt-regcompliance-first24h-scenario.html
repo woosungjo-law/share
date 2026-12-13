@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-25 | OJT-03 규제·컴플라이언스·위기대응 신입 첫 24시간 — 상황 대응 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  .scene{border:1px solid #d1d5db;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fff}.scene .role{font-size:13px;color:#6b7280;margin-bottom:6px}.scene .step{font-weight:700;margin:8px 0 4px}
+  .choice{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:8px 0;background:#fff}input[type=radio]{margin-top:2px;margin-right:10px}.choice .txt{flex:1;font-size:14px}
+  .err{color:#dc2626;font-size:13px;margin:6px 0;display:none}.note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-25 · OJT-03 규제·컴플라이언스·위기대응 신입 첫 24시간</h1>
+    <div class="small">상황 대응 자가점검 · 약 7~9분 · 법무팀 1~3년차 대상</div>
+    <p>실제 압박 상황에서 먼저 할 일, 미룰 일, 확인할 사람·자료·조건을 고르는 연습입니다. 각 장면의 역할·시점·제약을 읽고 다음 행동을 선택하세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 장면 1(A 수사기관 로비 방문)·장면 2(C 개인정보 유출 의심)·장면 3(D 하도급 구두 발주)의 상황 대응을 점검합니다. <strong>유효기간 2027-03-08.</strong></div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <div class="small" id="progbar"></div>
+    <div id="scene"></div>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전 장면</button><button id="next">다음 장면</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const SCENES=[
+{sid:'b1',ans:1,role:'역할: 입사 얼마 안 된 법무팀 신입 | 상황: 오전 9시 로비에서 "수사관인데 담당자 좀 만나자"고 한다. 안내 데스크가 법무팀에 전화를 주고, 신입인 내가 먼저 나간다 | 시점: 응대 직전',
+ title:'장면 1 — 로비에 수사관이 왔다',
+ text:'수사관이 영장을 내밀지 않은 채 "담당자 좀 만나자"고 한다. 무엇을 먼저 할 것인가?',
+ opts:['바로 담당자실로 안내한다','신분·소속·용건을 확인하고, 영장이 있으면 사본을 사진으로 남겨 법무팀에 전송한 뒤 지정 장소로 안내하여 대기시키고, 정해진 연락 순서를 실행하며 시각·경위를 타임로그에 기록한다','"자료 다 보여드리겠습니다"라며 협조한다','"제가 모릅니다"라고 하고 자리를 피한다'],
+ nextText:'정답. 신입의 역할은 판단이 아니라 절차다. 영장은 반드시 제시(형사소송법 제118조), 사본 사진·법무팀 전송·연락·기록. 하지 말 것: 자료 건네기·구두 설명·혼자 응대.',
+ wrong:'바로 안내·자료 협조·회피는 영장 확인·연락·기록이라는 절차를 놓친다.'},
+{sid:'b2',ans:1,role:'역할: 법무팀 신입 | 상황: 금요일 오후, 보안팀이 "외부 접속 기록이 이상한데 아직 규모는 모르겠다"고 전화한다. 사업부는 "아직 확인 안 됐으니 나중에 보고하죠"라고 한다 | 시점: 인지 직후, 규모 미확정',
+ title:'장면 2 — 유출인지 아닌지 모르는 상태',
+ text:'규모도 항목도 확정되지 않았다. 신고를 미룰 것인가, 지금 움직일 것인가?',
+ opts:['규모가 확정될 때까지 신고를 미룬다','"아직 인지가 아니다"가 가장 흔한 오판이다. 인지 시점 3단계를 판정해 지금 단계를 특정하고, 규모·항목이 미확정이어도 확인된 내용을 우선 보고·통지하며 추가 확인분은 즉시 보완한다(시행령 제39조 제2항·제40조 제2항)','24시간 안에 처리하면 된다','개인정보가 아닐 수도 있으니 아무것도 하지 않는다'],
+ nextText:'정답. 미루는 것이 가장 흔한 오판이다. 인지 시점 3단계 판정 → 현재 단계 특정 → 우선 통지·보고 → 추가 확인분 즉시 보완. 72시간은 본법이 아니라 시행령이며 상한이지 목표가 아니다.',
+ wrong:'"아직 인지가 아니다"·24시간·방치로 처리하면 우선 통지·보고 후 보완이라는 순서를 놓친다.'},
+{sid:'b3',ans:1,role:'역할: 법무팀 신입 | 상황: 구매팀이 "협력사가 내일부터 작업해야 하는데 계약서는 다음 주에 쓰기로 했습니다. 일단 시작하라고 했어요. 문제 없죠?"라고 묻는다 | 시점: 구두 발주가 이미 나간 상태',
+ title:'장면 3 — 구두 발주가 나간 그날',
+ text:'작업은 내일 시작인데 서면은 다음 주다. 무엇을 할 것인가?',
+ opts:['서면이 다음 주에 나오니 그때 맞춰 쓰면 된다','작업 시작 전 서면 발급이 원칙임을 알리고(하도급법 제3조 제1항), 늦었으면 실제 날짜와 경위(누가 언제 어떤 지시를 했는지)를 사실대로 남기고 지금이라도 서면을 발급한다. 백데이트는 서면의 의미를 없앤다','날짜를 착수일 전으로 소급해 쓰도록 한다','건설업만 해당하니 제조 발주는 넘어간다'],
+ nextText:'정답. 서면은 나중에 만들 수 없다(aha 10). 작업 시작 전 발급이 원칙(제3조 제1항), 늦었으면 실제 날짜·경위를 남긴다. 경위 메모는 변명이 아니라 사실("누가 언제 어떤 지시를 했는가")로 쓴다.',
+ wrong:'서면 미루기·날짜 소급·건설업만이라는 처리로는 작업 시작 전 발급 원칙과 백데이트 금지를 놓친다.'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const s=SCENES[idx];$('progbar').textContent=`장면 ${idx+1} / 3`;$('scene').innerHTML=`<div class="scene"><div class="role">${s.role}</div><div class="step">${s.title}</div><p>${s.text}</p></div>`;$('opts').innerHTML=s.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="choice"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';$('prog').textContent=`${idx} / 3 장면`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<SCENES.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;SCENES.forEach((s,i)=>{if(sel[i]===s.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='3 / 3 장면';
+const pct=Math.round(ok/3*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=2){summary='규제·위기 초동의 상황 대응 판단이 잘 되어 있습니다. 영장 절차·인지 시점 판정·서면 발급 인식이 강점입니다.';}else{summary='상황 대응 판단 보완이 필요합니다. 절차와 기록, 기한의 출처, 작업 시작 전 서면을 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';SCENES.forEach((s,i)=>{if(sel[i]!==s.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${s.title}</strong><br>${s.wrong}<br><strong>[실무 차이]</strong> 관련 차시에서 ${s.sid} 대응 흐름을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 가상 영장 사본으로 타임로그를 작성하고, 인지 시점 판정표와 3칸 보고 문안, 경위 메모를 만들어 보세요.</div>`;
+let advice='<h3>장면별 해설</h3><ul>';SCENES.forEach((s,i)=>{const mine=sel[i]!==undefined?s.opts[sel[i]]:'미응답';advice+=`<li><strong>${s.title}</strong><br>내 응답: ${mine}<br>정답: ${s.opts[s.ans]}<br>${s.nextText}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
