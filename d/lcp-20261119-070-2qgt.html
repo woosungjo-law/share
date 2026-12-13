@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>재고가 맞지 않을 때 — 채무불이행과 위약금의 구조</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px; }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 { font-size: 19px; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; flex-shrink: 0; }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 15px; color: var(--ink2); }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li { position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2); }
+  ul.points li::before { content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+  .callout { background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px; padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px; }
+  .callout b { color: var(--warn); }
+  .checklist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 풀필먼트 재고 분쟁</div>
+    <h1>재고가 맞지 않을 때 — 채무불이행과 위약금의 구조</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> 재고 분쟁은 <b>감정보다 기록에서 갈립니다</b>. 물류센터가 계약이 정한 방식으로 재고를 관리하고 주문에 맞춰 출고하지 못했다면 <b>채무불이행</b>이 문제되고(민법 제390조), 계약서의 위약금은 원칙적으로 <b>손해배상액의 예정</b>으로 다루어집니다(제398조 제4항). 손해는 <b>통상의 손해와 특별한 사정으로 인한 손해로 나누어</b> 접근합니다(제393조).
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      <b>택배 파손 보상</b>과 비슷합니다. 보상 기준이 계약에 적혀 있으면 그 기준으로 계산하고, <b>적힌 금액이 실제 손해보다 지나치게 크면 법원이 줄일 수 있습니다</b>. 그리고 <b>포장을 잘못한 사람의 사정</b>인지, <b>운송 중에 생긴 사정</b>인지를 나눠 봐야 책임의 범위가 정해집니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+        <p><b>① 채무불이행(민법 제390조).</b> 채무자가 <b>채무의 내용에 좇은 이행을 하지 아니한 때</b> 채권자는 손해배상을 청구할 수 있습니다. 다만 <b>채무자의 고의나 과실 없이 이행할 수 없게 된 때</b>에는 그러하지 아니합니다.</p>
+    <p><b>② 무엇이 채무의 내용인지부터.</b> 물류센터가 맡은 업무는 <b>계약이 정한 방식으로 재고를 관리하고 주문에 맞춰 출고하는 것</b>입니다. <b>수량이 맞지 않거나 잘못 출고되었다면 채무의 내용에 좇은 이행이 없었던 경우에 해당하는지부터</b> 따집니다.</p>
+    <p><b>③ 손해배상액의 예정(제398조 제1항).</b> 당사자는 <b>채무불이행에 관한 손해배상액을 예정</b>할 수 있습니다.</p>
+    <p><b>④ 감액(같은 조 제2항).</b> 그 예정액이 <b>부당히 과다한 경우 법원이 적당히 감액</b>할 수 있습니다.</p>
+    <p><b>⑤ 다른 권리와의 관계(같은 조 제3항).</b> 손해배상액의 예정은 <b>이행의 청구나 계약의 해제에 영향을 미치지 않습니다</b>.</p>
+    <p><b>⑥ 위약금의 추정(같은 조 제4항).</b> <b>위약금의 약정은 손해배상액의 예정으로 추정</b>됩니다. 계약서에 적힌 위약금은 <b>손해배상의 예정으로 다루어지는 것이 원칙</b>입니다.</p>
+    <p><b>⑦ 창고업자의 정의(상법 제155조).</b> <b>타인을 위하여 창고에 물건을 보관함을 영업으로 하는 자</b>를 창고업자로 정의합니다.</p>
+    <p><b>⑧ 창고증권(상법 제156조).</b> 창고업자는 <b>임치인의 청구에 의하여 창고증권을 교부</b>해야 하고, <b>그 기재 사항</b>도 함께 규정됩니다.</p>
+    <p><b>⑨ 보관 책임의 출발점.</b> 보관물의 <b>멸실·훼손에 관한 책임</b>은 계약과 상법의 보관 법리에 따라 판단하되, <b>어느 지위에서 물건을 보관했는지</b>가 출발점입니다. <b>풀필먼트 계약이 단순 보관을 넘어 출고·재고관리까지 포함하면, 그 업무 범위에 맞는 주의의무</b>가 문제됩니다.</p>
+    <p><b>⑩ 통상의 손해(제393조 제1항).</b> 채무불이행으로 인한 손해배상은 <b>통상의 손해를 한도</b>로 합니다.</p>
+    <p><b>⑪ 특별한 사정으로 인한 손해(같은 조 제2항).</b> 특별한 사정으로 인한 손해는 <b>채무자가 그 사정을 알았거나 알 수 있었을 때에 한하여</b> 배상 책임이 있습니다.</p>
+    <p><b>⑫ 실무의 구분.</b> <b>판매가 막힌 손해는 통상의 손해</b>로, <b>리콜 비용이나 대량 반품 비용은 특별한 사정으로 인한 손해</b>로 나누어 접근하는 것이 실무의 방식입니다.</p>
+    <p><b>⑬ 기준의 객관성이 첫 기준입니다.</b> <b>재고정확도와 출고정확도를 어떤 방식으로 측정할지</b> 계약이 정하고 있어야 분쟁이 줄어듭니다.</p>
+    <p><b>⑭ 위약금의 관계가 두 번째 기준입니다.</b> 위약금이 <b>손해배상액의 예정으로 추정</b>되므로, <b>별도로 손해배상을 더 청구하려면 근거</b>가 필요합니다.</p>
+    <p><b>⑮ 감액 가능성이 세 번째 기준입니다.</b> 위약금이 <b>실제 손해에 비해 지나치게 크면 법원이 감액</b>할 수 있습니다.</p>
+    <p><b>⑯ 특별손해의 인식이 네 번째 기준입니다.</b> <b>리콜 비용처럼 큰 손해</b>는 <b>물류사가 그 사정을 알았는지</b>가 관건이 됩니다.</p>
+    <p><b>⑰ 측정 방식도 미리 정해야 합니다.</b> 같은 재고라도 <b>실사를 어느 주기로, 어떤 표본으로 하는지</b>에 따라 정확도 수치가 달라집니다. 계약이 측정 방법을 정하지 않았다면 <b>양측이 서로 다른 수치를 들고 나오게</b> 됩니다. <b>실사 기록과 출고 오류 내역을 일자별로</b> 쌓아 두면 이 다툼이 줄어듭니다.</p>
+    <p><b>⑱ 입증의 순서.</b> <b>오차가 발생한 사실, 그로 인해 매출이 줄거나 회수 비용이 발생한 사실, 그 두 가지 사이의 인과관계</b>를 차례로 보여야 합니다. 물류사가 <b>관리 책임을 다했다고 주장하면 그 자료를 요구해 반박</b>하는 방식으로 대응합니다.</p>
+    <p><b>⑲ 비용을 아끼는 순서.</b> 감정이나 전문가 의견을 구할 수도 있지만, <b>그 전에 계약 조항과 기록으로 설명할 수 있는 부분을 먼저 정리</b>하는 편이 비용을 아낍니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>재고 오차 대응 체크포인트</h2>
+    <ul class="points">
+      <li><b>계약 기준 확인</b> — 재고정확도, 출고정확도, 측정 방법을 읽으십시오.</li>
+      <li><b>이행 여부 판단</b> — 민법 제390조의 채무불이행 요건에 맞춰 정리하십시오.</li>
+      <li><b>위약금 조항 분석</b> — 민법 제398조의 예정액인지, 감액 가능성이 있는지 보십시오.</li>
+      <li><b>지위 확인</b> — 상법 제155조의 창고업자 지위와 계약상 업무 범위를 대조하십시오.</li>
+      <li><b>손해 구분</b> — 민법 제393조에 따라 통상 손해와 특별 손해를 나누십시오.</li>
+      <li><b>증거 고정</b> — 실사 기록, 출고 오류 내역, 회수 비용 증빙을 모으십시오.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> <b>위약금 조항이 있다고 해서 손해배상을 따로 더 청구할 수 있는 것은 아닙니다.</b> 위약금은 <b>손해배상액의 예정으로 추정</b>되므로(민법 제398조 제4항), 더 청구하려면 <b>근거</b>가 필요합니다. 동시에 위약금이 <b>실제 손해보다 지나치게 크면 감액</b>될 수 있으니, <b>실제 손해를 기록으로 입증</b>해 두어야 합니다.</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">기준·위약금·손해를 세 칸으로 나눠 계산하십시오.</p>
+    <ol>
+      <li><b>① 계약 기준</b> — 재고정확도·출고정확도 목표와 측정 주기·표본 방식을 확인하십시오.</li>
+      <li><b>② 이행 판단</b> — 제390조의 요건에 맞춰 이행하지 않은 사실을 특정하십시오.</li>
+      <li><b>③ 위약금 해석</b> — 제398조의 예정액으로 읽고 감액 여지를 검토하십시오.</li>
+      <li><b>④ 지위 대조</b> — 창고업자 지위(상법 제155조)와 계약상 업무 범위를 비교하십시오.</li>
+      <li><b>⑤ 손해 분류</b> — 통상 손해와 특별 손해를 나누고, 특별 손해는 <b>인식 가능성</b>을 확인하십시오.</li>
+      <li><b>⑥ 인과관계</b> — 오차 발생, 매출 감소·회수 비용 발생, 그 사이의 연결을 순서대로 정리하십시오.</li>
+      <li><b>⑦ 증거 고정</b> — 실사 기록·출고 오류 내역·회수 비용 증빙을 일자별로 모으십시오.</li>
+      <li><b>⑧ 반박 자료</b> — 물류사의 관리 책임 이행 주장에 대응할 자료를 요구하십시오.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
