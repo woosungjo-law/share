@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-26 | OJT-04 법무팀 운영·조직 신입 첫 90일 — 상황 대응 자기점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  .scene{background:#eef2ff;border-left:4px solid #4338ca;padding:12px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+  .opt{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]{margin:6px 8px 0 0}.opt .txt{flex:1}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .step{background:#f0fdf4;border-left:4px solid #16a34a;padding:8px 12px;margin:6px 0;border-radius:0 8px 8px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-26 · OJT-04 법무팀 운영·조직 신입 첫 90일</h1>
+    <div class="small">상황 대응 자기점검 · 3개 장면 · 약 4~5분 · 법무팀 1~3년차(팀 소속) 대상</div>
+    <p>세 가지 장면에서 첫 24시간~90일의 대응 순서를 직접 골라 보세요. 카톡 한 건, 도장 한 번, 청구서 한 장 — 어느 쪽으로 처리하느냐가 6개월 뒤를 가릅니다.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: A(접수 체계)·C(인감·권한)·D(로펌·인보이스) 장면입니다. 사례는 전부 합성이며, 숫자(일수·금액)는 회사 기준으로 비워 두었습니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">장면 1 / 3</h2>
+    <div class="scene" id="scene"></div>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const S=[
+{id:'b1',m:'A · 접수 체계',scene:'신입 첫 주 월요일. 사업부 담당자가 카톡으로 "이 조항 수정해도 되는 거죠? 답 주세요"를 보냈다. 옆자리에서 "지난주에 말했는데 아직?"이라 하고, 메일함에는 회의 중간에 던진 질문이 쌓여 있다.',
+ q:'이 요청들을 어떻게 처리할 것인가?',
+ opts:['카톡으로 바로 "네 됩니다"라고 답한다','기록이 남는 채널(이메일 등)로 전환하고, 접수 대장에 1행 남기며, 회신에 "검토하지 않은 범위"를 넣는다. 기록 채널로 입구를 좁혀 범위·기한·전제를 보존한다','카톡은 다 무시하고 나중에 몰아서 처리한다','일단 다 승인하고 나중에 정리한다'],
+ fb:['카톡 답은 6개월 뒤 "승인했다"로 둔갑한다.','정답. 기록 채널로 전환하고 접수 대장에 남긴다. 회신에는 검토하지 않은 범위를 넣는다(aha 2·3·4). 입구를 좁혀 요청의 범위·기한·전제를 보존하는 것이 운영이다.','무시는 처리 방향이 아니다.','나중에 정리는 이미 사라진 전제를 복원하지 못한다.'],
+ ans:1,steps:['기록 채널(이메일)로 전환','접수 대장 1행: 접수일·요청자·유형·긴급도·담당·회신기한·결론','회신 포맷(승인/조건부/불가) + 검토하지 않은 범위 칸','우선순위·사후 확인']},
+{id:'b2',m:'C · 인감·권한',scene:'"급하니 도장 먼저 찍어주세요"가 이번 달에만 세 번째다. 확인해 보니 인감은 총무팀 금고에 있고, 불출 대장에는 요청자 이름만 적혀 있다. 규정집에는 "법무 검토"라는 말이 없다.',
+ q:'이 상황에서 법무 담당자의 대응으로 옳은 것은?',
+ opts:['급하니 도장을 먼저 찍어준다','불출 신청서에 법무 확인란을 넣는 공동관리 개선안을 만든다. 찍혔다는 사실과 그 사람의 권한은 다른 문제이고(2008다42195), 규정에 확인 단계가 없으면 "권한을 달라"가 아니라 "확인 단계를 넣자"로 건의한다','총무팀을 탓하며 관리 이관을 요구한다','금액 기준을 임의로 정해 규정에 넣는다'],
+ fb:['찍었다는 사실과 권한은 다른 문제다.','정답. 인감 관리 이관은 현실적으로 어려우므로 공동관리(불출 시 법무 승인)가 차선이다. 개선안은 "권한을 달라"가 아니라 "확인 단계를 넣자"로 쓴다(aha 7·8). 도장 보관만으로 포괄 대리권 위임은 아니다(84도1093).','탓·이관 요구는 실행되지 않는다.','금액·기간·징계 수위는 회사 규정 확인 사항이다.'],
+ ans:1,steps:['인감 3분류(인감·사용인감·전자서명) 확인','보관·불출 절차·위임전결표 확인','공백 식별 → 불출 신청서에 법무 확인란 추가','규정 개선안 1장(1/3/6개월)']},
+{id:'b3',m:'D · 로펌·인보이스',scene:'사업부가 "로펌에 맡기자"고 한다. 한 달 뒤 청구서가 왔는데 착수금 외에 시간 청구가 붙어 있고, 사전 예산 승인 기록이 없다. 사업부는 "일단 지급하고 다음에 정리하자"고 한다.',
+ q:'청구서를 어떻게 처리할 것인가?',
+ opts:['그대로 지급하고 다음에 정리한다','인보이스에서 사전 합의 범위 밖 항목을 짚고, "이 항목이 사전 합의 범위 밖"이라는 근거로 이의한다. 정산 조항을 먼저 확인하고(민법 제686조 제3항), 다음 의뢰부터는 예산 승인을 선임의 선행 조건으로 둔다','"비쌉니다"라고 항의한다','무조건 절반만 지급한다'],
+ fb:['그대로 지급하면 초과 청구를 그대로 떠안는다.','정답. 로펌은 공급자다(aha 9). 이의는 "비쌉니다"가 아니라 "사전 합의 범위 밖"으로 근거를 범위에 둔다. 착수금도 중도 종료 시 처리 비율에 따른 정산 문제가 남는다(민법 제686조 제3항). 보수 과다 시 신의칙상 제한될 수 있다(2016다35833).','"비쌉니다"는 근거가 아니어서 협상이 안 된다.','절반 지급은 근거 없이 나누는 것이다.'],
+ ans:1,steps:['사전 합의 범위 대조(항목별 내외)','정산 조항 확인(민법 제686조 제3항)','이의 메일: "이 항목이 범위 밖" 근거 제시','다음 의뢰: 예산 승인 선행·범위·상한·보고 주기 명시']}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const q=S[idx];$('qtitle').textContent=`장면 ${idx+1} / 3`;$('scene').textContent=q.scene;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';$('prog').textContent=`${idx} / 3 장면`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<S.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;S.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='3 / 3 장면';
+$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${Math.round(ok/3*100)}%)`;
+let summary='';if(ok>=3){summary='세 장면 모두 대응 순서를 갖추고 있습니다. 기록 남는 채널·미검토 범위·공동관리·범위 밖 이의라는 핵심을 잡았습니다.';}else if(ok>=2){summary='대체로 갖추었으나 한 장면에서 순서가 어긋납니다. 아래 [빠뜨린 조건]을 보완하세요.';}else{summary='대응 순서 정리가 필요합니다. 카톡·도장·청구서에서 "증거·권한·범위"를 먼저 챙기는 습관부터 세우세요.';}$('rsummary').textContent=summary;
+let gaps='';S.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.fb[1]}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="step">놓친 순서가 없습니다. 응용: 오늘 받은 카톡 1건을 이메일로 전환하고 접수 대장에 남겨 보세요.</div>`;
+let advice='<h3>장면별 대응 순서</h3>';S.forEach((q,i)=>{advice+=`<p><strong>${q.m}</strong></p><ul>`+q.steps.map(s=>`<li>${s}</li>`).join('')+`</ul>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
