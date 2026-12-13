@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>교착과 결렬 관리 자가점검 A편 — 지식·판단 기준</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Nanum Gothic", sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0; background: #f7f8fa; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px; min-height: 100vh; }
+  .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0 0 8px 0; color: #0f3d77; }
+  h2 { font-size: 16px; margin: 16px 0 8px 0; color: #1a1a1a; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  p { margin: 8px 0; font-size: 15px; }
+  .subtitle { color: #4b5563; font-size: 14px; margin-bottom: 16px; }
+  .btn { display: inline-block; background: #0f3d77; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; width: 100%; text-align: center; border: none; cursor: pointer; font-size: 16px; }
+  .btn:hover { background: #164e97; }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+  .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; }
+  .opt:hover { border-color: #0f3d77; background: #eff6ff; }
+  .opt.selected { border-color: #0f3d77; background: #dbeafe; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 12px 0; overflow: hidden; }
+  .progress-bar { height: 100%; background: #0f3d77; width: 0%; transition: width 0.3s; }
+  .nav { display: flex; gap: 8px; margin-top: 16px; }
+  .nav .btn { width: auto; flex: 1; font-size: 14px; padding: 10px 14px; }
+  .hidden { display: none !important; }
+  .result { padding: 16px 0; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-gap { background: #fef2f2; color: #991b1b; }
+  .badge-check { background: #fef3c7; color: #92400e; }
+  .gap-item { background: #f9fafb; border-left: 4px solid #f59e0b; padding: 10px 14px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+  .muted { color: #6b7280; font-size: 13px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .disclaimer { font-size: 13px; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="start" class="card">
+    <h1>교착과 결렬 관리 자가점검 A편</h1>
+    <div class="subtitle">지식·판단 기준 | 협상이 막혔을 때, 그 순간부터 무엇을 하는가 — ARISE 다섯 도구와 법적 압박 카드를 점검합니다.</div>
+    <p>각 문항은 교착 진단(3신호·7뿌리)·판 바꾸기(A)·프레임 전환(R)·이해관계 탐색(I)·분리(S)·파이 확장(E)·결렬 판정·조정·중재·내용증명·가압류를 다룹니다. 답변은 이 화면(tab 메모리)에만 남기고 외부로 전송하지 않습니다.</p>
+    <button class="btn" id="btn-start">시작하기</button>
+    <div class="disclaimer">
+      본 결과는 일반 정보이며, 개별 협상의 결과 보장이나 법적 결론이 아닙니다. 실제 계약 체결 및 분쟁 대응은 변호사 등 전문가와 상담하십시오.
+    </div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <h2 id="q-title">질문 <span id="q-num">1</span> / 8</h2>
+    <div class="progress"><div class="progress-bar" id="q-progress"></div></div>
+    <p id="q-text">질문 내용이 여기에 표시됩니다.</p>
+    <div id="q-options"></div>
+    <div class="muted" id="q-hint"></div>
+    <div class="nav hidden" id="q-nav">
+      <button class="btn" id="btn-prev">이전</button>
+      <button class="btn" id="btn-next">다음</button>
+    </div>
+    <div class="muted" id="q-missed">미응답 문항이 있습니다. 모두 답한 후 결과를 확인하세요.</div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2 id="r-title">점검 결과</h2>
+    <div class="result" id="r-summary"></div>
+    <div id="r-badges"></div>
+    <div id="r-gaps"></div>
+    <div id="r-strengths"></div>
+    <button class="btn" id="btn-restart">처음부터 다시 풀기</button>
+    <div class="disclaimer">
+      판단을 내리는 데 도움이 되는 강의 차시와 연습 도구는 아래 <strong>강의 안내</strong>에서 확인할 수 있습니다.
+    </div>
+    <h2>강의 안내</h2>
+    <p><strong>일반인-05 교착과 결렬 관리 — 3.5시간 강의</strong></p>
+    <ul>
+      <li><b>모듈 1 교착 진단</b> — 진짜 교착의 3신호(입장 경직·감정 과열·관계 냉각)과 7가지 뿌리를 진단한다.</li>
+      <li><b>모듈 2 판을 바꾼다(A)</b> — 당사자·의제·시간축·형식을 재설계하고, A 실패 시 R/I로 전환한다.</li>
+      <li><b>모듈 3 프레임을 바꾼다(R)</b> — 손실 프레임을 공정성·관계 프레임으로 전환한다.</li>
+      <li><b>모듈 4 이해관계를 찾는다(I)</b> — 입장 뒤의 실질·관계·정체성 이해관계를 찾는다.</li>
+      <li><b>모듈 5 묶인 것을 나눈다(S)</b> — 이슈·사람과 문제·시간·책임과 결과를 나눈다.</li>
+      <li><b>모듈 6 파이를 키운다, 그리고 결렬을 결정한다(E)</b> — 파이 확장 카드를 설계하고, 안 풀리면 결렬도 결정으로 다룬다.</li>
+      <li><b>모듈 7 법이 주는 협상 카드·통합 판단</b> — 조정·중재·내용증명·가압류를 압박 카드로 판단하고 ARISE 판단 매트릭스로 통합한다.</li>
+    </ul>
+    <p class="muted">이 강의는 공식 소개·수강 신청 링크가 확인되면 버튼으로 연결되며, 현재는 차시 안내만 제공합니다.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const questions = [
+    {
+      id: 'A-01',
+      title: '진짜 교착 vs 가짜 교착',
+      text: '두 달째 같은 납품 단가 협상이 제자리입니다. 구매팀장은 매번 같은 말을 반복합니다. 이 상황을 진짜 교착으로 판정하려면 3신호(입장 경직·감정 과열·관계 냉각)가 어떻게 나타나야 하나요?',
+      options: [
+        { key: 'o1', text: '세 신호가 모두 동시에 발생한다', score: 'ok', feedback: '입장 경직·감정 과열·관계 냉각이 동시에 있어야 진짜 교착으로 판정합니다.' },
+        { key: 'o2', text: '한 가지만 있어도 진짜 교착이다', score: 'gap', feedback: '한 가지만으로는 진짜 교착을 단정하기 어렵습니다.' },
+        { key: 'o3', text: '상대방이 답장을 하지 않는다', score: 'gap', feedback: '답장 미발송만으로는 3신호를 판단할 수 없습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '3신호를 모르면 가짜 교착을 진짜로 오진해 불필요한 양보를 할 수 있습니다. 커리큘럼 모듈 1을 확인하세요.' }
+      ],
+      hint: '가짜 교착(체면상 기다림)을 배제한 후 3신호를 확인합니다.'
+    },
+    {
+      id: 'A-02',
+      title: '7가지 뿌리 중 하나',
+      text: '표면 이슈는 가격이지만, 실제로는 상대 조직 내부의 승인 절차와 체면이 진짜 걸림돌입니다. 7가지 뿌리(체면·공포·신뢰붕괴·권한부재·제3자압박·과거상처·구조적이해충돌) 중 가장 먼저 의심할 것은 무엇인가요?',
+      options: [
+        { key: 'o1', text: '체면 또는 관계', score: 'ok', feedback: '한국 협상에서 특히 강한 2대 뿌리는 체면과 관계입니다.' },
+        { key: 'o2', text: '과거상처', score: 'gap', feedback: '과거상처도 가능하지만, 한국 협상에서는 체면·관계가 더 우선 의심됩니다.' },
+        { key: 'o3', text: '구조적이해충돌', score: 'gap', feedback: '구조적이해충돌은 존재하지만 상대적으로 드뭅니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '7뿌리를 모르면 표면 이슈 아래의 진짜 원인을 찾기 어렵습니다. 커리큘럼 모듈 1을 확인하세요.' }
+      ],
+      hint: '표면 이슈(가격·조건·일정) 아래의 뿌리를 찾습니다.'
+    },
+    {
+      id: 'A-03',
+      title: 'ARISE 도구 순서와 한계',
+      text: 'A(판 바꾸기)를 시도했는데도 교착이 풀리지 않았습니다. 다음으로 어디로 넘어갈지 판단할 때 확인해야 할 것은 무엇인가요?',
+      options: [
+        { key: 'o1', text: 'A 실패 3신호(상대에게 결정권이 없음·구조가 아니라 인식이 문제·감정이 너무 격화)를 확인한다', score: 'ok', feedback: 'A 실패 3신호를 확인해 R 또는 I로 넘어갈지 판단합니다.' },
+        { key: 'o2', text: '무조건 R로 넘어간다', score: 'gap', feedback: 'A 실패 원인이 인식 문제인지 감정 문제인지에 따라 R과 I가 갈립니다.' },
+        { key: 'o3', text: '곧바로 결렬을 선언한다', score: 'gap', feedback: '다섯 도구를 모두 써보기 전에 결렬을 선언하면 성급합니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: 'A 실패 신호를 모르면 다음 도구 선택이 어렵습니다. 커리큘럼 모듈 2를 확인하세요.' }
+      ],
+      hint: 'A→R/I 전환 판단 기준은 ARISE 판단 매트릭스에 있습니다.'
+    },
+    {
+      id: 'A-04',
+      title: '파이 확장과 결렬',
+      text: '다섯 도구(A·R·I·S·E)를 모두 써도 협상이 풀리지 않았습니다. 이때 결렬을 판단하는 실무적 함의는 무엇인가요?',
+      options: [
+        { key: 'o1', text: '결렬은 실패이므로 절대 피해야 한다', score: 'gap', feedback: '결렬도 결정이며, 다섯 도구를 다 써도 안 풀리면 결렬해야 하는 협상일 수 있습니다.' },
+        { key: 'o2', text: '결렬도 결정이다 — 다섯 도구를 모두 썼고 BATNA가 협상보다 나은지, 법적 위험 경계를 확인했다면 결렬할 수 있다', score: 'ok', feedback: '결렬 통보 방식에 따라 법적 위험이 달라지므로 신중하게 설계해야 합니다.' },
+        { key: 'o3', text: '무조건 가압류를 신청한다', score: 'gap', feedback: '가압류는 보전의 필요 요건이 있고 남용 시 역풍이 있을 수 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '결렬 판정을 모르면 성급한 양보나 무리한 결렬을 할 수 있습니다. 커리큘럼 모듈 6을 확인하세요.' }
+      ],
+      hint: '교섭 부당파기는 신뢰손해에 한정되고, 노력조항은 원칙적으로 법적 의무가 아닙니다.'
+    },
+    {
+      id: 'A-05',
+      title: '조정·중재·내용증명·가압류의 법적 신호',
+      text: '협상이 막혔을 때 조정·중재·내용증명·가압류를 어떻게 보아야 하나요?',
+      options: [
+        { key: 'o1', text: '무조건 소송보다 낫다', score: 'gap', feedback: '법적 수단은 협상의 대체물이 아니라 압박 카드입니다.' },
+        { key: 'o2', text: '각각 상대에게 보내는 서로 다른 신호(조정·중재는 법적 정리 가능성, 내용증명은 다음 수순 준비, 가압류는 재산 묶임)', score: 'ok', feedback: '"이 카드가 상대에게 무슨 신호를 주는가"가 유일한 질문입니다.' },
+        { key: 'o3', text: '가장 강한 가압류를 먼저 쓴다', score: 'gap', feedback: '가압류는 보전의 필요 요건이 있고 남용 시 역풍이 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '법적 카드의 성격을 모르면 부적절한 압박을 줄 수 있습니다. 커리큘럼 모듈 7을 확인하세요.' }
+      ],
+      hint: '조정은 재판상 화해와 동일 효력, 중재판정은 확정판결과 동일 효력입니다.'
+    },
+    {
+      id: 'A-06',
+      title: '내용증명의 6개월 시한',
+      text: '내용증명을 보냈습니다. 이 문서 자체가 시효를 중단시키나요?',
+      options: [
+        { key: 'o1', text: '예, 내용증명만으로 시효가 중단된다', score: 'gap', feedback: '내용증명은 그 자체로 시효를 중단시키지 않습니다.' },
+        { key: 'o2', text: '아니요, 6개월 내에 재판상 청구·압류·가압류 등을 해야 시효중단 효력이 확정된다', score: 'ok', feedback: '내용증명은 6개월 시한부 경고장이며, 후속 조치가 없으면 효력이 없습니다.' },
+        { key: 'o3', text: '1년 내에 후속 조치를 하면 된다', score: 'gap', feedback: '시한은 6개월입니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '내용증명의 법적 효력을 모르면 권리 소멸 시기를 놓칠 수 있습니다. 커리큘럼 모듈 7을 확인하세요.' }
+      ],
+      hint: '민법 제174조·제168조에 따라 6개월 내에 재판상 청구·압류·가압류 등을 해야 합니다.'
+    },
+    {
+      id: 'A-07',
+      title: '교섭 부당파기와 신뢰손해',
+      text: '협상을 결렬시키면서 상대방에게 신뢰를 준 뒤 부당하게 파기했습니다. 법적 책임은 어떻게 되나요?',
+      options: [
+        { key: 'o1', text: '전액 배상해야 한다', score: 'gap', feedback: '배상은 신뢰손해에 한정됩니다.' },
+        { key: 'o2', text: '신의칙 위반·불법행위가 되어 신뢰손해 배상 책임을 발생시킬 수 있으나 배상은 신뢰손해에 한정된다', score: 'ok', feedback: '교섭 부당파기는 신뢰손해 배상 책임을 발생시키나, 이행이익까지는 배상되지 않습니다.' },
+        { key: 'o3', text: '책임이 전혀 없다', score: 'gap', feedback: '정당한 신뢰를 준 뒤 부당파기하면 책임이 생길 수 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '부당파기의 책임을 모르면 결렬 통보 시 법적 위험을 놓칠 수 있습니다. 커리큘럼 모듈 6을 확인하세요.' }
+      ],
+      hint: '대법원 2003. 4. 11. 선고 2001다53059를 기준으로 합니다.'
+    },
+    {
+      id: 'A-08',
+      title: '노력조항("최대한 노력한다")의 효력',
+      text: '협상 과정에서 "최대한 노력하겠습니다"라는 문구에 합의했습니다. 결렬했을 때 이 문구 자체가 법적 책임을 지게 하나요?',
+      options: [
+        { key: 'o1', text: '반드시 법적 책임을 진다', score: 'gap', feedback: '원칙적으로 법적 의무가 아닙니다.' },
+        { key: 'o2', text: '원칙적으로 법적 의무가 아니며, 특별한 사정이 인정될 때만 구속력을 갖는다', score: 'ok', feedback: '대법원 2018다223054에 따라 원칙적으로 법적 의무가 아니며, 특별한 사정이 있으면 구속력을 가집니다.' },
+        { key: 'o3', text: '전혀 효력이 없다', score: 'gap', feedback: '전혀 효력이 없는 것은 아니며, 특별한 사정이 있으면 구속력을 가질 수 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '노력조항의 효력을 모르면 결렬 시 법적 책임을 오해할 수 있습니다. 커리큘럼 모듈 6을 확인하세요.' }
+      ],
+      hint: '대법원 2021. 1. 14. 선고 2018다223054를 기준으로 합니다.'
+    }
+  ];
+
+  let current = 0;
+  const answers = {};
+
+  const elStart = document.getElementById('start');
+  const elQuiz = document.getElementById('quiz');
+  const elResult = document.getElementById('result');
+  const elQNum = document.getElementById('q-num');
+  const elQText = document.getElementById('q-text');
+  const elQOptions = document.getElementById('q-options');
+  const elQHint = document.getElementById('q-hint');
+  const elQNav = document.getElementById('q-nav');
+  const elQPrev = document.getElementById('btn-prev');
+  const elQNext = document.getElementById('btn-next');
+  const elQMissed = document.getElementById('q-missed');
+  const elProgress = document.getElementById('q-progress');
+
+  function showStart(){ elStart.classList.remove('hidden'); elQuiz.classList.add('hidden'); elResult.classList.add('hidden'); }
+  function showQuiz(){
+    elStart.classList.add('hidden'); elQuiz.classList.remove('hidden'); elResult.classList.add('hidden');
+    renderQuestion();
+  }
+  function showResult(){
+    elStart.classList.add('hidden'); elQuiz.classList.add('hidden'); elResult.classList.remove('hidden');
+    renderResult();
+  }
+
+  function renderQuestion(){
+    const q = questions[current];
+    elQNum.textContent = (current+1) + ' / ' + questions.length;
+    elQText.textContent = q.text;
+    elQHint.textContent = q.hint;
+    elQOptions.innerHTML = '';
+    q.options.forEach(function(opt){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt' + (answers[current] === opt.key ? ' selected' : '');
+      btn.textContent = opt.text;
+      btn.onclick = function(){
+        answers[current] = opt.key;
+        renderQuestion();
+      };
+      elQOptions.appendChild(btn);
+    });
+    elQProgress.style.width = Math.round(((current+1)/questions.length)*100) + '%';
+    elQPrev.disabled = current === 0;
+    const missed = questions.filter(function(_,i){ return answers[i] === undefined; }).length;
+    elQMissed.classList.toggle('hidden', missed === 0);
+    elQNext.textContent = current === questions.length-1 ? '결과 보기' : '다음';
+    elQNav.classList.remove('hidden');
+  }
+
+  elQPrev.onclick = function(){ if(current>0){ current--; renderQuestion(); } };
+  elQNext.onclick = function(){
+    if(answers[current] === undefined){ alert('선택지를 고른 후 진행하세요.'); return; }
+    if(current < questions.length-1){ current++; renderQuestion(); } else { showResult(); }
+  };
+
+  function renderResult(){
+    const total = questions.length;
+    let ok=0, gap=0, check=0;
+    questions.forEach(function(q,i){
+      const a = answers[i];
+      const opt = q.options.find(function(o){ return o.key===a; });
+      if(opt && opt.score==='ok') ok++;
+      else if(opt && opt.score==='gap') gap++;
+      else if(opt && opt.score==='check') check++;
+    });
+
+    document.getElementById('r-title').textContent = '교착과 결렬 관리 자가점검 A편 — 결과';
+    document.getElementById('r-summary').innerHTML = '<p>총 <strong>'+total+'</strong> 문항 중 확정 판단을 내린 문항은 <strong>'+ok+'</strong>개, 놓치기 쉬운 항목은 <strong>'+gap+'</strong>개, 확인이 필요한 항목은 <strong>'+check+'</strong>개입니다.</p>';
+
+    const badges = document.getElementById('r-badges');
+    badges.innerHTML = '';
+    if(ok>0) badges.innerHTML += '<span class="badge badge-ok">강점 '+ok+'개</span>';
+    if(gap>0) badges.innerHTML += '<span class="badge badge-gap">공백 '+gap+'개</span>';
+    if(check>0) badges.innerHTML += '<span class="badge badge-check">확인 필요 '+check+'개</span>';
+
+    const gaps = [];
+    questions.forEach(function(q,i){
+      const a = answers[i];
+      const opt = q.options.find(function(o){ return o.key===a; });
+      if(opt && (opt.score==='gap' || opt.score==='check')){
+        gaps.push({ q: q, opt: opt, idx: i });
+      }
+    });
+
+    const rg = document.getElementById('r-gaps');
+    if(gaps.length>0){
+      rg.innerHTML = '<h3 style="font-size:15px;margin-top:16px;">놓치기 쉬운 점과 다음 행동</h3>';
+      gaps.forEach(function(g){
+        rg.innerHTML += '<div class="gap-item">' +
+          '<strong>Q'+(g.idx+1)+' '+g.q.title+'</strong><br>' +
+          '선택: '+g.opt.text+'<br>' +
+          g.opt.feedback +
+          '</div>';
+      });
+    } else {
+      rg.innerHTML = '<p style="color:#166534;">모든 문항에서 확정 판단을 내렸습니다. 강의 안내의 차시를 복습하며 응용 과제를 시도해 보세요.</p>';
+    }
+
+    const rs = document.getElementById('r-strengths');
+    if(ok>0){
+      rs.innerHTML = '<h3 style="font-size:15px;margin-top:16px;">확인된 강점</h3><ul>' +
+        questions.filter(function(_,i){ const a=answers[i]; const opt=questions[i].options.find(function(o){return o.key===a;}); return opt && opt.score==='ok'; })
+        .map(function(q){ return '<li>'+q.title+' — 해당 차시에서 다룬 판단 기준을 정확히 이해했습니다.</li>'; }).join('') +
+        '</ul>';
+    } else {
+      rs.innerHTML = '<p style="color:#6b7280;">확정 판단이 나온 문항이 없습니다. 강의 안내의 차시 1~2부터 차근히 복습하세요.</p>';
+    }
+  }
+
+  document.getElementById('btn-start').onclick = function(){ showQuiz(); };
+  document.getElementById('btn-restart').onclick = function(){
+    current = 0;
+    answers = {};
+    showStart();
+  };
+
+  showStart();
+})();
+</script>
+</body>
+</html>
