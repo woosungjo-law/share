@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-28 | 가압류의 모든 것 — 상황 대응 자기점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  .scene{background:#eef2ff;border-left:4px solid #4338ca;padding:12px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+  .opt{display:flex;align-items:flex-start;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]{margin:6px 8px 0 0}.opt .txt{flex:1}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .step{background:#f0fdf4;border-left:4px solid #16a34a;padding:8px 12px;margin:6px 0;border-radius:0 8px 8px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-28 · 가압류의 모든 것</h1>
+    <div class="small">상황 대응 자기점검 · 3개 장면 · 약 4~5분 · 법무+재무·채권관리·영업관리·구매 대상</div>
+    <p>같은 도구를 세 자리에서 만납니다. 채권자로 걸 때, 채무자로 당할 때, 제3채무자로 사이에 낄 때 — 각 자리의 첫 대응 순서를 직접 골라 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 3 장면</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 채권자(M2·M3)·채무자(M5)·제3채무자(M6) 장면입니다. 사례는 전부 가상이며 특정 사건의 법률의견이 아닙니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">장면 1 / 3</h2>
+    <div class="scene" id="scene"></div>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const S=[
+{id:'b1',m:'채권자 자리 · M2·M3',scene:'영업팀이 "거래처가 대금을 안 준다. 부동산에 가압류를 걸자"고 한다. "금액은 넉넉히 잡고, 일단 결정만 받아 두면 되죠?"라고 한다.',
+ q:'채권자(법무팀)로서 어떻게 처리할 것인가?',
+ opts:['청구금액을 넉넉히 잡고 바로 신청한다','입증 가능한 원금을 기준으로 청구금액을 잡고 지연손해금을 따로 기재한다. 대상은 회수 가능성(선순위 근저당·실익)으로 고른다. 결정을 받으면 고지일부터 2주 안에 집행한다','가압류만 걸면 돈이 들어온다','아무 대상이나 걸면 된다'],
+ fb:['금액을 부풀리면 책임이 추정된다.','정답. 청구금액은 입증 가능한 원금 기준·지연손해금 별도(aha 3, 2020다242935). 대상은 회수 가능성으로 고르고(aha 5의 실익), 결정 고지일부터 2주 안에 집행한다(aha 4, 민사집행법 제291·292조).','가압류는 받는 것이 아니다.','대상은 회수 가능성 기준으로 고른다.'],
+ ans:1,steps:['청구금액 3원칙: 원금 기준·지연손해금 기재·불확실 항목 분리','대상별 실익 계산(선순위 근저당·수수료·속도)','결정 수령 즉시 2주 집행 달력','압류금지 해당성 점검']},
+{id:'b2',m:'채무자 자리 · M5',scene:'우리 회사 거래은행 계좌에 거래처가 가압류를 걸었다. 재무팀이 "이의신청만 하면 집행이 멈춘다면서요?"라고 묻는다.',
+ q:'채무자(법무팀)로서 어떻게 대응할 것인가?',
+ opts:['이의신청만 하면 집행이 멈추니 그것만 한다','이의신청은 집행을 멈추지 않는다. 해방공탁으로 집행을 풀거나, 제소명령·3년 취소 사유를 달력으로 관리한다. 본안에서 실체를 다툰다','가만히 있으면 풀린다','무조건 담보를 제공한다'],
+ fb:['이의신청은 집행을 멈추지 않는다.','정답. 이의는 집행을 정지하지 않는다(aha 8, 민사집행법 제283조). 해방공탁(제299조)으로 풀거나, 제소명령(2주 이상)·3년 취소 사유를 달력으로 관리한다(aha 7). 본안에서 다툰다.','가만히 두면 위험이 커진다.','담보 제공만이 답은 아니다.'],
+ ans:1,steps:['이의신청과 해방공탁 병행 검토','제소명령 2주 이상 확인','3년 미제소·사정변경 등 취소 사유 점검','본안에서 실체 다툼']},
+{id:'b3',m:'제3채무자 자리 · M6',scene:'구매팀이 "거래처에 줄 대금에 가압류가 걸렸다. 어차피 우리 돈이 아니니 그냥 거래처에 지급하면 되죠?"라고 한다.',
+ q:'제3채무자(우리 회사)로서 어떻게 처리할 것인가?',
+ opts:['그냥 거래처에 대금을 지급한다','가압류가 걸려도 채무는 면해지지 않는다. 임의 지급은 가압류채권자에게 대항 못 하므로 이중지급 위험이 있다. 공탁(집행공탁 전환 가능)을 검토하고, 상계하려면 가압류 효력 발생 당시 상계적상이어야 한다. 법무·재무에 즉시 통지한다','가압류가 걸리면 대금을 안 줘도 된다','무조건 상계한다'],
+ fb:['"내 돈 아니다"가 함정이다.','정답. 가압류가 걸려도 채무는 면해지지 않는다(aha 9·10). 임의 지급은 가압류채권자에게 대항 못 하고(이중지급), 이행기 도래 시 지체책임 위험이 있다. 공탁은 집행공탁으로 전환될 수 있고, 상계는 가압류 효력 발생 당시 상계적상이어야 한다(민법 제498조, 2011다45521 전원합의체).','대금 채무가 사라지지 않는다.','상계는 시점 요건이 있다.'],
+ ans:1,steps:['임의 지급 금지·사내 동결','공탁 검토(집행공탁 전환 가능)','상계 시점(가압류 효력 발생 당시 상계적상) 확인','법무·재무 통지·이력 기록']}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 3 장면';idx=0;sel=[];}
+function showQ(){const q=S[idx];$('qtitle').textContent=`장면 ${idx+1} / 3`;$('scene').textContent=q.scene;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/3*100)+'%';$('prog').textContent=`${idx} / 3 장면`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<S.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;S.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='3 / 3 장면';
+$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${Math.round(ok/3*100)}%)`;
+let summary='';if(ok>=3){summary='세 자리 모두 대응 순서를 갖추고 있습니다. 금액 근거·2주 집행·해방·임의지급 금지·상계 시점이라는 핵심을 잡았습니다.';}else if(ok>=2){summary='대체로 갖추었으나 한 자리에서 순서가 어긋납니다. 아래 [빠뜨린 조건]을 보완하세요.';}else{summary='대응 순서 정리가 필요합니다. "묶었다≠받았다"·2주 집행·임의지급 금지부터 세우세요.';}$('rsummary').textContent=summary;
+let gaps='';S.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.fb[1]}</div>`;}});$('rgaps').innerHTML=gaps||`<div class="step">놓친 순서가 없습니다. 응용: 우리 회사 관점에서 가압류 1건을 네 자리 지도로 정리해 보세요.</div>`;
+let advice='<h3>자리별 대응 순서</h3>';S.forEach((q,i)=>{advice+=`<p><strong>${q.m}</strong></p><ul>`+q.steps.map(s=>`<li>${s}</li>`).join('')+`</ul>`;});$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
