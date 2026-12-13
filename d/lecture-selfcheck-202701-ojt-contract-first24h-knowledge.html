@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-23 | OJT-01 계약·거래 신입 첫 24시간 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-23 · OJT-01 계약·거래 신입 첫 24시간</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀 1~3년차(사내변호사·비변호사 혼재) 대상</div>
+    <p>급할수록 범위를 좁히고, 무엇을 안 봤는지 적는다. 계약 요청을 기록이 남는 채널로 받고, 상대방 초안에서 먼저 볼 세 곳을 짚고, NDA에서 비밀을 특정하고, 날인 전에 권한을 확인하는지 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: S1(요청 접수·분류·회신)·S2(상대방 초안 1차 스캔)·S3(NDA 접수·검토)·S4(체결 절차·날인)의 판단 기준을 점검합니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'S1',q:'사업부가 "합의는 다 끝났고 형식만 봐 주세요. 내일 서명입니다"라고 메신저로 보낸다. 첨부는 상대방 최종본 1개뿐이고 우리 측 수정 이력은 없다. 접수·회신으로 옳은 것은?',
+ opts:['형식만 검토해서 내일 승인 메일을 보낸다','메일로 접수 전환해 요청서 5항(무엇을·언제까지·전제·최종 판단자·왜 지금)을 채우고, 오늘 확정할 수 없는 범위를 먼저 회신한다','최종본 1개를 받아 바로 도장 날인을 권한다','사수에게 넘기고 아무 회신도 하지 않는다'],
+ fb:['"형식만"은 실제 가격·일정·책임이 굳은 상태다.','정답. 접수를 전환해 5항을 채우고, 오늘 확정할 수 없는 범위를 명시한 뒤 회신한다. 이행 시작 여부도 확인한다(커리큘럼 S1).','수정 이력 없는 최종본은 형식 검토 대상이 아니다.','접수 전환 없이 넘기면 접수 대장 1행이 남지 않는다.'],
+ ans:1,gap:'"형식만" 요청을 형식 검토로 받아들이면 이미 합의된 내용을 뒤집기 어렵고, 회신 범위가 불분명해져 책임 범위가 모호해진다.',
+ tool:'S1 요청서 5항·회신 3분법(승인·조건부 승인·불가)'},
+{id:'a2',m:'S2',q:'상대방 표준계약서 30쪽이 도착했다. 1차 스캔의 목적은?',
+ opts:['모든 조항을 고쳐서 우리 측에 유리하게 만든다','어디를 봐야 하는지 표시하는 것(먼저 볼 세 곳·위험 신호 표시). 조항 설계는 각론 몫이다','상대방이 모든 조항을 수용하게 한다','30쪽 전부를 읽고 확인한다'],
+ fb:['1차 스캔은 조항 고치가 아니다.','정답. 먼저 볼 세 곳(준거법·관할/책임의 한도/면책·배상)을 보고 위험 신호를 표시하며, 영향이 큰 조항 3개를 선정한다(커리큘럼 S2).','수용 여부는 사업부·상위 결정이다.','1차 스캔은 전부를 읽는 작업이 아니다.'],
+ ans:1,gap:'1차 스캔을 "조항 고치기"로 오해하면 볼 곳을 놓치고, 위험 신호 표 없이 수정 요구를 보낸다.',
+ tool:'S2 위험 신호 표(조항·신호·영향·질문)'},
+{id:'a3',m:'S3',q:'상대방이 NDA 양식을 보내며 "표준이니 그냥 찍자"고 한다. NDA 검토로 옳은 것은?',
+ opts:['표준이니 바로 날인한다','무엇이 비밀인지 특정하고, 정의·기간·반환·파기·준거법·관할 5대 조항을 점검한다','구두로 오간 내용은 보호 대상이 아니다','법무팀이 아니라 사업부가 판단한다'],
+ fb:['표준은 상대의 표준이다.','정답. NDA는 서류가 아니라 운영이다. 무엇을 비밀로 정했고 어떻게 표시·관리했는지가 문제 되며, 보호 대상이 특정되지 않으면 다투어도 보호가 어렵다(부정경쟁방지법 제2조 제2호).','구두·메신저 내용도 사안별로 보호 대상이 될 수 있다.','날인 전 법무팀 검토가 먼저다.'],
+ ans:1,gap:'"그냥 찍자"는 구두 합의 의존으로, 비밀 특정 없이 날인하면 나중에何も 보호받지 못한다.',
+ tool:'S3 NDA 5대 조항 점검표(정의·기간·면제 사유·반환·파기·준거법·관할)'},
+{id:'a4',m:'S4',q:'"내일 조인식인데 오늘 중 도장 부탁드려요." 사용인감이 이미 찍혀 왔다. 날인 확인으로 옳은 것은?',
+ opts:['도장이 찍혔으니 유효하다고 회신한다','찍은 사람에게 회사를 대표할 권한이 있는지(직위·위임전결표), 이 계약 금액·유형까지 미치는지, 상대가 믿을 만한 사정이 있었는지 3단 확인한다','인감 보관만으로 포괄적 대리권이 위임된 것으로 본다','수용 불가 의견을 냈으니 자동 무효라고 통보한다'],
+ fb:['찍혔다고 유효가 아니다.','정답. 3단 질문(권한·범위·외관 신뢰 가능성)으로 확인한다. 도장 보관만으로 포괄 대리권 위임은 아니다(대법원 84도1093). 인감은 대리권 인정의 하나의 자료(2008다42195).','도장 보관≠대리권이다.','수용 불가라고 자동 무효가 아니다. 사실 고정·재협상 여지·사수 보고 순이다.'],
+ ans:1,gap:'"찍혔다=유효" 또는 "수용 불가=자동 무효"로 단정하면, 권한 밖 날인의 사후 수습 순서(사실 고정→재협상→경과보고)를 놓친다.',
+ tool:'S4 권한 확인 질의·검토 완료 확인서·사후통보 경과보고'},
+{id:'a5',m:'S1',q:'늦게 온 검토 요청에 대한 갈래로 옳지 않은 것은?',
+ opts:['받는다: 합의 조건이 대체로 수용 가능 → 되돌릴 수 없는 항목만 표시','되돌린다: 이행 전, 상대가 변경 가능 → 수정 요구','넘긴다: 되돌릴 수 없는 항목 + 이행 시작 → 거절만 한다','넘긴다: 이행 시작 → 사수·상위 보고'],
+ fb:['받는 것은 적절한 갈래다.','되돌리는 것은 적절한 갈래다.','정답은 아니다. 이행 시작 시 거절만 하는 게 아니라 사수·상위 보고로 넘기고, 거절만이 답은 아니다.','사수·상위 보고는 적절한 갈래다.'],
+ ans:2,gap:'넘기는 경우에도 거절만 고집하면 사후통보 수습 순서(사실 고정→재협상→경과보고)를 놓친다.',
+ tool:'S1 갈래 표(받는다·되돌린다·넘긴다)'},
+{id:'a6',m:'S2',q:'상대방이 여러 거래처에 미리 마련한 표준 양식(약관)에 "합리적 이유 없이 사업자가 일방적으로 변경할 수 있는 권한" 조항이 있다. 약관규제법으로 옳은 것은?',
+ opts:['자동으로 유효하다','무효 또는 공정성 상실 추정 대상이 될 수 있다(약관규제법 제10조 제1호, 제6조)','표준 양식이면 안전하다','정부 표준 양식이면 문제 없다'],
+ fb:['약관은 사전 마련된 내용이므로 약관규제법 적용 대상이다.','정답. 상당한 이유 없는 일방 결정·변경권(제10조 제1호)은 무효, 신의칙 위반 공정성 상실은 무효 또는 추정(제6조). 정부 표준 양식도 안전하다고 가르지 않는다.','표준 양식은 상대의 표준이다.','정부 표준 양식도 약관성·편입·내용을 따로 봐야 한다.'],
+ ans:1,gap:'표준 양식이나 정부 양식이라고 무조건 안전하다고 가르치면, 일방 변경권·부당하게 불리한 관할 합의 조항의 무효 위험을 놓친다.',
+ tool:'S2 약관규제법 제2조·제6조·제10조 제1호·제14조 제1호'},
+{id:'a7',m:'S3',q:'영업비밀이 성립하려면 부정경쟁방지법 제2조 제2호의 요건을 갖춰야 한다. 요건으로 옳지 않은 것은?',
+ opts:['비공지성(일반에 알려지지 않은 것)','독립된 경제적 가치','비밀관리성(비밀로서 관리한 것)','상대방과 이미 구두로 합의한 것'],
+ fb:['비공지성은 요건이다.','독립된 경제적 가치는 요건이다.','비밀관리성은 요건이다.','정답은 아니다. 구두 합의만으로는 3요건을 갖추지 못한다. 비밀의 특정·표시·관리가 필요하다.'],
+ ans:3,gap:'구두 합의만으로 영업비밀 요건을 갖췄다고 오해하면, 비밀 목록 없이 NDA를 날인해 보호가 어렵게 된다.',
+ tool:'S3 부정경쟁방지법 제2조 제2호(비공지성·경제적 가치·비밀관리성)'},
+{id:'a8',m:'S4',q:'대표이사가 이사회 결의 없이 계약을 체결했다. 선의의 제3자에 대한 효력으로 옳은 것은?',
+ opts:['반드시 무효이다','내부 제한(이사회 결의 필요)은 선의의 제3자에게 대항하기 어렵다(상법 제395조, 2015다45451 전합)','전자서명이 있으면 무조건 유효하다','법무팀이 검토하지 않았으니 무효이다'],
+ fb:['내부 제한만으로 무효는 아니다.','정답. 회사를 대표할 권한이 있는 명칭을 사용한 이사의 행위는 선의의 제3자에 대해 책임을 진다(상법 제395조). 내부 제한 위반이라도 선의·무중과실 상대방은 보호된다(2015다45451 전합).','전자서명만으로 유효가 아니다.','법무팀 미검토만으로는 무효가 아니다.'],
+ ans:1,gap:'내부 결의 부족을 "자동 무효"로 가르치면, 선의의 상대방 보호와 표현대리 책임을 오해한다.',
+ tool:'S4 상법 제393조 제1항·제395조, 2015다45451 전합'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='계약 검토의 판단 기준을 잘 확인하고 있습니다. 접수 전환·미검토 범위·비밀 특정·권한 3단 확인이 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 요청서 5항, 먼저 볼 세 곳, NDA 5대 조항, 권한 3단 질문이 보완 대상입니다.';}else{summary='기본 판단 기준 확인이 필요합니다. 급할수록 범위를 좁히고 무엇을 안 봤는지 적는 습관부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 가상 계약 요청·초안·NDA·날인 시나리오로 접수 대장과 위험 신호 표를 작성해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
