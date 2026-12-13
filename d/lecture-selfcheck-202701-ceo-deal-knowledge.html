@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>단판 협상 자가점검 A편 — 지식·판단 기준</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Nanum Gothic", sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0; background: #f7f8fa; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px; min-height: 100vh; }
+  .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0 0 8px 0; color: #0f3d77; }
+  h2 { font-size: 16px; margin: 16px 0 8px 0; color: #1a1a1a; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  p { margin: 8px 0; font-size: 15px; }
+  .subtitle { color: #4b5563; font-size: 14px; margin-bottom: 16px; }
+  .btn { display: inline-block; background: #0f3d77; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; width: 100%; text-align: center; border: none; cursor: pointer; font-size: 16px; }
+  .btn:hover { background: #164e97; }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+  .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; }
+  .opt:hover { border-color: #0f3d77; background: #eff6ff; }
+  .opt.selected { border-color: #0f3d77; background: #dbeafe; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 12px 0; overflow: hidden; }
+  .progress-bar { height: 100%; background: #0f3d77; width: 0%; transition: width 0.3s; }
+  .nav { display: flex; gap: 8px; margin-top: 16px; }
+  .nav .btn { width: auto; flex: 1; font-size: 14px; padding: 10px 14px; }
+  .hidden { display: none !important; }
+  .result { padding: 16px 0; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-gap { background: #fef2f2; color: #991b1b; }
+  .badge-check { background: #fef3c7; color: #92400e; }
+  .gap-item { background: #f9fafb; border-left: 4px solid #f59e0b; padding: 10px 14px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+  .tag { font-size: 12px; color: #6b7280; margin-left: 6px; }
+  .muted { color: #6b7280; font-size: 13px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .disclaimer { font-size: 13px; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="start" class="card">
+    <h1>회사 운명이 걸린 단판 협상 자가점검 A편</h1>
+    <div class="subtitle">지식·판단 기준 | 딜 착수 전 포지셔닝부터 서명 전 점검까지, CEO의 판단 기준을 점검합니다.</div>
+    <p>큰 딜은 테이블 위가 아니라 착수 전에 정해지고 서명 뒤에 갈립니다. 각 문항은 딜 전 포지셔닝·구속 지도·노력조항·서명 직전 72시간 점검·구조 교환·조기경보·CEO 5대 결정·우선협상자 지위를 다룹니다. 답변은 이 화면(tab 메모리)에만 남기고 외부로 전송하지 않습니다.</p>
+    <button class="btn" id="btn-start">시작하기</button>
+    <div class="disclaimer">
+      본 결과는 일반 정보이며, 개별 딜의 결과 보장이나 법적 결론이 아닙니다. 실제 계약 체결 및 분쟁 대응은 변호사 등 전문가와 상담하십시오.
+    </div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <h2 id="q-title">질문 <span id="q-num">1</span> / 8</h2>
+    <div class="progress"><div class="progress-bar" id="q-progress"></div></div>
+    <p id="q-text">질문 내용이 여기에 표시됩니다.</p>
+    <div id="q-options"></div>
+    <div class="muted" id="q-hint"></div>
+    <div class="nav hidden" id="q-nav">
+      <button class="btn" id="btn-prev">이전</button>
+      <button class="btn" id="btn-next">다음</button>
+    </div>
+    <div class="muted" id="q-missed">미응답 문항이 있습니다. 모두 답한 후 결과를 확인하세요.</div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2 id="r-title">점검 결과</h2>
+    <div class="result" id="r-summary"></div>
+    <div id="r-badges"></div>
+    <div id="r-gaps"></div>
+    <div id="r-strengths"></div>
+    <button class="btn" id="btn-restart">처음부터 다시 풀기</button>
+    <div class="disclaimer">
+      판단을 내리는 데 도움이 되는 강의 차시와 연습 도구는 아래 <strong>강의 안내</strong>에서 확인할 수 있습니다.
+    </div>
+    <h2>강의 안내</h2>
+    <p><strong>일반인-03 회사 운명이 걸린 단판 협상 — 3.5시간 강의</strong></p>
+    <ul>
+      <li><b>모듈 1 딜 전 포지셔닝</b> — 딜 착수 전 4축(포지션·대안·시간·정보)을 숫자로 적고 착수·보류·선행조치를 판정한다.</li>
+      <li><b>모듈 2 탐색과 구속</b> — LOI·MOU·텀시트에서 구속되는 조항과 아닌 조항을 번호로 나누고, 구속 지도를 만든다.</li>
+      <li><b>모듈 3 판 설계</b> — 의제·참여자·시간축·정보 흐름을 설계하고 협상 판 설계서를 작성한다.</li>
+      <li><b>모듈 4 테이블(구조 교환)</b> — 가격이 아니라 조건부·단계적·연동형·패키지 구조를 교환한다.</li>
+      <li><b>모듈 5 클로징</b> — 서명 직전 72시간 점검표로 권한·구두 약속·유효기간·추후 협의·이행보증금을 확인한다.</li>
+      <li><b>모듈 6 사후(이행·조기경보·재협상)</b> — 서명 후 90일 조기경보 지표 4개를 설정하고 재협상·분쟁 분기를 판단한다.</li>
+      <li><b>모듈 7 CEO 결정 게이트</b> — 직접·위임·중단·결렬·서명 5대 결정을 결정 로그에 기록한다.</li>
+    </ul>
+    <p class="muted">이 강의는 공식 소개·수강 신청 링크가 확인되면 버튼으로 연결되며, 현재는 차시 안내만 제공합니다.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const questions = [
+    {
+      id: 'A-01',
+      title: '이 딜, 지금 시작해야 하는가?',
+      text: '매출의 40%를 차지하는 거래처가 "조건을 재검토하겠다"는 연락을 보내왔다. 딜 착수 전 4축(포지션·대안·시간·정보)을 점검할 때, 가장 먼저 물어야 할 질문은 무엇인가요?',
+      options: [
+        { key: 'o1', text: '어떻게 더 유리하게 협상할까?', score: 'gap', feedback: '화법보다 먼저 4축을 점검해야 합니다.' },
+        { key: 'o2', text: '이 딜이 깨지면 누가 더 많이 잃는가?', score: 'ok', feedback: '포지션과 대안의 비대칭을 먼저 확인하는 것이 딜 전 포지셔닝의 핵심입니다.' },
+        { key: 'o3', text: '상대방에게 바로 맞제안을 보낸다', score: 'gap', feedback: '4축 점검 없이 맞제안을 보내면 불리한 조건을 받아들일 수 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '딜 전 4축을 모르면 착수 여부 판정 자체가 어렵습니다. 커리큘럼 모듈 1을 확인하세요.' }
+      ],
+      hint: '이 딜이 깨지면 누가 더 많이 잃는지, 대안이 며칠 안에 작동하는지, 마감이 누구 달력에 있는지가 4축의 핵심입니다.'
+    },
+    {
+      id: 'A-02',
+      title: '"구속력 없음" MOU의 실체',
+      text: 'MOU에 "법적 구속력 없음"이라고 적혀 있습니다. 이 문서가 전혀 구속력을 가지지 않는다고 단정할 수 있나요?',
+      options: [
+        { key: 'o1', text: '예, "구속력 없음"이면 전혀 구속력이 없다', score: 'gap', feedback: '명칭이 아니라 문언과 실질로 판단하며, 배타적 협상권·비밀유지·비용부담·준거법 조항은 독립적으로 살아 있을 수 있습니다.' },
+        { key: 'o2', text: '아니요, 조항별로 구속 여부를 따로 봐야 한다', score: 'ok', feedback: '분리가능성 설계에 따라 전체가 비구속이어도 특정 조항은 독립 구속력을 가질 수 있습니다.' },
+        { key: 'o3', text: '상대방이 동의하면 구속력이 생긴다', score: 'gap', feedback: '상대방 동의만으로 구속력이 생기는 것이 아니라 문언과 실질을 봐야 합니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '구속 지도를 모르면 서명 후 예기치 않은 의무를 지게 됩니다. 커리큘럼 모듈 2를 확인하세요.' }
+      ],
+      hint: '배타적 협상권·비밀유지·비용·준거법 조항은 명칭과 관계없이 독립 구속력을 가질 수 있습니다.'
+    },
+    {
+      id: 'A-03',
+      title: '"최대한 노력한다" 노력조항의 효력',
+      text: '계약서에 "최대한 노력하겠습니다"라는 문구가 있습니다. 이 문구는 원칙적으로 어떤 법적 의미를 가지나요?',
+      options: [
+        { key: 'o1', text: '반드시 성과를 내야 하는 강제 의무다', score: 'gap', feedback: '원칙적으로 법적 의무를 부담하겠다는 취지가 아닙니다.' },
+        { key: 'o2', text: '원칙적으로 법적 의무가 아니며, 특별한 사정이 인정될 때만 구속력을 갖는다', score: 'ok', feedback: '대법원 2018다223054 판례에 따라 원칙적으로 법적 의무가 아니며, 계약서 전체 문맥·체결 경위·목적·이행가능성을 종합해 특별한 사정이 있으면 구속력을 갖습니다.' },
+        { key: 'o3', text: '완전히 무효라서 아무 의미가 없다', score: 'gap', feedback: '완전히 무효는 아니며, 특별한 사정이 있으면 구속력을 가질 수 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '노력조항의 효력을 모르면 예상치 못한 책임을 지게 됩니다. 커리큘럼 모듈 2를 확인하세요.' }
+      ],
+      hint: '대법원 2021. 1. 14. 선고 2018다223054 판결을 기준으로 합니다.'
+    },
+    {
+      id: 'A-04',
+      title: '서명 직전 72시간 점검 항목',
+      text: '서명 이틀 전 상대방이 자동전환 조항의 해석을 다르게 제시했습니다. 서명 직전 72시간 점검에서 가장 우선 확인해야 할 사항은 무엇인가요?',
+      options: [
+        { key: 'o1', text: '서명 날짜를 앞당긴다', score: 'gap', feedback: '서명을 서두르면 조항 해석 다툼이 해결되지 않습니다.' },
+        { key: 'o2', text: '서명자의 권한 서류와 구두 약속의 문면 반영 여부를 확인한다', score: 'ok', feedback: '권한(표현대리·이사회 결의), 구두 약속 전수 조사, 유효기간·갱신·해지, 미정 항목 결정기준, 서명 당일 변경분 재확인이 D-3 점검의 핵심입니다.' },
+        { key: 'o3', text: '가격을 다시 협상한다', score: 'gap', feedback: '가격 재협상은 조항 해석 다툼의 해결책이 되지 않을 수 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '서명 전 점검 항목을 모르면 서명 후 지배구조가 달라질 수 있습니다. 커리큘럼 모듈 5를 확인하세요.' }
+      ],
+      hint: '민법 제126조(표현대리)·상법 제393조①(이사회 결의 대상)을 기준으로 합니다.'
+    },
+    {
+      id: 'A-05',
+      title: '구조 교환의 핵심',
+      text: '단가 인하 요구와 인하 거부 사이에서 협상이 교착되었습니다. 이를 풀기 위한 구조 교환의 핵심은 무엇인가요?',
+      options: [
+        { key: 'o1', text: '단가를 양보한다', score: 'gap', feedback: '단일 변수(가격) 협상은 제로섬으로 고정됩니다.' },
+        { key: 'o2', text: '지급 조건·물량 약정·계약 기간·해지 요건을 묶은 패키지로 교환 카드를 만든다', score: 'ok', feedback: '변수 축을 늘려 각자 싸게 줄 수 있는 것과 비싸게 받고 싶은 것을 맞바꾸는 것이 구조 교환입니다.' },
+        { key: 'o3', text: '상대방에게 최후통첩을 보낸다', score: 'gap', feedback: '최후통첩은 관계를 소모시키고 협상을 결렬시킬 수 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '구조 교환을 모르면 가격만으로 협상을 끌고 가야 합니다. 커리큘럼 모듈 4를 확인하세요.' }
+      ],
+      hint: '조건부 합의·단계적 합의·연동형 합의·패키지 합의가 실무적으로 쓰이는 네 가지 구조입니다.'
+    },
+    {
+      id: 'A-06',
+      title: '서명 후 조기경보 지표',
+      text: '서명 후 분쟁이 시작되기 전에 신호를 감지하려면 어떤 지표를 설정해야 하나요?',
+      options: [
+        { key: 'o1', text: '상대방의 사과 여부', score: 'gap', feedback: '감정적 신호는 객관적 지표가 아닙니다.' },
+        { key: 'o2', text: '지급 지연 일수·회신 속도·담당자 교체·예외 요청 빈도', score: 'ok', feedback: '조기경보 지표 4개를 설정하고 임계값을 숫자로 정해 재협상 트리거를 발동합니다.' },
+        { key: 'o3', text: '매월 정기 회의를 연다', score: 'gap', feedback: '정기 회의만으로는 위험 신호를 숫자로 감지하기 어렵습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '조기경보 지표를 모르면 서명 후 90일 안에 위험을 놓칠 수 있습니다. 커리큘럼 모듈 6을 확인하세요.' }
+      ],
+      hint: '지연 일수가 늘거나 담당자가 바뀌면 재협상 신호입니다.'
+    },
+    {
+      id: 'A-07',
+      title: 'CEO의 5대 결정',
+      text: '딜마다 CEO가 내리는 다섯 결정 중 "나쁜 합의는 결렬보다 비싸다"는 판단에 해당하는 결정은 무엇인가요?',
+      options: [
+        { key: 'o1', text: '서명', score: 'gap', feedback: '서명은 M5 점검표 전 항목 통과 시 하는 결정입니다.' },
+        { key: 'o2', text: '결렬', score: 'ok', feedback: '합의안이 우리 최소선보다 나쁠 때 결렬하는 것입니다. 나쁜 합의는 결렬보다 비쌉니다.' },
+        { key: 'o3', text: '위임', score: 'gap', feedback: '위임은 정보 수집·조건 탐색·기술 검토 구간입니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '5대 결정을 모르면 딜마다 일관된 기준을 세우기 어렵습니다. 커리큘럼 모듈 7을 확인하세요.' }
+      ],
+      hint: '직접·위임·중단·결렬·서명의 5대 결정을 딜 결정 로그에 기록합니다.'
+    },
+    {
+      id: 'A-08',
+      title: '우선협상자 지위의 의미',
+      text: '우선협상대상자로 선정되었습니다. 이 지위는 무엇을 보장하나요?',
+      options: [
+        { key: 'o1', text: '본계약 체결을 보장한다', score: 'gap', feedback: '우선협상자 지위는 그 자체로 본계약을 보장하지 않습니다.' },
+        { key: 'o2', text: '본계약을 보장하지 않으며, 신뢰형성 전에 지출한 투기적 비용은 배상 범위에서 제외된다', score: 'ok', feedback: '대법원 2011다41659 판례에 따라 우선협상자 지위는 본계약을 보장하지 않으며, 신뢰형성 전에 지출한 이른바 투기적 비용은 배상 범위에서 제외됩니다.' },
+        { key: 'o3', text: '상대방과 반드시 계약을 해야 한다', score: 'gap', feedback: '우선협상자 지위는 의무가 아니라 지위입니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '우선협상자 지위의 의미를 모르면 비용을 쓰기 전에 신뢰 근거를 문서로 남기지 못할 수 있습니다. 커리큘럼 모듈 2·6을 확인하세요.' }
+      ],
+      hint: '대법원 2011. 11. 10. 선고 2011다41659 판결을 기준으로 합니다.'
+    }
+  ];
+
+  let current = 0;
+  const answers = {};
+
+  const elStart = document.getElementById('start');
+  const elQuiz = document.getElementById('quiz');
+  const elResult = document.getElementById('result');
+  const elQNum = document.getElementById('q-num');
+  const elQText = document.getElementById('q-text');
+  const elQOptions = document.getElementById('q-options');
+  const elQHint = document.getElementById('q-hint');
+  const elQNav = document.getElementById('q-nav');
+  const elQPrev = document.getElementById('btn-prev');
+  const elQNext = document.getElementById('btn-next');
+  const elQMissed = document.getElementById('q-missed');
+  const elProgress = document.getElementById('q-progress');
+
+  function showStart(){ elStart.classList.remove('hidden'); elQuiz.classList.add('hidden'); elResult.classList.add('hidden'); }
+  function showQuiz(){
+    elStart.classList.add('hidden'); elQuiz.classList.remove('hidden'); elResult.classList.add('hidden');
+    renderQuestion();
+  }
+  function showResult(){
+    elStart.classList.add('hidden'); elQuiz.classList.add('hidden'); elResult.classList.remove('hidden');
+    renderResult();
+  }
+
+  function renderQuestion(){
+    const q = questions[current];
+    elQNum.textContent = (current+1) + ' / ' + questions.length;
+    elQText.textContent = q.text;
+    elQHint.textContent = q.hint;
+    elQOptions.innerHTML = '';
+    q.options.forEach(function(opt){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt' + (answers[current] === opt.key ? ' selected' : '');
+      btn.textContent = opt.text;
+      btn.onclick = function(){
+        answers[current] = opt.key;
+        renderQuestion();
+      };
+      elQOptions.appendChild(btn);
+    });
+    elQProgress.style.width = Math.round(((current+1)/questions.length)*100) + '%';
+    elQPrev.disabled = current === 0;
+    const missed = questions.filter(function(_,i){ return answers[i] === undefined; }).length;
+    elQMissed.classList.toggle('hidden', missed === 0);
+    elQNext.textContent = current === questions.length-1 ? '결과 보기' : '다음';
+    elQNav.classList.remove('hidden');
+  }
+
+  elQPrev.onclick = function(){ if(current>0){ current--; renderQuestion(); } };
+  elQNext.onclick = function(){
+    if(answers[current] === undefined){ alert('선택지를 고른 후 진행하세요.'); return; }
+    if(current < questions.length-1){ current++; renderQuestion(); } else { showResult(); }
+  };
+
+  function renderResult(){
+    const total = questions.length;
+    let ok=0, gap=0, check=0;
+    questions.forEach(function(q,i){
+      const a = answers[i];
+      const opt = q.options.find(function(o){ return o.key===a; });
+      if(opt && opt.score==='ok') ok++;
+      else if(opt && opt.score==='gap') gap++;
+      else if(opt && opt.score==='check') check++;
+    });
+
+    document.getElementById('r-title').textContent = '단판 협상 자가점검 A편 — 결과';
+    document.getElementById('r-summary').innerHTML = '<p>총 <strong>'+total+'</strong> 문항 중 확정 판단을 내린 문항은 <strong>'+ok+'</strong>개, 놓치기 쉬운 항목은 <strong>'+gap+'</strong>개, 확인이 필요한 항목은 <strong>'+check+'</strong>개입니다.</p>';
+
+    const badges = document.getElementById('r-badges');
+    badges.innerHTML = '';
+    if(ok>0) badges.innerHTML += '<span class="badge badge-ok">강점 '+ok+'개</span>';
+    if(gap>0) badges.innerHTML += '<span class="badge badge-gap">공백 '+gap+'개</span>';
+    if(check>0) badges.innerHTML += '<span class="badge badge-check">확인 필요 '+check+'개</span>';
+
+    const gaps = [];
+    questions.forEach(function(q,i){
+      const a = answers[i];
+      const opt = q.options.find(function(o){ return o.key===a; });
+      if(opt && (opt.score==='gap' || opt.score==='check')){
+        gaps.push({ q: q, opt: opt, idx: i });
+      }
+    });
+
+    const rg = document.getElementById('r-gaps');
+    if(gaps.length>0){
+      rg.innerHTML = '<h3 style="font-size:15px;margin-top:16px;">놓치기 쉬운 점과 다음 행동</h3>';
+      gaps.forEach(function(g){
+        rg.innerHTML += '<div class="gap-item">' +
+          '<strong>Q'+(g.idx+1)+' '+g.q.title+'</strong><br>' +
+          '선택: '+g.opt.text+'<br>' +
+          g.opt.feedback +
+          '</div>';
+      });
+    } else {
+      rg.innerHTML = '<p style="color:#166534;">모든 문항에서 확정 판단을 내렸습니다. 강의 안내의 차시를 복습하며 응용 과제를 시도해 보세요.</p>';
+    }
+
+    const rs = document.getElementById('r-strengths');
+    if(ok>0){
+      rs.innerHTML = '<h3 style="font-size:15px;margin-top:16px;">확인된 강점</h3><ul>' +
+        questions.filter(function(_,i){ const a=answers[i]; const opt=questions[i].options.find(function(o){return o.key===a;}); return opt && opt.score==='ok'; })
+        .map(function(q){ return '<li>'+q.title+' — 해당 차시에서 다룬 판단 기준을 정확히 이해했습니다.</li>'; }).join('') +
+        '</ul>';
+    } else {
+      rs.innerHTML = '<p style="color:#6b7280;">확정 판단이 나온 문항이 없습니다. 강의 안내의 차시 1~2부터 차근히 복습하세요.</p>';
+    }
+  }
+
+  document.getElementById('btn-start').onclick = function(){ showQuiz(); };
+  document.getElementById('btn-restart').onclick = function(){
+    current = 0;
+    answers = {};
+    showStart();
+  };
+
+  showStart();
+})();
+</script>
+</body>
+</html>
