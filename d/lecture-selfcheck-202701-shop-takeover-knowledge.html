@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>가게 인수 전 자가점검 A편 — 지식·판단 기준</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Nanum Gothic", sans-serif; line-height: 1.6; color: #1a1a1a; margin: 0; padding: 0; background: #f7f8fa; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 16px; min-height: 100vh; }
+  .card { background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+  h1 { font-size: 20px; margin: 0 0 8px 0; color: #0f3d77; }
+  h2 { font-size: 16px; margin: 16px 0 8px 0; color: #1a1a1a; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  p { margin: 8px 0; font-size: 15px; }
+  .subtitle { color: #4b5563; font-size: 14px; margin-bottom: 16px; }
+  .btn { display: inline-block; background: #0f3d77; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; width: 100%; text-align: center; border: none; cursor: pointer; font-size: 16px; }
+  .btn:hover { background: #164e97; }
+  .btn:disabled { background: #9ca3af; cursor: not-allowed; }
+  .opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; cursor: pointer; font-size: 15px; }
+  .opt:hover { border-color: #0f3d77; background: #eff6ff; }
+  .opt.selected { border-color: #0f3d77; background: #dbeafe; }
+  .progress { height: 6px; background: #e5e7eb; border-radius: 3px; margin: 12px 0; overflow: hidden; }
+  .progress-bar { height: 100%; background: #0f3d77; width: 0%; transition: width 0.3s; }
+  .nav { display: flex; gap: 8px; margin-top: 16px; }
+  .nav .btn { width: auto; flex: 1; font-size: 14px; padding: 10px 14px; }
+  .hidden { display: none !important; }
+  .result { padding: 16px 0; }
+  .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-gap { background: #fef2f2; color: #991b1b; }
+  .badge-check { background: #fef3c7; color: #92400e; }
+  .gap-item { background: #f9fafb; border-left: 4px solid #f59e0b; padding: 10px 14px; margin: 8px 0; border-radius: 0 6px 6px 0; font-size: 14px; }
+  .muted { color: #6b7280; font-size: 13px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .disclaimer { font-size: 13px; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="start" class="card">
+    <h1>가게 인수 전 자가점검 A편</h1>
+    <div class="subtitle">지식·판단 기준 | 거래 문서 지도·임대차 조건·권리금 인도 항목·매출·시설 대조·지급 시점 분리·숨은 위험 신호·초기 대응을 점검합니다.</div>
+    <p>가게 인수 거래에서 권리금 합의와 임대차 확보는 서로 다른 확인 과제입니다. 돈을 보내기 전에 문서와 자료를 확인하고, "보류·추가 확인·진행" 중 다음 행동을 고를 수 있는지 점검하는 문항입니다. 각 편은 단독으로 작동하며, 답변은 이 화면(tab 메모리)에만 남기고 외부로 전송하지 않습니다.</p>
+    <button class="btn" id="btn-start">시작하기</button>
+    <div class="disclaimer">
+      본 결과는 일반 정보이며, 개별 계약의 결과 보장이나 법적 결론이 아닙니다. 실제 가게 인수 계약 체결 및 분쟁 대응은 변호사 등 전문가와 상담하십시오.
+    </div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <h2 id="q-title">질문 <span id="q-num">1</span> / 8</h2>
+    <div class="progress"><div class="progress-bar" id="q-progress"></div></div>
+    <p id="q-text">질문 내용이 여기에 표시됩니다.</p>
+    <div id="q-options"></div>
+    <div class="muted" id="q-hint"></div>
+    <div class="nav hidden" id="q-nav">
+      <button class="btn" id="btn-prev">이전</button>
+      <button class="btn" id="btn-next">다음</button>
+    </div>
+    <div class="muted" id="q-missed">미응답 문항이 있습니다. 모두 답한 후 결과를 확인하세요.</div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2 id="r-title">점검 결과</h2>
+    <div class="result" id="r-summary"></div>
+    <div id="r-badges"></div>
+    <div id="r-gaps"></div>
+    <div id="r-strengths"></div>
+    <button class="btn" id="btn-restart">처음부터 다시 풀기</button>
+    <div class="disclaimer">
+      판단을 내리는 데 도움이 되는 강의 차시와 연습 도구는 아래 <strong>강의 안내</strong>에서 확인할 수 있습니다.
+    </div>
+    <h2>강의 안내</h2>
+    <p><strong>일반인-09 가게 인수 전 — 양수도·권리금·임대인 동의 — 3.5시간 강의</strong></p>
+    <ul>
+      <li><b>모듈 1 인수 거래는 한 장의 계약서가 아니다</b> — 권리금 약정, 임대차 양도·신규 계약, 시설·재고 인수를 문서별로 구분해 거래 문서 지도를 만든다.</li>
+      <li><b>모듈 2 임대차 조건을 먼저 확인한다</b> — 임대인 확인 질문 10개로 임대차 가능성과 핵심 조건을 확인하고, 확인 전 지급 보류를 판단한다.</li>
+      <li><b>모듈 3 권리금 계약에서 무엇을 넘겨받는가</b> — 시설 목록·소유/리스 여부·재고 수량·상표·고객 관련 항목·인도일·인수 제외 항목을 확인한다.</li>
+      <li><b>모듈 4 매출·시설 설명을 증빙과 대조한다</b> — 영업자료의 기준 기간·취소·환불·현금/카드/배달 매출 등을 원자료와 대조한다.</li>
+      <li><b>모듈 5 가격과 지급 시점을 분리해 협상한다</b> — 가격을 정하는 일과 지급 시점을 따로 협상하고, 선행조건과 지급 분을 대응시킨다.</li>
+      <li><b>모듈 6 숨은 채무·세금·인허가·직원 위험 신호</b> — 미납 임대료·체납·직원 체불·인허가 명의·고객 선불금 등을 요청자료와 연결 전문가로 구분한다.</li>
+      <li><b>모듈 7 인수 직후 문제가 보이면</b> — 계약서·대화·사진·자료의 원본을 보존하고, 발견 시각·상대방 통지·손해 확대 방지 조치를 기록한다.</li>
+      <li><b>모듈 8 통합 사례 정리와 질의응답</b> — 문서 지도·임대인 답변·자료 불일치·지급 일정·외부 전문가 연결을 하나의 판단 순서로 묶는다.</li>
+    </ul>
+    <p class="muted">이 강의는 공식 소개·수강 신청 링크가 확인되면 버튼으로 연결되며, 현재는 차시 안내만 제공합니다.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  const questions = [
+    {
+      id: 'A-01',
+      title: '거래 문서 지도 작성',
+      text: "양도인이 '권리금 계약서만 쓰면 가게를 넘겨받는다'고 말하며 계약금 송금을 재촉합니다. 이 상황에서 가장 먼저 해야 할 일은 무엇인가요?",
+      options: [
+        { key: 'o1', text: '권리금 계약서만 작성하고 계약금을 보낸다', score: 'gap', feedback: '권리금 계약서만으로 임대차가 확보되는 것은 아닙니다.' },
+        { key: 'o2', text: '거래 문서를 문서별 당사자·목적물·선행조건·지급일·인도일·해제/환급 조건으로 한 표에 모은다', score: 'ok', feedback: '권리금 약정, 임대차 계약, 시설·재고 인수는 목적과 당사자가 다를 수 있으므로 문서별로 구분해야 합니다.' },
+        { key: 'o3', text: '양도인을 바로 신뢰하고 진행한다', score: 'gap', feedback: '양도인의 말만 신뢰하지 말고 문서로 확인해야 합니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '거래 문서 지도를 모르면 문서 간 지급·인도 조건 불일치를 놓칠 수 있습니다. 커리큘럼 모듈 1을 확인하세요.' }
+      ],
+      hint: '상가건물 임대차보호법 제10조의3(권리금 계약)과 민법 제629조(임차권 양도 동의)는 서로 다른 규정을 다룹니다.'
+    },
+    {
+      id: 'A-02',
+      title: '임대차 조건 확인 전 권리금 지급',
+      text: '임대인과의 임대차 조건(기간·차임·보증금 등)이 아직 확인되지 않았습니다. 양도인이 계약금 선지급을 요구합니다. 가장 먼저 해야 할 일은 무엇인가요?",
+      options: [
+        { key: 'o1', text: '계약금을 바로 보낸다', score: 'gap', feedback: '임대차 조건 확인 전 권리금 지급은 보류해야 합니다.' },
+        { key: 'o2', text: '임대인 확인을 먼저 하고, 임대차 가능성과 핵심 조건이 확인되기 전에 권리금 지급을 보류한다', score: 'ok', feedback: '임대인 본인/대리권, 계약 당사자, 기간, 보증금·차임·관리비, 업종·사용 목적, 인도 가능일, 계약 체결 전제조건을 확인해야 합니다.' },
+        { key: 'o3', text: '양도인과 구두로 합의한다', score: 'gap', feedback: '구두 합의는 증거가 되지 않으며, 서면으로 확인해야 합니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '임대차 확인 전 지급 보류 원칙을 모르면 권리금을 부당하게 잃을 수 있습니다. 커리큘럼 모듈 2를 확인하세요.' }
+      ],
+      hint: '민법 제629조상 임차권 양도에는 임대인 동의가 문제됩니다.'
+    },
+    {
+      id: 'A-03',
+      title: '권리금 계약에서 실제로 넘겨받는 것',
+      text: "양도인이 '시설·영업·자리 값을 합쳐 권리금'이라고만 말하고, 인도 항목표를 주지 않습니다. 가장 먼저 해야 할 일은 무엇인가요?",
+      options: [
+        { key: 'o1', text: '권리금 이름만으로 진행한다', score: 'gap', feedback: '권리금 이름보다 실제로 무엇이 언제 넘어오는지가 중요합니다.' },
+        { key: 'o2', text: '시설 목록·소유/리스 여부·재고 수량·계정/상표·고객 관련 항목·인도일·인수 제외 항목을 확인한다', score: 'ok', feedback: '거래 물건·채무·임대차 조건은 문서와 사실로 구체화해야 합니다.' },
+        { key: 'o3', text: '양도인의 말을 그대로 받아들인다', score: 'gap', feedback: '양도인의 말만으로 거래 구조를 확정하지 않습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '인수 항목 확인을 모르면 실제 인도 범위를 놓칠 수 있습니다. 커리큘럼 모듈 3을 확인하세요.' }
+      ],
+      hint: '상가건물 임대차보호법 제10조의3은 유형·무형 재산적 가치와 권리금 계약을 정합니다.'
+    },
+    {
+      id: 'A-04',
+      title: '매출·시설 설명을 증빙과 대조',
+      text: "양도인이 '월 매출이 안정적'이라고 말하지만, 기간별 자료는 일부만 제시합니다. 가장 먼저 해야 할 일은 무엇인가요?",
+      options: [
+        { key: 'o1', text: '양도인의 말을 믿고 진행한다', score: 'gap', feedback: '증빙되지 않은 설명은 거래 조건으로 반영하지 말고 확인이 끝날 때까지 보류할 수 있습니다.' },
+        { key: 'o2', text: '영업자료의 기준 기간·취소·환불·현금/카드/배달 매출 등을 원자료와 대조한다', score: 'ok', feedback: '설명의 근거·기간·범위와 원자료가 맞는지 확인하는 자료 요청 방법을 사용합니다.' },
+        { key: 'o3', text: '바로 가맹점을 인수한다', score: 'gap', feedback: '자료 대조 전 인수하면 손실을 볼 수 있습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '자료 대조를 모르면 불일치를 놓칠 수 있습니다. 커리큘럼 모듈 4를 확인하세요.' }
+      ],
+      hint: '숫자의 세무상 처리·정확성은 별도 전문가에게 연결합니다.'
+    },
+    {
+      id: 'A-05',
+      title: '가격과 지급 시점 분리',
+      text: "권리금 총액에 합의했지만, 양도인이 전액 선지급을 요구합니다. 가장 먼저 해야 할 일은 무엇인가요?",
+      options: [
+        { key: 'o1', text: '전액 선지급한다', score: 'gap', feedback: '가격을 정하는 일과 돈을 언제 보낼지 정하는 일을 따로 협상해야 합니다.' },
+        { key: 'o2', text: '임대차 체결·인수 목록 확인·인도 등 선행조건과 지급 시점을 대응시킨다', score: 'ok', feedback: '검토되지 않은 항목은 지급 보류·유보·재협상 질문으로 표현합니다.' },
+        { key: 'o3', text: '에스크로를 무조건 사용한다', score: 'gap', feedback: '에스크로는 선택지 중 하나이며, 보편적으로 항상 유리하다고 단정하지 않습니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '지급 시점 분리를 모르면 선지급 위험에 노출될 수 있습니다. 커리큘럼 모듈 5를 확인하세요.' }
+      ],
+      hint: '조건/증빙/책임자/지급분/불충족 시 처리 표를 작성합니다.'
+    },
+    {
+      id: 'A-06',
+      title: '숨은 채무·세금·인허가·직원 위험 신호',
+      text: '인수 직전에 미납 비용, 허가 명의, 직원·고객 처리 문제가 한꺼번에 드러났습니다. 가장 먼저 해야 할 일은 무엇인가요?",
+      options: [
+        { key: 'o1', text: '모르면 체크 표시 하나로 통과시킨다', score: 'gap', feedback: '모르는 영역은 체크 표시 하나로 통과시키지 말고 확인 책임을 정해야 합니다.' },
+        { key: 'o2', text: '미납 임대료·체납·직원 체불·인허가 명의·고객 선불금 등을 요청자료와 연결 전문가로 구분한다', score: 'ok', feedback: '위험 영역별 "받을 자료 / 경고 신호 / 의뢰 전문가" 3열 표를 작성합니다.' },
+        { key: 'o3', text: '양도인이 해결해 줄 것이라 믿는다', score: 'gap', feedback: '양도인의 약속만 믿지 말고 문서로 확인해야 합니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '위험 신호 구분을 모르면 인수 후 문제를 마주할 수 있습니다. 커리큘럼 모듈 6을 확인하세요.' }
+      ],
+      hint: '상법 제42조·제44조는 실제 영업양도·상호속용 또는 채무인수 광고 등 요건이 문제될 수 있는 위험 신호로 소개됩니다.'
+    },
+    {
+      id: 'A-07',
+      title: '인수 직후 문제 발견 시 초기 대응',
+      text: '인수 뒤 시설 하자와 매출 설명 불일치가 발견되었습니다. 가장 먼저 해야 할 일은 무엇인가요?",
+      options: [
+        { key: 'o1', text: '계약서·대화·사진·자료의 원본을 보존하고, 발견 시각·상대방 통지·손해 확대 방지 조치를 기록한다', score: 'ok', feedback: '문제를 발견한 뒤 자료를 바꾸거나 대화를 지우지 말고, 시간과 근거를 보존해야 합니다.' },
+        { key: 'o2', text: '증거 자료를 고쳐쓴다', score: 'gap', feedback: '증거 자료를 고쳐쓰면 법적 효력이 사라집니다.' },
+        { key: 'o3', text: '바로 양도인과 다툰다', score: 'gap', feedback: '자료 보존과 전문가 의뢰가 우선입니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '초기 대응 절차를 모르면 권리를 행사하기 어렵습니다. 커리큘럼 모듈 7을 확인하세요.' }
+      ],
+      hint: '발견 당일 초기 대응 메모(발견 사실 / 확보 자료 / 통지 기록 / 전문가 질문 / 다음 시한)를 작성합니다.'
+    },
+    {
+      id: 'A-08',
+      title: '통합 판단: 보류·추가 확인·진행',
+      text: '임대차 조건이 미확정인데 양도인이 오늘 계약금 송금을 요구합니다. 가장 먼저 해야 할 일은 무엇인가요?",
+      options: [
+        { key: 'o1', text: '자료가 부족해도 진행을 서두른다', score: 'gap', feedback: '자료가 부족한 것은 진행을 서두를 이유가 아니라 확인 조건을 더하는 신호일 수 있습니다.' },
+        { key: 'o2', text: '문서 지도·임대인 답변·자료 불일치·지급 일정·외부 전문가 연결을 하나의 판단 순서로 묶는다', score: 'ok', feedback: '통합 판단으로 "보류 / 추가 확인 / 진행" 중 하나를 고릅니다.' },
+        { key: 'o3', text: '바로 계약금을 보낸다', score: 'gap', feedback: '임대차 조건 확인 전 계약금 지급은 위험합니다.' },
+        { key: 'o4', text: '잘 모르겠다', score: 'check', feedback: '통합 판단을 모르면 성급한 결정을 내릴 수 있습니다. 커리큘럼 모듈 8을 확인하세요.' }
+      ],
+      hint: '배포용 1페이지 거래 게이트 표를 참고합니다.'
+    }
+  ];
+
+  let current = 0;
+  const answers = {};
+
+  const elStart = document.getElementById('start');
+  const elQuiz = document.getElementById('quiz');
+  const elResult = document.getElementById('result');
+  const elQNum = document.getElementById('q-num');
+  const elQText = document.getElementById('q-text');
+  const elQOptions = document.getElementById('q-options');
+  const elQHint = document.getElementById('q-hint');
+  const elQNav = document.getElementById('q-nav');
+  const elQPrev = document.getElementById('btn-prev');
+  const elQNext = document.getElementById('btn-next');
+  const elQMissed = document.getElementById('q-missed');
+  const elProgress = document.getElementById('q-progress');
+
+  function showStart(){ elStart.classList.remove('hidden'); elQuiz.classList.add('hidden'); elResult.classList.add('hidden'); }
+  function showQuiz(){
+    elStart.classList.add('hidden'); elQuiz.classList.remove('hidden'); elResult.classList.add('hidden');
+    renderQuestion();
+  }
+  function showResult(){
+    elStart.classList.add('hidden'); elQuiz.classList.add('hidden'); elResult.classList.remove('hidden');
+    renderResult();
+  }
+
+  function renderQuestion(){
+    const q = questions[current];
+    elQNum.textContent = (current+1) + ' / ' + questions.length;
+    elQText.textContent = q.text;
+    elQHint.textContent = q.hint;
+    elQOptions.innerHTML = '';
+    q.options.forEach(function(opt){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt' + (answers[current] === opt.key ? ' selected' : '');
+      btn.textContent = opt.text;
+      btn.onclick = function(){
+        answers[current] = opt.key;
+        renderQuestion();
+      };
+      elQOptions.appendChild(btn);
+    });
+    elQProgress.style.width = Math.round(((current+1)/questions.length)*100) + '%';
+    elQPrev.disabled = current === 0;
+    const missed = questions.filter(function(_,i){ return answers[i] === undefined; }).length;
+    elQMissed.classList.toggle('hidden', missed === 0);
+    elQNext.textContent = current === questions.length-1 ? '결과 보기' : '다음';
+    elQNav.classList.remove('hidden');
+  }
+
+  elQPrev.onclick = function(){ if(current>0){ current--; renderQuestion(); } };
+  elQNext.onclick = function(){
+    if(answers[current] === undefined){ alert('선택지를 고른 후 진행하세요.'); return; }
+    if(current < questions.length-1){ current++; renderQuestion(); } else { showResult(); }
+  };
+
+  function renderResult(){
+    const total = questions.length;
+    let ok=0, gap=0, check=0;
+    questions.forEach(function(q,i){
+      const a = answers[i];
+      const opt = q.options.find(function(o){ return o.key===a; });
+      if(opt && opt.score==='ok') ok++;
+      else if(opt && opt.score==='gap') gap++;
+      else if(opt && opt.score==='check') check++;
+    });
+
+    document.getElementById('r-title').textContent = '가게 인수 전 자가점검 A편 — 결과';
+    document.getElementById('r-summary').innerHTML = '<p>총 <strong>'+total+'</strong> 문항 중 확정 판단을 내린 문항은 <strong>'+ok+'</strong>개, 놓치기 쉬운 항목은 <strong>'+gap+'</strong>개, 확인이 필요한 항목은 <strong>'+check+'</strong>개입니다.</p>';
+
+    const badges = document.getElementById('r-badges');
+    badges.innerHTML = '';
+    if(ok>0) badges.innerHTML += '<span class="badge badge-ok">강점 '+ok+'개</span>';
+    if(gap>0) badges.innerHTML += '<span class="badge badge-gap">공백 '+gap+'개</span>';
+    if(check>0) badges.innerHTML += '<span class="badge badge-check">확인 필요 '+check+'개</span>';
+
+    const gaps = [];
+    questions.forEach(function(q,i){
+      const a = answers[i];
+      const opt = q.options.find(function(o){ return o.key===a; });
+      if(opt && (opt.score==='gap' || opt.score==='check')){
+        gaps.push({ q: q, opt: opt, idx: i });
+      }
+    });
+
+    const rg = document.getElementById('r-gaps');
+    if(gaps.length>0){
+      rg.innerHTML = '<h3 style="font-size:15px;margin-top:16px;">놓치기 쉬운 점과 다음 행동</h3>';
+      gaps.forEach(function(g){
+        rg.innerHTML += '<div class="gap-item">' +
+          '<strong>Q'+(g.idx+1)+' '+g.q.title+'</strong><br>' +
+          '선택: '+g.opt.text+'<br>' +
+          g.opt.feedback +
+          '</div>';
+      });
+    } else {
+      rg.innerHTML = '<p style="color:#166534;">모든 문항에서 확정 판단을 내렸습니다. 강의 안내의 차시를 복습하며 응용 과제를 시도해 보세요.</p>';
+    }
+
+    const rs = document.getElementById('r-strengths');
+    if(ok>0){
+      rs.innerHTML = '<h3 style="font-size:15px;margin-top:16px;">확인된 강점</h3><ul>' +
+        questions.filter(function(_,i){ const a=answers[i]; const opt=questions[i].options.find(function(o){return o.key===a;}); return opt && opt.score==='ok'; })
+        .map(function(q){ return '<li>'+q.title+' — 해당 차시에서 다룬 판단 기준을 정확히 이해했습니다.</li>'; }).join('') +
+        '</ul>';
+    } else {
+      rs.innerHTML = '<p style="color:#6b7280;">확정 판단이 나온 문항이 없습니다. 강의 안내의 차시 1~2부터 차근히 복습하세요.</p>';
+    }
+  }
+
+  document.getElementById('btn-start').onclick = function(){ showQuiz(); };
+  document.getElementById('btn-restart').onclick = function(){
+    current = 0;
+    answers = {};
+    showStart();
+  };
+
+  showStart();
+})();
+</script>
+</body>
+</html>
