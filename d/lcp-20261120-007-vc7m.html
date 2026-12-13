@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>준거법 조항은 문장이 아니라 사건을 어디로 보낼지 정하는 설계도다</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --panel2: #f1efec;
+    --line: #e4dfda; --ink: #1a1715; --ink2: #4d4742; --muted: #8a8078;
+    --accent: #1e3a5f; --accent-d: #13243c; --accent-l: #2c5691;
+    --accent-tint: #eef3f9; --accent-tint-ln: #d6e0ed;
+    --warn: #b45309; --warn-tint: #fdf3e7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14181d; --panel: #1b2027; --panel2: #20262e;
+      --line: #2c333c; --ink: #eef1f4; --ink2: #c7cdd4; --muted: #8b93a0;
+      --accent: #6fa1e0; --accent-d: #0e1420; --accent-l: #8fb8ea;
+      --accent-tint: #1b2735; --accent-tint-ln: #2b3d54;
+      --warn: #e0a458; --warn-tint: #2c2416;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Pretendard", -apple-system, "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.85; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
+  .header { background: var(--accent-d); color: #fff; padding: 44px 24px 30px; }
+  .header-inner { max-width: 760px; margin: 0 auto; }
+  .header .eyebrow { font-size: 13px; letter-spacing: .03em; color: rgba(255,255,255,.65); margin-bottom: 10px; }
+  .header h1 { font-size: 26px; font-weight: 700; line-height: 1.45; }
+  .header .bar { width: 56px; height: 3px; background: var(--accent-l); margin-top: 16px; border-radius: 2px; }
+  .container { max-width: 760px; margin: 0 auto; padding: 32px 24px 72px; }
+  .lead { background: var(--accent-tint); border-left: 3px solid var(--accent); padding: 20px 24px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 17px; }
+  .lead b { color: var(--accent); }
+  section { margin-bottom: 34px; }
+  h2 { font-size: 19px; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  h2 .num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; flex-shrink: 0; }
+  p { margin-bottom: 14px; color: var(--ink2); }
+  .analogy { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; font-size: 15px; color: var(--ink2); }
+  .analogy b { color: var(--ink); }
+  ul.points { list-style: none; }
+  ul.points li { position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink2); }
+  ul.points li::before { content: "-"; position: absolute; left: 4px; color: var(--accent); font-weight: 700; }
+  .callout { background: var(--warn-tint); border: 1px solid var(--warn); border-radius: 10px; padding: 16px 20px; font-size: 14.5px; color: var(--ink2); margin-top: 10px; }
+  .callout b { color: var(--warn); }
+  .checklist { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
+  .checklist h2 { margin-bottom: 16px; }
+  .checklist ol { padding-left: 20px; }
+  .checklist li { margin-bottom: 12px; color: var(--ink2); }
+  .checklist li b { color: var(--ink); }
+  .closing { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="eyebrow">법무팀 실무 브리핑 · 준거법·관할 조항 검토</div>
+    <h1>준거법 조항은 문장이 아니라 사건을 어디로 보낼지 정하는 설계도다</h1>
+    <div class="bar"></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="lead">
+    <b>결론부터.</b> <b>준거법 조항</b>은 계약을 <b>어느 나라 법으로 판단할지</b>, <b>관할 조항</b>은 분쟁을 <b>어느 법원이나 중재판정부가 다룰지</b>를 정합니다. <b>둘은 하는 일이 달라서 따로 읽어야 합니다.</b> 그리고 준거법을 외국법으로 정해도 <b>그 외국법이 언제나 그대로 관철되는 것은 아닙니다</b>(국제사법 제23조). 조항이 사건의 결론을 완전히 통제하지 못하는 지점이 여기에 있습니다.
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>비유로 먼저 이해하기</h2>
+    <div class="analogy">
+      <b>물건을 보내는 주소와 배송사를 따로 적는 것</b>과 비슷합니다. <b>어느 기준으로 포장할지(준거법)</b>와 <b>어느 창구로 반품할지(관할)</b>가 서로 다르게 정해질 수 있습니다. 두 칸이 어긋나면 <b>보낼 곳은 정해졌는데 받는 쪽이 처리하지 못하는</b> 상황이 생깁니다.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>법이 실제로 보는 지점</h2>
+        <p><b>① 두 조항은 다른 일을 합니다.</b> <b>준거법 조항</b>은 계약의 해석과 당사자의 권리의무를 <b>어느 나라 법으로 판단할지</b> 정합니다. <b>관할 조항</b>은 분쟁을 <b>어느 법원이나 중재판정부가 다룰지</b> 정합니다.</p>
+    <p><b>② 어긋나면 판단 기준과 판단 주체가 분리됩니다.</b> 계약서 한 장 안에서도 <b>이 둘을 따로 읽어야 하는 이유</b>입니다.</p>
+    <p><b>③ 외국법 준거의 한계 — 국제사법 제23조.</b> 외국법에 따라야 하는 경우에 <b>그 규정의 적용이 대한민국의 선량한 풍속이나 그 밖의 사회질서에 명백히 위반될 때에는 그 규정을 적용하지 아니합니다</b>. 한국 법원은 <b>그 외국법의 적용을 거부하고 한국법의 잣대로 돌아옵니다</b>.</p>
+    <p><b>④ 관할 합의의 근거 — 국제사법 제8조.</b> 당사자는 <b>일정한 법률관계로 말미암은 소에 관하여 국제재판관할의 합의</b>를 할 수 있습니다. 다만 <b>세 가지 경우에는 그 합의에 효력이 없습니다</b>.</p>
+    <p><b>⑤ 무효 사유 셋.</b> <b>합의에 따라 관할을 가지는 국가의 법에 따를 때 그 합의가 효력이 없는 경우</b>, <b>합의를 한 당사자가 합의를 할 능력이 없었던 경우</b>, <b>대한민국의 법령 또는 조약에 따를 때 그 소가 합의로 정한 국가가 아닌 다른 국가의 관할에 전속하는 경우</b>입니다.</p>
+    <p><b>⑥ 세 번째 사유의 뜻.</b> <b>전속관할 사항을 계약으로 다른 나라에 넘길 수 없다</b>는 의미입니다.</p>
+    <p><b>⑦ 판례가 기준을 구체화했습니다 — 대법원 2009다19093.</b> <b>외국 법원의 관할을 배제하고 대한민국 법원을 관할법원으로 하는 전속적 국제관할의 합의가 유효하기 위한 요건</b>을 제시했습니다.</p>
+    <p><b>⑧ 전속관할과 부수적 사정의 구별.</b> 같은 판결은 <b>등록을 요하는 특허권의 성립, 유·무효 또는 취소 등을 구하는 소</b>가 <b>등록국 또는 등록이 청구된 국가 법원의 전속관할</b>에 해당한다고 보았습니다. 다만 <b>주된 분쟁과 심리의 대상이 특허권 등을 양도하는 계약의 해석과 효력의 유무일 뿐</b>이고 <b>특허권의 성립이나 유·무효와 관계없는 경우</b>에는 <b>그 양도계약의 이행을 구하는 소에서 결론이 달라질 수 있다</b>는 구조를 보여 주었습니다.</p>
+    <p><b>⑨ 그래서 판단 기준은 이것입니다.</b> <b>전속관할에 걸리는 쟁점이 사건의 중심에 있는지, 부수적 사정인지</b>가 관할 판단을 가릅니다.</p>
+    <p><b>⑩ 실무에서 인정해 온 요건.</b> 한국 법원은 <b>외국 전속관할 합의가 서면 또는 전자적 형태로 체결되고, 당사자가 계약의 의미와 효과를 충분히 인식했으며, 해당 사건이 그 외국 법원에서 실질적인 재판을 받을 수 있는 경우</b>에 이를 유효한 것으로 인정해 왔습니다.</p>
+    <p><b>⑪ 흔들리는 지점 하나 — 인식 가능성.</b> <b>약관에 섞여 있거나 글자 크기와 배치로 눈에 띄지 않게 된 조항</b>은 상대가 그 의미와 효과를 충분히 인식했다고 보기 어렵습니다. <b>개별 서명, 별도 확인, 협상 이력</b>이 이 요건을 좌우합니다.</p>
+    <p><b>⑫ 둘 — 실질적 재판 가능성.</b> <b>지정된 법원에서 실제로 재판을 받을 수 없거나, 비용과 시간이 지나치게 불균형하면</b> 합의의 효력이 문제됩니다. <b>상대 국가의 사법 접근성, 집행 가능성, 언어와 절차 비용</b>이 여기에 놓입니다.</p>
+    <p><b>⑬ 셋 — 전속관할 사항과의 충돌.</b> <b>국내법이 특정 사건을 전속관할로 정하고 있으면</b> 당사자의 합의로 그 관할을 다른 나라로 옮길 수 없습니다. <b>국제사법 제8조가 세 번째 예외로 정한 부분</b>입니다.</p>
+    <p><b>⑭ 넷 — 공서양속과 강행규정.</b> 외국법을 준거법으로 정해도 <b>그 적용이 한국의 사회질서에 명백히 어긋나면 국제사법 제23조에 따라 적용이 거부됩니다</b>. <b>국내 강행규정과의 충돌 여부는 계약 체결 전에 점검해야 할 항목</b>이지 분쟁이 난 뒤에 발견할 항목이 아닙니다.</p>
+    <p><b>⑮ 다섯 — 중재와 준거법의 결합.</b> <b>외국법 준거에 외국 중재 조항이 겹치면</b>, 중재판정부가 <b>한국의 강행규정을 어떻게 다룰지가 별도 문제</b>로 남습니다. <b>중재 합의가 있다는 사실이 국내 강행규정의 적용을 자동으로 배제하지 않습니다.</b></p>
+    <p><b>⑯ 여섯 — 통일법 선택의 효과.</b> <b>국제물품매매계약에 관한 통일법</b>을 선택하면 <b>국내법 적용이 배제되는 결과</b>가 생깁니다. 기존에 익숙한 국내법 기준으로 계약을 운영해 온 조직에는 <b>실무 부담이 옮겨옵니다</b>.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>준거법·관할 조항 검토 체크포인트</h2>
+    <ul class="points">
+      <li><b>분리</b> — 준거법, 관할, 중재를 각각 별도 항목으로 나눠 표로 정리합니다. 각 칸에는 적용 법, 판단 기관, 판단 언어, 예상 기간, 예상 비용을 적습니다.</li>
+      <li><b>대조</b> — 이행지, 당사자 소재, 지급 통화, 자산 소재를 확인해 분쟁이 실제로 어디에서 다퉈질지 추정합니다. 조항과 이행 실태가 동떨어져 있으면 <b>승소해도 회수 비용이 판결 이익을 넘는 구조</b>가 만들어집니다.</li>
+      <li><b>공서</b> — 쟁점이 국내 전속관할 사항에 닿는지, <b>국제사법 제23조</b>가 문제될 만한 조항이 계약 안에 있는지 확인합니다.</li>
+      <li><b>관할</b> — <b>국제사법 제8조</b>의 세 가지 무효 사유에 해당하는지 검토합니다.</li>
+      <li><b>판례</b> — <b>대법원 2009다19093</b> 판결이 보여준 것처럼 주된 쟁점이 어디에 있는지에 따라 결론이 달라지므로, 쟁점 목록을 먼저 확정합니다.</li>
+      <li><b>인식</b> — 서면 또는 전자적 형태로 체결되고 상대가 의미와 효과를 인식했다는 점이 기록으로 남아야 합니다. 개별 확인 서명, 조항 설명 이력, 협상 메일을 보관합니다.</li>
+      <li><b>비용</b> — 승소 후 회수 비용과 기간을 계산해 협상 우선순위를 정합니다. 준거법, 관할, 중재지를 한꺼번에 바꾸려 하면 협상이 결렬됩니다. 어느 항목이 실질적 비용을 만드는지 계산하고, 나머지는 문서화·절차 비용을 낮추는 조건으로 교환합니다.</li>
+    </ul>
+    <div class="callout"><b>핵심.</b> <b>준거법과 관할은 서로 다른 일을 합니다.</b> 준거법을 외국법으로 정해도 <b>그 적용이 한국의 사회질서에 명백히 어긋나면 국제사법 제23조에 따라 거부</b>됩니다. 그리고 <b>전속관할에 걸리는 쟁점이 사건의 중심에 있는지</b>가 관할 판단을 가릅니다(대법원 2009다19093).</div>
+  </section>
+
+  <section class="checklist">
+    <h2><span class="num">4</span>그래서, 지금 해야 할 일</h2>
+    <p style="margin-bottom:16px;">계약 체결 전에 세 칸을 나눠 확인하십시오.</p>
+    <ol>
+      <li><b>① 분리</b> — 준거법, 관할, 중재를 각각 별도 항목으로 나눠 표로 정리합니다.</li>
+      <li><b>② 대조</b> — 이행지·당사자 소재·자산 소재와 조항이 어긋나는지 확인합니다.</li>
+      <li><b>③ 공서</b> — 국제사법 제23조가 문제될 조항이 계약 안에 있는지 점검합니다.</li>
+      <li><b>④ 관할</b> — 국제사법 제8조의 세 가지 무효 사유에 해당하는지 검토합니다.</li>
+      <li><b>⑤ 판례</b> — 대법원 2009다19093 판결의 요건에 비추어 쟁점의 중심을 확정합니다.</li>
+      <li><b>⑥ 인식</b> — 서면·전자적 형태와 인식 가능성을 기록으로 남깁니다.</li>
+      <li><b>⑦ 비용</b> — 승소 후 회수 비용과 기간을 계산해 협상 우선순위를 정합니다.</li>
+    </ol>
+  </section>
+
+  <div class="closing">로펌 머스트노우 · 이 안내는 일반적인 법률 정보이며, 구체적 사안에 대한 법률 자문을 대체하지 않습니다.</div>
+
+</div>
+</body>
+</html>
