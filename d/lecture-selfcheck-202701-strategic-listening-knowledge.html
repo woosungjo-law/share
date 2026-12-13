@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-29 | 법무팀의 전략적 경청 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-29 · 법무팀의 전략적 경청</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀 실무자·팀장 대상</div>
+    <p>법무팀은 하루에 여섯 자리에서 듣습니다. 경청을 태도가 아니라 정보 획득·위험 탐지·합의 설계 수단으로 봅니다. "들었는데 못 들은" 것을 탐지하는 판단 기준을 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: 4층 청취 프레임 + M1(사업부)·M2(경영진)·M3(직원·신고자)·M4(거래상대방)·M5(외부 로펌)·M6(수사·규제기관). 기준일 2026-12-04. 모든 사례는 가상이며 특정 사건 조언이 아닙니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'프레임',q:'요청·보고·면담을 들을 때 청취 로그에 무엇을 남겨야 하는가?',
+ opts:['결론만 메모한다','말한 것·원하는 것·말하지 않은 것·남는 것의 4층으로 나눠 적는다. 표면 요청 뒤의 이슈, 위험 신호, 그리고 기록이 사후에 무엇이 되는지(증거·신고 전환)를 함께 남긴다','상대방 말을 그대로 받아 적기만 한다','내 기억에 의존한다'],
+ fb:['결론만 적으면 위험 신호를 놓친다.','정답. 4층 청취(말한 것·원하는 것·말하지 않은 것·남는 것)로 나눠 적는다. 층4 "남는 것"이 기록이 증거·신고로 전환되는 지점이다.','받아 적기만 하면 이면을 놓친다.','기억은 사라진다.'],
+ ans:1,gap:'"결론만"·"받아 적기만"·"기억 의존"은 말하지 않은 것과 기록의 법적 전환(층4)을 놓친다.',
+ tool:'프레임 청취 로그 양식(4층)'},
+{id:'a2',m:'M1 사업부',q:'사업부가 변호사법상 비밀 보호를 기대하며 "이 대화를 법률 자문으로 남겨 달라"고 한다. 옳은 판단은?',
+ opts:['"법률 자문"이라고 표기하면 보호된다','변호사법 제26조의 보호 주체는 변호사(전직 포함)다. 변호사 자격 없는 법무 담당자와의 대화는 문언상 그 주체가 아닐 수 있다. 보호 여부는 표기가 아니라 실질에 달린다. 제26조의2(비밀유지권)는 2027-02-20 시행 예정으로 강의 시점엔 미시행이고, 사내 적용은 아직 정립되지 않았다','어떤 대화든 다 보호된다','표기를 안 하면 보호가 안 된다'],
+ fb:['"법률 자문" 도장이 보호를 만들지 않는다.','정답. 제26조 주체는 변호사다(aha 3·4). 법무 담당자 대화는 문언상 대상이 아닐 수 있다. 제26조의2는 2027-02-20 시행 예정(강의 시점 미시행), 사내 적용은 판례·해석 미확인이다. 2024모730은 형사사건 변호인 자문에 관한 판시다.','모든 대화가 보호되지는 않는다.','표기만으로 보호가 갈리지 않는다 — 실질이 기준이다.'],
+ ans:1,gap:'"표기하면 보호"·"모두 보호"·"표기 안 하면 불보호"는 보호 주체·실질 요건과 제26조의2 시행 시점을 놓친다.',
+ tool:'M1 되묻기 문장 카드'},
+{id:'a3',m:'M2 경영진',q:'대표가 "그래서 해도 되나요, 안 되나요?"라고 묻는다. 어떻게 보고해야 하는가?',
+ opts:['결론만 명확히 말한다','경영진이 원하는 것은 결론 하나가 아니라 감수 가능한 위험의 경계다. 결론 먼저 → 전제 → 한계 → 되묻기로 위험 수용선을 확인하고, 전제·한계를 서면에 남긴다','판례를 인용해 단정한다','전제는 굳이 말하지 않는다'],
+ fb:['결론만 주면 판단 기준을 잃는다.','정답. 경영진은 감수선을 원한다(aha 13). 결론+전제+한계+되묻기, 그리고 서면은 이후 책임 판단의 입증 자료가 된다. 이사 책임·경영판단 판례는 미검증이라 인용하지 않는다.','미검증 판례 인용은 위험하다.','전제 없는 보고는 한쪽 귀만 가진 보고다.'],
+ ans:1,gap:'"결론만"·"판례 단정"·"전제 생략"은 감수선 확인과 전제·한계의 서면화를 놓친다.',
+ tool:'M2 결론+전제+한계 1페이지'},
+{id:'a4',m:'M3 직원·신고자',q:'직원이 괴롭힘을 이야기하며 "신고는 안 할 거예요"라고 한다. 조사 의무는 어떻게 되는가?',
+ opts:['신고하지 않으니 조사 의무는 없다','신고 의사가 없어도 들은 순간이 "인지"가 될 수 있다. 근로기준법 제76조의3 제2항은 신고 접수 또는 인지 시 지체 없이 객관적 조사를 요구한다. 행정해석상 인지는 사규상 고충처리 담당 등이 사회통념상 객관적으로 인식할 수 있는 정도면 족하다. 사규상 담당 여부가 갈림길이다','무조건 형사고소한다','기록을 남기지 않는다'],
+ fb:['신고 의사가 없어도 인지가 될 수 있다.','정답. 들은 순간이 인지가 될 수 있고 조사 의무가 발생할 수 있다(aha 1·8, 근로기준법 제76조의3②). 인지는 사규상 고충처리 담당이 사회통념상 객관적 인식 가능 정도면 족하다(근로기준정책과-1001). 법무팀 귀속은 사규상 담당 여부에 달려 단정하지 않는다. 공익신고면 제12조①로 신고자 정체(추정 가능 정보 포함)를 보호한다.','무조건 고소는 순서가 아니다.','기록을 안 남기면 대응이 사라진다.'],
+ ans:1,gap:'"신고 없으면 의무 없음"·"무조건 고소"·"기록 안 함"은 인지에 의한 조사 의무와 신고자 보호를 놓친다.',
+ tool:'M3 접수 면담 스크립트·기록 동의 안내'},
+{id:'a5',m:'M3 기록',q:'면담을 녹음하려 한다. 통신비밀보호법상 옳은 것은?',
+ opts:['어떤 대화든 녹음해도 된다','내가 대화 당사자로서 참여한 대화를 녹음하는 것은 통신비밀보호법 제3조 위반이 아니다. 그러나 대화에 원래 참여하지 않은 제3자의 녹음은 금지되고 1년 이상 10년 이하 징역 대상이다. 불법감청 내용은 재판·징계 증거로 쓸 수 없다','녹음은 모두 위법이다','제3자가 녹음해도 된다'],
+ fb:['아무 대화나 녹음할 수 있는 것은 아니다.','정답. 내가 참여한 대화의 녹음은 제3조 위반이 아니다(2006도4981). 제3자의 녹음은 금지되고 1년 이상 10년 이하 징역 대상이다(통비법 제3조·제14조·제16조①). 불법감청 내용은 재판·징계 증거로 쓸 수 없다(제4조).','내 참여 대화 녹음은 위법이 아니다.','제3자 녹음은 처벌 대상이다.'],
+ ans:1,gap:'"모두 가능"·"모두 위법"·"제3자 가능"은 참여 대화와 제3자 녹음의 구분, 처벌·증거사용 금지를 놓친다.',
+ tool:'M3 기록 동의 안내문'},
+{id:'a6',m:'M4 거래상대방',q:'협상 중 상대방이 "내부적으로 다른 공급처가 있다"고 흘린다. 어떻게 들어야 하는가?',
+ opts:['그냥 흘려듣는다','상대가 흘린 말은 전략 자료이자 증거다. 입장이 아니라 이익·양보 신호로 듣고 원문·맥락·출처·공개 범위를 기록한다. 내가 참여한 대화의 메모·녹음은 통비법 위반이 아니지만 제3자 누설은 별도 위험이다','상대방 말을 전부 믿는다','무조건 NDA 위반이라고 항의한다'],
+ fb:['흘린 말을 놓치면 전략을 잃는다.','정답. 흘린 한 마디는 전략 자료이자 증거다(aha 15). 이익·양보 신호로 듣고 원문·맥락·출처·공개 범위를 기록한다. 참여 대화 녹음은 통비법 위반이 아니다(2006도4981), 제3자 누설은 별도다. 교섭 단계 법리는 판시 미열람이라 단정하지 않는다.','전부 믿는 것도 답이 아니다.','항의만으로는 전략이 되지 않는다.'],
+ ans:1,gap:'"흘려듣기"·"전부 신뢰"·"무조건 항의"는 흘린 말의 전략·증거 가치와 출처·범위 기록을 놓친다.',
+ tool:'M4 협상 청취 로그·메모 규칙'},
+{id:'a7',m:'M5 외부 로펌',q:'외부 로펌 의견서를 받았다. 어디부터 읽어야 하는가?',
+ opts:['결론부터 읽는다','"회사가 제공한 사실을 전제로 한다"처럼 "가정한다"로 시작하는 문장부터 읽는다. 어떤 사실을 제공했고 무엇이 빠졌는지, 전제·한계 문장을 확인해 누가 무엇을 확인했는지 기록한다','결론만 있으면 충분하다','로펌에 다 맡기면 된다'],
+ fb:['결론보다 전제·가정이 먼저다.','정답. 의견서는 "가정한다"로 시작하는 문장부터 읽는다(aha 10). 제공 사실·누락 가능 사실·전제·한계를 확인하고 기록한다. 책임 분배 법리는 미검증이라 실무로만 다룬다.','결론만으로는 전제를 놓친다.','위임해도 확인 책임은 남는다.'],
+ ans:1,gap:'"결론부터"·"결론만"·"다 맡김"은 의견서의 전제·가정·한계를 먼저 읽어야 한다는 점을 놓친다.',
+ tool:'M5 의견서 전제·가정 체크표'},
+{id:'a8',m:'M6 수사·규제기관',q:'수사관이 "참고인이니 편하게 말씀하세요"라고 한다. 무엇을 먼저 확인해야 하는가?',
+ opts:['편하게 진술한다','조사에서 가장 먼저 들어야 할 것은 질문이 아니라 "내가 어떤 신분인가"다. 현행 형사소송법 제244조의3·제243조의2는 신문 전 진술거부권 고지·변호인 참여를 규정하고 그 주체는 사법경찰관이다. 신분·질문 범위·서명 전 읽기를 확인한다','신분은 상관없다','무조건 진술을 거부한다'],
+ fb:['신분 확인 없이 진술하면 위험하다.','정답. 먼저 "내가 어떤 신분인가"를 확인한다(aha 11·9). 현행 형사소송법 제244조의3·제243조의2는 신문 전 진술거부권 고지·변호인 참여를 규정하고 주체는 사법경찰관이다(검사 조사 규정은 미확인). 신분·질문 범위·서명 전 읽기를 확인한다.','신분이 핵심이다.','무조건 거부는 답이 아니다.'],
+ ans:1,gap:'"편하게 진술"·"신분 무관"·"무조건 거부"는 신분 확인(참고인/피의자)·질문 범위·서명 전 읽기를 놓친다.',
+ tool:'M6 질문 의도 메모 카드·직원 안내문'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='전략적 경청의 판단 기준을 잘 갖추고 있습니다. 이면 읽기·인지·녹음 경계·신분 확인이 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 인지의 조사 의무, 참여 대화 녹음, 신분 확인을 보완하세요.';}else{summary='기본 판단 기준 확인이 필요합니다. 표면 요청 뒤의 이슈와 "남는 것"의 법적 전환부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 최근 받은 요청 1건을 4층 청취 로그로 분해해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
