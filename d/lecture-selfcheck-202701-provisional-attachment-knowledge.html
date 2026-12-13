@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-28 | 가압류의 모든 것 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-28 · 가압류의 모든 것</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무+재무·채권관리·영업관리·구매 대상</div>
+    <p>가압류는 채권자의 무기이기만 한 도구가 아닙니다. 채권자·채무자·제3채무자·거래 상대방 네 자리에서 같은 도구를 만납니다. 신청 요령부터 "그 뒤 3년"까지 판단 기준을 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: M1(정체·효력)·M2(피보전권리·금액)·M3(대상·2주·압류금지)·M4(담보)·M5(제소·3년·이의)·M6(제3채무자·도산). 기준일 2026-12-04 현행. 모든 사례는 가상이며 특정 사건의 법률의견이 아닙니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'M1',q:'영업팀이 "거래처 부동산에 가압류를 걸었으니 받은 거나 마찬가지"라고 보고한다. 옳은 판단은?',
+ opts:['가압류를 걸면 그 금액만큼 확정적으로 받은 것이다','가압류는 금전채권 집행을 보전하기 위해 재산을 묶는 것이다. 우선변제권이 없고, 받으려면 본안소송·집행권원·본집행이 따로 필요하다','가압류하면 채무자가 자동으로 돈을 낸다','가압류는 가처분과 같은 것이다'],
+ fb:['묶은 것과 받은 것은 다르다.','정답. 가압류는 묶는 것이지 받는 것이 아니다(aha 1). 우선변제권이 없고, 받기까지 본안·집행권원·본집행 3관문이 있다. 법무팀은 채권자·채무자·제3채무자·거래상대방 네 자리에서 같은 도구를 만난다(aha 2). 가압류와 가처분은 구별된다.','자동 지급은 없다.','가압류와 가처분은 다르다.'],
+ ans:1,gap:'"받은 거나 마찬가지"·"자동 지급"·"가처분과 같다"로 보면, 가압류가 묶는 것이고 우선변제권이 없다는 점을 놓친다.',
+ tool:'M1 네 자리 지도·가압류·가처분 비교표'},
+{id:'a2',m:'M2',q:'청구금액을 산정할 때 "넉넉히 잡는 게 안전하다"는 말, 맞는가?',
+ opts:['넉넉히 잡을수록 안전하다','안전하지 않다. 본안 패소가 확정되면 집행채권자의 고의·과실이 추정되고, 진정 채권액보다 지나치게 과다한 가압류는 피보전권리가 없는 부분 범위에서 특히 그렇다. 입증 가능한 원금을 기준으로 잡고 지연손해금은 따로 기재한다','금액은 아무렇게나 잡아도 된다','적게 잡을수록 좋다'],
+ fb:['부풀리면 책임이 추정된다.','정답. 금액을 부풀리면 책임이 추정된다(aha 3). 본안 패소 확정 시 고의·과실이 추정되고, 과다 부분 범위에서 특히 그렇다(2020다242935). 입증 가능한 원금 기준·지연손해금 별도·불확실 항목 분리. 책임제한 여지는 있으나 사실심 전권이다.','아무렇게나 잡으면 위험하다.','적게 잡는 것도 정답은 아니다 — 근거대로 잡는다.'],
+ ans:1,gap:'"넉넉히"·"아무렇게나"·"적게"는 본안 패소 시 고의·과실 추정과 과다 부분 책임을 놓친다.',
+ tool:'M2 청구금액 산정표·소명 체크표'},
+{id:'a3',m:'M3',q:'가압류 결정은 받았는데 집행을 미루다 2주를 넘겼다. 어떻게 되는가?',
+ opts:['결정은 시간이 지나도 유효하니 나중에 집행하면 된다','재판이 고지된 날부터 2주를 넘기면 집행할 수 없다. 결정을 받으면 2주 달력부터 잡는다','1개월 안에만 하면 된다','집행은 채무자에게 송달한 뒤에만 가능하다'],
+ fb:['2주를 넘기면 집행이 막힌다.','정답. 결정 고지일부터 2주를 넘기면 집행할 수 없다(aha 4, 민사집행법 제291·292조). 결정을 받으면 2주 달력부터 잡는다. 채무자 송달 전에도 집행할 수 있다.','1개월은 틀렸다.','송달 전에도 집행 가능하다.'],
+ ans:1,gap:'"나중에"·"1개월"·"송달 후에만"은 고지일부터 2주 집행 기한과 송달 전 집행 가능성을 놓친다.',
+ tool:'M3 결정 수령 즉시 쓰는 2주 달력'},
+{id:'a4',m:'M3',q:'예금에 가압류를 거는데, 자연인의 예금은 어떻게 되는가?',
+ opts:['예금은 전액 다 묶인다','자연인의 소액 예금·생계비계좌·급여 1/2 등은 압류금지이고 가압류에도 준용된다. 개인별 잔액 250만 원 이하 예금 등이 보호되는데, 이 기준은 2026-02-01부터 시행 중이며 신청 접수 시점이 기준이다','법인도 생계비 보호를 받는다','250만 원 기준은 2027-01-01부터 시행된다'],
+ fb:['예금이 다 묶이지는 않는다.','정답. 자연인의 소액 예금·생계비계좌·급여 1/2은 압류금지이고 가압류에 준용된다(aha 5). 개인별 250만 원 이하 예금 보호는 2026-02-01부터 시행 중이고 신청 접수 시점이 기준이다(법률AI의 "2027-01-01 상향" 설명은 오류).','법인 생계비 보호는 없음이 조문 구조상 재확인 대상이다.','"2027-01-01 시행"은 오류다 — 이미 2026-02-01부터 시행 중.'],
+ ans:1,gap:'"전액 다 묶임"·"법인도 보호"·"2027-01-01 시행"은 압류금지 준용과 250만 원의 시행·접수 시점 기준을 놓친다.',
+ tool:'M3 대상별 압류금지 점검표'},
+{id:'a5',m:'M4',q:'본안소송이 계속 중인데, 가압류가 취소되자 담보금을 바로 회수할 수 있는가?',
+ opts:['가압류가 취소됐으니 담보금을 바로 돌려받는다','본안소송이 계속 중이면 가압류가 이의 등으로 취소돼도 "소송이 완결된 뒤"가 아니어서 담보취소가 막힌다. 본안이 확정돼야 소송 완결이다. 담보는 비용이 아니라 회수할 채권이다','담보금은 영영 못 받는다','담보는 처음부터 필요 없다'],
+ fb:['본안 계속 중이면 담보취소가 막힌다.','정답. 본안이 계속 중이면 가압류가 취소돼도 "소송 완결"이 아니어서 담보취소가 막힌다(aha 6, 2009마1073 전원합의체). 본안 확정이 소송 완결이다. 담보는 회수할 채권이다.','영영 못 받는 것은 아니다.','담보가 필요 없는 것이 아니다.'],
+ ans:1,gap:'"바로 회수"·"영영 불가"·"담보 불필요"는 본안 계속 중 담보취소 제한과 담보의 회수 채권 성격을 놓친다.',
+ tool:'M4 담보 설계표·담보회수 로드맵'},
+{id:'a6',m:'M5',q:'가압류 집행 후 3년이 지났다. "3년이면 자동으로 풀린다"는 말, 맞는가?',
+ opts:['3년이 지나면 자동으로 풀린다','3년간 본안의 소를 제기하지 않으면 취소를 신청할 수 있는 사유가 된다. 자동 소멸이 아니고, 방치하면 보전도 시효도 잃는다. 집행일+3년을 달력에 넣는다','3년이 지나도 아무 영향 없다','3년이 지나면 채권 자체가 소멸한다'],
+ fb:['자동 소멸이 아니다.','정답. 3년 미제소는 취소를 신청할 수 있는 사유다(aha 7, 민사집행법 제288조). 자동 소멸이 아니고, 방치하면 보전도 시효도 잃는다. 집행일+3년을 달력에 넣는다.','영향이 크다.','채권이 자동 소멸하는 것이 아니다.'],
+ ans:1,gap:'"자동으로 풀림"·"영향 없음"·"채권 소멸"은 3년이 취소 신청 사유이고 방치하면 보전·시효를 잃는다는 점을 놓친다.',
+ tool:'M5 가압류 관리 달력'},
+{id:'a7',m:'M5',q:'채무자가 가압류에 이의신청을 했다. 집행이 멈추는가?',
+ opts:['이의신청을 하면 집행이 자동으로 멈춘다','이의신청은 집행을 정지하지 않는다. 멈추려면 취소 결정이나 해방공탁 같은 다른 길이 필요하다','이의신청 대신 아무것도 못 한다','이의신청만 하면 가압류가 취소된다'],
+ fb:['이의신청은 집행을 멈추지 않는다.','정답. 이의신청은 집행을 정지하지 않는다(aha 8, 민사집행법 제283조). 멈추려면 취소 결정·해방공탁 같은 다른 길이 필요하다.','다른 길이 있다.','이의만으로는 취소되지 않는다.'],
+ ans:1,gap:'"이의로 자동 정지"·"아무것도 못 함"·"이의면 취소"는 이의신청이 집행을 정지하지 않는다는 점과 해방공탁 등 대안을 놓친다.',
+ tool:'M5 채무자 대응 순서도·해방공탁'},
+{id:'a8',m:'M6',q:'거래처(채무자)에 줄 대금에 제3자 가압류가 걸렸다. 제3채무자인 우리 회사는 "내 돈이 아니니 그냥 주면 된다"고 한다. 옳은가?',
+ opts:['내 돈이 아니니 그냥 채무자에게 주면 된다','가압류가 걸려도 채무는 면해지지 않는다. 임의 지급은 가압류채권자에게 대항 못 하고, 이행기가 오면 지체책임 위험이 있다. 공탁하면 집행공탁으로 전환될 수 있다. 상계하려면 가압류 효력 발생 당시 상계적상이어야 한다','가압류가 걸리면 채무가 사라진다','무조건 공탁만 하면 된다'],
+ fb:['"내 돈 아니다"가 함정이다.','정답. 가압류가 걸려도 채무는 면해지지 않는다(aha 9·10). 임의 지급은 가압류채권자에게 대항 못 하고(이중지급 위험), 이행기 도래 시 지체책임 위험이 있다. 공탁은 집행공탁으로 전환될 수 있다. 상계는 가압류 효력 발생 당시 상계적상이어야 한다(민법 제498조).','채무는 사라지지 않는다.','공탁 외에 이행기·상계 검토가 있다.'],
+ ans:1,gap:'"내 돈 아니다"·"채무 소멸"·"공탁만"은 임의지급 대항 불가·지체 위험·공탁 전환·상계 시점을 놓친다.',
+ tool:'M6 제3채무자 대응표·상계 가능·불가 사례'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='가압류의 판단 기준을 잘 갖추고 있습니다. 묶음≠받음·금액 책임·2주·담보·3년·제3채무자 인식이 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 2주 집행, 압류금지, 담보취소, 3년 미제소, 제3채무자 함정을 보완하세요.';}else{summary='기본 판단 기준 확인이 필요합니다. "묶었다 ≠ 받았다"는 관점부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 가압류 1건을 대상·금액·2주·3년 달력으로 정리해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
