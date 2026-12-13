@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>법무팀-30 | AI 활용 계약서 검토 — 지식·판단 자가점검</title>
+<style>
+  *{box-sizing:border-box}body{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;margin:0;padding:0;background:#f5f7fa;color:#1f2937;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  .wrap{max-width:430px;margin:0 auto;padding:16px}button{cursor:pointer;font:inherit;border:none;border-radius:8px;background:#111827;color:#fff;padding:12px 18px;font-size:16px;min-height:44px}button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}button.secondary{background:#e5e7eb;color:#111827}
+  .card{background:#fff;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}h1{font-size:20px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px;color:#374151}
+  p{margin:0 0 10px}.small{font-size:14px;color:#6b7280}.progress{height:4px;background:#e5e7eb;border-radius:2px;margin:12px 0;overflow:hidden}.progress .bar{height:100%;background:#2563eb;width:0%;transition:width .3s}
+  ul{margin:8px 0;padding-left:20px}li{margin:6px 0}
+  label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}input[type=radio]{margin-right:8px}.opt{display:flex;align-items:center;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0;background:#fff}input[type=radio]:checked+.opt{border-color:#2563eb;background:#eff6ff}.opt .txt{flex:1}
+  .note{background:#f3f4f6;border-radius:8px;padding:10px 14px;font-size:14px;margin:10px 0}.err{color:#dc2626;font-size:13px;margin:6px 0;display:none}
+  .btns{display:flex;gap:8px;margin-top:14px}.hide{display:none}
+  .result{background:#fff;border-radius:12px;padding:20px} .result h3{font-size:17px;margin:0 0 10px} .gap{background:#fef3c7;border-left:4px solid #d97706;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0} .ok{background:#dcfce7;border-left:4px solid #16a34a;padding:10px 14px;margin:10px 0;border-radius:0 8px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="intro" class="card">
+    <h1>법무팀-30 · AI 활용 계약서 검토</h1>
+    <div class="small">지식·판단 기준 자가점검 · 약 5~7분 · 법무팀 실무자·팀장·사내변호사 대상</div>
+    <p>AI에게 계약서 전체를 맡기는 법이 아닙니다. AI가 조항·차이·위험 신호를 찾아 검토 메모를 만들게 하고, 법무팀이 거래 사실·특별법·우선순위·최종 결정을 검증하는 절차를 점검해 보세요.</p>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="small" id="prog">0 / 8 문항</p>
+    <button id="start">시작하기</button>
+    <div class="note" style="margin-top:12px">강의 안내: M1(AI 검토 워크플로)·M2(국문 일반 조항)·M3(특별법 신호)·M4(영문 구조)·M5(영문 주요 조항)·M6(통합). 기준일 2026-12-08. 검증 부분 완료 상태 — 특별법 적용·외국법 결론은 확인 보류 항목이 있습니다.</div>
+  </div>
+
+  <div id="quiz" class="hide">
+    <h2 id="qtitle">질문 1 / 8</h2>
+    <p id="qtext"></p>
+    <div id="opts"></div>
+    <div id="err" class="err">하나를 선택해 주세요.</div>
+    <div class="btns"><button class="secondary" id="prev">이전</button><button id="next">다음</button></div>
+  </div>
+
+  <div id="result" class="hide result">
+    <h2 id="rtitle">점검 결과</h2>
+    <p id="rsummary"></p>
+    <div id="rgaps"></div>
+    <div id="radvice"></div>
+    <div class="btns" style="margin-top:16px"><button class="secondary" id="restart">다시 시작</button></div>
+  </div>
+</div>
+<script>
+const Q=[
+{id:'a1',m:'M1',q:'사업부가 계약서 파일을 주며 AI에게 "검토해줘"라고만 입력하려 한다. 옳은 접근은?',
+ opts:['"검토해줘"로 충분하다','"검토해줘"는 업무 범위가 아니다. 거래 목적·회사 기준(플레이북)·확인할 조항·출력 형식을 먼저 정해야 검수 가능한 결과가 나온다. 입력 허용 여부도 먼저 판단한다','AI가 알아서 다 한다','무조건 반대한다'],
+ fb:['범위 없는 지시는 검수 불가다.','정답. "검토해줘"는 업무 범위가 아니다(aha 1). 거래 목적·회사 기준·확인 조항·출력 형식을 주어야 검수 가능하다. 입력 허용 여부(상대방 NDA·개인정보·영업비밀)를 먼저 정한다.','AI가 범위를 대신 정하지 않는다.','무조건 반대는 활용이 아니다.'],
+ ans:1,gap:'"검토해줘"·"알아서"·"무조건 반대"는 범위·기준·출력 형식 지정과 입력 허용 판단을 놓친다.',
+ tool:'M1 공통 AI 검토 워크플로·출력 스키마'},
+{id:'a2',m:'M1',q:'AI가 "중요한 문제 없음"이라고 답했다. 이것으로 검토가 끝났다고 볼 수 있는가?',
+ opts:['AI가 문제없다 했으니 끝났다','끝나지 않았다. AI가 찾지 못한 공백(누락된 별첨·정의·변경합의)은 "문제 없음" 결과에 나타나지 않을 수 있다. 원문 대조와 정해진 검수 기록이 있어야 한다. AI가 놓치지 않았다는 증거는 AI의 자기확신이 아니다','AI 말을 그대로 믿는다','무조건 다시 돌린다'],
+ fb:['"문제없음"이 검토 완료는 아니다.','정답. AI가 찾은 위험만큼 못 찾은 공백도 본다(aha 2). 누락·정의·변경합의는 "문제 없음"에 나타나지 않을 수 있다. 증거는 원문 대조와 검수 기록이다.','자기확신은 증거가 아니다.','재실행만으로는 공백이 메워지지 않는다.'],
+ ans:1,gap:'"AI 문제없음=끝"·"그대로 신뢰"·"무조건 재실행"은 AI가 못 찾은 공백과 원문 대조·검수 기록의 필요를 놓친다.',
+ tool:'M1 검토표(원문/위치/쟁점/근거/추가질문/수정안/사람 판정)'},
+{id:'a3',m:'M1 도구·데이터',q:'"기업용 AI니까 안전하다"며 계약서(고객 개인정보 포함)를 입력하라고 한다. 어떻게 판단하는가?',
+ opts:['기업용이면 그대로 입력한다','이름으로 안전도를 판단하지 않는다. 보관·학습·재위탁·접근·삭제·국외처리 조건을 확인한다. 개인정보가 섞이면 처리위탁(개인정보 보호법 제26조)·국외 이전(제28조의8)·안전조치(제29조) 문제가 별도로 열린다','무료 도구만 위험하다','입력만 안 하면 된다'],
+ fb:['"기업용"이라는 이름이 안전을 보장하지 않는다.','정답. 공개형·기업용·전용은 이름으로 판단하지 않는다(aha 8). 보관·학습·재위탁·접근·삭제·국외처리를 확인한다. 개인정보가 섞이면 위탁(제26조)·국외 이전(제28조의8)·안전조치(제29조)가 별도로 열린다.','무료/유료로 안전이 갈리지 않는다.','다른 사람이 입력하면 같은 문제가 난다.'],
+ ans:1,gap:'"기업용이라 안전"·"무료만 위험"·"내가 안 하면 됨"은 보관·학습·재위탁·국외처리 확인과 개인정보 별도 규율을 놓친다.',
+ tool:'M1 입력 허용 점검 체크리스트'},
+{id:'a4',m:'M2 국문 일반',q:'국문계약 검토에서 가장 놓치기 쉬운 것은?',
+ opts:['조항 하나의 문장 품질만 본다','조항 하나의 문장 품질보다 계약 전체에서 권리·의무가 어떻게 이어지는지 본다. 본문은 검수 완료를 조건으로 하는데 별첨 작업범위에 검수기한이 없는 식의 누락·상충을 따로 찾는다','제목만 확인한다','금액만 본다'],
+ fb:['문장 품질만 보면 연결을 놓친다.','정답. 조항 사이의 권리·의무 연결을 본다(aha 2). 본문/별첨/변경합의/검수/지급/책임한도/종료 후 의무의 누락·상충을 따로 찾는다.','제목만으로는 부족하다.','금액만으로는 위험 구조를 못 본다.'],
+ ans:1,gap:'"문장 품질만"·"제목만"·"금액만"은 조항 간 권리·의무 연결과 본문/별첨 상충을 놓친다.',
+ tool:'M2 조항별 비교표·위험등급 입력 양식'},
+{id:'a5',m:'M3 특별법 신호',q:'문서 제목이 "용역위탁"인데 실제로는 상주 인력 운영 정황이 흩어져 있다. AI 특별법 검토에서 좋은 결과는?',
+ opts:['AI가 "용역이니 하도급법 아님"이라고 결론을 내린다','좋은 출력은 결론보다 질문이다. 파견은 계약 제목보다 실제 지휘명령·업무 편입·인사/근태 권한·수급인 독립 조직을 묻는다. 하도급은 당사자 규모·위탁 유형·작업 전 서면·검수·지급을 묻는다. 적용 결론은 사실 확인·공식 원문·전문 검토 뒤 담당자가 낸다','제목만 보고 넘어간다','무조건 하도급법 적용으로 단정한다'],
+ fb:['결론을 AI에 맡기면 위험하다.','정답. 특별법 탐지의 좋은 출력은 결론이 아니라 질문이다(aha 3·4). 파견은 지휘명령·업무편입·인사/근태·독립 조직을, 하도급은 규모·위탁유형·작업 전 서면·검수·지급을 묻는다. 적용 결론은 사실 확인 뒤 사람이 낸다.','제목만 보면 실질을 놓친다.','문구만으로 단정하는 것도 위험하다.'],
+ ans:1,gap:'"AI가 결론"·"제목만"·"단정"은 특별법 탐지가 결론보다 질문(지휘·실질)이라는 점을 놓친다.',
+ tool:'M3 특별법 신호 매트릭스'},
+{id:'a6',m:'M4 영문 구조',q:'영문계약에서 정의 조항이 "Affiliate"를 넓게 정했는데 본문 의무가 계열사까지 미치는지 불명확하다. 번역만 하면 충분한가?',
+ opts:['번역만 하면 충분하다','자연스러운 번역이 법적 효과의 동일성을 보증하지 않는다. 정의·우선순위·별첨·교차참조·language precedence를 원문과 함께 봐야 한다. 정의어가 본문 의무에 어떻게 연결되는지 확인한다','영문은 읽지 않는다','구글 번역에 맡긴다'],
+ fb:['번역만으로는 부족하다.','정답. 영문계약은 번역 검토만으로 끝나지 않는다(aha 5). 정의·우선순위·별첨·교차참조·언어본 우선순위를 원문과 함께 본다. Affiliate 정의가 본문 의무에 연결되는지 확인한다.','회피는 검토가 아니다.','자동 번역은 법적 동일성 검증이 아니다.'],
+ ans:1,gap:'"번역만"·"안 읽음"·"자동번역"은 정의·우선순위·교차참조·언어본 우선순위 확인을 놓친다.',
+ tool:'M4 bilingual issue list'},
+{id:'a7',m:'M5 영문 국제',q:'영문계약의 준거법이 외국법이고 CISG·Incoterms가 언급된다. AI 검토 결과를 어떻게 다뤄야 하는가?',
+ opts:['AI의 한국어 요약으로 결론을 닫는다','외국법 쟁점은 한국어 요약으로 닫히지 않는다. CISG는 국제물품매매 해당성·배제 여부를, Incoterms는 명시 편입·판본·지정 장소를 질문한다. 외국법 결론은 공식 원문 검증 전까지 보류하고 해당 준거법 검토 경로를 표시한다','CISG·Incoterms는 무시한다','한국법으로 단정한다'],
+ fb:['한국어 요약으로 외국법을 닫을 수 없다.','정답. 외국법 쟁점은 한국어 요약으로 닫히지 않는다(aha 9). CISG 해당성·배제 여부, Incoterms 편입·판본·장소를 질문하고, 외국법 결론은 공식 원문 검증 전까지 보류한다.','무시하면 쟁점을 놓친다.','한국법 단정은 위험하다.'],
+ ans:1,gap:'"한국어 요약으로 닫기"·"무시"·"한국법 단정"은 외국법 보류와 CISG·Incoterms 확인 질문을 놓친다.',
+ tool:'M5 쟁점별 위험·문언·질문·협상 우선순위 표'},
+{id:'a8',m:'M6 통합·기록',q:'AI 검토의 최종 산출물은 무엇이어야 하는가?',
+ opts:['AI가 낸 답변 그대로','AI 답변이 아니라 법무팀이 근거를 확인해 승인한 판단 기록이다. 어떤 원문·버전·회사 기준을 읽고 누가 무엇을 수정·채택했는지 검수 경로를 남긴다. AI 위험등급은 회사의 위험수용도를 대신하지 않는다','AI 위험등급표만','결론 한 줄'],
+ fb:['AI 답변 그대로는 산출물이 아니다.','정답. 최종 산출물은 법무팀이 근거를 확인해 승인한 판단 기록이다(aha 6·7·10). 원문·버전·기준·수정·채택 경로를 남긴다. AI 위험등급은 회사 위험수용도를 대신하지 않는다.','위험등급표만으로는 판단 기록이 아니다.','결론 한 줄은 검수 경로를 잃는다.'],
+ ans:1,gap:'"AI 답변 그대로"·"위험등급표만"·"결론 한 줄"은 검수 경로·사람 승인·기록의 역할을 놓친다.',
+ tool:'M6 1쪽 검토 메모+검수 흔적'}
+];
+let idx=0,sel=[];
+const $=id=>document.getElementById(id);
+function showIntro(){$('intro').classList.remove('hide');$('quiz').classList.add('hide');$('result').classList.add('hide');$('bar').style.width='0%';$('prog').textContent='0 / 8 문항';idx=0;sel=[];}
+function showQ(){const q=Q[idx];$('qtitle').textContent=`질문 ${idx+1} / 8`;$('qtext').textContent=q.q;$('opts').innerHTML=q.opts.map((o,i)=>`<label><input type="radio" name="o" value="${i}"><span class="opt"><span class="txt">${o}</span></span></label>`).join('');$('bar').style.width=((idx)/8*100)+'%';$('prog').textContent=`${idx} / 8 문항`;const r=sel[idx];if(r!==undefined){Array.from($('opts').querySelectorAll('input')).forEach((x,j)=>{if(j===r)x.checked=true;});}$('err').style.display='none';}
+function next(){const radios=Array.from($('opts').querySelectorAll('input'));const v=radios.findIndex(x=>x.checked);if(v<0){$('err').style.display='block';return;}sel[idx]=v;if(idx<Q.length-1){idx++;showQ();}else{finish();}}
+function prev(){if(idx>0){idx--;showQ();}}
+function finish(){let ok=0;Q.forEach((q,i)=>{if(sel[i]===q.ans)ok++;});$('intro').classList.add('hide');$('quiz').classList.add('hide');$('result').classList.remove('hide');$('bar').style.width='100%';$('prog').textContent='8 / 8 문항';
+const pct=Math.round(ok/8*100);$('rtitle').textContent=`점검 결과 — ${ok}개 정답 (${pct}%)`;
+let summary='';if(ok>=6){summary='AI 계약서 검토의 판단 기준을 잘 갖추고 있습니다. 범위 지정·공백 탐지·도구 점검·검수 기록이 강점입니다.';}else if(ok>=3){summary='일부 판단 기준을 놓칠 수 있습니다. 범위 지정, AI가 못 찾은 공백, 특별법 신호=질문, 외국법 보류를 보완하세요.';}else{summary='기본 판단 기준 확인이 필요합니다. "AI 답변이 아니라 검수 경로가 산출물"이라는 관점부터 다시 정리하세요.';}$('rsummary').textContent=summary;
+let gaps='';Q.forEach((q,i)=>{if(sel[i]!==q.ans){gaps+=`<div class="gap"><strong>[빠뜨린 조건] ${q.m}</strong><br>${q.gap}<br><strong>[실무 차이]</strong> 관련 차시에서 ${q.tool}을 연습해 보세요.</div>`;}});$('rgaps').innerHTML=gaps||`<div class="ok">놓친 판단 기준이 없습니다. 응용 과제: 우리 회사 표준계약 1건을 "범위→조항 위치→특별법 질문→사람 판정" 검토표로 정리해 보세요.</div>`;
+let advice='<h3>문항별 해설</h3><ul>';Q.forEach((q,i)=>{const mine=sel[i]!==undefined?Q[i].opts[sel[i]]:'미응답';advice+=`<li><strong>${q.m} Q${i+1}</strong><br>내 응답: ${mine}<br>해설: ${Q[i].opts[Q[i].ans]}<br>${Q[i].fb[Q[i].ans]}</li>`;});advice+='</ul>';$('radvice').innerHTML=advice;}
+$('start').onclick=()=>{$('intro').classList.add('hide');$('quiz').classList.remove('hide');showQ();};
+$('next').onclick=next;$('prev').onclick=prev;$('restart').onclick=showIntro;
+</script>
+</body>
+</html>
