@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>빌려 쓴 물건을 멀쩡히 돌려줬는데 고소한다니, 무엇을 봐야 할까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "빌려 쓴 물건을 멀쩡히 돌려줬는데 고소한다니, 무엇을 봐야 할까?", "myth": "물건이 멀쩡하면 무슨 죄가 되겠는가", "teaser": "망가졌는지가 아니라 쓸모가 해해졌는지, 맡긴 사이였는지가 관문입니다.", "icon": "🔧", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "물건을 어떻게 썼나요?", "why": "본래 용법 안이었는지가 첫 관문이에요.", "options": [{"label": "본래 용법대로 쓰고 이익을 얻었다", "next": "Q2"}, {"label": "용법을 벗어나 손상·고장이 생겼다", "next": "Q2"}, {"label": "숨기거나 상대가 못 쓰게 했다", "next": "Q2"}, {"label": "어떻게 썼는지 정리가 안 됐다", "next": "C"}]}, "Q2": {"text": "빌려 쓴 약속은 어떤 사이였나요?", "why": "맡긴 사이였는지가 두 번째 관문이에요.", "options": [{"label": "위탁받아 점유했고 신임 관계였다", "next": "Q3"}, {"label": "단순 사용 허락에 그쳤다", "next": "Q3"}, {"label": "약속 내용 자체가 분명치 않다", "next": "Q3"}, {"label": "관계를 모르겠다", "next": "C"}]}, "Q3": {"text": "손에는 어떤 기록이 있나요?", "why": "약속·상태·기간이 한 묶음이어야 해요.", "options": [{"label": "약속·기간·상태·수리 내역을 묶어 두었다", "next": "B"}, {"label": "손상 부위·기능 저하 증거가 있다", "next": "A"}, {"label": "주고받은 말을 남기는 중이다", "next": "D"}, {"label": "무엇을 모을지 모르겠다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "효용침해 점검", "title": "쓸모를 해했는지가 쟁점이 될 상황이에요.", "why": "용법을 벗어난 손상·고장이 있다고 답했어요.", "fact": "부수거나 깨뜨리는 행위뿐 아니라 쓸모를 해하는 행위까지 포함된다고 마더는 설명합니다.", "basis": "형법 제366조는 손괴·은닉뿐 아니라 그 밖의 방법으로 효용을 해한 경우도 정합니다.", "caution": "멀쩡하다는 느낌만으로 안심하지 마세요.", "checklist": ["손상 부위·수리 내역을 모으세요.", "사용 기간·돌려준 상태를 적으세요.", "상대가 못 쓴 사정을 날짜별로 남기세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "기록 대조하기", "title": "약속·상태·기간을 대조하며 갈래를 가리는 상황이에요.", "why": "기록을 한 묶음으로 모았다고 답했어요.", "fact": "세 갈래 중 어디에 해당하는지를 사실과 대응시켜 적으라고 마더는 설명합니다.", "basis": "형법 제366조의 손괴·은닉·효용침해 중 어디인지 항목별로 봅니다.", "caution": "두 관문 모두 아니면 민사 이야기로 흐를 수 있어요.", "checklist": ["366조 세 갈래에 사실을 맞춰 적으세요.", "용법 안팎을 나눠 표시하세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "사용·관계 확인", "title": "어떻게 썼고 어떤 사이였는지부터 정리할 상황이에요.", "why": "사용 형태나 약속 관계를 확인하지 못했어요.", "fact": "무단으로 썼다는 하나의 사실을 어떤 죄명으로 읽는지에 따라 대응이 달라진다고 마더는 설명합니다.", "basis": "본래 용법대로 쓴 행위와 효용을 해한 행위는 같은 자리가 아닙니다.", "caution": "감정으로 맞서지 말고 기록으로 대응하세요.", "checklist": ["빌려 쓴 경위·약속을 적으세요.", "사용 기간·돌려준 상태를 모으세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "말 남기기·절차 나누기", "title": "주고받은 말을 남기며 절차를 나눌 상황이에요.", "why": "주고받은 말을 남기는 중이라고 답했어요.", "fact": "고소와 합의, 민사 절차는 기한과 순서가 다르므로 나눠서 알아보라고 마더는 설명합니다.", "basis": "상대 말을 남는 방식으로 남기고 답변을 보관하는 것이 대응의 재료가 됩니다.", "caution": "과거 합의를 사후 문서로 덮어쓰라는 요구는 응하지 마세요.", "checklist": ["말은 남는 방식으로 남기세요.", "새 서명 요구는 날짜·범위를 보고 적으세요."], "disclaimer": "", "cta": ""}, "E": {"grade": "check", "tag": "묶음 목록 확인", "title": "모을 묶음 목록부터 잡아야 하는 상황이에요.", "why": "무엇을 모을지 모르겠다고 답했어요.", "fact": "경위·약속·기간·상태·수리 내역을 한 묶음으로 모으라고 마더는 설명합니다.", "basis": "형법 제366조 세 갈래와 맡긴 사이 여부가 재료이므로, 묶음이 있어야 가려집니다.", "caution": "자료 없이 죄명부터 단정하지 마세요.", "checklist": ["약속·기간·상태를 찾으세요.", "손상·수리 자료를 따로 두세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "빌려 쓴 물건을 멀쩡히 돌려줬는데 고소한다니, 무엇을 봐야 할까?", "myth": "물건이 멀쩡하면 무슨 죄가 되겠는가", "teaser": "망가졌는지가 아니라 쓸모가 해해졌는지, 맡긴 사이였는지가 관문입니다.", "icon": "🔧", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "물건을 어떻게 썼나요?", "why": "본래 용법 안이었는지가 첫 관문이에요.", "options": [{"label": "본래 용법대로 쓰고 이익을 얻었다", "next": "Q2"}, {"label": "용법을 벗어나 손상·고장이 생겼다", "next": "Q2"}, {"label": "숨기거나 상대가 못 쓰게 했다", "next": "Q2"}, {"label": "어떻게 썼는지 정리가 안 됐다", "next": "C"}]}, "Q2": {"text": "빌려 쓴 약속은 어떤 사이였나요?", "why": "맡긴 사이였는지가 두 번째 관문이에요.", "options": [{"label": "위탁받아 점유했고 신임 관계였다", "next": "Q3"}, {"label": "단순 사용 허락에 그쳤다", "next": "Q3"}, {"label": "약속 내용 자체가 분명치 않다", "next": "Q3"}, {"label": "관계를 모르겠다", "next": "C"}]}, "Q3": {"text": "손에는 어떤 기록이 있나요?", "why": "약속·상태·기간이 한 묶음이어야 해요.", "options": [{"label": "약속·기간·상태·수리 내역을 묶어 두었다", "next": "B"}, {"label": "손상 부위·기능 저하 증거가 있다", "next": "A"}, {"label": "주고받은 말을 남기는 중이다", "next": "D"}, {"label": "무엇을 모을지 모르겠다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "효용침해 점검", "title": "쓸모를 해했는지가 쟁점이 될 상황이에요.", "why": "용법을 벗어난 손상·고장이 있다고 답했어요.", "fact": "부수거나 깨뜨리는 행위뿐 아니라 쓸모를 해하는 행위까지 포함된다고 기존 설명은 설명합니다.", "basis": "형법 제366조는 손괴·은닉뿐 아니라 그 밖의 방법으로 효용을 해한 경우도 정합니다.", "caution": "멀쩡하다는 느낌만으로 안심하지 마세요.", "checklist": ["손상 부위·수리 내역을 모으세요.", "사용 기간·돌려준 상태를 적으세요.", "상대가 못 쓴 사정을 날짜별로 남기세요."], "share_summary": "판단 이유: 용법을 벗어난 손상·고장이 있다고 답했어요.\n지금 할 일: 손상 부위·수리 내역을 모으세요. / 사용 기간·돌려준 상태를 적으세요. / 상대가 못 쓴 사정을 날짜별로 남기세요.\n주의: 멀쩡하다는 느낌만으로 안심하지 마세요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "기록 대조하기", "title": "약속·상태·기간을 대조하며 갈래를 가리는 상황이에요.", "why": "기록을 한 묶음으로 모았다고 답했어요.", "fact": "세 갈래 중 어디에 해당하는지를 사실과 대응시켜 적으라고 기존 설명은 설명합니다.", "basis": "형법 제366조의 손괴·은닉·효용침해 중 어디인지 항목별로 봅니다.", "caution": "두 관문 모두 아니면 민사 이야기로 흐를 수 있어요.", "checklist": ["366조 세 갈래에 사실을 맞춰 적으세요.", "용법 안팎을 나눠 표시하세요."], "share_summary": "판단 이유: 기록을 한 묶음으로 모았다고 답했어요.\n지금 할 일: 366조 세 갈래에 사실을 맞춰 적으세요. / 용법 안팎을 나눠 표시하세요.\n주의: 두 관문 모두 아니면 민사 이야기로 흐를 수 있어요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "사용·관계 확인", "title": "어떻게 썼고 어떤 사이였는지부터 정리할 상황이에요.", "why": "사용 형태나 약속 관계를 확인하지 못했어요.", "fact": "무단으로 썼다는 하나의 사실을 어떤 죄명으로 읽는지에 따라 대응이 달라진다고 기존 설명은 설명합니다.", "basis": "본래 용법대로 쓴 행위와 효용을 해한 행위는 같은 자리가 아닙니다.", "caution": "감정으로 맞서지 말고 기록으로 대응하세요.", "checklist": ["빌려 쓴 경위·약속을 적으세요.", "사용 기간·돌려준 상태를 모으세요."], "share_summary": "판단 이유: 사용 형태나 약속 관계를 확인하지 못했어요.\n지금 할 일: 빌려 쓴 경위·약속을 적으세요. / 사용 기간·돌려준 상태를 모으세요.\n주의: 감정으로 맞서지 말고 기록으로 대응하세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "말 남기기·절차 나누기", "title": "주고받은 말을 남기며 절차를 나눌 상황이에요.", "why": "주고받은 말을 남기는 중이라고 답했어요.", "fact": "고소와 합의, 민사 절차는 기한과 순서가 다르므로 나눠서 알아보라고 기존 설명은 설명합니다.", "basis": "상대 말을 남는 방식으로 남기고 답변을 보관하는 것이 대응의 재료가 됩니다.", "caution": "과거 합의를 사후 문서로 덮어쓰라는 요구는 응하지 마세요.", "checklist": ["말은 남는 방식으로 남기세요.", "새 서명 요구는 날짜·범위를 보고 적으세요."], "share_summary": "판단 이유: 주고받은 말을 남기는 중이라고 답했어요.\n지금 할 일: 말은 남는 방식으로 남기세요. / 새 서명 요구는 날짜·범위를 보고 적으세요.\n주의: 과거 합의를 사후 문서로 덮어쓰라는 요구는 응하지 마세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "check", "tag": "묶음 목록 확인", "title": "모을 묶음 목록부터 잡아야 하는 상황이에요.", "why": "무엇을 모을지 모르겠다고 답했어요.", "fact": "경위·약속·기간·상태·수리 내역을 한 묶음으로 모으라고 기존 설명은 설명합니다.", "basis": "형법 제366조 세 갈래와 맡긴 사이 여부가 재료이므로, 묶음이 있어야 가려집니다.", "caution": "자료 없이 죄명부터 단정하지 마세요.", "checklist": ["약속·기간·상태를 찾으세요.", "손상·수리 자료를 따로 두세요."], "share_summary": "판단 이유: 무엇을 모을지 모르겠다고 답했어요.\n지금 할 일: 약속·기간·상태를 찾으세요. / 손상·수리 자료를 따로 두세요.\n주의: 자료 없이 죄명부터 단정하지 마세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "물건이 멀쩡하면 무슨 죄가 되겠는가", "answer": false, "why": "손괴뿐 아니라 물건의 쓸모를 해하는 행위까지 재물손괴죄에 포함돼요."}, {"id": "C2", "statement": "형법 제366조는 물건을 부수거나 깨뜨리는 손괴뿐 아니라 쓸모를 해하는 경우도 다룹니다.", "answer": true, "why": "제366조는 '기타 방법으로 효용을 해한' 자도 처벌한다고 정해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261003-012-dn46.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
