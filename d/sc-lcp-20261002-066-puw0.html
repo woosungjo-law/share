@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>졌던 소송, 청구 이름만 바꾸면 다시 할 수 있을까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "졌던 소송, 청구 이름만 바꾸면 다시 할 수 있을까?", "myth": "청구 이름을 바꾸면 다시 소송할 수 있다", "teaser": "이름이 아니라 그 청구가 어떤 권리에서 나왔는지를 봅니다.", "icon": "🏡", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "앞선 소송과 지금 하려는 청구는 어떤 관계인가요?", "why": "같은 권리에서 나온 표현인지가 막힘 여부를 가려요.", "options": [{"label": "말소청구로 졌고 진정명의회복으로 다시 하려 한다", "next": "Q2"}, {"label": "진정명의회복으로 졌고 말소청구로 다시 하려 한다", "next": "Q2"}, {"label": "전혀 다른 권리(대금·손해배상 등)로 하려 한다", "next": "Q2"}, {"label": "앞선 청구가 무엇이었는지 모르겠다", "next": "C"}]}, "Q2": {"text": "내 소유권과 앞선 판단의 상태는 어떤가요?", "why": "소유권이 살아 있는지, 판단이 어디까지 미치는지가 핵심이에요.", "options": [{"label": "소유권은 내게 있고 판단은 일부만 받았다", "next": "Q3"}, {"label": "시간이 오래 흘렀지만 소유권은 그대로다", "next": "Q3"}, {"label": "소유권을 이미 잃었거나 판단이 확정됐다", "next": "A"}, {"label": "상태를 모르겠다", "next": "C"}]}, "Q3": {"text": "손에 있는 자료는 무엇인가요?", "why": "두 문서를 나란히 놓아야 어긋남이 보여요.", "options": [{"label": "등기부와 앞선 판결문을 나란히 놓고 봤다", "next": "B"}, {"label": "아직 판결문을 펼쳐 보지 않았다", "next": "E"}, {"label": "권리금 같은 별개 손해배상도 함께 보고 있다", "next": "D"}, {"label": "무엇을 모아야 할지 모르겠다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "재소 막힘 점검", "title": "이름을 바꿔도 막힐 가능성이 높아 점검이 필요한 상황이에요.", "why": "소유권을 잃었거나 판단이 확정됐다고 답했어요.", "fact": "같은 권리에서 나온 표현이라면 앞선 판단이 두 번째 소송에도 미친다고 마더는 설명합니다.", "basis": "말소청구와 진정명의회복청구는 같은 방해배제청구권의 표현으로 보아 소송물이 동일하다고 판단됩니다.", "caution": "소유권을 놓치면 청구권도 함께 사라져요.", "checklist": ["앞선 청구서가 어떤 권리를 주장했는지 펼치세요.", "소유권이 아직 내게 있는지 확인하세요.", "문구만 바꾸는 재소를 멈추고 뿌리부터 보세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "권리 뿌리 대조", "title": "두 문서를 대조하며 권리 뿌리를 가리는 상황이에요.", "why": "등기부와 판결문을 나란히 봤다고 답했어요.", "fact": "두 번째 청구서를 쓰기 전에 첫 번째 청구서가 어떤 권리를 주장했는지 봐야 한다고 마더는 설명합니다.", "basis": "법원은 이름이 아니라 그 청구가 어떤 권리에서 나왔는지를 봅니다.", "caution": "뿌리가 같으면 재소는 어려울 수 있어요.", "checklist": ["어긋나는 지점을 표시해 두세요.", "뿌리가 다르면 조건이 달라지는지 보세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "청구·상태 확인", "title": "앞선 청구와 지금 상태를 먼저 확인할 상황이에요.", "why": "앞선 청구나 소유권 상태를 확인하지 못했어요.", "fact": "소유권이 살아 있는 한 청구권도 함께 살아 있다고 마더는 설명합니다.", "basis": "민법 제214조의 방해배제청구권은 물권적 청구권이라 소멸시효가 적용되지 않습니다.", "caution": "시간이 흘렀다고 조바심 내지 마세요.", "checklist": ["앞선 소장과 판결 주문을 찾으세요.", "등기부로 소유권 상태를 보세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "별개 권리 분리", "title": "등기 문제와 손해배상을 나눠 볼 상황이에요.", "why": "별개 손해배상도 함께 보고 있다고 답했어요.", "fact": "권리마다 출발선이 다르다고 마더는 설명합니다.", "basis": "법이 특별히 정한 손해배상은 지체책임이 생기는 때가 따로 정해질 수 있습니다.", "caution": "모든 권리가 언제든 통하는 것은 아니에요.", "checklist": ["등기 청구와 손해배상을 따로 정리하세요.", "기한이 있는 쪽을 달력에 표시하세요."], "disclaimer": "", "cta": ""}, "E": {"grade": "check", "tag": "자료 목록 확인", "title": "펼쳐 볼 자료부터 모아야 하는 상황이에요.", "why": "판결문을 보지 않았거나 무엇을 모을지 모른다고 답했어요.", "fact": "등기부와 앞선 판결문을 나란히 놓고 보라고 마더는 설명합니다.", "basis": "같은 방해배제청구권의 표현인지, 소멸시효가 문제 없는지는 자료가 있어야 가려집니다.", "caution": "자료 없이 이름만 바꿔 내지 마세요.", "checklist": ["앞선 판결문을 확보하세요.", "등기부를 함께 두세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "졌던 소송, 청구 이름만 바꾸면 다시 할 수 있을까?", "myth": "청구 이름을 바꾸면 다시 소송할 수 있다", "teaser": "이름이 아니라 그 청구가 어떤 권리에서 나왔는지를 봅니다.", "icon": "🏡", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "앞선 소송과 지금 하려는 청구는 어떤 관계인가요?", "why": "같은 권리에서 나온 표현인지가 막힘 여부를 가려요.", "options": [{"label": "말소청구로 졌고 진정명의회복으로 다시 하려 한다", "next": "Q2"}, {"label": "진정명의회복으로 졌고 말소청구로 다시 하려 한다", "next": "Q2"}, {"label": "전혀 다른 권리(대금·손해배상 등)로 하려 한다", "next": "Q2"}, {"label": "앞선 청구가 무엇이었는지 모르겠다", "next": "C"}]}, "Q2": {"text": "내 소유권과 앞선 판단의 상태는 어떤가요?", "why": "소유권이 살아 있는지, 판단이 어디까지 미치는지가 핵심이에요.", "options": [{"label": "소유권은 내게 있고 판단은 일부만 받았다", "next": "Q3"}, {"label": "시간이 오래 흘렀지만 소유권은 그대로다", "next": "Q3"}, {"label": "소유권을 이미 잃었거나 판단이 확정됐다", "next": "A"}, {"label": "상태를 모르겠다", "next": "C"}]}, "Q3": {"text": "손에 있는 자료는 무엇인가요?", "why": "두 문서를 나란히 놓아야 어긋남이 보여요.", "options": [{"label": "등기부와 앞선 판결문을 나란히 놓고 봤다", "next": "B"}, {"label": "아직 판결문을 펼쳐 보지 않았다", "next": "E"}, {"label": "권리금 같은 별개 손해배상도 함께 보고 있다", "next": "D"}, {"label": "무엇을 모아야 할지 모르겠다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "재소 막힘 점검", "title": "이름을 바꿔도 막힐 가능성이 높아 점검이 필요한 상황이에요.", "why": "소유권을 잃었거나 판단이 확정됐다고 답했어요.", "fact": "같은 권리에서 나온 표현이라면 앞선 판단이 두 번째 소송에도 미친다고 기존 설명은 설명합니다.", "basis": "말소청구와 진정명의회복청구는 같은 방해배제청구권의 표현으로 보아 소송물이 동일하다고 판단됩니다.", "caution": "소유권을 놓치면 청구권도 함께 사라져요.", "checklist": ["앞선 청구서가 어떤 권리를 주장했는지 펼치세요.", "소유권이 아직 내게 있는지 확인하세요.", "문구만 바꾸는 재소를 멈추고 뿌리부터 보세요."], "share_summary": "판단 이유: 소유권을 잃었거나 판단이 확정됐다고 답했어요.\n지금 할 일: 앞선 청구서가 어떤 권리를 주장했는지 펼치세요. / 소유권이 아직 내게 있는지 확인하세요. / 문구만 바꾸는 재소를 멈추고 뿌리부터 보세요.\n주의: 소유권을 놓치면 청구권도 함께 사라져요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "권리 뿌리 대조", "title": "두 문서를 대조하며 권리 뿌리를 가리는 상황이에요.", "why": "등기부와 판결문을 나란히 봤다고 답했어요.", "fact": "두 번째 청구서를 쓰기 전에 첫 번째 청구서가 어떤 권리를 주장했는지 봐야 한다고 기존 설명은 설명합니다.", "basis": "법원은 이름이 아니라 그 청구가 어떤 권리에서 나왔는지를 봅니다.", "caution": "뿌리가 같으면 재소는 어려울 수 있어요.", "checklist": ["어긋나는 지점을 표시해 두세요.", "뿌리가 다르면 조건이 달라지는지 보세요."], "share_summary": "판단 이유: 등기부와 판결문을 나란히 봤다고 답했어요.\n지금 할 일: 어긋나는 지점을 표시해 두세요. / 뿌리가 다르면 조건이 달라지는지 보세요.\n주의: 뿌리가 같으면 재소는 어려울 수 있어요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "청구·상태 확인", "title": "앞선 청구와 지금 상태를 먼저 확인할 상황이에요.", "why": "앞선 청구나 소유권 상태를 확인하지 못했어요.", "fact": "소유권이 살아 있는 한 청구권도 함께 살아 있다고 기존 설명은 설명합니다.", "basis": "민법 제214조의 방해배제청구권은 물권적 청구권이라 소멸시효가 적용되지 않습니다.", "caution": "시간이 흘렀다고 조바심 내지 마세요.", "checklist": ["앞선 소장과 판결 주문을 찾으세요.", "등기부로 소유권 상태를 보세요."], "share_summary": "판단 이유: 앞선 청구나 소유권 상태를 확인하지 못했어요.\n지금 할 일: 앞선 소장과 판결 주문을 찾으세요. / 등기부로 소유권 상태를 보세요.\n주의: 시간이 흘렀다고 조바심 내지 마세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "별개 권리 분리", "title": "등기 문제와 손해배상을 나눠 볼 상황이에요.", "why": "별개 손해배상도 함께 보고 있다고 답했어요.", "fact": "권리마다 출발선이 다르다고 기존 설명은 설명합니다.", "basis": "법이 특별히 정한 손해배상은 지체책임이 생기는 때가 따로 정해질 수 있습니다.", "caution": "모든 권리가 언제든 통하는 것은 아니에요.", "checklist": ["등기 청구와 손해배상을 따로 정리하세요.", "기한이 있는 쪽을 달력에 표시하세요."], "share_summary": "판단 이유: 별개 손해배상도 함께 보고 있다고 답했어요.\n지금 할 일: 등기 청구와 손해배상을 따로 정리하세요. / 기한이 있는 쪽을 달력에 표시하세요.\n주의: 모든 권리가 언제든 통하는 것은 아니에요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "check", "tag": "자료 목록 확인", "title": "펼쳐 볼 자료부터 모아야 하는 상황이에요.", "why": "판결문을 보지 않았거나 무엇을 모을지 모른다고 답했어요.", "fact": "등기부와 앞선 판결문을 나란히 놓고 보라고 기존 설명은 설명합니다.", "basis": "같은 방해배제청구권의 표현인지, 소멸시효가 문제 없는지는 자료가 있어야 가려집니다.", "caution": "자료 없이 이름만 바꿔 내지 마세요.", "checklist": ["앞선 판결문을 확보하세요.", "등기부를 함께 두세요."], "share_summary": "판단 이유: 판결문을 보지 않았거나 무엇을 모을지 모른다고 답했어요.\n지금 할 일: 앞선 판결문을 확보하세요. / 등기부를 함께 두세요.\n주의: 자료 없이 이름만 바꿔 내지 마세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "청구 이름을 바꾸면 다시 소송할 수 있다", "answer": false, "why": "말소청구와 진정명의회복 청구는 같은 방해배제청구권의 표현형이라 소송물이 동일해요."}, {"id": "C2", "statement": "민법 제214조의 방해배제청구권은 물권적 청구권이라 소멸시효가 적용되지 않는다", "answer": true, "why": "민법 제214조 소유물방해제거청구권은 소유권에 부종하는 물권적 청구권이에요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261002-066-puw0.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
