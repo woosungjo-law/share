@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>동업자와 의결권을 함께 행사하기로 서명하면 경영권이 보장될까?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "동업자와 의결권을 함께 행사하기로 서명하면 경영권이 보장될까?", "myth": "계약서에 서명하면 경영권이 보장된다", "teaser": "약속이 유효한지와 회사에 미치는지와 어겼을 때 수단은 다른 층이에요. 1분 안에 확인해 보세요.", "icon": "🤝", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "동업자와의 약속은 무엇을 위한 것인가요?", "why": "비율을 바꾸려는 목적인지부터 가려야 해요.", "options": [{"label": "의결권 비율을 바꾸려는 목적이다", "next": "Q2"}, {"label": "경영방침·공동행동 약속이다", "next": "Q3"}, {"label": "주주가 아니다·잘 모르겠다", "next": "D"}]}, "Q2": {"text": "정관·종류주식 등 회사법적 장치를 함께 설계했나요?", "why": "비율 목적은 계약만으로 해결되지 않아요.", "options": [{"label": "정관·종류주식을 병행 설계했다", "next": "A"}, {"label": "주주간계약만 있다", "next": "C"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q3": {"text": "의결권구속약정이 서면으로 있나요?", "why": "약속의 존재와 내용이 힘의 원천이에요.", "options": [{"label": "서면 약정이 있다", "next": "Q4"}, {"label": "구두만·약정이 없다", "next": "C"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q4": {"text": "현재 어떤 상황인가요?", "why": "위반인지, 소집·통지 문제인지에 따라 가는 길이 달라요.", "options": [{"label": "상대가 약정을 어기고 의결권을 행사했다", "next": "E"}, {"label": "위반은 없으나 총회 소집·통지가 걱정된다", "next": "Q5"}, {"label": "위반 없이 유지되고 있다", "next": "G"}]}, "Q5": {"text": "소집 통지가 회사 규모에 맞게 됐나요?", "why": "통지 하자는 결의의 하자로 이어져요.", "options": [{"label": "10일 전 서면·전자문서 통지를 받았다(자본금 10억 미만)", "next": "G"}, {"label": "통지가 늦었거나 빠졌다·전원 동의도 없다", "next": "E"}, {"label": "잘 모르겠다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "구조 갖춤", "title": "비율 목적에 맞는 구조를 갖춘 상황이에요.", "why": "정관·종류주식을 병행 설계했다고 답하셨어요.", "fact": "서명 한 장이 아니라 계약과 회사 장치가 함께 서야 해요.", "basis": "의결권은 1주마다 1개가 원칙입니다(상법 제369조). 의결권 비율 변경이 목적이라면 주주간계약만으로 해결할 것이 아니라 정관·종류주식 등 회사법적 장치를 병행해야 해요. 목적과 수단이 맞으면 약속이 힘이 됩니다.", "caution": "구조를 갖췄어도 경영권 보장을 단정하지 말고 집행수단을 확인하세요.", "checklist": ["약정 내용과 정관·종류주식 조항을 대조해 두세요.", "지분이 바뀌면 승계 조항이 있는지 확인하세요.", "위반에 대비한 수단을 미리 정해 두세요."], "share_summary": "판단 이유: 정관·종류주식을 병행 설계했다고 답하셨어요.\n지금 할 일: 약정 내용과 정관·종류주식 조항을 대조해 두세요. / 지분이 바뀌면 승계 조항이 있는지 확인하세요. / 위반에 대비한 수단을 미리 정해 두세요.\n주의: 구조를 갖췄어도 경영권 보장을 단정하지 말고 집행수단을 확인하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "mid", "tag": "병행·기록 관건", "title": "지금은 병행 설계와 기록이 관건인 단계예요.", "why": "계약만 있거나 서면 약정이 없다고 답하셨어요.", "fact": "신뢰가 두터울수록 서류를 갖춰야 해요.", "basis": "비율 목적이라면 정관·종류주식 병행이 필요하고, 약정이 있어도 회사에까지 미치는 효력과 어겼을 때의 수단은 따로 봅니다. 무엇을 약속했는지를 적고 어떻게 강제할지를 정해야 해요.", "caution": "서명한 종이만 남지 않도록 구조를 함께 보세요.", "checklist": ["약정 유무와 내용을 서면으로 정리하세요.", "비율 목적이면 정관·종류주식 병행을 검토하세요.", "확정되지 않은 부분은 서두르지 마세요."], "share_summary": "판단 이유: 계약만 있거나 서면 약정이 없다고 답하셨어요.\n지금 할 일: 약정 유무와 내용을 서면으로 정리하세요. / 비율 목적이면 정관·종류주식 병행을 검토하세요. / 확정되지 않은 부분은 서두르지 마세요.\n주의: 서명한 종이만 남지 않도록 구조를 함께 보세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "사실 확인 필요", "title": "약속 내용과 회사 상황을 먼저 가려야 해요.", "why": "주주 여부·내용·통지 중 불분명한 부분이 있다고 답하셨어요.", "fact": "유효성과 대항력과 집행수단을 나누어 물어야 해요.", "basis": "회사를 당사자로 넣으면 주주평등원칙을 별도로 묻고, 비율 목적은 정관으로 받습니다. 약정 검토·병행 설계·판결 기준 확인을 함께 요구하세요.", "caution": "불분명한 채로 경영권 보장을 단정하지 마세요.", "checklist": ["주주 여부와 지분·정관을 확인하세요.", "약정 원문과 통지·동의 기록을 모으세요.", "소집·통지 일정을 달력에 고정하세요."], "share_summary": "판단 이유: 주주 여부·내용·통지 중 불분명한 부분이 있다고 답하셨어요.\n지금 할 일: 주주 여부와 지분·정관을 확인하세요. / 약정 원문과 통지·동의 기록을 모으세요. / 소집·통지 일정을 달력에 고정하세요.\n주의: 불분명한 채로 경영권 보장을 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "위반·하자 대응 검토", "title": "약정 위반·통지 하자에 대한 대응을 검토해야 해요.", "why": "약정 위반이나 통지 하자가 있다고 답하셨어요.", "fact": "위반이 생기면 결의 다툼이 아니라 약정 책임으로 가요.", "basis": "주주 사이의 의결권구속약정은 원칙적으로 유효합니다(대법원 2025.06.12 선고 2020다219577). 다만 약정을 어기고 행사된 의결권으로 결의가 성립했더라도 상대방이 회사를 상대로 약정 위반을 이유로 결의 하자를 다투지는 못합니다. 남는 것은 약정 당사자 사이의 책임 추궁입니다. 통지 하자는 결의의 하자로 이어질 수 있어요.", "caution": "회사를 상대로 결의 취소를 단정하지 마세요.", "checklist": ["약정 위반 경위와 의결권 행사 내역을 기록하세요.", "통지 발송일·방법·수신 여부를 남기세요.", "결의 다툼이 아니라 약정 책임 수단을 먼저 보세요."], "share_summary": "판단 이유: 약정 위반이나 통지 하자가 있다고 답하셨어요.\n지금 할 일: 약정 위반 경위와 의결권 행사 내역을 기록하세요. / 통지 발송일·방법·수신 여부를 남기세요. / 결의 다툼이 아니라 약정 책임 수단을 먼저 보세요.\n주의: 회사를 상대로 결의 취소를 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "G": {"grade": "mid", "tag": "현상 유지·대비", "title": "유지되고 있는 지금 위반 대비를 해 두는 게 유리해요.", "why": "위반 없이 유지되고 있거나 통지가 정상이라고 답하셨어요.", "fact": "순서를 밟으면 약속이 힘이 돼요.", "basis": "약정이 유효하고 소집·통지가 자본금 규모에 맞게 이뤄졌다면 현상은 유지됩니다. 자본금 10억 미만 회사는 10일 전 서면·전자문서 통지가 가능하고, 주주 전원 동의가 있으면 소집절차를 생략할 수 있습니다(상법 제363조 제3항·제4항). 발송·동의 기록을 남기세요.", "caution": "유지된다고 방심하지 말고 기록을 계속 남기세요.", "checklist": ["발송과 동의의 기록을 남기세요.", "소집청구와 법원 허가 순서를 알아 두세요.", "지분이 바뀌면 승계 조항을 확인하세요."], "share_summary": "판단 이유: 위반 없이 유지되고 있거나 통지가 정상이라고 답하셨어요.\n지금 할 일: 발송과 동의의 기록을 남기세요. / 소집청구와 법원 허가 순서를 알아 두세요. / 지분이 바뀌면 승계 조항을 확인하세요.\n주의: 유지된다고 방심하지 말고 기록을 계속 남기세요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "동업자와 의결권을 함께 행사하기로 서명하면 경영권이 보장될까?", "myth": "계약서에 서명하면 경영권이 보장된다", "teaser": "약속이 유효한지와 회사에 미치는지와 어겼을 때 수단은 다른 층이에요. 1분 안에 확인해 보세요.", "icon": "🤝", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "동업자와의 약속은 무엇을 위한 것인가요?", "why": "비율을 바꾸려는 목적인지부터 가려야 해요.", "options": [{"label": "의결권 비율을 바꾸려는 목적이다", "next": "Q2"}, {"label": "경영방침·공동행동 약속이다", "next": "Q3"}, {"label": "주주가 아니다·잘 모르겠다", "next": "D"}]}, "Q2": {"text": "정관·종류주식 등 회사법적 장치를 함께 설계했나요?", "why": "비율 목적은 계약만으로 해결되지 않아요.", "options": [{"label": "정관·종류주식을 병행 설계했다", "next": "A"}, {"label": "주주간계약만 있다", "next": "C"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q3": {"text": "의결권구속약정이 서면으로 있나요?", "why": "약속의 존재와 내용이 힘의 원천이에요.", "options": [{"label": "서면 약정이 있다", "next": "Q4"}, {"label": "구두만·약정이 없다", "next": "C"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q4": {"text": "현재 어떤 상황인가요?", "why": "위반인지, 소집·통지 문제인지에 따라 가는 길이 달라요.", "options": [{"label": "상대가 약정을 어기고 의결권을 행사했다", "next": "E"}, {"label": "위반은 없으나 총회 소집·통지가 걱정된다", "next": "Q5"}, {"label": "위반 없이 유지되고 있다", "next": "G"}]}, "Q5": {"text": "소집 통지가 회사 규모에 맞게 됐나요?", "why": "통지 하자는 결의의 하자로 이어져요.", "options": [{"label": "10일 전 서면·전자문서 통지를 받았다(자본금 10억 미만)", "next": "G"}, {"label": "통지가 늦었거나 빠졌다·전원 동의도 없다", "next": "E"}, {"label": "잘 모르겠다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "구조 갖춤", "title": "비율 목적에 맞는 구조를 갖춘 상황이에요.", "why": "정관·종류주식을 병행 설계했다고 답하셨어요.", "fact": "서명 한 장이 아니라 계약과 회사 장치가 함께 서야 해요.", "basis": "의결권은 1주마다 1개가 원칙입니다(상법 제369조). 의결권 비율 변경이 목적이라면 주주간계약만으로 해결할 것이 아니라 정관·종류주식 등 회사법적 장치를 병행해야 해요. 목적과 수단이 맞으면 약속이 힘이 됩니다.", "caution": "구조를 갖췄어도 경영권 보장을 단정하지 말고 집행수단을 확인하세요.", "checklist": ["약정 내용과 정관·종류주식 조항을 대조해 두세요.", "지분이 바뀌면 승계 조항이 있는지 확인하세요.", "위반에 대비한 수단을 미리 정해 두세요."], "share_summary": "판단 이유: 정관·종류주식을 병행 설계했다고 답하셨어요.\n지금 할 일: 약정 내용과 정관·종류주식 조항을 대조해 두세요. / 지분이 바뀌면 승계 조항이 있는지 확인하세요. / 위반에 대비한 수단을 미리 정해 두세요.\n주의: 구조를 갖췄어도 경영권 보장을 단정하지 말고 집행수단을 확인하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "mid", "tag": "병행·기록 관건", "title": "지금은 병행 설계와 기록이 관건인 단계예요.", "why": "계약만 있거나 서면 약정이 없다고 답하셨어요.", "fact": "신뢰가 두터울수록 서류를 갖춰야 해요.", "basis": "비율 목적이라면 정관·종류주식 병행이 필요하고, 약정이 있어도 회사에까지 미치는 효력과 어겼을 때의 수단은 따로 봅니다. 무엇을 약속했는지를 적고 어떻게 강제할지를 정해야 해요.", "caution": "서명한 종이만 남지 않도록 구조를 함께 보세요.", "checklist": ["약정 유무와 내용을 서면으로 정리하세요.", "비율 목적이면 정관·종류주식 병행을 검토하세요.", "확정되지 않은 부분은 서두르지 마세요."], "share_summary": "판단 이유: 계약만 있거나 서면 약정이 없다고 답하셨어요.\n지금 할 일: 약정 유무와 내용을 서면으로 정리하세요. / 비율 목적이면 정관·종류주식 병행을 검토하세요. / 확정되지 않은 부분은 서두르지 마세요.\n주의: 서명한 종이만 남지 않도록 구조를 함께 보세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "사실 확인 필요", "title": "약속 내용과 회사 상황을 먼저 가려야 해요.", "why": "주주 여부·내용·통지 중 불분명한 부분이 있다고 답하셨어요.", "fact": "유효성과 대항력과 집행수단을 나누어 물어야 해요.", "basis": "회사를 당사자로 넣으면 주주평등원칙을 별도로 묻고, 비율 목적은 정관으로 받습니다. 약정 검토·병행 설계·판결 기준 확인을 함께 요구하세요.", "caution": "불분명한 채로 경영권 보장을 단정하지 마세요.", "checklist": ["주주 여부와 지분·정관을 확인하세요.", "약정 원문과 통지·동의 기록을 모으세요.", "소집·통지 일정을 달력에 고정하세요."], "share_summary": "판단 이유: 주주 여부·내용·통지 중 불분명한 부분이 있다고 답하셨어요.\n지금 할 일: 주주 여부와 지분·정관을 확인하세요. / 약정 원문과 통지·동의 기록을 모으세요. / 소집·통지 일정을 달력에 고정하세요.\n주의: 불분명한 채로 경영권 보장을 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "위반·하자 대응 검토", "title": "약정 위반·통지 하자에 대한 대응을 검토해야 해요.", "why": "약정 위반이나 통지 하자가 있다고 답하셨어요.", "fact": "위반이 생기면 결의 다툼이 아니라 약정 책임으로 가요.", "basis": "주주 사이의 의결권구속약정은 원칙적으로 유효합니다(대법원 2025.06.12 선고 2020다219577). 다만 약정을 어기고 행사된 의결권으로 결의가 성립했더라도 상대방이 회사를 상대로 약정 위반을 이유로 결의 하자를 다투지는 못합니다. 남는 것은 약정 당사자 사이의 책임 추궁입니다. 통지 하자는 결의의 하자로 이어질 수 있어요.", "caution": "회사를 상대로 결의 취소를 단정하지 마세요.", "checklist": ["약정 위반 경위와 의결권 행사 내역을 기록하세요.", "통지 발송일·방법·수신 여부를 남기세요.", "결의 다툼이 아니라 약정 책임 수단을 먼저 보세요."], "share_summary": "판단 이유: 약정 위반이나 통지 하자가 있다고 답하셨어요.\n지금 할 일: 약정 위반 경위와 의결권 행사 내역을 기록하세요. / 통지 발송일·방법·수신 여부를 남기세요. / 결의 다툼이 아니라 약정 책임 수단을 먼저 보세요.\n주의: 회사를 상대로 결의 취소를 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "G": {"grade": "mid", "tag": "현상 유지·대비", "title": "유지되고 있는 지금 위반 대비를 해 두는 게 유리해요.", "why": "위반 없이 유지되고 있거나 통지가 정상이라고 답하셨어요.", "fact": "순서를 밟으면 약속이 힘이 돼요.", "basis": "약정이 유효하고 소집·통지가 자본금 규모에 맞게 이뤄졌다면 현상은 유지됩니다. 자본금 10억 미만 회사는 10일 전 서면·전자문서 통지가 가능하고, 주주 전원 동의가 있으면 소집절차를 생략할 수 있습니다(상법 제363조 제3항·제4항). 발송·동의 기록을 남기세요.", "caution": "유지된다고 방심하지 말고 기록을 계속 남기세요.", "checklist": ["발송과 동의의 기록을 남기세요.", "소집청구와 법원 허가 순서를 알아 두세요.", "지분이 바뀌면 승계 조항을 확인하세요."], "share_summary": "판단 이유: 위반 없이 유지되고 있거나 통지가 정상이라고 답하셨어요.\n지금 할 일: 발송과 동의의 기록을 남기세요. / 소집청구와 법원 허가 순서를 알아 두세요. / 지분이 바뀌면 승계 조항을 확인하세요.\n주의: 유지된다고 방심하지 말고 기록을 계속 남기세요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "주주 전원이 소집 절차를 생략하기로 동의했다면", "then": "그 동의 내용과 시점을 기록으로 남겨 두세요."}]}}, "checks": [{"id": "C1", "statement": "주주간계약에 서명하면, 그 약속만으로 의결권 비율을 바꿀 수 있다.", "answer": false, "why": "의결권 비율 변경이 목적이라면 정관·종류주식 같은 회사법적 장치를 함께 두어야 해요."}, {"id": "C2", "statement": "자본금 10억 원 미만 회사는 주주총회일 10일 전까지 서면 또는 전자문서로 소집 통지를 보낼 수 있다.", "answer": true, "why": "상법 제363조 제3항은 자본금 총액 10억 원 미만 회사의 소집 통지를 주주총회일 10일 전까지 보낼 수 있다고 정하고 있어요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261009-111-qo1j.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
