@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>약을 정상적으로 복용했는데 이상 증상이 생겼다면 무엇부터 모아야 할까요?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "약을 정상적으로 복용했는데 이상 증상이 생겼다면 무엇부터 모아야 할까요?", "myth": "회사에서 당시 기술로 몰랐다고 하면 피해구제 길이 모두 막힌다", "teaser": "복용·증상·공급 시점과 구제 경로를 나눠 확인해 보세요.", "icon": "💊", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "처방·복용·증상·진료 날짜를 정리했나요?", "why": "정상 사용과 손해의 시점을 보여주는 자료가 먼저예요.", "options": [{"label": "날짜와 자료를 정리했다", "next": "Q2"}, {"label": "일부만 있다", "next": "Q2"}, {"label": "자료가 없다", "next": "C"}]}, "Q2": {"text": "약의 공급 시점과 당시 제조업자의 조치 자료를 확인했나요?", "why": "공급 시점은 추정 적용 여부, 당시 조치는 항변 판단과 연결돼요.", "options": [{"label": "공급일과 조치를 확인했다", "next": "Q3"}, {"label": "공급일만 안다", "next": "Q3"}, {"label": "둘 다 모른다", "next": "C"}]}, "Q3": {"text": "제조물책임 소송과 별도의 의약품 부작용 피해구제 절차를 나눠 알아봤나요?", "why": "소송과 행정형 무과실 구제는 서로 다른 경로예요.", "options": [{"label": "두 경로를 모두 확인했다", "next": "A"}, {"label": "소송만 생각했다", "next": "B"}, {"label": "어느 경로도 모른다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "기록·구제 경로 확인", "title": "증거와 소송·피해구제 경로를 나눠 준비하고 있어요.", "why": "복용 기록과 공급 시점, 별도 구제 경로를 구분했어요.", "fact": "제조물책임의 추정 구조와 행정형 피해구제는 각각 자료와 절차를 확인해야 해요.", "basis": "제조물책임법 제3조의2·제4조와 약사법 제86조 이하의 경로를 자료와 함께 확인해야 해요.", "caution": "부작용과 인과관계, 구제 가능성을 이 결과만으로 단정하지 마세요.", "checklist": ["처방·복용·증상·진료 기록을 날짜순으로 묶으세요.", "공급일과 당시 조치 자료를 확인하세요.", "소송과 피해구제 절차를 각각 상담하세요."], "share_summary": "판단 이유: 기록과 구제 경로를 나눴어요. 지금 할 일: 날짜 자료를 묶으세요. 주의: 인과관계를 단정하지 마세요.", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "별도 구제 경로 확인", "title": "소송 외의 피해구제 절차도 함께 확인해야 해요.", "why": "소송만 생각하고 별도 행정형 경로를 확인하지 않았어요.", "fact": "의약품 부작용 피해에는 소송과 별개의 행정형 무과실 구제 절차가 있을 수 있어요.", "basis": "약사법 제86조 이하의 피해구제 경로를 제조물책임 소송과 구분해 확인해야 해요.", "caution": "두 경로의 요건과 결과가 같다고 단정하지 마세요.", "checklist": ["피해구제 신청 요건을 확인하세요.", "진료·복용 자료를 보관하세요.", "소송과 행정절차의 관계를 상담하세요."], "share_summary": "판단 이유: 별도 구제 경로가 남아 있어요. 지금 할 일: 피해자료를 모으세요. 주의: 절차 결과를 보장하지 마세요.", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "복용·공급 기록 확인", "title": "복용 기록과 공급 시점부터 확인해야 해요.", "why": "추정요건, 공급일 또는 구제 경로가 불명확해요.", "fact": "확인되지 않은 부분을 추정으로 채우기보다 날짜와 자료를 먼저 모아야 해요.", "basis": "제조물책임법 제3조의2·제4조의 요건과 약사법 제86조 이하의 경로를 자료로 확인해야 해요.", "caution": "자료 없이 제조업자 책임이나 구제 가능성을 단정하지 마세요.", "checklist": ["처방·복용·증상·진료 자료를 모으세요.", "약 공급일을 확인하세요.", "피해구제와 소송을 각각 문의하세요."], "share_summary": "판단 이유: 핵심 자료가 부족해요. 지금 할 일: 복용·진료 기록을 모으세요. 주의: 책임을 단정하지 마세요.", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "약을 정상적으로 복용했는데 이상 증상이 생겼다면 무엇부터 모아야 할까요?", "myth": "회사에서 당시 기술로 몰랐다고 하면 피해구제 길이 모두 막힌다", "teaser": "복용·증상·공급 시점과 구제 경로를 나눠 확인해 보세요.", "icon": "💊", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "처방·복용·증상·진료 날짜를 정리했나요?", "why": "정상 사용과 손해의 시점을 보여주는 자료가 먼저예요.", "options": [{"label": "날짜와 자료를 정리했다", "next": "Q2"}, {"label": "일부만 있다", "next": "Q2"}, {"label": "자료가 없다", "next": "C"}]}, "Q2": {"text": "약의 공급 시점과 당시 제조업자의 조치 자료를 확인했나요?", "why": "공급 시점은 추정 적용 여부, 당시 조치는 항변 판단과 연결돼요.", "options": [{"label": "공급일과 조치를 확인했다", "next": "Q3"}, {"label": "공급일만 안다", "next": "Q3"}, {"label": "둘 다 모른다", "next": "C"}]}, "Q3": {"text": "제조물책임 소송과 별도의 의약품 부작용 피해구제 절차를 나눠 알아봤나요?", "why": "소송과 행정형 무과실 구제는 서로 다른 경로예요.", "options": [{"label": "두 경로를 모두 확인했다", "next": "A"}, {"label": "소송만 생각했다", "next": "B"}, {"label": "어느 경로도 모른다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "기록·구제 경로 확인", "title": "증거와 소송·피해구제 경로를 나눠 준비하고 있어요.", "why": "복용 기록과 공급 시점, 별도 구제 경로를 구분했어요.", "fact": "제조물책임의 추정 구조와 행정형 피해구제는 각각 자료와 절차를 확인해야 해요.", "basis": "제조물책임법 제3조의2·제4조와 약사법 제86조 이하의 경로를 자료와 함께 확인해야 해요.", "caution": "부작용과 인과관계, 구제 가능성을 이 결과만으로 단정하지 마세요.", "checklist": ["처방·복용·증상·진료 기록을 날짜순으로 묶으세요.", "공급일과 당시 조치 자료를 확인하세요.", "소송과 피해구제 절차를 각각 상담하세요."], "share_summary": "판단 이유: 기록과 구제 경로를 나눴어요. 지금 할 일: 날짜 자료를 묶으세요. 주의: 인과관계를 단정하지 마세요.", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "별도 구제 경로 확인", "title": "소송 외의 피해구제 절차도 함께 확인해야 해요.", "why": "소송만 생각하고 별도 행정형 경로를 확인하지 않았어요.", "fact": "의약품 부작용 피해에는 소송과 별개의 행정형 무과실 구제 절차가 있을 수 있어요.", "basis": "약사법 제86조 이하의 피해구제 경로를 제조물책임 소송과 구분해 확인해야 해요.", "caution": "두 경로의 요건과 결과가 같다고 단정하지 마세요.", "checklist": ["피해구제 신청 요건을 확인하세요.", "진료·복용 자료를 보관하세요.", "소송과 행정절차의 관계를 상담하세요."], "share_summary": "판단 이유: 별도 구제 경로가 남아 있어요. 지금 할 일: 피해자료를 모으세요. 주의: 절차 결과를 보장하지 마세요.", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "복용·공급 기록 확인", "title": "복용 기록과 공급 시점부터 확인해야 해요.", "why": "추정요건, 공급일 또는 구제 경로가 불명확해요.", "fact": "확인되지 않은 부분을 추정으로 채우기보다 날짜와 자료를 먼저 모아야 해요.", "basis": "제조물책임법 제3조의2·제4조의 요건과 약사법 제86조 이하의 경로를 자료로 확인해야 해요.", "caution": "자료 없이 제조업자 책임이나 구제 가능성을 단정하지 마세요.", "checklist": ["처방·복용·증상·진료 자료를 모으세요.", "약 공급일을 확인하세요.", "피해구제와 소송을 각각 문의하세요."], "share_summary": "판단 이유: 핵심 자료가 부족해요. 지금 할 일: 복용·진료 기록을 모으세요. 주의: 책임을 단정하지 마세요.", "disclaimer": "", "cta": "", "paths": [{"if": "자료를 모으다가 약의 공급일을 확인하게 된다면", "then": "공급 시점을 기준으로 결함·인과관계 추정(제조물책임법 제3조의2)이 적용될 수 있는지 함께 검토해 보세요."}]}}, "checks": [{"id": "C1", "statement": "제조업자가 공급 당시의 과학·기술 수준으로는 결함을 발견할 수 없었다고 입증하면 책임을 면할 수 있다.", "answer": true, "why": "제조물책임법 제4조 제1항 제2호는 그 사실을 입증한 경우 손해배상책임을 면한다고 정하고 있어요."}, {"id": "C2", "statement": "약 부작용 피해는 소송으로만 다툴 수 있고, 별도의 행정 절차는 없다.", "answer": false, "why": "약사법 제86조 이하에는 제조물책임 소송과 별개의 행정형 피해구제 절차가 마련되어 있어요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261007-099-bgjm.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
