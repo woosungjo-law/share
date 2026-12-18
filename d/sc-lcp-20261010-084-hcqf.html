@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>부담금이 &quot;제재&quot;라면 비용 처리가 불가능할까요?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "부담금이 \"제재\"라면 비용 처리가 불가능할까요?", "myth": "장애인 고용부담금은 제재성 공과금이라 비용으로 처리할 수 없다", "teaser": "대법원 전원합의체가 장애인 고용부담금을 손금산입 대상으로 정리했어요. 처리 방식부터 경정청구 기한까지 1분이면 확인됩니다.", "icon": "🧮", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "장애인 고용부담금은 지금 어떻게 처리하고 있나요?", "why": "처리 방식에 따라 지난 연도 신고를 되돌릴 수 있는지가 달라져요.", "options": [{"label": "비용으로 잡아 손금산입 처리를 하고 있다", "next": "Q2"}, {"label": "비용이 아니라고 보아 손금불산입 처리를 하고 있다", "next": "Q3"}, {"label": "아직 장애인 고용부담금을 납부한 적이 없다", "next": "F"}, {"label": "잘 모르겠다", "next": "G"}]}, "Q2": {"text": "장애인 고용부담금을 다른 부담금·부과금과 구분해 기록하고 있나요?", "why": "이번 판단은 장애인 고용부담금에 관한 것이고, 다른 항목은 각각 성격이 다를 수 있어요.", "options": [{"label": "따로 구분해 기록한다", "next": "Q4"}, {"label": "다른 항목과 함께 묶어 기록한다", "next": "B"}, {"label": "잘 모르겠다", "next": "G"}]}, "Q3": {"text": "경정청구 기한(법정신고기한이 지난 후 5년) 안에 들어오는 연도가 있나요?", "why": "5년 안의 연도는 되돌릴 수 있고, 지난 연도는 환급 대상이 되지 않아 연도별 계산이 필요해요.", "options": [{"label": "5년 안에 들어오는 연도가 있다", "next": "Q5"}, {"label": "5년이 모두 지난 연도가 있다", "next": "E"}, {"label": "아직 연도별 계산을 해 보지 않았다", "next": "C"}, {"label": "잘 모르겠다", "next": "G"}]}, "Q4": {"text": "손금산입 처리의 근거(조문·판결 요지)를 문서로 남겨 두었나요?", "why": "신고 담당자가 바뀌어도 같은 기준으로 처리되려면 근거 문서가 필요해요.", "options": [{"label": "근거 문서를 남겨 두었다", "next": "A"}, {"label": "아직 남겨 두지 않았다", "next": "H"}, {"label": "잘 모르겠다", "next": "G"}]}, "Q5": {"text": "해당 연도의 신고서와 납부 근거 자료는 준비돼 있나요?", "why": "경정청구를 하려면 해당 연도 신고 내용과 납부 근거가 필요해요.", "options": [{"label": "신고서와 납부 자료를 모아 두었다", "next": "D"}, {"label": "아직 모으지 않았다", "next": "C"}, {"label": "잘 모르겠다", "next": "G"}]}}, "outcomes": {"A": {"grade": "high", "tag": "기준에 맞춰 관리 중", "title": "처리 기준과 기록 구분이 정리된 상태예요.", "why": "항목을 구분해 기록하고 손금산입 근거 문서도 남겨 두었다고 답하셨어요.", "fact": "장애인 고용부담금은 제재가 아니라 손금산입 대상이에요 — 대법원 전원합의체가 정리한 기준을 따르고 있어요.", "basis": "법인세법 제21조는 각 호의 세금과 공과금을 손금불산입으로 정하며, 쟁점이 된 제5호는 '법령에 따른 의무의 불이행 또는 금지·제한 등의 위반을 이유로 부과되는 공과금'입니다. 대법원은 장애인 고용부담금이 이에 해당하지 않아 손금산입 대상이라고 판단했습니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 지난 연도 신고를 고치려면 법정신고기한이 지난 후 5년 이내에 경정을 청구해야 합니다(국세기본법 제45조의2 제1항).", "caution": "처리 방식이 같아도 기록 구분이 없으면 나중에 근거를 확인하기 어려워요.", "checklist": ["연도별로 사업연도·부담금 납부액·처리 방식을 한 표에 정리하세요.", "손금산입 근거 문서에 조문과 판결 요지를 함께 적어 두세요.", "법정신고기한이 지난 후 5년 기준으로 연도별 기한을 표시하세요."], "share_summary": "판단 이유: 항목을 구분해 기록하고 손금산입 근거 문서도 남겨 두었다고 답하셨어요.\n지금 할 일: 연도별로 사업연도·부담금 납부액·처리 방식을 한 표에 정리하세요. / 손금산입 근거 문서에 조문과 판결 요지를 함께 적어 두세요. / 법정신고기한이 지난 후 5년 기준으로 연도별 기한을 표시하세요.\n주의: 처리 방식이 같아도 기록 구분이 없으면 나중에 근거를 확인하기 어려워요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "항목 구분 관건", "title": "손금산입은 맞지만 항목 구분이 다음 단계예요.", "why": "장애인 고용부담금을 다른 항목과 함께 묶어 기록하고 있다고 답하셨어요.", "fact": "장애인 고용부담금의 손금산입은 확정된 기준이에요 — 다만 다른 부담금은 각각 근거가 다를 수 있어요.", "basis": "법인세법 제21조는 손금불산입 대상을 각 호로 나열하며, 장애인 고용부담금은 제5호의 공과금에 해당하지 않아 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 다만 다른 부담금이나 부과금은 각각의 근거와 성격이 달라 항목을 나누어 별도로 살펴야 합니다.", "caution": "묶어 기록하면 어떤 항목에 어떤 근거를 썼는지 나중에 확인하기 어려워요.", "checklist": ["부담금·부과금 항목을 이름별로 나누어 목록을 만드세요.", "장애인 고용부담금 납부액만 따로 표에 분리하세요.", "각 항목의 손금 처리 근거를 항목별로 적어 두세요."], "share_summary": "판단 이유: 장애인 고용부담금을 다른 항목과 함께 묶어 기록하고 있다고 답하셨어요.\n지금 할 일: 부담금·부과금 항목을 이름별로 나누어 목록을 만드세요. / 장애인 고용부담금 납부액만 따로 표에 분리하세요. / 각 항목의 손금 처리 근거를 항목별로 적어 두세요.\n주의: 묶어 기록하면 어떤 항목에 어떤 근거를 썼는지 나중에 확인하기 어려워요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "mid", "tag": "연도 계산이 먼저", "title": "연도별 계산과 자료 수집부터 시작할 단계예요.", "why": "연도별 계산이나 자료 수집을 아직 해 보지 않았다고 답하셨어요.", "fact": "경정청구 기한은 5년으로 연도별로 계산해야 해요 — 기간이 지난 연도는 따로 취급됩니다.", "basis": "법정신고기한이 지난 후 5년 이내에만 경정을 청구할 수 있습니다(국세기본법 제45조의2 제1항). 장애인 고용부담금은 손금산입 대상이라는 기준이 정해져 있어(대법원 2026. 3. 12. 선고 2024두30809 판결), 어느 연도가 기한 안에 들어오는지 계산하는 것이 출발점입니다.", "caution": "기간 계산은 법정신고기한 기준이에요 — 담당자와 함께 확인하세요.", "checklist": ["사업연도별로 부담금 납부액과 신고 당시 처리 방식을 한 표로 만드세요.", "각 연도의 법정신고기한과 경정청구 기한을 표시하세요.", "해당 연도 신고서와 납부 영수증을 한곳에 모으세요."], "share_summary": "판단 이유: 연도별 계산이나 자료 수집을 아직 해 보지 않았다고 답하셨어요.\n지금 할 일: 사업연도별로 부담금 납부액과 신고 당시 처리 방식을 한 표로 만드세요. / 각 연도의 법정신고기한과 경정청구 기한을 표시하세요. / 해당 연도 신고서와 납부 영수증을 한곳에 모으세요.\n주의: 기간 계산은 법정신고기한 기준이에요 — 담당자와 함께 확인하세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "경정청구 검토 관건", "title": "기한 안의 연도가 있어 경정청구를 검토할 수 있는 상태예요.", "why": "5년 안에 들어오는 연도가 있고 자료도 모아 두었다고 답하셨어요.", "fact": "손금산입 기준이 확정됐어도 환급은 경정청구로만 가능해요 — 기한 안의 연도인지가 관건이에요.", "basis": "장애인 고용부담금은 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결, 법인세법 제21조). 이미 신고·납부한 법인세는 법정신고기한이 지난 후 5년 이내에 경정을 청구해 환급받을 수 있습니다(국세기본법 제45조의2 제1항).", "caution": "경정청구에도 요건과 절차가 있어요 — 기한과 요건을 함께 확인하세요.", "checklist": ["5년 안에 들어오는 연도와 금액을 한 표에서 먼저 확인하세요.", "해당 연도 신고서·납부 자료·부담금 납부액 근거를 준비하세요.", "경정청구 방법과 접수 절차를 세무 담당자와 확인하세요."], "share_summary": "판단 이유: 5년 안에 들어오는 연도가 있고 자료도 모아 두었다고 답하셨어요.\n지금 할 일: 5년 안에 들어오는 연도와 금액을 한 표에서 먼저 확인하세요. / 해당 연도 신고서·납부 자료·부담금 납부액 근거를 준비하세요. / 경정청구 방법과 접수 절차를 세무 담당자와 확인하세요.\n주의: 경정청구에도 요건과 절차가 있어요 — 기한과 요건을 함께 확인하세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "check", "tag": "기한 경과 확인", "title": "5년 기한이 지난 연도인지부터 확인해야 해요.", "why": "5년이 모두 지난 연도가 있다고 답하셨어요.", "fact": "경정청구 기한은 법정신고기한이 지난 후 5년이에요 — 지난 연도는 환급 대상이 되지 않아요.", "basis": "법정신고기한이 지난 후 5년 이내에만 경정을 청구할 수 있습니다(국세기본법 제45조의2 제1항). 기한이 지난 연도는 환급 대상이 되지 않으므로, 실제 기한과 맞는지부터 확인한 뒤 남은 연도를 정리합니다.", "caution": "기간 경과 여부도 계산 결과예요 — 담당자 확인 후 결론을 정하세요.", "checklist": ["연도별로 법정신고기한과 경정청구 기한을 정확히 계산해 보세요.", "확인된 기한과 실제 기한이 맞는지 세무 담당자와 대조하세요.", "확인이 끝나면 남은 연도만 다시 이 진단을 해 보세요."], "share_summary": "판단 이유: 5년이 모두 지난 연도가 있다고 답하셨어요.\n지금 할 일: 연도별로 법정신고기한과 경정청구 기한을 정확히 계산해 보세요. / 확인된 기한과 실제 기한이 맞는지 세무 담당자와 대조하세요. / 확인이 끝나면 남은 연도만 다시 이 진단을 해 보세요.\n주의: 기간 경과 여부도 계산 결과예요 — 담당자 확인 후 결론을 정하세요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "check", "tag": "적용 여부 확인", "title": "아직 부담금이 없어 기준 확인이 먼저예요.", "why": "아직 장애인 고용부담금을 납부한 적이 없다고 답하셨어요.", "fact": "부담금이 생기는 순간 처리 방식이 문제가 돼요 — 미리 기준을 알아 두면 시작부터 정리돼요.", "basis": "법인세법 제21조는 각 호의 세금과 공과금만 손금불산입으로 정하고, 장애인 고용부담금은 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 부담금 부과 여부와 시점은 고용 현황에 따라 확인이 필요합니다.", "caution": "부과 여부는 고용 현황에 따라 달라요 — 확인부터 하세요.", "checklist": ["사업장의 장애인 고용 현황과 부담금 부과 여부를 확인하세요.", "부담금이 부과되면 손금산입으로 처리할지 기준을 미리 정하세요.", "항목 구분이 필요한 다른 부담금·부과금도 함께 목록으로 만드세요."], "share_summary": "판단 이유: 아직 장애인 고용부담금을 납부한 적이 없다고 답하셨어요.\n지금 할 일: 사업장의 장애인 고용 현황과 부담금 부과 여부를 확인하세요. / 부담금이 부과되면 손금산입으로 처리할지 기준을 미리 정하세요. / 항목 구분이 필요한 다른 부담금·부과금도 함께 목록으로 만드세요.\n주의: 부과 여부는 고용 현황에 따라 달라요 — 확인부터 하세요.\n", "disclaimer": "", "cta": ""}, "G": {"grade": "check", "tag": "확인 먼저", "title": "지금 처리 상태부터 확인해야 해요.", "why": "지금 처리·기록 상태를 명확히 파악하지 못했다고 답하셨어요.", "fact": "처리 방식은 신고서에 그대로 반영돼요 — 기억이 아니라 기록으로 확인해 보세요.", "basis": "법인세법 제21조는 손금불산입 대상을 각 호로 정하며, 장애인 고용부담금은 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 지난 연도 신고를 고치려면 법정신고기한이 지난 후 5년 이내에 경정을 청구해야 합니다(국세기본법 제45조의2 제1항).", "caution": "기억에 의지하지 말고 신고서와 기록으로 확인하세요.", "checklist": ["이번 연도 신고서에 부담금이 어떻게 반영됐는지 확인하세요.", "연도별 납부액과 처리 방식을 한 표로 적어 보세요.", "확인이 끝나면 이 진단을 처음부터 다시 해 보세요."], "share_summary": "판단 이유: 지금 처리·기록 상태를 명확히 파악하지 못했다고 답하셨어요.\n지금 할 일: 이번 연도 신고서에 부담금이 어떻게 반영됐는지 확인하세요. / 연도별 납부액과 처리 방식을 한 표로 적어 보세요. / 확인이 끝나면 이 진단을 처음부터 다시 해 보세요.\n주의: 기억에 의지하지 말고 신고서와 기록으로 확인하세요.\n", "disclaimer": "", "cta": ""}, "H": {"grade": "mid", "tag": "근거 문서 정리", "title": "구분 기록은 돼 있지만 근거 문서가 다음 단계예요.", "why": "항목은 구분해 기록하지만 손금산입 근거 문서는 아직 남겨 두지 않았다고 답하셨어요.", "fact": "손금산입 근거는 조문과 판결 요지 두 줄이면 충분히 남길 수 있어요.", "basis": "장애인 고용부담금은 법인세법 제21조 제5호의 손금불산입 대상 공과금에 해당하지 않아 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 근거를 문서로 남겨 두면 신고 담당자가 바뀌어도 같은 기준으로 처리됩니다.", "caution": "근거 없이 관행으로 처리하면 담당자 교체 시 기준이 흔들릴 수 있어요.", "checklist": ["조문 문구와 판결 요지를 두 줄로 적은 근거 문서를 만드세요.", "근거 문서를 신고 파일과 함께 보관하세요.", "처리 방식을 바꾼 연도가 있다면 그 근거도 함께 적으세요."], "share_summary": "판단 이유: 항목은 구분해 기록하지만 손금산입 근거 문서는 아직 남겨 두지 않았다고 답하셨어요.\n지금 할 일: 조문 문구와 판결 요지를 두 줄로 적은 근거 문서를 만드세요. / 근거 문서를 신고 파일과 함께 보관하세요. / 처리 방식을 바꾼 연도가 있다면 그 근거도 함께 적으세요.\n주의: 근거 없이 관행으로 처리하면 담당자 교체 시 기준이 흔들릴 수 있어요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "부담금이 \"제재\"라면 비용 처리가 불가능할까요?", "myth": "장애인 고용부담금은 제재성 공과금이라 비용으로 처리할 수 없다", "teaser": "대법원 전원합의체가 장애인 고용부담금을 손금산입 대상으로 정리했어요. 처리 방식부터 경정청구 기한까지 1분이면 확인됩니다.", "icon": "🧮", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "장애인 고용부담금은 지금 어떻게 처리하고 있나요?", "why": "처리 방식에 따라 지난 연도 신고를 되돌릴 수 있는지가 달라져요.", "options": [{"label": "비용으로 잡아 손금산입 처리를 하고 있다", "next": "Q2"}, {"label": "비용이 아니라고 보아 손금불산입 처리를 하고 있다", "next": "Q3"}, {"label": "아직 장애인 고용부담금을 납부한 적이 없다", "next": "F"}, {"label": "잘 모르겠다", "next": "G"}]}, "Q2": {"text": "장애인 고용부담금을 다른 부담금·부과금과 구분해 기록하고 있나요?", "why": "이번 판단은 장애인 고용부담금에 관한 것이고, 다른 항목은 각각 성격이 다를 수 있어요.", "options": [{"label": "따로 구분해 기록한다", "next": "Q4"}, {"label": "다른 항목과 함께 묶어 기록한다", "next": "B"}, {"label": "잘 모르겠다", "next": "G"}]}, "Q3": {"text": "경정청구 기한(법정신고기한이 지난 후 5년) 안에 들어오는 연도가 있나요?", "why": "5년 안의 연도는 되돌릴 수 있고, 지난 연도는 환급 대상이 되지 않아 연도별 계산이 필요해요.", "options": [{"label": "5년 안에 들어오는 연도가 있다", "next": "Q5"}, {"label": "5년이 모두 지난 연도가 있다", "next": "E"}, {"label": "아직 연도별 계산을 해 보지 않았다", "next": "C"}, {"label": "잘 모르겠다", "next": "G"}]}, "Q4": {"text": "손금산입 처리의 근거(조문·판결 요지)를 문서로 남겨 두었나요?", "why": "신고 담당자가 바뀌어도 같은 기준으로 처리되려면 근거 문서가 필요해요.", "options": [{"label": "근거 문서를 남겨 두었다", "next": "A"}, {"label": "아직 남겨 두지 않았다", "next": "H"}, {"label": "잘 모르겠다", "next": "G"}]}, "Q5": {"text": "해당 연도의 신고서와 납부 근거 자료는 준비돼 있나요?", "why": "경정청구를 하려면 해당 연도 신고 내용과 납부 근거가 필요해요.", "options": [{"label": "신고서와 납부 자료를 모아 두었다", "next": "D"}, {"label": "아직 모으지 않았다", "next": "C"}, {"label": "잘 모르겠다", "next": "G"}]}}, "outcomes": {"A": {"grade": "high", "tag": "기준에 맞춰 관리 중", "title": "처리 기준과 기록 구분이 정리된 상태예요.", "why": "항목을 구분해 기록하고 손금산입 근거 문서도 남겨 두었다고 답하셨어요.", "fact": "장애인 고용부담금은 제재가 아니라 손금산입 대상이에요 — 대법원 전원합의체가 정리한 기준을 따르고 있어요.", "basis": "법인세법 제21조는 각 호의 세금과 공과금을 손금불산입으로 정하며, 쟁점이 된 제5호는 '법령에 따른 의무의 불이행 또는 금지·제한 등의 위반을 이유로 부과되는 공과금'입니다. 대법원은 장애인 고용부담금이 이에 해당하지 않아 손금산입 대상이라고 판단했습니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 지난 연도 신고를 고치려면 법정신고기한이 지난 후 5년 이내에 경정을 청구해야 합니다(국세기본법 제45조의2 제1항).", "caution": "처리 방식이 같아도 기록 구분이 없으면 나중에 근거를 확인하기 어려워요.", "checklist": ["연도별로 사업연도·부담금 납부액·처리 방식을 한 표에 정리하세요.", "손금산입 근거 문서에 조문과 판결 요지를 함께 적어 두세요.", "법정신고기한이 지난 후 5년 기준으로 연도별 기한을 표시하세요."], "share_summary": "판단 이유: 항목을 구분해 기록하고 손금산입 근거 문서도 남겨 두었다고 답하셨어요.\n지금 할 일: 연도별로 사업연도·부담금 납부액·처리 방식을 한 표에 정리하세요. / 손금산입 근거 문서에 조문과 판결 요지를 함께 적어 두세요. / 법정신고기한이 지난 후 5년 기준으로 연도별 기한을 표시하세요.\n주의: 처리 방식이 같아도 기록 구분이 없으면 나중에 근거를 확인하기 어려워요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "항목 구분 관건", "title": "손금산입은 맞지만 항목 구분이 다음 단계예요.", "why": "장애인 고용부담금을 다른 항목과 함께 묶어 기록하고 있다고 답하셨어요.", "fact": "장애인 고용부담금의 손금산입은 확정된 기준이에요 — 다만 다른 부담금은 각각 근거가 다를 수 있어요.", "basis": "법인세법 제21조는 손금불산입 대상을 각 호로 나열하며, 장애인 고용부담금은 제5호의 공과금에 해당하지 않아 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 다만 다른 부담금이나 부과금은 각각의 근거와 성격이 달라 항목을 나누어 별도로 살펴야 합니다.", "caution": "묶어 기록하면 어떤 항목에 어떤 근거를 썼는지 나중에 확인하기 어려워요.", "checklist": ["부담금·부과금 항목을 이름별로 나누어 목록을 만드세요.", "장애인 고용부담금 납부액만 따로 표에 분리하세요.", "각 항목의 손금 처리 근거를 항목별로 적어 두세요."], "share_summary": "판단 이유: 장애인 고용부담금을 다른 항목과 함께 묶어 기록하고 있다고 답하셨어요.\n지금 할 일: 부담금·부과금 항목을 이름별로 나누어 목록을 만드세요. / 장애인 고용부담금 납부액만 따로 표에 분리하세요. / 각 항목의 손금 처리 근거를 항목별로 적어 두세요.\n주의: 묶어 기록하면 어떤 항목에 어떤 근거를 썼는지 나중에 확인하기 어려워요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "mid", "tag": "연도 계산이 먼저", "title": "연도별 계산과 자료 수집부터 시작할 단계예요.", "why": "연도별 계산이나 자료 수집을 아직 해 보지 않았다고 답하셨어요.", "fact": "경정청구 기한은 5년으로 연도별로 계산해야 해요 — 기간이 지난 연도는 따로 취급됩니다.", "basis": "법정신고기한이 지난 후 5년 이내에만 경정을 청구할 수 있습니다(국세기본법 제45조의2 제1항). 장애인 고용부담금은 손금산입 대상이라는 기준이 정해져 있어(대법원 2026. 3. 12. 선고 2024두30809 판결), 어느 연도가 기한 안에 들어오는지 계산하는 것이 출발점입니다.", "caution": "기간 계산은 법정신고기한 기준이에요 — 담당자와 함께 확인하세요.", "checklist": ["사업연도별로 부담금 납부액과 신고 당시 처리 방식을 한 표로 만드세요.", "각 연도의 법정신고기한과 경정청구 기한을 표시하세요.", "해당 연도 신고서와 납부 영수증을 한곳에 모으세요."], "share_summary": "판단 이유: 연도별 계산이나 자료 수집을 아직 해 보지 않았다고 답하셨어요.\n지금 할 일: 사업연도별로 부담금 납부액과 신고 당시 처리 방식을 한 표로 만드세요. / 각 연도의 법정신고기한과 경정청구 기한을 표시하세요. / 해당 연도 신고서와 납부 영수증을 한곳에 모으세요.\n주의: 기간 계산은 법정신고기한 기준이에요 — 담당자와 함께 확인하세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "mid", "tag": "경정청구 검토 관건", "title": "기한 안의 연도가 있어 경정청구를 검토할 수 있는 상태예요.", "why": "5년 안에 들어오는 연도가 있고 자료도 모아 두었다고 답하셨어요.", "fact": "손금산입 기준이 확정됐어도 환급은 경정청구로만 가능해요 — 기한 안의 연도인지가 관건이에요.", "basis": "장애인 고용부담금은 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결, 법인세법 제21조). 이미 신고·납부한 법인세는 법정신고기한이 지난 후 5년 이내에 경정을 청구해 환급받을 수 있습니다(국세기본법 제45조의2 제1항).", "caution": "경정청구에도 요건과 절차가 있어요 — 기한과 요건을 함께 확인하세요.", "checklist": ["5년 안에 들어오는 연도와 금액을 한 표에서 먼저 확인하세요.", "해당 연도 신고서·납부 자료·부담금 납부액 근거를 준비하세요.", "경정청구 방법과 접수 절차를 세무 담당자와 확인하세요."], "share_summary": "판단 이유: 5년 안에 들어오는 연도가 있고 자료도 모아 두었다고 답하셨어요.\n지금 할 일: 5년 안에 들어오는 연도와 금액을 한 표에서 먼저 확인하세요. / 해당 연도 신고서·납부 자료·부담금 납부액 근거를 준비하세요. / 경정청구 방법과 접수 절차를 세무 담당자와 확인하세요.\n주의: 경정청구에도 요건과 절차가 있어요 — 기한과 요건을 함께 확인하세요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "5년 안에 들어오는 연도가 있다면", "then": "그 연도의 신고서와 납부 자료를 모아 경정청구 절차를 확인하세요."}]}, "E": {"grade": "check", "tag": "기한 경과 확인", "title": "5년 기한이 지난 연도인지부터 확인해야 해요.", "why": "5년이 모두 지난 연도가 있다고 답하셨어요.", "fact": "경정청구 기한은 법정신고기한이 지난 후 5년이에요 — 지난 연도는 환급 대상이 되지 않아요.", "basis": "법정신고기한이 지난 후 5년 이내에만 경정을 청구할 수 있습니다(국세기본법 제45조의2 제1항). 기한이 지난 연도는 환급 대상이 되지 않으므로, 실제 기한과 맞는지부터 확인한 뒤 남은 연도를 정리합니다.", "caution": "기간 경과 여부도 계산 결과예요 — 담당자 확인 후 결론을 정하세요.", "checklist": ["연도별로 법정신고기한과 경정청구 기한을 정확히 계산해 보세요.", "확인된 기한과 실제 기한이 맞는지 세무 담당자와 대조하세요.", "확인이 끝나면 남은 연도만 다시 이 진단을 해 보세요."], "share_summary": "판단 이유: 5년이 모두 지난 연도가 있다고 답하셨어요.\n지금 할 일: 연도별로 법정신고기한과 경정청구 기한을 정확히 계산해 보세요. / 확인된 기한과 실제 기한이 맞는지 세무 담당자와 대조하세요. / 확인이 끝나면 남은 연도만 다시 이 진단을 해 보세요.\n주의: 기간 경과 여부도 계산 결과예요 — 담당자 확인 후 결론을 정하세요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "check", "tag": "적용 여부 확인", "title": "아직 부담금이 없어 기준 확인이 먼저예요.", "why": "아직 장애인 고용부담금을 납부한 적이 없다고 답하셨어요.", "fact": "부담금이 생기는 순간 처리 방식이 문제가 돼요 — 미리 기준을 알아 두면 시작부터 정리돼요.", "basis": "법인세법 제21조는 각 호의 세금과 공과금만 손금불산입으로 정하고, 장애인 고용부담금은 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 부담금 부과 여부와 시점은 고용 현황에 따라 확인이 필요합니다.", "caution": "부과 여부는 고용 현황에 따라 달라요 — 확인부터 하세요.", "checklist": ["사업장의 장애인 고용 현황과 부담금 부과 여부를 확인하세요.", "부담금이 부과되면 손금산입으로 처리할지 기준을 미리 정하세요.", "항목 구분이 필요한 다른 부담금·부과금도 함께 목록으로 만드세요."], "share_summary": "판단 이유: 아직 장애인 고용부담금을 납부한 적이 없다고 답하셨어요.\n지금 할 일: 사업장의 장애인 고용 현황과 부담금 부과 여부를 확인하세요. / 부담금이 부과되면 손금산입으로 처리할지 기준을 미리 정하세요. / 항목 구분이 필요한 다른 부담금·부과금도 함께 목록으로 만드세요.\n주의: 부과 여부는 고용 현황에 따라 달라요 — 확인부터 하세요.\n", "disclaimer": "", "cta": ""}, "G": {"grade": "check", "tag": "확인 먼저", "title": "지금 처리 상태부터 확인해야 해요.", "why": "지금 처리·기록 상태를 명확히 파악하지 못했다고 답하셨어요.", "fact": "처리 방식은 신고서에 그대로 반영돼요 — 기억이 아니라 기록으로 확인해 보세요.", "basis": "법인세법 제21조는 손금불산입 대상을 각 호로 정하며, 장애인 고용부담금은 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 지난 연도 신고를 고치려면 법정신고기한이 지난 후 5년 이내에 경정을 청구해야 합니다(국세기본법 제45조의2 제1항).", "caution": "기억에 의지하지 말고 신고서와 기록으로 확인하세요.", "checklist": ["이번 연도 신고서에 부담금이 어떻게 반영됐는지 확인하세요.", "연도별 납부액과 처리 방식을 한 표로 적어 보세요.", "확인이 끝나면 이 진단을 처음부터 다시 해 보세요."], "share_summary": "판단 이유: 지금 처리·기록 상태를 명확히 파악하지 못했다고 답하셨어요.\n지금 할 일: 이번 연도 신고서에 부담금이 어떻게 반영됐는지 확인하세요. / 연도별 납부액과 처리 방식을 한 표로 적어 보세요. / 확인이 끝나면 이 진단을 처음부터 다시 해 보세요.\n주의: 기억에 의지하지 말고 신고서와 기록으로 확인하세요.\n", "disclaimer": "", "cta": ""}, "H": {"grade": "mid", "tag": "근거 문서 정리", "title": "구분 기록은 돼 있지만 근거 문서가 다음 단계예요.", "why": "항목은 구분해 기록하지만 손금산입 근거 문서는 아직 남겨 두지 않았다고 답하셨어요.", "fact": "손금산입 근거는 조문과 판결 요지 두 줄이면 충분히 남길 수 있어요.", "basis": "장애인 고용부담금은 법인세법 제21조 제5호의 손금불산입 대상 공과금에 해당하지 않아 손금산입 대상입니다(대법원 2026. 3. 12. 선고 2024두30809 판결). 근거를 문서로 남겨 두면 신고 담당자가 바뀌어도 같은 기준으로 처리됩니다.", "caution": "근거 없이 관행으로 처리하면 담당자 교체 시 기준이 흔들릴 수 있어요.", "checklist": ["조문 문구와 판결 요지를 두 줄로 적은 근거 문서를 만드세요.", "근거 문서를 신고 파일과 함께 보관하세요.", "처리 방식을 바꾼 연도가 있다면 그 근거도 함께 적으세요."], "share_summary": "판단 이유: 항목은 구분해 기록하지만 손금산입 근거 문서는 아직 남겨 두지 않았다고 답하셨어요.\n지금 할 일: 조문 문구와 판결 요지를 두 줄로 적은 근거 문서를 만드세요. / 근거 문서를 신고 파일과 함께 보관하세요. / 처리 방식을 바꾼 연도가 있다면 그 근거도 함께 적으세요.\n주의: 근거 없이 관행으로 처리하면 담당자 교체 시 기준이 흔들릴 수 있어요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "장애인 고용부담금은 제재성 공과금이라 비용으로 처리할 수 없다.", "answer": false, "why": "대법원은 장애인 고용부담금이 법인세법 제21조 제5호의 공과금에 해당하지 않아 손금산입 대상이라고 판단했어요."}, {"id": "C2", "statement": "경정청구는 법정신고기한이 지난 후 5년 이내에 할 수 있다.", "answer": true, "why": "국세기본법 제45조의2 제1항이 그 기한을 정하고 있어요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261010-084-hcqf.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
