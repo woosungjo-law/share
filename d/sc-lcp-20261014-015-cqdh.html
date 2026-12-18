@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>맡긴 일을 다 했는데 대금을 깎겠다고 하면, 그냥 따라야 할까요?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "맡긴 일을 다 했는데 대금을 깎겠다고 하면, 그냥 따라야 할까요?", "myth": "일을 다 마쳤어도 상대가 깎겠다고 하면 어쩔 수 없다", "teaser": "위탁할 때 정한 대금인지, 계약 뒤 사정으로 깎는 것인지, 지급 기한이 지났는지에 따라 결과가 달라집니다.", "icon": "🧾", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "상대방에게서 일을 맡을 때 작업 내용과 대금을 적은 서면(계약서·발주서)을 받았나요?", "why": "서면에 적힌 대금이 기준이 되고, 서면이 없으면 확인 절차부터 필요해요.", "options": [{"label": "받았다", "next": "Q2"}, {"label": "받지 못했다", "next": "D"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q2": {"text": "상대방이 대금을 깎는 이유로 든 것은 무엇인가요?", "why": "계약할 때 미리 정한 사유인지, 계약 뒤에 생긴 사정인지에 따라 판단이 달라져요.", "options": [{"label": "계약할 때 감액 조건과 사유를 서면으로 미리 알려 줬다", "next": "Q3"}, {"label": "경기 악화·발주 취소·협조 요청 등 계약 뒤 사정을 들었다", "next": "A"}, {"label": "이유를 밝히지 않고 일방적으로 깎았다", "next": "A"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q3": {"text": "상대방이 작업물을 받은 날부터 60일이 지났나요?", "why": "하도급 대금은 작업물을 받은 날부터 60일 이내에 주도록 정해져 있어요.", "options": [{"label": "아직 60일이 지나지 않았다", "next": "B"}, {"label": "60일이 지났는데도 전부 받지 못했다", "next": "C"}, {"label": "잘 모르겠다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "일방 감액 가능성", "title": "계약 뒤 사정이나 이유 없는 감액이라면, 법이 허용하지 않는 감액에 해당할 가능성이 높은 상황이에요.", "why": "위탁할 때 정한 대금을 계약 뒤 사정으로 깎는 것은 원칙적으로 허용되지 않고, 법이 든 사유(발주 취소·경제상황 변동 등)는 정당한 사유로 보지 않아요.", "fact": "깎인 금액을 되찾는 것 말고도 손해배상을 물을 수 있는 유형일 수 있어요.", "basis": "하도급거래 공정화에 관한 법률 제11조 제1항은 위탁할 때 정한 하도급대금을 감액하지 못하도록 정하고, 같은 조 제2항 제1호·제6호·제7호는 위탁 후 협조요청·발주 취소·경제상황 변동, 물가 하락, 경영적자 등을 이유로 한 감액을 정당한 사유로 보지 않아요. 같은 법 제35조 제2항 제1호는 제11조 위반으로 손해를 입은 경우 손해의 3배 이내에서 배상 책임을 정하고 있어요.", "caution": "상대방이 정당한 사유를 입증하면 감액이 인정될 수도 있어요. 금액 전부가 인정된다고 단정할 수 없으니, 서둘러 합의하거나 자료를 지우지 마세요. 상대방이 고의·과실이 없었음을 입증하면 배상 책임이 줄거나 없을 수 있어요.", "checklist": ["위탁 내용 확인: 작업 내용과 대금을 적은 서면이 있는지 찾고, 없다면 위탁내용 확인을 서면으로 요청하세요.", "감액 거부 기록: 감액에 동의하지 않는다는 뜻을 문자나 이메일로 남기세요.", "지급 기한 확인: 작업물을 받은 날을 기록하고 60일이 되는 날을 달력에 표시하세요.", "자료 보관: 검수 기록, 감액 통보, 대화 내용을 한곳에 모아 두세요."], "share_summary": "판단 이유: 계약 뒤 사정이나 이유 없는 감액은 법이 허용하지 않는 감액에 해당할 가능성이 높아요.\n지금 할 일: 위탁 내용 확인 / 감액 거부 기록 / 지급 기한 확인 / 자료 보관\n주의: 상대방이 정당한 사유를 입증하면 감액이 인정될 수 있어요. 금액 전부가 인정된다고 단정할 수 없어요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "감액 조건 확인", "title": "미리 적힌 감액 조건이 실제 사유와 맞는지 살펴볼 상황이에요.", "why": "계약할 때 미리 감액 사유를 알려 줬다면 감액이 허용되는 경우가 있어요. 다만 그 사유가 정당한지, 감액 금액이 맞는지를 따져야 해요.", "fact": "감액 조건이 적혀 있었다는 것만으로 감액이 모두 허용되는 것은 아니에요.", "basis": "하도급거래 공정화에 관한 법률 제11조 제1항 단서는 원사업자가 정당한 사유를 입증한 경우 감액을 허용하고, 제3항은 감액 사유와 기준을 적은 서면을 미리 주도록 정해요. 대금 지급 기한은 같은 법 제13조 제1항에 따라 목적물을 받은 날부터 60일 이내예요.", "caution": "정당한 사유가 있었는지는 사실관계에 따라 달라요. 감액 조건이 있었다는 사실만으로 결론을 정하지 마세요.", "checklist": ["사유 대조: 계약서나 서면에 적힌 감액 사유와 상대방이 실제로 든 이유를 나란히 놓고 비교하세요.", "금액 근거 요청: 감액 금액이 어떻게 계산됐는지 서면으로 요청하세요.", "기한 기록: 작업물을 받은 날과 60일이 되는 날을 기록하세요."], "share_summary": "판단 이유: 미리 적힌 감액 조건은 감액을 허용하는 근거가 될 수 있지만, 실제 사유가 정당한지는 따져 봐야 해요.\n지금 할 일: 사유 대조 / 금액 근거 요청 / 기한 기록\n주의: 감액 조건이 있었다는 사실만으로 감액이 모두 허용되지는 않아요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "high", "tag": "지급 기한 지연", "title": "작업물을 받은 날부터 60일이 지난 뒤에도 대금을 받지 못했다면, 지급 기한을 어긴 것일 가능성이 높은 상황이에요.", "why": "하도급 대금은 목적물을 받은 날부터 60일 이내의 가능한 짧은 기한으로 정한 지급기일까지 주도록 정해져 있어요.", "fact": "검수가 끝났다는 것만으로 지급 의무가 끝나는 것은 아니에요. 정한 지급기일이 기준이에요.", "basis": "하도급거래 공정화에 관한 법률 제13조 제1항은 목적물을 받은 날부터 60일 이내의 기한으로 정한 지급기일까지 대금을 지급하도록 정하고, 같은 조 제8항은 60일이 지난 뒤 지급하면 초과 기간에 대해 이자를 지급하도록 정해요. 같은 항 단서의 예외(대등한 지위에서 정한 지급기일, 업종의 특수성 등)가 인정되면 기한이 달라질 수 있어요.", "caution": "지급 기한의 예외가 인정되면 결과가 달라질 수 있어요. 독촉 기록과 작업물 수령일을 함께 보관하세요.", "checklist": ["지급 독촉: 지급 기한이 지났다는 사실과 금액을 적어 서면으로 독촉하세요.", "지연 이자 검토: 60일을 넘긴 기간에 대한 이자를 청구할 수 있는지 함께 검토하세요.", "예외 사유 확인: 상대방이 대등한 지위에서 기일을 정했다고 주장하는지 확인하세요."], "share_summary": "판단 이유: 작업물을 받은 날부터 60일이 지났는데도 대금을 받지 못했다면 지급 기한을 어긴 것일 가능성이 높아요.\n지금 할 일: 지급 독촉 서면 / 지연 이자 검토 / 예외 사유 확인\n주의: 기한의 예외가 인정되면 결과가 달라질 수 있어요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "자료 확인 먼저", "title": "지금 말씀만으로는 어떤 경우인지 가리기 어려워요. 자료부터 모아 보세요.", "why": "서면이 없거나 감액 이유나 날짜를 확인하지 못했다면, 어떤 조항이 맞는지 판단하기 어려워요.", "fact": "서면이 없다고 해서 대금을 포기할 필요는 없어요. 상대방에게 위탁 내용을 확인해 달라고 요청하는 방법이 있어요.", "basis": "하도급거래 공정화에 관한 법률 제3조 제8항은 서면을 받지 못한 수급사업자가 위탁받은 작업 내용과 하도급대금을 서면으로 통지해 위탁내용 확인을 요청할 수 있도록 정하고, 제9항은 통지를 받은 날부터 15일 이내에 회신하지 않으면 통지한 내용대로 위탁이 있었던 것으로 추정한다고 정해요.", "caution": "15일 추정 규정은 상대방이 회신하지 않는 경우의 규정이에요. 회신이 있었다면 그 내용을 함께 보아야 해요.", "checklist": ["자료 찾기: 계약·발주 관련 문자, 메신저, 이메일을 모아 두세요.", "날짜 기록: 작업 내용, 납품일, 검수일을 적어 두세요.", "위탁내용 확인 요청: 작업 내용과 대금을 적어 상대방에게 서면으로 확인을 요청하고 발송 날짜를 기록하세요.", "회신 기한 확인: 요청을 받은 날부터 15일 안에 회신이 있었는지 확인하세요."], "share_summary": "판단 이유: 서면이나 날짜 자료가 부족하면 어떤 경우인지 가리기 어려워요.\n지금 할 일: 자료 찾기 / 날짜 기록 / 위탁내용 확인 요청 / 회신 기한 확인\n주의: 15일 추정 규정은 상대방이 회신하지 않을 때에 관한 규정이에요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "맡긴 일을 다 했는데 대금을 깎겠다고 하면, 그냥 따라야 할까요?", "myth": "일을 다 마쳤어도 상대가 깎겠다고 하면 어쩔 수 없다", "teaser": "위탁할 때 정한 대금인지, 계약 뒤 사정으로 깎는 것인지, 지급 기한이 지났는지에 따라 결과가 달라집니다.", "icon": "🧾", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "상대방에게서 일을 맡을 때 작업 내용과 대금을 적은 서면(계약서·발주서)을 받았나요?", "why": "서면에 적힌 대금이 기준이 되고, 서면이 없으면 확인 절차부터 필요해요.", "options": [{"label": "받았다", "next": "Q2"}, {"label": "받지 못했다", "next": "D"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q2": {"text": "상대방이 대금을 깎는 이유로 든 것은 무엇인가요?", "why": "계약할 때 미리 정한 사유인지, 계약 뒤에 생긴 사정인지에 따라 판단이 달라져요.", "options": [{"label": "계약할 때 감액 조건과 사유를 서면으로 미리 알려 줬다", "next": "Q3"}, {"label": "경기 악화·발주 취소·협조 요청 등 계약 뒤 사정을 들었다", "next": "A"}, {"label": "이유를 밝히지 않고 일방적으로 깎았다", "next": "A"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q3": {"text": "상대방이 작업물을 받은 날부터 60일이 지났나요?", "why": "하도급 대금은 작업물을 받은 날부터 60일 이내에 주도록 정해져 있어요.", "options": [{"label": "아직 60일이 지나지 않았다", "next": "B"}, {"label": "60일이 지났는데도 전부 받지 못했다", "next": "C"}, {"label": "잘 모르겠다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "일방 감액 가능성", "title": "계약 뒤 사정이나 이유 없는 감액이라면, 법이 허용하지 않는 감액에 해당할 가능성이 높은 상황이에요.", "why": "위탁할 때 정한 대금을 계약 뒤 사정으로 깎는 것은 원칙적으로 허용되지 않고, 법이 든 사유(발주 취소·경제상황 변동 등)는 정당한 사유로 보지 않아요.", "fact": "깎인 금액을 되찾는 것 말고도 손해배상을 물을 수 있는 유형일 수 있어요.", "basis": "하도급거래 공정화에 관한 법률 제11조 제1항은 위탁할 때 정한 하도급대금을 감액하지 못하도록 정하고, 같은 조 제2항 제1호·제6호·제7호는 위탁 후 협조요청·발주 취소·경제상황 변동, 물가 하락, 경영적자 등을 이유로 한 감액을 정당한 사유로 보지 않아요. 같은 법 제35조 제2항 제1호는 제11조 위반으로 손해를 입은 경우 손해의 3배 이내에서 배상 책임을 정하고 있어요.", "caution": "상대방이 정당한 사유를 입증하면 감액이 인정될 수도 있어요. 금액 전부가 인정된다고 단정할 수 없으니, 서둘러 합의하거나 자료를 지우지 마세요. 상대방이 고의·과실이 없었음을 입증하면 배상 책임이 줄거나 없을 수 있어요.", "checklist": ["위탁 내용 확인: 작업 내용과 대금을 적은 서면이 있는지 찾고, 없다면 위탁내용 확인을 서면으로 요청하세요.", "감액 거부 기록: 감액에 동의하지 않는다는 뜻을 문자나 이메일로 남기세요.", "지급 기한 확인: 작업물을 받은 날을 기록하고 60일이 되는 날을 달력에 표시하세요.", "자료 보관: 검수 기록, 감액 통보, 대화 내용을 한곳에 모아 두세요."], "share_summary": "판단 이유: 계약 뒤 사정이나 이유 없는 감액은 법이 허용하지 않는 감액에 해당할 가능성이 높아요.\n지금 할 일: 위탁 내용 확인 / 감액 거부 기록 / 지급 기한 확인 / 자료 보관\n주의: 상대방이 정당한 사유를 입증하면 감액이 인정될 수 있어요. 금액 전부가 인정된다고 단정할 수 없어요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "상대방이 감액 사유를 정당하다고 주장한다면", "then": "그 사유가 법이 정당한 사유로 보지 않는 경우에 해당하는지 서면과 대조해 보세요."}]}, "B": {"grade": "mid", "tag": "감액 조건 확인", "title": "미리 적힌 감액 조건이 실제 사유와 맞는지 살펴볼 상황이에요.", "why": "계약할 때 미리 감액 사유를 알려 줬다면 감액이 허용되는 경우가 있어요. 다만 그 사유가 정당한지, 감액 금액이 맞는지를 따져야 해요.", "fact": "감액 조건이 적혀 있었다는 것만으로 감액이 모두 허용되는 것은 아니에요.", "basis": "하도급거래 공정화에 관한 법률 제11조 제1항 단서는 원사업자가 정당한 사유를 입증한 경우 감액을 허용하고, 제3항은 감액 사유와 기준을 적은 서면을 미리 주도록 정해요. 대금 지급 기한은 같은 법 제13조 제1항에 따라 목적물을 받은 날부터 60일 이내예요.", "caution": "정당한 사유가 있었는지는 사실관계에 따라 달라요. 감액 조건이 있었다는 사실만으로 결론을 정하지 마세요.", "checklist": ["사유 대조: 계약서나 서면에 적힌 감액 사유와 상대방이 실제로 든 이유를 나란히 놓고 비교하세요.", "금액 근거 요청: 감액 금액이 어떻게 계산됐는지 서면으로 요청하세요.", "기한 기록: 작업물을 받은 날과 60일이 되는 날을 기록하세요."], "share_summary": "판단 이유: 미리 적힌 감액 조건은 감액을 허용하는 근거가 될 수 있지만, 실제 사유가 정당한지는 따져 봐야 해요.\n지금 할 일: 사유 대조 / 금액 근거 요청 / 기한 기록\n주의: 감액 조건이 있었다는 사실만으로 감액이 모두 허용되지는 않아요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "high", "tag": "지급 기한 지연", "title": "작업물을 받은 날부터 60일이 지난 뒤에도 대금을 받지 못했다면, 지급 기한을 어긴 것일 가능성이 높은 상황이에요.", "why": "하도급 대금은 목적물을 받은 날부터 60일 이내의 가능한 짧은 기한으로 정한 지급기일까지 주도록 정해져 있어요.", "fact": "검수가 끝났다는 것만으로 지급 의무가 끝나는 것은 아니에요. 정한 지급기일이 기준이에요.", "basis": "하도급거래 공정화에 관한 법률 제13조 제1항은 목적물을 받은 날부터 60일 이내의 기한으로 정한 지급기일까지 대금을 지급하도록 정하고, 같은 조 제8항은 60일이 지난 뒤 지급하면 초과 기간에 대해 이자를 지급하도록 정해요. 같은 항 단서의 예외(대등한 지위에서 정한 지급기일, 업종의 특수성 등)가 인정되면 기한이 달라질 수 있어요.", "caution": "지급 기한의 예외가 인정되면 결과가 달라질 수 있어요. 독촉 기록과 작업물 수령일을 함께 보관하세요.", "checklist": ["지급 독촉: 지급 기한이 지났다는 사실과 금액을 적어 서면으로 독촉하세요.", "지연 이자 검토: 60일을 넘긴 기간에 대한 이자를 청구할 수 있는지 함께 검토하세요.", "예외 사유 확인: 상대방이 대등한 지위에서 기일을 정했다고 주장하는지 확인하세요."], "share_summary": "판단 이유: 작업물을 받은 날부터 60일이 지났는데도 대금을 받지 못했다면 지급 기한을 어긴 것일 가능성이 높아요.\n지금 할 일: 지급 독촉 서면 / 지연 이자 검토 / 예외 사유 확인\n주의: 기한의 예외가 인정되면 결과가 달라질 수 있어요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "상대방이 대등한 지위에서 지급기일을 정했다고 주장한다면", "then": "그 기한이 60일 규정의 예외에 해당하는지 확인하세요."}]}, "D": {"grade": "check", "tag": "자료 확인 먼저", "title": "지금 말씀만으로는 어떤 경우인지 가리기 어려워요. 자료부터 모아 보세요.", "why": "서면이 없거나 감액 이유나 날짜를 확인하지 못했다면, 어떤 조항이 맞는지 판단하기 어려워요.", "fact": "서면이 없다고 해서 대금을 포기할 필요는 없어요. 상대방에게 위탁 내용을 확인해 달라고 요청하는 방법이 있어요.", "basis": "하도급거래 공정화에 관한 법률 제3조 제8항은 서면을 받지 못한 수급사업자가 위탁받은 작업 내용과 하도급대금을 서면으로 통지해 위탁내용 확인을 요청할 수 있도록 정하고, 제9항은 통지를 받은 날부터 15일 이내에 회신하지 않으면 통지한 내용대로 위탁이 있었던 것으로 추정한다고 정해요.", "caution": "15일 추정 규정은 상대방이 회신하지 않는 경우의 규정이에요. 회신이 있었다면 그 내용을 함께 보아야 해요.", "checklist": ["자료 찾기: 계약·발주 관련 문자, 메신저, 이메일을 모아 두세요.", "날짜 기록: 작업 내용, 납품일, 검수일을 적어 두세요.", "위탁내용 확인 요청: 작업 내용과 대금을 적어 상대방에게 서면으로 확인을 요청하고 발송 날짜를 기록하세요.", "회신 기한 확인: 요청을 받은 날부터 15일 안에 회신이 있었는지 확인하세요."], "share_summary": "판단 이유: 서면이나 날짜 자료가 부족하면 어떤 경우인지 가리기 어려워요.\n지금 할 일: 자료 찾기 / 날짜 기록 / 위탁내용 확인 요청 / 회신 기한 확인\n주의: 15일 추정 규정은 상대방이 회신하지 않을 때에 관한 규정이에요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "위탁내용 확인 요청에 15일 안에 회신이 왔다면", "then": "회신 내용을 원래 위탁 내용과 대조해 보세요."}]}}, "checks": [{"id": "C1", "statement": "일을 다 마쳤어도 상대가 깎겠다고 하면 어쩔 수 없다.", "answer": false, "why": "위탁할 때 정한 하도급대금은 원칙적으로 감액할 수 없어요."}, {"id": "C2", "statement": "서면을 받지 못했다면 15일 안에 회신이 없을 때 통지한 내용대로 위탁이 있었던 것으로 추정해요.", "answer": true, "why": "서면을 받지 못한 수급사업자가 위탁내용 확인을 서면으로 요청할 수 있고, 그 통지를 받은 날부터 15일 안에 회신이 없으면 통지한 내용대로 위탁이 있었던 것으로 추정해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261014-015-cqdh.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
