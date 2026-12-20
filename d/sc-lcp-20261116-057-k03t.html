@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>주말 부업이 문제됐다면, 무엇부터 나눠 볼까?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "주말 부업이 문제됐다면, 무엇부터 나눠 볼까?", "myth": "승인 없이 부업했으니 징계는 당연하다", "teaser": "부업을 한다는 사실만으로 잘못이 되는 것은 아닙니다. 무엇을 했고 회사와 어떻게 겹쳤는지를 나눠 보세요.", "icon": "💼", "time": "약 1분", "start": "Q1", "nq_min": 3, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "취업규칙의 겸업 조항을 확인했나요?", "why": "조항의 문언이 소명의 출발점입니다.", "options": [{"label": "문언과 승인 절차를 확인했다", "next": "Q2"}, {"label": "조항이 모호하다", "next": "Q2"}, {"label": "규칙을 못 봤다", "next": "Q2"}]}, "Q2": {"text": "내 부업은 회사와 겹치나요?", "why": "구체적 이익을 건드렸는지가 따로 따져집니다.", "options": [{"label": "업종·고객·정보가 안 겹친다", "next": "Q3"}, {"label": "겹치는 부분이 있다", "next": "Q3"}, {"label": "겹치는지 모르겠다", "next": "Q3"}]}, "Q3": {"text": "회사는 지금 무엇을 요구하나요?", "why": "절차 위반과 내용 문제는 다른 문제입니다.", "options": [{"label": "소명을 요구받았다", "next": "A"}, {"label": "징계를 언급하고 있다", "next": "B"}, {"label": "무엇을 해야 할지 모르겠다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "소명 준비", "title": "사실과 조항을 나눠 소명할 상황이에요", "why": "소명을 요구받았다고 답했어요.", "fact": "이 경우엔 통념과 달리 승인 없이 시작했다는 점과 부업 내용이 회사에 손해를 줬는지는 별개의 문제입니다. 두 가지를 섞어서 사과하면 내용 문제까지 인정하는 셈이 됩니다.", "basis": "근로기준법 제93조는 회사가 취업규칙으로 복무 규율을 정할 수 있다고 정합니다. 헌법 제15조는 직업선택의 자유를 보장하며 부업을 할 자유도 포함됩니다. 회사가 부업을 금지하려면 이유가 있어야 합니다.", "caution": "조항에 해당한다는 사실과 징계가 정당하다는 것은 다른 문제입니다. 이 결과는 징계가 없다는 뜻이 아니에요.", "checklist": ["겸업 조항 문언과 승인 절차를 적어 두세요.", "회사 물건·정보·근무 시간을 쓰지 않았음을 자료로 남기세요.", "승인 누락과 내용 문제를 구분해 소명하세요."], "share_summary": "판단 이유: 소명을 요구받았다고 답했어요.\n지금 할 일: 겸업 조항 문언·승인 절차를 적으세요. / 회사 자원 미사용을 자료로 남기세요. / 승인 누락과 내용 문제를 구분해 소명하세요.\n주의: 조항 해당과 징계 정당은 다른 문제이며, 징계 없다는 뜻이 아니에요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "절차 확인", "title": "징계 절차를 서면으로 물을 상황이에요", "why": "징계를 언급하고 있다고 답했어요.", "fact": "회사의 승인 절차가 실제로 작동하는지 확인하세요. 신청 창구조차 없다면 규정이 사실상 전면 금지로 운영된 셈이고, 그 점은 함께 짚을 수 있습니다.", "basis": "헌법 제15조의 직업선택 자유에는 부업을 할 자유도 포함되므로, 부업은 원래 허용된 영역이고 회사의 금지는 예외적으로 좁히는 것입니다. 이유 없이 넓게 막는 조항은 다툼의 대상이 됩니다.", "caution": "감정적인 답변이나 공개 게시를 피하세요. 이 결과는 징계를 피할 수 있다는 뜻이 아니에요.", "checklist": ["징계 절차의 단계와 소명 기회를 서면으로 요구하세요.", "승인 신청 창구와 실제 승인 사례를 확인하세요.", "내 부업의 겹침 여부를 구체적으로 정리하세요."], "share_summary": "판단 이유: 징계를 언급하고 있다고 답했어요.\n지금 할 일: 징계 절차·소명 기회를 서면으로 요구하세요. / 승인 창구·승인 사례를 확인하세요. / 부업 겹침 여부를 구체적으로 정리하세요.\n주의: 감정적 대응을 피하고, 징계 회피라는 뜻이 아니에요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "기초 정리", "title": "조항과 사실을 먼저 정리할 상황이에요", "why": "무엇을 해야 할지 모른다고 답했어요.", "fact": "취업규칙의 겸업 조항 문언과 승인 절차를 확인하는 것이 첫 단계입니다. 영리를 목적으로 하는 업무인지, 승인이 필요한지, 위반하면 어떤 징계인지가 적혀 있어야 합니다.", "basis": "근로기준법 제93조는 취업규칙 작성을, 헌법 제15조는 직업선택의 자유를 정합니다. 어디까지가 회사 권한이고 어디부터가 자신의 권리인지 정리하는 것이 소명의 시작입니다.", "caution": "문언이 모호하면 그 모호함을 그대로 적는 것이 낫습니다. 이 결과는 권리가 없다는 판단이 아니에요.", "checklist": ["취업규칙 겸업 조항을 확보하세요.", "내 부업의 업종·고객·시간 겹침을 정리하세요.", "정리한 내용으로 상담받으세요."], "share_summary": "판단 이유: 무엇을 해야 할지 모른다고 답했어요.\n지금 할 일: 취업규칙 겸업 조항을 확보하세요. / 부업 겹침 여부를 정리하세요. / 정리한 내용으로 상담받으세요.\n주의: 모호함은 그대로 적고, 권리가 없다는 판단이 아니에요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "주말 부업이 문제됐다면, 무엇부터 나눠 볼까?", "myth": "승인 없이 부업했으니 징계는 당연하다", "teaser": "부업을 한다는 사실만으로 잘못이 되는 것은 아닙니다. 무엇을 했고 회사와 어떻게 겹쳤는지를 나눠 보세요.", "icon": "💼", "time": "약 1분", "start": "Q1", "nq_min": 3, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "취업규칙의 겸업 조항을 확인했나요?", "why": "조항의 문언이 소명의 출발점입니다.", "options": [{"label": "문언과 승인 절차를 확인했다", "next": "Q2"}, {"label": "조항이 모호하다", "next": "Q2"}, {"label": "규칙을 못 봤다", "next": "Q2"}]}, "Q2": {"text": "내 부업은 회사와 겹치나요?", "why": "구체적 이익을 건드렸는지가 따로 따져집니다.", "options": [{"label": "업종·고객·정보가 안 겹친다", "next": "Q3"}, {"label": "겹치는 부분이 있다", "next": "Q3"}, {"label": "겹치는지 모르겠다", "next": "Q3"}]}, "Q3": {"text": "회사는 지금 무엇을 요구하나요?", "why": "절차 위반과 내용 문제는 다른 문제입니다.", "options": [{"label": "소명을 요구받았다", "next": "A"}, {"label": "징계를 언급하고 있다", "next": "B"}, {"label": "무엇을 해야 할지 모르겠다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "소명 준비", "title": "사실과 조항을 나눠 소명할 상황이에요", "why": "소명을 요구받았다고 답했어요.", "fact": "이 경우엔 통념과 달리 승인 없이 시작했다는 점과 부업 내용이 회사에 손해를 줬는지는 별개의 문제입니다. 두 가지를 섞어서 사과하면 내용 문제까지 인정하는 셈이 됩니다.", "basis": "근로기준법 제93조는 회사가 취업규칙으로 복무 규율을 정할 수 있다고 정합니다. 헌법 제15조는 직업선택의 자유를 보장하며 부업을 할 자유도 포함됩니다. 회사가 부업을 금지하려면 이유가 있어야 합니다.", "caution": "조항에 해당한다는 사실과 징계가 정당하다는 것은 다른 문제입니다. 이 결과는 징계가 없다는 뜻이 아니에요.", "checklist": ["겸업 조항 문언과 승인 절차를 적어 두세요.", "회사 물건·정보·근무 시간을 쓰지 않았음을 자료로 남기세요.", "승인 누락과 내용 문제를 구분해 소명하세요."], "share_summary": "판단 이유: 소명을 요구받았다고 답했어요.\n지금 할 일: 겸업 조항 문언·승인 절차를 적으세요. / 회사 자원 미사용을 자료로 남기세요. / 승인 누락과 내용 문제를 구분해 소명하세요.\n주의: 조항 해당과 징계 정당은 다른 문제이며, 징계 없다는 뜻이 아니에요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "절차 확인", "title": "징계 절차를 서면으로 물을 상황이에요", "why": "징계를 언급하고 있다고 답했어요.", "fact": "회사의 승인 절차가 실제로 작동하는지 확인하세요. 신청 창구조차 없다면 규정이 사실상 전면 금지로 운영된 셈이고, 그 점은 함께 짚을 수 있습니다.", "basis": "헌법 제15조의 직업선택 자유에는 부업을 할 자유도 포함되므로, 부업은 원래 허용된 영역이고 회사의 금지는 예외적으로 좁히는 것입니다. 이유 없이 넓게 막는 조항은 다툼의 대상이 됩니다.", "caution": "감정적인 답변이나 공개 게시를 피하세요. 이 결과는 징계를 피할 수 있다는 뜻이 아니에요.", "checklist": ["징계 절차의 단계와 소명 기회를 서면으로 요구하세요.", "승인 신청 창구와 실제 승인 사례를 확인하세요.", "내 부업의 겹침 여부를 구체적으로 정리하세요."], "share_summary": "판단 이유: 징계를 언급하고 있다고 답했어요.\n지금 할 일: 징계 절차·소명 기회를 서면으로 요구하세요. / 승인 창구·승인 사례를 확인하세요. / 부업 겹침 여부를 구체적으로 정리하세요.\n주의: 감정적 대응을 피하고, 징계 회피라는 뜻이 아니에요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "기초 정리", "title": "조항과 사실을 먼저 정리할 상황이에요", "why": "무엇을 해야 할지 모른다고 답했어요.", "fact": "취업규칙의 겸업 조항 문언과 승인 절차를 확인하는 것이 첫 단계입니다. 영리를 목적으로 하는 업무인지, 승인이 필요한지, 위반하면 어떤 징계인지가 적혀 있어야 합니다.", "basis": "근로기준법 제93조는 취업규칙 작성을, 헌법 제15조는 직업선택의 자유를 정합니다. 어디까지가 회사 권한이고 어디부터가 자신의 권리인지 정리하는 것이 소명의 시작입니다.", "caution": "문언이 모호하면 그 모호함을 그대로 적는 것이 낫습니다. 이 결과는 권리가 없다는 판단이 아니에요.", "checklist": ["취업규칙 겸업 조항을 확보하세요.", "내 부업의 업종·고객·시간 겹침을 정리하세요.", "정리한 내용으로 상담받으세요."], "share_summary": "판단 이유: 무엇을 해야 할지 모른다고 답했어요.\n지금 할 일: 취업규칙 겸업 조항을 확보하세요. / 부업 겹침 여부를 정리하세요. / 정리한 내용으로 상담받으세요.\n주의: 모호함은 그대로 적고, 권리가 없다는 판단이 아니에요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "승인 없이 부업했으니 징계는 당연하다.", "answer": false, "why": "직업선택의 자유에는 부업할 자유도 포함되고, 징계는 별개로 따져야 해요."}, {"id": "C2", "statement": "취업규칙 겸업 조항을 확인해야 한다.", "answer": true, "why": "근로기준법은 취업규칙을 작성해 신고하도록 정해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261116-057-k03t.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
