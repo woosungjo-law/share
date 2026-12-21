@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>남이 쓰는 내 땅, 가처분 결정만 받으면 시효가 멈출까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "남이 쓰는 내 땅, 가처분 결정만 받으면 시효가 멈출까?", "myth": "점유이전금지가처분 결정을 받으면 취득시효는 바로 멈춘다", "teaser": "결정을 받은 날과 상대방에게 효력이 생긴 날은 다를 수 있어요. 집행·통지와 시점을 1분 안에 확인해 보세요.", "icon": "🚧", "time": "약 1분", "start": "Q1", "nq_min": 3, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260930-117-i04k.html", "questions": {"Q1": {"text": "지금 내 상황은 어디에 가장 가까운가요?", "why": "취득시효를 막을 필요와 가처분 진행 상태에 따라 먼저 볼 자료가 달라져요.", "options": [{"label": "상대방이 내 땅을 오래 점유하고 있어 시효 완성이 걱정된다", "next": "Q2"}, {"label": "시효가 언제 완성되는지 아직 모른다", "next": "Q2"}, {"label": "가처분 결정을 이미 받았다", "next": "Q2"}, {"label": "아직 가처분을 신청하지 않았다", "next": "Q2"}]}, "Q2": {"text": "점유이전금지가처분의 현재 단계와 시효 시점은 어디에 가까운가요?", "why": "결정 전이라도 취득시효 완성 시점과 현재 절차를 함께 확인해야 해요.", "options": [{"label": "아직 신청 전이거나 신청했지만 결정 전이고, 완성 전이다", "next": "Q3"}, {"label": "아직 신청 전이거나 결정 전인데, 완성 시점이 임박했거나 모른다", "next": "Q3"}, {"label": "결정을 받았지만 집행·통지는 확인하지 못했다", "next": "Q3"}, {"label": "결정을 받았고 집행 또는 통지를 했다", "next": "Q3"}]}, "Q3": {"text": "현재 확인되는 집행·통지와 시점은 무엇인가요?", "why": "결정 전이든 결정 후든 상대방에 대한 조치와 취득시효 시점을 함께 맞춰야 해요.", "options": [{"label": "아직 집행·통지 전이고, 완성 전임을 확인했다", "next": "B"}, {"label": "아직 집행·통지 전이고, 완성 시점이 임박했거나 모른다", "next": "E"}, {"label": "결정만 있거나 조치 여부·완성 시점을 모르겠다", "next": "C"}, {"label": "상대방에 대한 집행 또는 통지를 확인했다", "next": "Q4"}]}, "Q4": {"text": "집행 또는 통지가 취득시효 완성 전에 이뤄졌나요?", "why": "마더가 말하는 효력의 실익은 시효가 완성되기 전인지에 따라 달라져요.", "options": [{"label": "완성 전에 이뤄졌다", "next": "A"}, {"label": "완성 뒤에 이뤄졌다", "next": "D"}, {"label": "완성 시점과 조치 시점을 비교하지 못했다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "집행·통지 확인", "title": "완성 전 집행·통지를 확인했다면, 시효중단을 검토할 핵심 자료가 갖춰진 상황이에요.", "why": "가처분 조치가 취득시효 완성 전에 이뤄졌다고 답하셨어요.", "fact": "가처분은 결정을 받는 것만으로 끝나는 것이 아니라, 상대방에 대한 집행 또는 통지가 중요해요.", "basis": "민법 제247조 제2항은 취득시효에 소멸시효 중단 규정을 준용하고, 제176조는 가처분을 시효의 이익을 받는 자에게 직접 하지 않았으면 그에게 통지한 후가 아니면 시효중단의 효력이 없다고 정합니다.", "caution": "시효중단 여부는 실제 집행·통지 내용과 시점에 따라 판단되므로, 결정문만으로 효력을 단정하지 마세요.", "checklist": ["가처분 결정문과 집행 관련 기록을 보관하세요.", "상대방에게 통지한 날짜와 방법을 남기세요.", "취득시효 완성 예상일과 조치일을 같은 달력에 표시하세요.", "가처분 뒤 본안에서 권리를 다투는 절차를 이어갈지 확인하세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "가처분 절차 준비", "title": "아직 집행·통지 전이라면, 결정과 상대방에 대한 조치를 함께 준비해야 해요.", "why": "가처분을 신청했거나 준비 중이지만 상대방에 대한 조치가 아직 확인되지 않았어요.", "fact": "취득시효를 막는 문제에서는 소송을 생각하는 것만으로 시효가 멈춘다고 볼 수 없어요.", "basis": "민법 제247조 제2항에 따라 취득시효에는 소멸시효 중단 규정이 준용되고, 민법 제176조는 가처분이 시효의 이익을 받는 자에게 직접 이뤄지지 않은 경우 통지 전에는 시효중단 효력이 없다고 정합니다.", "caution": "시효 완성 시점과 집행·통지 시점이 불명확하면 결론을 서두르지 말고 자료를 먼저 맞춰 보세요.", "checklist": ["점유 시작 시점과 취득시효 완성 예상 시점을 확인하세요.", "가처분 신청·결정·집행 단계별 날짜를 기록하세요.", "상대방에게 조치가 전달됐는지 확인할 자료를 보관하세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "집행·통지 확인 필요", "title": "가처분 결정만으로 시효가 멈췄다고 보기 어려워, 집행·통지를 먼저 확인해야 해요.", "why": "결정은 받았지만 상대방에 대한 집행 또는 통지가 확인되지 않았어요.", "fact": "결정문을 보관하는 것과 상대방에게 조치가 효력을 갖는 것은 같은 일이 아닐 수 있어요.", "basis": "민법 제176조는 가처분을 시효의 이익을 받는 자에게 하지 않은 경우 그에게 통지한 후가 아니면 시효중단의 효력이 없다고 정합니다.", "caution": "조치가 실제로 누구에게 언제 어떻게 이뤄졌는지가 확인되지 않으면 적용 여부를 판단하기 어려워요.", "checklist": ["집행조서·송달자료·통지 내역을 찾아보세요.", "결정일, 집행·통지일, 취득시효 완성 예상일을 나란히 적으세요.", "자료가 없으면 가처분 결정만으로 결론을 내리지 마세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "시점 재검토", "title": "집행·통지가 완성 뒤였다면, 시효 완성 시점을 먼저 다시 확인해야 해요.", "why": "상대방에 대한 조치가 취득시효 완성 뒤였다고 답하셨어요.", "fact": "조치를 했다는 사실만으로 완성 전의 효력이 거슬러 올라간다고 단정할 수는 없어요.", "basis": "민법 제176조는 가처분의 시효중단 효력이 생기는 요건을 정하고, 민법 제247조 제2항은 그 규정을 취득시효에 준용합니다. 따라서 조치일과 완성 시점의 선후를 다시 확인해야 합니다.", "caution": "시효 완성 여부는 구체적인 점유와 기간 자료에 따라 달라질 수 있어, 결과를 단정하지 마세요.", "checklist": ["점유 시작일과 시효 완성 계산의 전제를 다시 확인하세요.", "집행·통지일을 객관적 자료로 특정하세요.", "완성 시점이 다투어질 수 있으면 본안 대응 자료를 준비하세요."], "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "날짜 대조 필요", "title": "집행·통지와 시효 완성의 선후를 대조해야 다음 판단으로 넘어갈 수 있어요.", "why": "조치는 했지만 취득시효 완성 전인지 비교하지 못했다고 답하셨어요.", "fact": "이 문제에서는 '했는가'뿐 아니라 '언제 했는가'가 결과를 가를 수 있어요.", "basis": "민법 제247조 제2항에 따라 취득시효에 소멸시효 중단 규정이 준용되고, 제176조는 가처분의 집행·통지 전에는 시효중단 효력이 없다고 정합니다.", "caution": "날짜가 하나라도 빠지면 효력 판단이 달라질 수 있으므로 전문가에게 자료 전체를 보여 주세요.", "checklist": ["점유 시작일과 중단 조치일을 각각 자료로 확인하세요.", "취득시효 완성 예상일을 계산한 전제를 적어 두세요.", "집행 또는 통지의 상대방·방법·일자를 확인하세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "남이 쓰는 내 땅, 가처분 결정만 받으면 시효가 멈출까?", "myth": "점유이전금지가처분 결정을 받으면 취득시효는 바로 멈춘다", "teaser": "결정을 받은 날과 상대방에게 효력이 생긴 날은 다를 수 있어요. 집행·통지와 시점을 1분 안에 확인해 보세요.", "icon": "🚧", "time": "약 1분", "start": "Q1", "nq_min": 3, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260930-117-i04k.html", "questions": {"Q1": {"text": "지금 내 상황은 어디에 가장 가까운가요?", "why": "취득시효를 막을 필요와 가처분 진행 상태에 따라 먼저 볼 자료가 달라져요.", "options": [{"label": "상대방이 내 땅을 오래 점유하고 있어 시효 완성이 걱정된다", "next": "Q2"}, {"label": "시효가 언제 완성되는지 아직 모른다", "next": "Q2"}, {"label": "가처분 결정을 이미 받았다", "next": "Q2"}, {"label": "아직 가처분을 신청하지 않았다", "next": "Q2"}]}, "Q2": {"text": "점유이전금지가처분의 현재 단계와 시효 시점은 어디에 가까운가요?", "why": "결정 전이라도 취득시효 완성 시점과 현재 절차를 함께 확인해야 해요.", "options": [{"label": "아직 신청 전이거나 신청했지만 결정 전이고, 완성 전이다", "next": "Q3"}, {"label": "아직 신청 전이거나 결정 전인데, 완성 시점이 임박했거나 모른다", "next": "Q3"}, {"label": "결정을 받았지만 집행·통지는 확인하지 못했다", "next": "Q3"}, {"label": "결정을 받았고 집행 또는 통지를 했다", "next": "Q3"}]}, "Q3": {"text": "현재 확인되는 집행·통지와 시점은 무엇인가요?", "why": "결정 전이든 결정 후든 상대방에 대한 조치와 취득시효 시점을 함께 맞춰야 해요.", "options": [{"label": "아직 집행·통지 전이고, 완성 전임을 확인했다", "next": "B"}, {"label": "아직 집행·통지 전이고, 완성 시점이 임박했거나 모른다", "next": "E"}, {"label": "결정만 있거나 조치 여부·완성 시점을 모르겠다", "next": "C"}, {"label": "상대방에 대한 집행 또는 통지를 확인했다", "next": "Q4"}]}, "Q4": {"text": "집행 또는 통지가 취득시효 완성 전에 이뤄졌나요?", "why": "기존 설명이 말하는 효력의 실익은 시효가 완성되기 전인지에 따라 달라져요.", "options": [{"label": "완성 전에 이뤄졌다", "next": "A"}, {"label": "완성 뒤에 이뤄졌다", "next": "D"}, {"label": "완성 시점과 조치 시점을 비교하지 못했다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "집행·통지 확인", "title": "완성 전 집행·통지를 확인했다면, 시효중단을 검토할 핵심 자료가 갖춰진 상황이에요.", "why": "가처분 조치가 취득시효 완성 전에 이뤄졌다고 답하셨어요.", "fact": "가처분은 결정을 받는 것만으로 끝나는 것이 아니라, 상대방에 대한 집행 또는 통지가 중요해요.", "basis": "민법 제247조 제2항은 취득시효에 소멸시효 중단 규정을 준용하고, 제176조는 가처분을 시효의 이익을 받는 자에게 직접 하지 않았으면 그에게 통지한 후가 아니면 시효중단의 효력이 없다고 정합니다.", "caution": "시효중단 여부는 실제 집행·통지 내용과 시점에 따라 판단되므로, 결정문만으로 효력을 단정하지 마세요.", "checklist": ["가처분 결정문과 집행 관련 기록을 보관하세요.", "상대방에게 통지한 날짜와 방법을 남기세요.", "취득시효 완성 예상일과 조치일을 같은 달력에 표시하세요.", "가처분 뒤 본안에서 권리를 다투는 절차를 이어갈지 확인하세요."], "share_summary": "판단 이유: 가처분 조치가 취득시효 완성 전에 이뤄졌다고 답하셨어요.\n지금 할 일: 가처분 결정문과 집행 관련 기록을 보관하세요. / 상대방에게 통지한 날짜와 방법을 남기세요. / 취득시효 완성 예상일과 조치일을 같은 달력에 표시하세요.\n주의: 시효중단 여부는 실제 집행·통지 내용과 시점에 따라 판단되므로, 결정문만으로 효력을 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "가처분 절차 준비", "title": "아직 집행·통지 전이라면, 결정과 상대방에 대한 조치를 함께 준비해야 해요.", "why": "가처분을 신청했거나 준비 중이지만 상대방에 대한 조치가 아직 확인되지 않았어요.", "fact": "취득시효를 막는 문제에서는 소송을 생각하는 것만으로 시효가 멈춘다고 볼 수 없어요.", "basis": "민법 제247조 제2항에 따라 취득시효에는 소멸시효 중단 규정이 준용되고, 민법 제176조는 가처분이 시효의 이익을 받는 자에게 직접 이뤄지지 않은 경우 통지 전에는 시효중단 효력이 없다고 정합니다.", "caution": "시효 완성 시점과 집행·통지 시점이 불명확하면 결론을 서두르지 말고 자료를 먼저 맞춰 보세요.", "checklist": ["점유 시작 시점과 취득시효 완성 예상 시점을 확인하세요.", "가처분 신청·결정·집행 단계별 날짜를 기록하세요.", "상대방에게 조치가 전달됐는지 확인할 자료를 보관하세요."], "share_summary": "판단 이유: 가처분을 신청했거나 준비 중이지만 상대방에 대한 조치가 아직 확인되지 않았어요.\n지금 할 일: 점유 시작 시점과 취득시효 완성 예상 시점을 확인하세요. / 가처분 신청·결정·집행 단계별 날짜를 기록하세요. / 상대방에게 조치가 전달됐는지 확인할 자료를 보관하세요.\n주의: 시효 완성 시점과 집행·통지 시점이 불명확하면 결론을 서두르지 말고 자료를 먼저 맞춰 보세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "집행·통지 확인 필요", "title": "가처분 결정만으로 시효가 멈췄다고 보기 어려워, 집행·통지를 먼저 확인해야 해요.", "why": "결정은 받았지만 상대방에 대한 집행 또는 통지가 확인되지 않았어요.", "fact": "결정문을 보관하는 것과 상대방에게 조치가 효력을 갖는 것은 같은 일이 아닐 수 있어요.", "basis": "민법 제176조는 가처분을 시효의 이익을 받는 자에게 하지 않은 경우 그에게 통지한 후가 아니면 시효중단의 효력이 없다고 정합니다.", "caution": "조치가 실제로 누구에게 언제 어떻게 이뤄졌는지가 확인되지 않으면 적용 여부를 판단하기 어려워요.", "checklist": ["집행조서·송달자료·통지 내역을 찾아보세요.", "결정일, 집행·통지일, 취득시효 완성 예상일을 나란히 적으세요.", "자료가 없으면 가처분 결정만으로 결론을 내리지 마세요."], "share_summary": "판단 이유: 결정은 받았지만 상대방에 대한 집행 또는 통지가 확인되지 않았어요.\n지금 할 일: 집행조서·송달자료·통지 내역을 찾아보세요. / 결정일, 집행·통지일, 취득시효 완성 예상일을 나란히 적으세요. / 자료가 없으면 가처분 결정만으로 결론을 내리지 마세요.\n주의: 조치가 실제로 누구에게 언제 어떻게 이뤄졌는지가 확인되지 않으면 적용 여부를 판단하기 어려워요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "시점 재검토", "title": "집행·통지가 완성 뒤였다면, 시효 완성 시점을 먼저 다시 확인해야 해요.", "why": "상대방에 대한 조치가 취득시효 완성 뒤였다고 답하셨어요.", "fact": "조치를 했다는 사실만으로 완성 전의 효력이 거슬러 올라간다고 단정할 수는 없어요.", "basis": "민법 제176조는 가처분의 시효중단 효력이 생기는 요건을 정하고, 민법 제247조 제2항은 그 규정을 취득시효에 준용합니다. 따라서 조치일과 완성 시점의 선후를 다시 확인해야 합니다.", "caution": "시효 완성 여부는 구체적인 점유와 기간 자료에 따라 달라질 수 있어, 결과를 단정하지 마세요.", "checklist": ["점유 시작일과 시효 완성 계산의 전제를 다시 확인하세요.", "집행·통지일을 객관적 자료로 특정하세요.", "완성 시점이 다투어질 수 있으면 본안 대응 자료를 준비하세요."], "share_summary": "판단 이유: 상대방에 대한 조치가 취득시효 완성 뒤였다고 답하셨어요.\n지금 할 일: 점유 시작일과 시효 완성 계산의 전제를 다시 확인하세요. / 집행·통지일을 객관적 자료로 특정하세요. / 완성 시점이 다투어질 수 있으면 본안 대응 자료를 준비하세요.\n주의: 시효 완성 여부는 구체적인 점유와 기간 자료에 따라 달라질 수 있어, 결과를 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "날짜 대조 필요", "title": "집행·통지와 시효 완성의 선후를 대조해야 다음 판단으로 넘어갈 수 있어요.", "why": "조치는 했지만 취득시효 완성 전인지 비교하지 못했다고 답하셨어요.", "fact": "이 문제에서는 '했는가'뿐 아니라 '언제 했는가'가 결과를 가를 수 있어요.", "basis": "민법 제247조 제2항에 따라 취득시효에 소멸시효 중단 규정이 준용되고, 제176조는 가처분의 집행·통지 전에는 시효중단 효력이 없다고 정합니다.", "caution": "날짜가 하나라도 빠지면 효력 판단이 달라질 수 있으므로 전문가에게 자료 전체를 보여 주세요.", "checklist": ["점유 시작일과 중단 조치일을 각각 자료로 확인하세요.", "취득시효 완성 예상일을 계산한 전제를 적어 두세요.", "집행 또는 통지의 상대방·방법·일자를 확인하세요."], "share_summary": "판단 이유: 조치는 했지만 취득시효 완성 전인지 비교하지 못했다고 답하셨어요.\n지금 할 일: 점유 시작일과 중단 조치일을 각각 자료로 확인하세요. / 취득시효 완성 예상일을 계산한 전제를 적어 두세요. / 집행 또는 통지의 상대방·방법·일자를 확인하세요.\n주의: 날짜가 하나라도 빠지면 효력 판단이 달라질 수 있으므로 전문가에게 자료 전체를 보여 주세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "점유이전금지가처분 결정을 받으면 취득시효는 바로 멈춘다.", "answer": false, "why": "가처분은 상대방에 대한 집행 또는 통지가 이뤄져야 시효중단 효력이 생겨요."}, {"id": "C2", "statement": "상대방에 대한 집행 또는 통지를 확인해야 한다.", "answer": true, "why": "결정만으로 끝나는 것이 아니라, 상대방에게 효력이 생긴 시점을 맞춰 봐야 해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20260930-117-qjf3.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
