@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>퇴직금이 통장에 들어오면, 압류는 정말 끝일까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "퇴직금이 통장에 들어오면, 압류는 정말 끝일까?", "myth": "퇴직금이 통장에 들어오면 아무 대응도 할 수 없다", "teaser": "퇴직금의 성격, 계좌 이체 여부, 신청 가능성을 1분 안에 점검해 보세요.", "icon": "💳", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260927-063-b1hg.html", "questions": {"Q1": {"text": "압류된 돈의 원천은 무엇인가요?", "why": "퇴직금처럼 법이 따로 보호하는 성격의 급여인지부터 확인해야 해요.", "options": [{"label": "퇴직금 또는 퇴직연금에서 나온 돈이다", "next": "Q2"}, {"label": "일반 급여·상여금 등인지 확인 중이다", "next": "B"}, {"label": "무슨 돈인지 자료가 없다", "next": "C"}]}, "Q2": {"text": "돈이 현재 어디에 있나요?", "why": "퇴직금 자체인지, 금융기관 계좌에 이체된 예금인지에 따라 확인할 절차가 달라져요.", "options": [{"label": "아직 지급 전이거나 지급기관에 남아 있다", "next": "A"}, {"label": "내 금융기관 계좌에 이미 입금됐다", "next": "Q3"}, {"label": "입금 여부를 확인하지 못했다", "next": "C"}]}, "Q3": {"text": "압류명령 취소나 범위 조정을 법원에 신청했나요?", "why": "계좌로 이체된 경우에도 채무자의 신청을 전제로 조문상 절차가 열려 있어요.", "options": [{"label": "제246조 제2항에 따른 취소 신청을 했다", "next": "A"}, {"label": "생활형편 자료와 함께 취소·범위 조정을 신청했다", "next": "A"}, {"label": "아직 아무 신청도 하지 않았다", "next": "B"}, {"label": "신청했는지 잘 모르겠다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "신청 절차를 바로 확인할 상황", "title": "퇴직금의 성격과 신청 경로를 연결해 확인할 가능성이 높은 상황이에요.", "why": "퇴직금의 원천과 계좌 상태 또는 취소 신청 여부를 확인했다고 답했어요.", "fact": "계좌에 입금됐다는 사실만으로 신청 가능성이 자동으로 사라지는 것은 아니에요.", "basis": "민사집행법 제246조 제1항 제5호는 퇴직금 등 급여채권의 2분의 1에 해당하는 금액을 압류하지 못하도록 하고, 제2항은 제1항 제1호부터 제7호까지의 금원이 계좌에 이체된 경우 채무자의 신청에 따라 해당 부분의 압류명령을 취소하도록 정합니다.", "caution": "실제 보호 범위와 이미 진행된 집행의 효과는 서류와 절차 진행 상태를 함께 확인해야 해요.", "checklist": ["퇴직금 산정서와 계좌 입금 내역을 함께 보관하세요.", "압류명령 사건번호와 송달일을 확인하세요.", "제246조 제2항 신청과 생활형편에 따른 제3항 신청을 구분해 검토하세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "압류 범위와 신청을 보강할 상황", "title": "통장에 들어왔다는 이유만으로 포기하지 말고, 압류 범위와 신청을 살펴볼 상황이에요.", "why": "퇴직금 성격이나 계좌 이체 뒤 신청 여부 중 일부가 아직 정리되지 않았어요.", "fact": "보호되는 금액과 신청 대상 부분을 서류로 나누어 확인해야 해요.", "basis": "민사집행법 제246조 제2항은 계좌에 이체된 제1항 제1호부터 제7호까지의 금원에 대해 채무자의 신청에 따른 압류명령 취소를 정합니다.", "caution": "퇴직금 전액이 자동으로 보호되거나 모든 압류가 자동 취소된다고 단정하지 마세요.", "checklist": ["퇴직금 지급명세와 계좌 거래내역을 날짜순으로 모으세요.", "압류된 금액 중 퇴직금에서 나온 부분을 구분하세요.", "법원에 제출된 압류·추심 서류와 신청 가능성을 확인하세요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "자료 확인 필요", "title": "돈의 성격과 계좌 이체 시점부터 확인해야 하는 상황이에요.", "why": "퇴직금인지, 언제 계좌에 들어왔는지, 신청이 있었는지가 확인되지 않았어요.", "fact": "원천과 날짜를 모르면 압류금지 범위와 신청 대상을 판단하기 어려워요.", "basis": "민사집행법 제246조는 압류금지채권의 종류와 계좌 이체 후 취소 신청을 함께 정하고 있어, 급여·퇴직금 자료와 계좌 내역의 대조가 먼저입니다.", "caution": "자료가 없다는 이유만으로 보호 가능성이 없다고 결론 내리지 마세요.", "checklist": ["퇴직금 지급명세서와 압류 통지서를 확보하세요.", "입금일·압류일·추심일을 각각 적어 보세요.", "자료를 갖춘 뒤 취소 또는 범위 조정 신청을 검토하세요."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "퇴직금이 통장에 들어오면, 압류는 정말 끝일까?", "myth": "퇴직금이 통장에 들어오면 아무 대응도 할 수 없다", "teaser": "퇴직금의 성격, 계좌 이체 여부, 신청 가능성을 1분 안에 점검해 보세요.", "icon": "💳", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260927-063-b1hg.html", "questions": {"Q1": {"text": "압류된 돈의 원천은 무엇인가요?", "why": "퇴직금처럼 법이 따로 보호하는 성격의 급여인지부터 확인해야 해요.", "options": [{"label": "퇴직금 또는 퇴직연금에서 나온 돈이다", "next": "Q2"}, {"label": "일반 급여·상여금 등인지 확인 중이다", "next": "B"}, {"label": "무슨 돈인지 자료가 없다", "next": "C"}]}, "Q2": {"text": "돈이 현재 어디에 있나요?", "why": "퇴직금 자체인지, 금융기관 계좌에 이체된 예금인지에 따라 확인할 절차가 달라져요.", "options": [{"label": "아직 지급 전이거나 지급기관에 남아 있다", "next": "A"}, {"label": "내 금융기관 계좌에 이미 입금됐다", "next": "Q3"}, {"label": "입금 여부를 확인하지 못했다", "next": "C"}]}, "Q3": {"text": "압류명령 취소나 범위 조정을 법원에 신청했나요?", "why": "계좌로 이체된 경우에도 채무자의 신청을 전제로 조문상 절차가 열려 있어요.", "options": [{"label": "제246조 제2항에 따른 취소 신청을 했다", "next": "A"}, {"label": "생활형편 자료와 함께 취소·범위 조정을 신청했다", "next": "A"}, {"label": "아직 아무 신청도 하지 않았다", "next": "B"}, {"label": "신청했는지 잘 모르겠다", "next": "C"}]}}, "outcomes": {"A": {"grade": "high", "tag": "신청 절차를 바로 확인할 상황", "title": "퇴직금의 성격과 신청 경로를 연결해 확인할 가능성이 높은 상황이에요.", "why": "퇴직금의 원천과 계좌 상태 또는 취소 신청 여부를 확인했다고 답했어요.", "fact": "계좌에 입금됐다는 사실만으로 신청 가능성이 자동으로 사라지는 것은 아니에요.", "basis": "민사집행법 제246조 제1항 제5호는 퇴직금 등 급여채권의 2분의 1에 해당하는 금액을 압류하지 못하도록 하고, 제2항은 제1항 제1호부터 제7호까지의 금원이 계좌에 이체된 경우 채무자의 신청에 따라 해당 부분의 압류명령을 취소하도록 정합니다.", "caution": "실제 보호 범위와 이미 진행된 집행의 효과는 서류와 절차 진행 상태를 함께 확인해야 해요.", "checklist": ["퇴직금 산정서와 계좌 입금 내역을 함께 보관하세요.", "압류명령 사건번호와 송달일을 확인하세요.", "제246조 제2항 신청과 생활형편에 따른 제3항 신청을 구분해 검토하세요."], "share_summary": "판단 이유: 퇴직금의 원천과 계좌 상태 또는 취소 신청 여부를 확인했다고 답했어요.\n지금 할 일: 퇴직금 산정서와 계좌 입금 내역을 함께 보관하세요. / 압류명령 사건번호와 송달일을 확인하세요. / 제246조 제2항 신청과 생활형편에 따른 제3항 신청을 구분해 검토하세요.\n주의: 실제 보호 범위와 이미 진행된 집행의 효과는 서류와 절차 진행 상태를 함께 확인해야 해요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "압류 범위와 신청을 보강할 상황", "title": "통장에 들어왔다는 이유만으로 포기하지 말고, 압류 범위와 신청을 살펴볼 상황이에요.", "why": "퇴직금 성격이나 계좌 이체 뒤 신청 여부 중 일부가 아직 정리되지 않았어요.", "fact": "보호되는 금액과 신청 대상 부분을 서류로 나누어 확인해야 해요.", "basis": "민사집행법 제246조 제2항은 계좌에 이체된 제1항 제1호부터 제7호까지의 금원에 대해 채무자의 신청에 따른 압류명령 취소를 정합니다.", "caution": "퇴직금 전액이 자동으로 보호되거나 모든 압류가 자동 취소된다고 단정하지 마세요.", "checklist": ["퇴직금 지급명세와 계좌 거래내역을 날짜순으로 모으세요.", "압류된 금액 중 퇴직금에서 나온 부분을 구분하세요.", "법원에 제출된 압류·추심 서류와 신청 가능성을 확인하세요."], "share_summary": "판단 이유: 퇴직금 성격이나 계좌 이체 뒤 신청 여부 중 일부가 아직 정리되지 않았어요.\n지금 할 일: 퇴직금 지급명세와 계좌 거래내역을 날짜순으로 모으세요. / 압류된 금액 중 퇴직금에서 나온 부분을 구분하세요. / 법원에 제출된 압류·추심 서류와 신청 가능성을 확인하세요.\n주의: 퇴직금 전액이 자동으로 보호되거나 모든 압류가 자동 취소된다고 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "자료 확인 필요", "title": "돈의 성격과 계좌 이체 시점부터 확인해야 하는 상황이에요.", "why": "퇴직금인지, 언제 계좌에 들어왔는지, 신청이 있었는지가 확인되지 않았어요.", "fact": "원천과 날짜를 모르면 압류금지 범위와 신청 대상을 판단하기 어려워요.", "basis": "민사집행법 제246조는 압류금지채권의 종류와 계좌 이체 후 취소 신청을 함께 정하고 있어, 급여·퇴직금 자료와 계좌 내역의 대조가 먼저입니다.", "caution": "자료가 없다는 이유만으로 보호 가능성이 없다고 결론 내리지 마세요.", "checklist": ["퇴직금 지급명세서와 압류 통지서를 확보하세요.", "입금일·압류일·추심일을 각각 적어 보세요.", "자료를 갖춘 뒤 취소 또는 범위 조정 신청을 검토하세요."], "share_summary": "판단 이유: 퇴직금인지, 언제 계좌에 들어왔는지, 신청이 있었는지가 확인되지 않았어요.\n지금 할 일: 퇴직금 지급명세서와 압류 통지서를 확보하세요. / 입금일·압류일·추심일을 각각 적어 보세요. / 자료를 갖춘 뒤 취소 또는 범위 조정 신청을 검토하세요.\n주의: 자료가 없다는 이유만으로 보호 가능성이 없다고 결론 내리지 마세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "퇴직금이 통장에 들어오면 아무 대응도 할 수 없다.", "answer": false, "why": "퇴직금 성격과 계좌 이체 여부에 따라 취소·범위 조정 신청을 할 수 있어요."}, {"id": "C2", "statement": "계좌에 입금된 경우에도 채무자 신청에 따른 취소 절차가 열려 있다.", "answer": true, "why": "계좌에 이체된 급여채권의 일정 부분에 대해 채무자 신청으로 압류명령을 취소할 수 있어요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20260927-063-vxag.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
