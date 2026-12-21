@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>회사가 장부를 안 보여주는데, 소액주주는 눈치만 봐야 할까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "회사가 장부를 안 보여주는데, 소액주주는 눈치만 봐야 할까?", "myth": "소액주주는 회사가 장부를 안 보여줘도 어쩔 수 없다", "teaser": "지분·서면·신청 순서로 움직이면 됩니다. 지금 어디쯤 와 있는지 1분 만에 확인해 보세요.", "icon": "📒", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 5, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260929-048-xrq3.html", "questions": {"Q1": {"text": "보유 주식(합산 포함)이 발행주식의 몇 % 정도인가요?", "why": "장부를 청구할 수 있는 지분선(3%)을 넘는지부터 갈려요.", "options": [{"label": "3% 이상이다", "next": "Q2a"}, {"label": "3% 미만이다", "next": "D"}, {"label": "지분율을 모르겠다", "next": "C"}]}, "Q2a": {"text": "장부를 보여달라고 요구한 적이 있나요?", "why": "이유를 붙인 서면 청구가 권리 행사의 출발점이에요.", "options": [{"label": "구체적 이유(정황·숫자·날짜)를 붙인 서면으로 청구했다", "next": "Q3a"}, {"label": "말로만 요구했다", "next": "E"}, {"label": "아직 요구하지 않았다", "next": "E"}]}, "Q3a": {"text": "회사의 반응은 어땠나요?", "why": "거절인지, 보여주기로 한 것인지에 따라 다음 길이 갈려요.", "options": [{"label": "보여줬다 / 보여주기로 했다", "next": "A"}, {"label": "영업비밀 등을 이유로 거절했다", "next": "Q4a"}, {"label": "답변·회신이 없다", "next": "Q4a"}]}, "Q4a": {"text": "법원 절차는 어디까지 갔나요?", "why": "거부되면 열람·등사청구의 소로 가고, 판결이 나와야 강제 단계로 넘어가요.", "options": [{"label": "소를 제기해 열람·등사 판결을 받았다", "next": "Q5a"}, {"label": "아직 소를 제기하지 않았다 / 소송 중이다", "next": "B"}]}, "Q5a": {"text": "판결이 나왔는데도 회사가 장부를 안 주나요?", "why": "판결 불이행이면 하루 단위로 돈이 쌓이는 강제 단계로 넘어가요.", "options": [{"label": "안 보여준다", "next": "F"}, {"label": "보여줬다 / 보여주는 중이다", "next": "A"}]}}, "outcomes": {"A": {"grade": "high", "tag": "열람이 열려 보이는 상황", "title": "청구가 통했거나 이행 중이라면, 범위·방법을 정해 받는 것이 관건이에요.", "why": "보여주기로 했거나 보여주는 중이라고 답하셨어요.", "fact": "눈치 볼 일이 아니라, 무엇을·어떻게 볼지 정할 차례예요.", "basis": "발행주식의 100분의 3 이상 주주는 이유를 붙인 서면으로 회계 장부와 서류의 열람·등사를 청구할 수 있고, 회사가 청구의 부당함을 증명하지 못하면 거부하지 못합니다(상법 제466조). 조기 이행 제안을 받으면 열람 범위·방법을 정해 받으세요.", "caution": "범위 없는 열람은 나중에 '어디까지 봤나'는 다툼이 되기 쉬워요.", "checklist": ["열람 범위·방법을 정해 받으세요.", "비밀유지의무 서약을 요구받으면 범위를 확인하고 서명하세요.", "받은 자료와 청구 서면을 함께 보관하세요."], "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "소를 제기할 단계", "title": "거절·무응답이라면 열람·등사청구의 소를 검토할 단계예요.", "why": "거절했거나 답이 없고, 아직 소 전이라고 답하셨어요.", "fact": "거절의 이유를 댈 쪽은 주주가 아니라 회사예요.", "basis": "상법 제466조는 회사가 청구의 부당함을 증명하지 못하면 거부하지 못하도록 합니다. 거부되면 열람·등사청구의 소로 가며, 소장에는 청구 이유와 거부 경위를 적고 거부 통지문과 청구 서면 사본을 붙입니다.", "caution": "서류 없는 주장은 버티기 어려우니 서류부터 갖추세요.", "checklist": ["청구 서면 사본과 거부 통지문을 모아 두세요.", "소장에는 청구 이유와 거부 경위를 적으세요.", "이유가 구체적일수록 부당함 다툼에서 유리해요."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "지분·사실 확인이 먼저", "title": "지금은 지분율부터 확인할 단계예요.", "why": "지분율을 모르겠다고 답하셨어요.", "fact": "3%를 넘는지 아닌지가 전체 일정을 좌우해요.", "basis": "상법 제466조의 청구권은 발행주식 총수의 100분의 3 이상 주주에게 있습니다. 주주명부·증권사 잔고로 지분율을 먼저 합산해 보세요.", "caution": "지분 계산이 틀리면 이후 절차가 흔들려요.", "checklist": ["보유 주식을 합산해 3% 이상인지 확인하세요.", "확인되면 이유 붙인 서면 청구부터 하세요.", "확인이 끝나면 이 진단을 다시 해보세요."], "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "지분 요건 미달 가능성", "title": "3% 미만이라면 이 조항의 청구권은 열리지 않아 보여요.", "why": "3% 미만이라고 답하셨어요.", "fact": "이유가 아무리 정당해도 지분선이 먼저예요.", "basis": "상법 제466조는 100분의 3 이상 주주에게 이유 붙인 서면 청구권을 줍니다. 합산해도 3%에 못 미치면 다른 주주와 연대하거나 다른 수단을 검토해야 합니다.", "caution": "지분을 쪼개 보유한 경우 합산 방식을 먼저 확인하세요.", "checklist": ["합산 누락(가족·특수관계인 보유분)이 없는지 다시 보세요.", "다른 주주와 함께 청구할 수 있는지 살펴보세요.", "주주제안·질의 등 다른 권리 행사를 검토하세요."], "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "이유 붙인 서면 청구부터", "title": "말로만 했다면, 이유 붙인 서면 청구부터 하세요.", "why": "서면 청구가 아직이라고 답하셨어요.", "fact": "서류가 갖춰져야 소가 살고, 서류 없는 주장은 공허해요.", "basis": "상법 제466조의 청구는 이유를 붙인 서면으로 합니다. 외주비 급증 같은 구체적 정황을 숫자와 날짜로 적을수록 부당함 다툼에서 유리합니다.", "caution": "막연한 의심만 적으면 부당함 다툼에서 밀릴 수 있어요.", "checklist": ["외주비 급증의 시기와 규모를 숫자로 적으세요.", "이유를 붙인 서면으로 청구하세요.", "청구 서면 사본과 발송 기록을 보관하세요."], "disclaimer": "", "cta": ""}, "F": {"grade": "high", "tag": "간접강제·과태료 검토 단계", "title": "판결이 있는데도 안 보여준다면, 간접강제와 과태료를 검토할 단계예요.", "why": "판결 후에도 불이행이라고 답하셨어요.", "fact": "판결이 끝이 아니라, 하루 단위로 돈이 쌓이는 단계가 있어요.", "basis": "판결이 나왔는데도 장부를 안 주면 제1심 법원에 간접강제를 신청할 수 있습니다. 결정에는 이행의무·이행기간과 지연 배상이 명해지고(민사집행법 제261조 제1항), 신청 재판에는 즉시항고가 가능합니다(제2항). 정당한 사유 없는 거부는 500만원 이하 과태료 대상이기도 합니다(상법 제635조 제1항 제4호).", "caution": "간접강제금 액수는 법원 재량이라 얼마가 나올지 단정할 수 없어요.", "checklist": ["집행기간 안에 간접강제를 신청하세요(기간을 놓치면 위태로워져요).", "확정판결 정본·송달·확정 증명을 미리 갖추세요.", "이사 과태료도 함께 검토하세요(간접강제와 별개)."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "회사가 장부를 안 보여주는데, 소액주주는 눈치만 봐야 할까?", "myth": "소액주주는 회사가 장부를 안 보여줘도 어쩔 수 없다", "teaser": "지분·서면·신청 순서로 움직이면 됩니다. 지금 어디쯤 와 있는지 1분 만에 확인해 보세요.", "icon": "📒", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 5, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260929-048-xrq3.html", "questions": {"Q1": {"text": "보유 주식(합산 포함)이 발행주식의 몇 % 정도인가요?", "why": "장부를 청구할 수 있는 지분선(3%)을 넘는지부터 갈려요.", "options": [{"label": "3% 이상이다", "next": "Q2a"}, {"label": "3% 미만이다", "next": "D"}, {"label": "지분율을 모르겠다", "next": "C"}]}, "Q2a": {"text": "장부를 보여달라고 요구한 적이 있나요?", "why": "이유를 붙인 서면 청구가 권리 행사의 출발점이에요.", "options": [{"label": "구체적 이유(정황·숫자·날짜)를 붙인 서면으로 청구했다", "next": "Q3a"}, {"label": "말로만 요구했다", "next": "E"}, {"label": "아직 요구하지 않았다", "next": "E"}]}, "Q3a": {"text": "회사의 반응은 어땠나요?", "why": "거절인지, 보여주기로 한 것인지에 따라 다음 길이 갈려요.", "options": [{"label": "보여줬다 / 보여주기로 했다", "next": "A"}, {"label": "영업비밀 등을 이유로 거절했다", "next": "Q4a"}, {"label": "답변·회신이 없다", "next": "Q4a"}]}, "Q4a": {"text": "법원 절차는 어디까지 갔나요?", "why": "거부되면 열람·등사청구의 소로 가고, 판결이 나와야 강제 단계로 넘어가요.", "options": [{"label": "소를 제기해 열람·등사 판결을 받았다", "next": "Q5a"}, {"label": "아직 소를 제기하지 않았다 / 소송 중이다", "next": "B"}]}, "Q5a": {"text": "판결이 나왔는데도 회사가 장부를 안 주나요?", "why": "판결 불이행이면 하루 단위로 돈이 쌓이는 강제 단계로 넘어가요.", "options": [{"label": "안 보여준다", "next": "F"}, {"label": "보여줬다 / 보여주는 중이다", "next": "A"}]}}, "outcomes": {"A": {"grade": "high", "tag": "열람이 열려 보이는 상황", "title": "청구가 통했거나 이행 중이라면, 범위·방법을 정해 받는 것이 관건이에요.", "why": "보여주기로 했거나 보여주는 중이라고 답하셨어요.", "fact": "눈치 볼 일이 아니라, 무엇을·어떻게 볼지 정할 차례예요.", "basis": "발행주식의 100분의 3 이상 주주는 이유를 붙인 서면으로 회계 장부와 서류의 열람·등사를 청구할 수 있고, 회사가 청구의 부당함을 증명하지 못하면 거부하지 못합니다(상법 제466조). 조기 이행 제안을 받으면 열람 범위·방법을 정해 받으세요.", "caution": "범위 없는 열람은 나중에 '어디까지 봤나'는 다툼이 되기 쉬워요.", "checklist": ["열람 범위·방법을 정해 받으세요.", "비밀유지의무 서약을 요구받으면 범위를 확인하고 서명하세요.", "받은 자료와 청구 서면을 함께 보관하세요."], "share_summary": "판단 이유: 보여주기로 했거나 보여주는 중이라고 답하셨어요.\n지금 할 일: 열람 범위·방법을 정해 받으세요. / 비밀유지의무 서약을 요구받으면 범위를 확인하고 서명하세요. / 받은 자료와 청구 서면을 함께 보관하세요.\n주의: 범위 없는 열람은 나중에 '어디까지 봤나'는 다툼이 되기 쉬워요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "소를 제기할 단계", "title": "거절·무응답이라면 열람·등사청구의 소를 검토할 단계예요.", "why": "거절했거나 답이 없고, 아직 소 전이라고 답하셨어요.", "fact": "거절의 이유를 댈 쪽은 주주가 아니라 회사예요.", "basis": "상법 제466조는 회사가 청구의 부당함을 증명하지 못하면 거부하지 못하도록 합니다. 거부되면 열람·등사청구의 소로 가며, 소장에는 청구 이유와 거부 경위를 적고 거부 통지문과 청구 서면 사본을 붙입니다.", "caution": "서류 없는 주장은 버티기 어려우니 서류부터 갖추세요.", "checklist": ["청구 서면 사본과 거부 통지문을 모아 두세요.", "소장에는 청구 이유와 거부 경위를 적으세요.", "이유가 구체적일수록 부당함 다툼에서 유리해요."], "share_summary": "판단 이유: 거절했거나 답이 없고, 아직 소 전이라고 답하셨어요.\n지금 할 일: 청구 서면 사본과 거부 통지문을 모아 두세요. / 소장에는 청구 이유와 거부 경위를 적으세요. / 이유가 구체적일수록 부당함 다툼에서 유리해요.\n주의: 서류 없는 주장은 버티기 어려우니 서류부터 갖추세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "지분·사실 확인이 먼저", "title": "지금은 지분율부터 확인할 단계예요.", "why": "지분율을 모르겠다고 답하셨어요.", "fact": "3%를 넘는지 아닌지가 전체 일정을 좌우해요.", "basis": "상법 제466조의 청구권은 발행주식 총수의 100분의 3 이상 주주에게 있습니다. 주주명부·증권사 잔고로 지분율을 먼저 합산해 보세요.", "caution": "지분 계산이 틀리면 이후 절차가 흔들려요.", "checklist": ["보유 주식을 합산해 3% 이상인지 확인하세요.", "확인되면 이유 붙인 서면 청구부터 하세요.", "확인이 끝나면 이 진단을 다시 해보세요."], "share_summary": "판단 이유: 지분율을 모르겠다고 답하셨어요.\n지금 할 일: 보유 주식을 합산해 3% 이상인지 확인하세요. / 확인되면 이유 붙인 서면 청구부터 하세요. / 확인이 끝나면 이 진단을 다시 해보세요.\n주의: 지분 계산이 틀리면 이후 절차가 흔들려요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "지분 요건 미달 가능성", "title": "3% 미만이라면 이 조항의 청구권은 열리지 않아 보여요.", "why": "3% 미만이라고 답하셨어요.", "fact": "이유가 아무리 정당해도 지분선이 먼저예요.", "basis": "상법 제466조는 100분의 3 이상 주주에게 이유 붙인 서면 청구권을 줍니다. 합산해도 3%에 못 미치면 다른 주주와 연대하거나 다른 수단을 검토해야 합니다.", "caution": "지분을 쪼개 보유한 경우 합산 방식을 먼저 확인하세요.", "checklist": ["합산 누락(가족·특수관계인 보유분)이 없는지 다시 보세요.", "다른 주주와 함께 청구할 수 있는지 살펴보세요.", "주주제안·질의 등 다른 권리 행사를 검토하세요."], "share_summary": "판단 이유: 3% 미만이라고 답하셨어요.\n지금 할 일: 합산 누락(가족·특수관계인 보유분)이 없는지 다시 보세요. / 다른 주주와 함께 청구할 수 있는지 살펴보세요. / 주주제안·질의 등 다른 권리 행사를 검토하세요.\n주의: 지분을 쪼개 보유한 경우 합산 방식을 먼저 확인하세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "이유 붙인 서면 청구부터", "title": "말로만 했다면, 이유 붙인 서면 청구부터 하세요.", "why": "서면 청구가 아직이라고 답하셨어요.", "fact": "서류가 갖춰져야 소가 살고, 서류 없는 주장은 공허해요.", "basis": "상법 제466조의 청구는 이유를 붙인 서면으로 합니다. 외주비 급증 같은 구체적 정황을 숫자와 날짜로 적을수록 부당함 다툼에서 유리합니다.", "caution": "막연한 의심만 적으면 부당함 다툼에서 밀릴 수 있어요.", "checklist": ["외주비 급증의 시기와 규모를 숫자로 적으세요.", "이유를 붙인 서면으로 청구하세요.", "청구 서면 사본과 발송 기록을 보관하세요."], "share_summary": "판단 이유: 서면 청구가 아직이라고 답하셨어요.\n지금 할 일: 외주비 급증의 시기와 규모를 숫자로 적으세요. / 이유를 붙인 서면으로 청구하세요. / 청구 서면 사본과 발송 기록을 보관하세요.\n주의: 막연한 의심만 적으면 부당함 다툼에서 밀릴 수 있어요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "high", "tag": "간접강제·과태료 검토 단계", "title": "판결이 있는데도 안 보여준다면, 간접강제와 과태료를 검토할 단계예요.", "why": "판결 후에도 불이행이라고 답하셨어요.", "fact": "판결이 끝이 아니라, 하루 단위로 돈이 쌓이는 단계가 있어요.", "basis": "판결이 나왔는데도 장부를 안 주면 제1심 법원에 간접강제를 신청할 수 있습니다. 결정에는 이행의무·이행기간과 지연 배상이 명해지고(민사집행법 제261조 제1항), 신청 재판에는 즉시항고가 가능합니다(제2항). 정당한 사유 없는 거부는 500만원 이하 과태료 대상이기도 합니다(상법 제635조 제1항 제4호).", "caution": "간접강제금 액수는 법원 재량이라 얼마가 나올지 단정할 수 없어요.", "checklist": ["집행기간 안에 간접강제를 신청하세요(기간을 놓치면 위태로워져요).", "확정판결 정본·송달·확정 증명을 미리 갖추세요.", "이사 과태료도 함께 검토하세요(간접강제와 별개)."], "share_summary": "판단 이유: 판결 후에도 불이행이라고 답하셨어요.\n지금 할 일: 집행기간 안에 간접강제를 신청하세요(기간을 놓치면 위태로워져요). / 확정판결 정본·송달·확정 증명을 미리 갖추세요. / 이사 과태료도 함께 검토하세요(간접강제와 별개).\n주의: 간접강제금 액수는 법원 재량이라 얼마가 나올지 단정할 수 없어요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "소액주주는 3% 미만이어도 회계장부를 열람할 수 있다.", "answer": false, "why": "발행주식의 100분의 3 이상 주주에게만 이유 붙인 서면 청구권이 있어요."}, {"id": "C2", "statement": "이유를 붙인 서면으로 청구하면, 회사가 부당함을 증명하지 못하면 거부할 수 없다.", "answer": true, "why": "회사가 청구의 부당함을 증명하지 못하면 거부하지 못해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20260929-048-4m0f.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
