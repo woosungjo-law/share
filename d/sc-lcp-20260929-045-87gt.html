@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>정보 유출 통지를 받았다면, 회사에게 무엇을 물어야 할까?</title>
-<!-- sc-template v2 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -54,6 +54,10 @@
   .block{margin-bottom:15px;}
   .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
   .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
   .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
   .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
   .why-line{font-size:13.5px;}
@@ -71,24 +75,41 @@
   .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "정보 유출 통지를 받았다면, 회사에게 무엇을 물어야 할까?", "myth": "회사도 해킹당한 피해자니 어쩔 수 없다", "teaser": "법은 회사를 단순 피해자로 보지 않아요. 갖췄어야 할 조치가 정해져 있어요. 어디부터 물어볼지 1분 만에 확인해 보세요.", "icon": "🚨", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260929-045-tbj1.html", "questions": {"Q1": {"text": "유출 통지와 내 피해 내역(스팸·사기 등)을 기록으로 모아 두었나요?", "why": "통지 시점과 피해의 연결고리를 날짜로 잇는 것이 모든 대응의 출발이에요.", "options": [{"label": "통지·피해 기록을 모아 두었다", "next": "Q2"}, {"label": "통지만 받고 아직 정리하지 못했다", "next": "C"}, {"label": "통지를 받았는지 확실하지 않다", "next": "C"}]}, "Q2": {"text": "회사가 안내한 유출 경위는 무엇인가요?", "why": "경위에 따라 무너진 '조치 축'이 달라져요. 추궁 방향이 여기서 선다.", "options": [{"label": "외부 해킹·침입이었다고 한다", "next": "Q3"}, {"label": "내부자 유출·실수·관리 소홀이었다고 한다", "next": "Q3"}, {"label": "경위 설명이 아예 없다", "next": "E"}]}, "Q3": {"text": "접근권한 관리·암호화·접속기록, 이 세 가지의 이행을 물어본 적 있나요?", "why": "일곱 축 중 이 세 가지가 가장 자주 문제 되는 축이에요.", "options": [{"label": "물었고 이행 내역을 설명받았다", "next": "Q4"}, {"label": "물었지만 답이 없거나 불명확했다", "next": "S"}, {"label": "아직 물어보지 않았다", "next": "S"}]}, "Q4": {"text": "회사가 '보안 인증 보유'를 이유로 책임 문제를 넘기려 하나요?", "why": "인증 보유 자체가 의무이행을 뜻하지는 않아요. 합리적 기대 기준으로 다시 물을 수 있어요.", "options": [{"label": "그렇다. 인증을 내세운다", "next": "E"}, {"label": "아니다. 실제 조치 내역을 설명한다", "next": "S"}, {"label": "아직 그런 논의까지 가지 않았다", "next": "S"}]}}, "outcomes": {"S": {"grade": "high", "tag": "조치 이행 추궁 준비 완료", "title": "일곱 축 중 무엇이 비었는지를 가릴 수 있다면, 안전의무 이행을 근거로 추궁할 준비가 된 상태예요.", "why": "기록을 갖췄고, 핵심 조치 세 가지의 이행 여부를 확인 중이라고 답하셨어요.", "fact": "'회사도 피해자'라는 통념과 달리, 유출이 생기면 과징금 대상이 되고 조치를 다했을 때만 제외돼요. 이행 내역이 곧 기준이에요.", "basis": "개인정보처리자는 유출등이 없도록 내부 관리계획 수립·접속기록 보관 등 대통령령에 따라 안전성 확보에 필요한 기술적·관리적·물리적 조치를 하여야 하고(개인정보보호법 제29조), 개인정보가 유출등이 된 경우 과징금 대상이 되지만 안전성 확보 조치를 다했으면 제외됩니다(같은 법 제64조의2 제1항 제9호). 과징금 산정에는 암호화 등 안전조치 이행 노력이 고려되고 보호 투자 등 사유가 있으면 감경됩니다(같은 조 제5항·제6항).", "caution": "과징금은 공적 제재라 피해자에게 직접 지급되지 않으므로, 내 피해 대응과 별개 트랙으로 관리하세요.", "checklist": ["7축(내부관리계획·접근권한·접근통제·암호화·접속기록·악성프로그램·물리적 조치) 중 빠진 축을 가려 물으세요(체크포인트 ②).", "과징금 제외·고려·감경 조건을 근거로 이행 내역을 요구하세요(체크포인트 ③).", "같은 피해자들과 정보를 모아 함께 묻는 방법을 검토하세요(체크포인트 ⑤)."], "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "합리적 기대 기준 재추궁", "title": "인증 보유는 의무이행의 증거가 아니에요. 기술수준·규모·비용·회피가능성을 종합한 기준으로 다시 물어야 하는 국면이에요.", "why": "회사가 경위 설명 없이 인증을 내세우는 상황을 골랐어요.", "fact": "'인증 받았으니 끝'이라는 통념과 달리, 인증서가 아니라 실제 조치가 기준이에요.", "basis": "안전조치 의무는 내부 관리계획·접속기록 보관 등 대통령령 사항의 이행에 있고(개인정보보호법 제29조), 당시 기술수준·사업규모·비용효용·회피가능성을 종합해 합리적으로 기대 가능한 조치를 다했는지가 판단 기준입니다(마더 T33-C05). 인증 보유 자체가 의무이행을 뜻하지는 않아요.", "caution": "합리적 기대 판단은 사안별로 이뤄지므로, 정황 기록이 많을수록 유리해요.", "checklist": ["'인증서가 아니라 7축 이행 내역을 내놓으라'고 서면으로 요구하세요(체크포인트 ④).", "퇴직자 권한 잔존·미암호화 저장 등 구체적 정황이 있는지 정리하세요.", "통지 시점의 지연 여부도 함께 기록하세요(체크포인트 ①)."], "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "기록 확보가 먼저", "title": "통지·피해 기록이 정리되기 전에는, 추궁보다 기록 확보와 날짜 연결이 앞서는 상황이에요.", "why": "통지 내용이 불확실하거나 피해 기록이 없다고 답하셨어요.", "fact": "'감정적으로 항의하는 것'이 아니라 날짜로 잇는 기록이 구제를 가른다는 게 마더의 요점이에요.", "basis": "유출 통지를 받은 정보주체는 통지·피해 내역과 통지 시점을 묶어 보관하고, 안전조치 이행 여부를 묻는 것이 대응의 순서입니다(마더 T33-C07, 체크포인트 ①②). 회사의 안전조치 의무는 개인정보보호법 제29조와 시행령 제30조의 7개 축으로 정해져 있습니다.", "caution": "기록 없이 시작하면 피해와 유출의 연결을 증명하기 어려워질 수 있어요.", "checklist": ["통지 문자·메일과 피해(스팸·사기) 기록을 날짜순으로 모으세요(체크포인트 ①).", "통지 시점이 늦어졌다면 그 지연도 기록하세요.", "정리 후 접근권한·암호화·접속기록 세 가지부터 물으세요(체크포인트 ②)."], "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "정보 유출 통지를 받았다면, 회사에게 무엇을 물어야 할까?", "myth": "회사도 해킹당한 피해자니 어쩔 수 없다", "teaser": "법은 회사를 단순 피해자로 보지 않아요. 갖췄어야 할 조치가 정해져 있어요. 어디부터 물어볼지 1분 만에 확인해 보세요.", "icon": "🚨", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "https://woosungjo-law.github.io/share/d/lcp-20260929-045-tbj1.html", "questions": {"Q1": {"text": "유출 통지와 내 피해 내역(스팸·사기 등)을 기록으로 모아 두었나요?", "why": "통지 시점과 피해의 연결고리를 날짜로 잇는 것이 모든 대응의 출발이에요.", "options": [{"label": "통지·피해 기록을 모아 두었다", "next": "Q2"}, {"label": "통지만 받고 아직 정리하지 못했다", "next": "C"}, {"label": "통지를 받았는지 확실하지 않다", "next": "C"}]}, "Q2": {"text": "회사가 안내한 유출 경위는 무엇인가요?", "why": "경위에 따라 무너진 '조치 축'이 달라져요. 추궁 방향이 여기서 선다.", "options": [{"label": "외부 해킹·침입이었다고 한다", "next": "Q3"}, {"label": "내부자 유출·실수·관리 소홀이었다고 한다", "next": "Q3"}, {"label": "경위 설명이 아예 없다", "next": "E"}]}, "Q3": {"text": "접근권한 관리·암호화·접속기록, 이 세 가지의 이행을 물어본 적 있나요?", "why": "일곱 축 중 이 세 가지가 가장 자주 문제 되는 축이에요.", "options": [{"label": "물었고 이행 내역을 설명받았다", "next": "Q4"}, {"label": "물었지만 답이 없거나 불명확했다", "next": "S"}, {"label": "아직 물어보지 않았다", "next": "S"}]}, "Q4": {"text": "회사가 '보안 인증 보유'를 이유로 책임 문제를 넘기려 하나요?", "why": "인증 보유 자체가 의무이행을 뜻하지는 않아요. 합리적 기대 기준으로 다시 물을 수 있어요.", "options": [{"label": "그렇다. 인증을 내세운다", "next": "E"}, {"label": "아니다. 실제 조치 내역을 설명한다", "next": "S"}, {"label": "아직 그런 논의까지 가지 않았다", "next": "S"}]}}, "outcomes": {"S": {"grade": "high", "tag": "조치 이행 추궁 준비 완료", "title": "일곱 축 중 무엇이 비었는지를 가릴 수 있다면, 안전의무 이행을 근거로 추궁할 준비가 된 상태예요.", "why": "기록을 갖췄고, 핵심 조치 세 가지의 이행 여부를 확인 중이라고 답하셨어요.", "fact": "'회사도 피해자'라는 통념과 달리, 유출이 생기면 과징금 대상이 되고 조치를 다했을 때만 제외돼요. 이행 내역이 곧 기준이에요.", "basis": "개인정보처리자는 유출등이 없도록 내부 관리계획 수립·접속기록 보관 등 대통령령에 따라 안전성 확보에 필요한 기술적·관리적·물리적 조치를 하여야 하고(개인정보보호법 제29조), 개인정보가 유출등이 된 경우 과징금 대상이 되지만 안전성 확보 조치를 다했으면 제외됩니다(같은 법 제64조의2 제1항 제9호). 과징금 산정에는 암호화 등 안전조치 이행 노력이 고려되고 보호 투자 등 사유가 있으면 감경됩니다(같은 조 제5항·제6항).", "caution": "과징금은 공적 제재라 피해자에게 직접 지급되지 않으므로, 내 피해 대응과 별개 트랙으로 관리하세요.", "checklist": ["7축(내부관리계획·접근권한·접근통제·암호화·접속기록·악성프로그램·물리적 조치) 중 빠진 축을 가려 물으세요(체크포인트 ②).", "과징금 제외·고려·감경 조건을 근거로 이행 내역을 요구하세요(체크포인트 ③).", "같은 피해자들과 정보를 모아 함께 묻는 방법을 검토하세요(체크포인트 ⑤)."], "share_summary": "판단 이유: 기록을 갖췄고, 핵심 조치 세 가지의 이행 여부를 확인 중이라고 답하셨어요.\n지금 할 일: 7축(내부관리계획·접근권한·접근통제·암호화·접속기록·악성프로그램·물리적 조치) 중 빠진 축을 가려 물으세요(체크포인트 ②). / 과징금 제외·고려·감경 조건을 근거로 이행 내역을 요구하세요(체크포인트 ③). / 같은 피해자들과 정보를 모아 함께 묻는 방법을 검토하세요(체크포인트 ⑤).\n주의: 과징금은 공적 제재라 피해자에게 직접 지급되지 않으므로, 내 피해 대응과 별개 트랙으로 관리하세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "합리적 기대 기준 재추궁", "title": "인증 보유는 의무이행의 증거가 아니에요. 기술수준·규모·비용·회피가능성을 종합한 기준으로 다시 물어야 하는 국면이에요.", "why": "회사가 경위 설명 없이 인증을 내세우는 상황을 골랐어요.", "fact": "'인증 받았으니 끝'이라는 통념과 달리, 인증서가 아니라 실제 조치가 기준이에요.", "basis": "안전조치 의무는 내부 관리계획·접속기록 보관 등 대통령령 사항의 이행에 있고(개인정보보호법 제29조), 당시 기술수준·사업규모·비용효용·회피가능성을 종합해 합리적으로 기대 가능한 조치를 다했는지가 판단 기준입니다(관련 기준). 인증 보유 자체가 의무이행을 뜻하지는 않아요.", "caution": "합리적 기대 판단은 사안별로 이뤄지므로, 정황 기록이 많을수록 유리해요.", "checklist": ["'인증서가 아니라 7축 이행 내역을 내놓으라'고 서면으로 요구하세요(체크포인트 ④).", "퇴직자 권한 잔존·미암호화 저장 등 구체적 정황이 있는지 정리하세요.", "통지 시점의 지연 여부도 함께 기록하세요(체크포인트 ①)."], "share_summary": "판단 이유: 회사가 경위 설명 없이 인증을 내세우는 상황을 골랐어요.\n지금 할 일: '인증서가 아니라 7축 이행 내역을 내놓으라'고 서면으로 요구하세요(체크포인트 ④). / 퇴직자 권한 잔존·미암호화 저장 등 구체적 정황이 있는지 정리하세요. / 통지 시점의 지연 여부도 함께 기록하세요(체크포인트 ①).\n주의: 합리적 기대 판단은 사안별로 이뤄지므로, 정황 기록이 많을수록 유리해요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "기록 확보가 먼저", "title": "통지·피해 기록이 정리되기 전에는, 추궁보다 기록 확보와 날짜 연결이 앞서는 상황이에요.", "why": "통지 내용이 불확실하거나 피해 기록이 없다고 답하셨어요.", "fact": "'감정적으로 항의하는 것'이 아니라 날짜로 잇는 기록이 구제를 가른다는 게 앞서 확인한 요점이에요.", "basis": "유출 통지를 받은 정보주체는 통지·피해 내역과 통지 시점을 묶어 보관하고, 안전조치 이행 여부를 묻는 것이 대응의 순서입니다(관련 기준, 체크포인트 ①②). 회사의 안전조치 의무는 개인정보보호법 제29조와 시행령 제30조의 7개 축으로 정해져 있습니다.", "caution": "기록 없이 시작하면 피해와 유출의 연결을 증명하기 어려워질 수 있어요.", "checklist": ["통지 문자·메일과 피해(스팸·사기) 기록을 날짜순으로 모으세요(체크포인트 ①).", "통지 시점이 늦어졌다면 그 지연도 기록하세요.", "정리 후 접근권한·암호화·접속기록 세 가지부터 물으세요(체크포인트 ②)."], "share_summary": "판단 이유: 통지 내용이 불확실하거나 피해 기록이 없다고 답하셨어요.\n지금 할 일: 통지 문자·메일과 피해(스팸·사기) 기록을 날짜순으로 모으세요(체크포인트 ①). / 통지 시점이 늦어졌다면 그 지연도 기록하세요. / 정리 후 접근권한·암호화·접속기록 세 가지부터 물으세요(체크포인트 ②).\n주의: 기록 없이 시작하면 피해와 유출의 연결을 증명하기 어려워질 수 있어요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "회사도 해킹 피해자라 어쩔 수 없다.", "answer": false, "why": "회사도 피해자라 어쩔 수 없다는 통념과는 달리, 안전조치를 다했는지로 기준이 정해져요."}, {"id": "C2", "statement": "안전성 확보 조치를 다하면 과징금이 제외될 수 있다.", "answer": true, "why": "조치를 다했으면 과징금이 제외되고, 이행 노력은 과징금 산정 때 고려돼요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20260929-045-87gt.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -108,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -118,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -136,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -146,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -167,6 +223,51 @@ function copyText(text, btn){
 
 function block(label, bodyNode){
   var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -188,6 +289,10 @@ function showOutcome(oid){
   why.appendChild(h("div","why-line", o.why));
   wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
 
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
   if(o.fact && D.myth){
     var vs = h("div","vs");
     var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
@@ -195,22 +300,38 @@ function showOutcome(oid){
     vs.appendChild(m); vs.appendChild(f);
     wrap.appendChild(block("💡 통념 vs 사실", vs));
   }
-  wrap.appendChild(block("📖 법적 근거", h("div","block-body", o.basis)));
   if(o.checklist && o.checklist.length){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
   wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = "[법률 자가진단] " + D.hook + "\n결과: " + GRADE[o.grade] + " — " + o.title + "\n※ 일반적인 법률 정보이며 개별 사안은 상담이 필요합니다.\n" + location.href;
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
