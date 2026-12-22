@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>밤마다 나는 악취, 증거가 없다고 그냥 참아야 할까?</title>
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
+<style>
+  :root{
+    --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
+    --text:#1e232b; --muted:#5f6673; --line:#e5e7eb;
+    --g-high:#1f7a4d; --g-mid:#b7791f; --g-check:#4a5568;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;
+    display:flex;align-items:flex-start;justify-content:center;padding:16px;line-height:1.55;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .app{width:100%;max-width:480px;background:var(--card);border-radius:18px;box-shadow:0 8px 30px rgba(18,35,63,.12);overflow:hidden;display:flex;flex-direction:column;min-height:560px;}
+  .topbar{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;font-size:13px;}
+  .topbar .brand{font-weight:700;letter-spacing:.02em;}
+  .progress-wrap{height:4px;background:var(--line);width:100%;}
+  .progress-bar{height:100%;background:var(--accent);width:0%;transition:width .25s ease;}
+  .screen{flex:1;padding:26px 22px 22px;display:none;flex-direction:column;animation:fadeIn .22s ease;}
+  .screen.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .intro-icon{font-size:38px;margin-bottom:12px;}
+  .intro h1{font-size:22px;line-height:1.4;color:var(--navy-deep);margin-bottom:12px;}
+  .myth{background:#fbf6ea;border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;color:#4a3d16;}
+  .myth b{display:block;font-size:11px;letter-spacing:.04em;color:#8a6d1f;margin-bottom:3px;}
+  .intro p{color:var(--muted);font-size:14px;margin-bottom:16px;}
+  .meta{font-size:12px;color:var(--muted);margin-bottom:20px;display:flex;gap:8px;flex-wrap:wrap;}
+  .meta span{background:var(--bg);padding:4px 10px;border-radius:20px;}
+
+  .q-count{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .q-text{font-size:19px;font-weight:700;color:var(--navy-deep);margin-bottom:8px;line-height:1.45;}
+  .q-why{font-size:12.5px;color:var(--muted);margin-bottom:18px;}
+  .options{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+  .opt-btn{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font:inherit;font-size:14.5px;color:var(--text);cursor:pointer;transition:all .15s ease;min-height:44px;width:100%;}
+  .opt-btn:hover,.opt-btn:active,.opt-btn:focus-visible{border-color:var(--accent);background:#fbf6ea;outline:none;}
+  .opt-btn.primary{text-align:center;font-weight:700;background:var(--navy);color:#fff;border:none;}
+  .opt-btn.primary:hover,.opt-btn.primary:focus-visible{background:var(--navy-deep);}
+  .back-btn{margin-top:14px;background:none;border:none;color:var(--muted);font-size:12.5px;text-align:left;cursor:pointer;min-height:36px;text-decoration:underline;}
+
+  .grade{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#fff;padding:5px 12px;border-radius:20px;margin-bottom:10px;width:fit-content;}
+  .grade.high{background:var(--g-high);} .grade.mid{background:var(--g-mid);} .grade.check{background:var(--g-check);}
+  .outcome-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--navy);background:#eef1f6;padding:4px 10px;border-radius:20px;margin-bottom:10px;margin-left:6px;}
+  .outcome h2{font-size:18px;color:var(--navy-deep);margin-bottom:14px;line-height:1.5;}
+  .block{margin-bottom:15px;}
+  .block-label{font-size:12px;font-weight:700;color:#8a6d1f;margin-bottom:5px;letter-spacing:.02em;}
+  .block-body{font-size:13.5px;color:var(--text);}
+  .share-summary{font-size:13.5px;color:var(--text);white-space:pre-line;background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;}
+  .basis-details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafbfc;margin-bottom:15px;}
+  .basis-details summary{cursor:pointer;color:#3b4250;font-size:13px;font-weight:700;}
+  .basis-details .block-body{margin-top:9px;}
+  .chips{display:flex;flex-direction:column;gap:5px;margin-bottom:6px;}
+  .chip{font-size:12.5px;background:var(--bg);border-radius:8px;padding:6px 10px;color:#3b4250;}
+  .why-line{font-size:13.5px;}
+  .vs{display:grid;gap:6px;}
+  .vs div{font-size:13px;border-radius:8px;padding:9px 12px;}
+  .vs .m{background:#f6ecec;color:#7a2f2f;} .vs .f{background:#e9f4ee;color:#1d5b3a;}
+  .vs b{display:block;font-size:10.5px;letter-spacing:.05em;margin-bottom:2px;}
+  .checklist{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .checklist li{font-size:13.5px;padding-left:22px;position:relative;}
+  .checklist li::before{content:"☐";position:absolute;left:0;color:#8a6d1f;}
+  .disclaimer{font-size:12px;color:var(--muted);background:var(--bg);border-radius:10px;padding:12px 14px;margin-bottom:14px;}
+  .actions{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+  .ghost-btn{background:transparent;border:1.5px solid var(--line);color:#3b4250;border-radius:10px;padding:11px;font:inherit;font-size:13px;cursor:pointer;min-height:44px;text-align:center;text-decoration:none;display:block;}
+  .ghost-btn:hover,.ghost-btn:focus-visible{border-color:var(--accent);outline:none;}
+  .cta-box{background:var(--navy);color:#fff;border-radius:12px;padding:16px 18px;font-size:13.5px;margin-top:auto;}
+  .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
+  .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
+  @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+  <div class="screen active" id="screen"></div>
+  <div class="footer-mark" id="footer"></div>
+</div>
+
+<script id="sc-data" type="application/json">{"hook": "밤마다 나는 악취, 증거가 없다고 그냥 참아야 할까?", "myth": "증거가 없으면 악취 피해는 어쩔 수 없다", "teaser": "언제 어디서 얼마나를 꾸준히 남겼는지, 그리고 상대가 법을 지켰는지가 결과를 가릅니다.", "icon": "🏭", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "지금 겪고 있는 피해는 어떤 모습인가요?", "why": "악취 반복인지 토양오염 의심 정황인지에 따라 살펴볼 점이 달라져요.", "options": [{"label": "악취가 반복된다 (영업·생활에 지장이 있다)", "next": "Q2"}, {"label": "토양오염이 의심되는 정황도 있다", "next": "Q2"}, {"label": "악취와 토양오염 의심 정황이 둘 다 있다", "next": "Q2"}, {"label": "잘 모르겠다", "next": "E"}]}, "Q2": {"text": "피해 날짜·시각·지속 시간·당시 상황을 기록으로 남기고 있나요?", "why": "꾸준한 기록이 원인을 따지는 출발점이에요.", "options": [{"label": "날짜·시각·지속 시간을 꾸준히 적고 있다", "next": "Q3"}, {"label": "일부만 남겼다", "next": "Q3"}, {"label": "거의 남기지 못했다", "next": "B"}, {"label": "모르겠다", "next": "Q3"}]}, "Q3": {"text": "악취가 심했던 때의 시간·장소·방향·주변 상황을 특정할 수 있나요?", "why": "언제 어디서 일어났는지가 원인을 가리는 단서가 돼요.", "options": [{"label": "시간·방향·지속 시간을 특정할 수 있다", "next": "Q4"}, {"label": "일부만 특정할 수 있다", "next": "Q4"}, {"label": "특정하기 어렵다 / 모르겠다", "next": "B"}]}, "Q4": {"text": "지금 가장 하고 싶은 일은 무엇인가요?", "why": "원하는 방향에 맞는 확인할 일을 안내해 드려요.", "options": [{"label": "사업자에게 배상을 묻는 것을 생각 중이다", "next": "A"}, {"label": "행정청에 민원·신고를 내고 싶다", "next": "C"}, {"label": "토양오염 정화 문제도 함께 살펴보고 싶다", "next": "F"}, {"label": "사업자가 법을 다 지킨 것 같아 걱정된다", "next": "D"}, {"label": "아직 정하지 못했다 / 모르겠다", "next": "E"}]}}, "outcomes": {"A": {"grade": "high", "tag": "배상 검토 여지", "title": "기록이 뒷받침된다면 인과관계 추정을 토대로 배상을 검토해 볼 수 있는 상황이에요.", "why": "사업자에게 배상을 묻는 방향을 고르셨어요.", "fact": "실수가 아니었다는 사업자 말만으로 책임이 없어지지 않을 수 있어, 통념과는 다릅니다.", "basis": "시설의 설치·운영과 관련해 환경오염피해가 생기면 사업자는 고의·과실이 없어도 배상책임을 지고, 불가항력인 경우에만 면책됩니다(환경오염피해 배상책임 및 구제에 관한 법률 제6조). 또한 시설이 피해 원인을 제공한 것으로 볼 만한 상당한 개연성이 있으면 그 시설 때문에 피해가 생긴 것으로 추정합니다. 상당한 개연성은 시설 가동과정, 배출물질의 종류와 농도, 기상조건, 피해 발생의 시간과 장소, 피해 상태 등을 종합해 판단합니다(같은 법 제9조).", "caution": "사업자가 다른 원인임을 증명하거나 법령·인허가 준수와 예방 노력을 증명하면 추정이 깨질 수 있어요. 전문가 상담으로 인과관계와 손해 범위를 정리해 보세요.", "checklist": ["기록 정리: 날짜·시각·지속 시간·방향을 같은 형식으로 매번 적어 두세요.", "자료 확보: 사진·영상과 함께 주변 사람의 연락처를 남겨 두세요.", "손해 자료: 진료 기록·영업 손실 등 피해 자료를 따로 모아 두세요."], "share_summary": "판단 이유: 기록이 뒷받침된다면 인과관계 추정을 토대로 배상을 검토해 볼 수 있는 상황이에요.\n지금 할 일: 기록 정리: 날짜·시각·지속 시간·방향을 같은 형식으로 매번 적어 두세요. / 자료 확보: 사진·영상과 함께 주변 사람의 연락처를 남겨 두세요. / 손해 자료: 진료 기록·영업 손실 등 피해 자료를 따로 모아 두세요.\n주의: 사업자가 다른 원인임을 증명하거나 법령·인허가 준수와 예방 노력을 증명하면 추정이 깨질 수 있어요. 전문가 상담으로 인과관계와 손해 범위를 정리해 보세요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "사업자가 피해 원인이 다르다고 주장한다면", "then": "피해 시각의 기상과 냄새 방향 자료를 함께 모아 두세요."}]}, "B": {"grade": "mid", "tag": "기록부터", "title": "지금은 기록을 모으는 일이 먼저인 단계예요.", "why": "기록을 거의 남기지 못했거나 상황을 특정하기 어렵다고 답하셨어요.", "fact": "한두 번의 기록보다 꾸준한 기록이 힘이 돼, 기록이 쌓이면 통념과 다른 길이 열릴 수 있어요.", "basis": "인과관계 추정은 피해 발생의 시간과 장소, 피해 상태 등을 종합해 판단하므로(환경오염피해 배상책임 및 구제에 관한 법률 제9조), 언제 어디서 얼마나가 적힌 기록이 출발점입니다.", "caution": "기록 없이 항의만 이어가면 다툼에서 불리해질 수 있어요. 같은 피해를 겪는 이웃의 진술도 함께 모아 두면 도움이 돼요.", "checklist": ["오늘부터 기록: 악취가 심했던 날짜·시각·지속 시간·당시 상황을 적으세요.", "자료 모으기: 사진·영상과 주변 사람 진술을 함께 모아 두세요.", "경과 남기기: 행정청 민원 제기와 처리 경과도 날짜별로 기록하세요."], "share_summary": "판단 이유: 피해 기록을 거의 남기지 못해, 기록을 모으는 일이 먼저인 단계예요.\n지금 할 일: 오늘부터 기록: 악취가 심했던 날짜·시각·지속 시간·당시 상황을 적으세요. / 자료 모으기: 사진·영상과 주변 사람 진술을 함께 모아 두세요. / 경과 남기기: 행정청 민원 제기와 처리 경과도 날짜별로 기록하세요.\n주의: 기록 없이 항의만 이어가면 다툼에서 불리해질 수 있어요. 같은 피해를 겪는 이웃의 진술도 함께 모아 두면 도움이 돼요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "오늘부터 기록을 시작한다면", "then": "같은 형식으로 날짜·시각·지속 시간을 매번 적어요."}]}, "C": {"grade": "mid", "tag": "민원·신고 방향", "title": "행정 민원·신고부터 진행해 볼 수 있는 상황이에요.", "why": "행정청 민원·신고를 원한다고 답하셨어요.", "fact": "배상 문제와 행정 민원은 별개로 진행될 수 있어, 하나를 한다고 다른 하나를 못 하는 게 아니에요.", "basis": "배상 청구와 행정 민원은 별개로 진행될 수 있습니다. 민원을 제기할 때도 피해 시간·장소 기록과 사진·영상, 주변 사람 진술이 처리 경과를 확인하는 자료가 됩니다.", "caution": "민원 결과만으로 배상까지 해결되지는 않아요. 배상을 고려한다면 전문가 상담을 받아 인과관계와 손해 범위를 따로 정리하세요.", "checklist": ["민원 제기: 행정청에 피해 사실을 알리고 접수 번호를 받아 두세요.", "경과 기록: 처리 과정과 답변을 날짜별로 남기세요.", "사업자 준수 확인: 법령·인허가 준수 여부와 예방조치 정황도 함께 살펴 두세요."], "share_summary": "판단 이유: 행정 민원·신고부터 진행해 볼 수 있는 상황이에요.\n지금 할 일: 민원 제기: 행정청에 피해 사실을 알리고 접수 번호를 받아 두세요. / 경과 기록: 처리 과정과 답변을 날짜별로 남기세요. / 사업자 준수 확인: 법령·인허가 준수 여부와 예방조치 정황도 함께 살펴 두세요.\n주의: 민원 결과만으로 배상까지 해결되지는 않아요. 배상을 고려한다면 전문가 상담을 받아 인과관계와 손해 범위를 따로 정리하세요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "mid", "tag": "토양오염 대응", "title": "토양오염 정황이 있다면 배상과 별개로 정화 문제도 함께 살펴야 해요.", "why": "토양오염 정화 문제를 함께 보고 싶다고 답하셨어요.", "fact": "토양 문제는 돈 문제와 땅을 깨끗이 하는 문제가 함께 걸려 있어, 배상만 보고 끝낼 일이 아니에요.", "basis": "토양오염으로 피해가 생기면 그 오염을 발생시킨 자가 피해를 배상하고 오염된 토양을 정화하는 등의 조치를 해야 합니다(토양환경보전법 제10조의3). 오염을 발생시킨 자가 여럿인데 누구 탓인지 가리기 어려울 때는 연대해 배상·정화해야 합니다. 정화를 해야 하는 책임자의 범위는 오염 발생 행위자, 오염 당시 시설 소유·점유·운영자, 그 권리·의무 승계자, 오염 토지의 소유·점유자로 정해져 있습니다(같은 법 제10조의4).", "caution": "토양오염 여부는 눈으로 단정할 수 없어 측정·감정이 관건이에요. 혼자 단정하지 말고 전문가 도움을 활용하세요.", "checklist": ["정황 기록: 변색·침출 등 토양 정황을 날짜·장소와 함께 사진으로 남기세요.", "전문가 도움: 측정·감정과 전문가 상담으로 오염 여부와 범위를 확인하세요.", "행정 절차 확인: 행정청 조사·정화 절차가 어떻게 진행되는지 경과를 기록하세요."], "share_summary": "판단 이유: 토양오염 정황이 있다면 배상과 별개로 정화 문제도 함께 살펴야 해요.\n지금 할 일: 정황 기록: 변색·침출 등 토양 정황을 날짜·장소와 함께 사진으로 남기세요. / 전문가 도움: 측정·감정과 전문가 상담으로 오염 여부와 범위를 확인하세요. / 행정 절차 확인: 행정청 조사·정화 절차가 어떻게 진행되는지 경과를 기록하세요.\n주의: 토양오염 여부는 눈으로 단정할 수 없어 측정·감정이 관건이에요. 혼자 단정하지 말고 전문가 도움을 활용하세요.\n", "disclaimer": "", "cta": "", "paths": [{"if": "토양 정황을 사진으로 찍어 두었다면", "then": "촬영 일시와 장소를 함께 적어 두세요."}]}, "D": {"grade": "check", "tag": "추정 배제 가능성", "title": "사업자가 법을 지키고 예방에 힘썼다면 추정이 깨질 수 있어 전문가 확인이 필요해요.", "why": "사업자가 법을 다 지킨 것 같다고 답하셨어요.", "fact": "사업자가 법을 지켰다는 점이 확인되면 통념과 달리 배상 다툼이 어려워질 수 있어요.", "basis": "피해가 다른 원인으로 생겼거나, 사업자가 오염 원인과 관련된 법령·인허가 조건을 모두 지키고 오염을 막기 위해 노력했다는 점을 증명하면 인과관계 추정은 배제됩니다(환경오염피해 배상책임 및 구제에 관한 법률 제9조).", "caution": "사업자의 준수 주장을 그대로 믿고 단정하지 마세요. 실제 준수 여부는 자료로 가려야 하는 영역이에요.", "checklist": ["준수 정황 정리: 사업자의 인허가·법령 준수 정황으로 아는 내용을 적어 두세요.", "예방조치 확인: 사업자가 어떤 예방조치를 했는지 알려진 내용을 모아 두세요.", "내 기록 점검: 내 피해 기록의 시간·장소가 빠짐없이 적혔는지 다시 보세요."], "share_summary": "판단 이유: 사업자가 법을 지키고 예방에 힘썼다면 인과관계 추정이 깨질 수 있어 전문가 확인이 필요해요.\n지금 할 일: 준수 정황 정리: 사업자의 인허가·법령 준수 정황으로 아는 내용을 적어 두세요. / 예방조치 확인: 사업자가 어떤 예방조치를 했는지 알려진 내용을 모아 두세요. / 내 기록 점검: 내 피해 기록의 시간·장소가 빠짐없이 적혔는지 다시 보세요.\n주의: 사업자의 준수 주장을 그대로 믿고 단정하지 마세요. 실제 준수 여부는 자료로 가려야 하는 영역이에요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "check", "tag": "정보 정리 필요", "title": "지금은 상황을 정리하고 자료를 모을 단계예요.", "why": "어떤 피해인지 또는 어느 방향으로 갈지 정하지 못했다고 답하셨어요.", "fact": "방향이 정해지지 않았을 때는 서두른 판단보다 기록을 모으는 게 먼저예요.", "basis": "대응의 출발선은 기록입니다. 피해 날짜·시각·지속 시간·상황을 적고, 사진·영상과 주변 사람 진술, 손해 자료를 모으면 민원·배상 어느 방향으로도 이어갈 수 있습니다.", "caution": "모른다고 답한 부분을 비워두지 말고 자료로 채워가세요. 한두 번보다 꾸준한 기록이 힘이 돼요.", "checklist": ["피해 정리: 언제부터 어떤 피해가 있었는지 날짜별로 적어 보세요.", "자료 모으기: 사진·영상·주변 사람 연락처를 한곳에 모아 두세요.", "방향 정하기: 기록이 쌓이면 민원·배상·정화 중 무엇을 먼저 할지 전문가와 상의하세요."], "share_summary": "판단 이유: 아직 방향을 정하지 못해, 상황을 정리하고 자료를 모을 단계예요.\n지금 할 일: 피해 정리: 언제부터 어떤 피해가 있었는지 날짜별로 적어 보세요. / 자료 모으기: 사진·영상·주변 사람 연락처를 한곳에 모아 두세요. / 방향 정하기: 기록이 쌓이면 민원·배상·정화 중 무엇을 먼저 할지 전문가와 상의하세요.\n주의: 모른다고 답한 부분을 비워두지 말고 자료로 채워가세요. 한두 번보다 꾸준한 기록이 힘이 돼요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "증거가 없으면 악취 피해 배상은 포기하는 수밖에 없다.", "answer": false, "why": "날짜·시간·장소 같은 간접사실을 모아 상당한 개연성을 보이면 인과관계가 추정돼요."}, {"id": "C2", "statement": "사업자가 관련 법령과 인허가 조건을 모두 지키고 예방에 노력했다고 증명하면 추정이 배제된다.", "answer": true, "why": "제9조 제3항이 그 경우 인과관계 추정을 배제한다고 정하고 있어요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261003-075-xxx5.html"}</script>
+<script>
+"use strict";
+var D = JSON.parse(document.getElementById("sc-data").textContent);
+var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
+var screenEl = document.getElementById("screen");
+var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
+
+function h(tag, cls, text){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text !== undefined && text !== null) e.textContent = text;
+  return e;
+}
+function clearScreen(){ while(screenEl.firstChild) screenEl.removeChild(screenEl.firstChild); screenEl.className = "screen active"; window.scrollTo(0,0); }
+
+function setProgress(step, done){
+  var bar = document.getElementById("progress-bar");
+  var lab = document.getElementById("progress-label");
+  if(done){ bar.style.width = "100%"; lab.textContent = "진단 완료"; return; }
+  if(step === 0){ bar.style.width = "0%"; lab.textContent = ""; return; }
+  bar.style.width = Math.min(100, Math.round(step / D.nq_max * 100)) + "%";
+  lab.textContent = "질문 " + step;
+}
+
+function showIntro(){
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
+  var wrap = h("div","intro");
+  wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
+  wrap.appendChild(h("h1","", D.hook));
+  if(D.myth){
+    var m = h("div","myth"); m.appendChild(h("b","","많은 분들이 이렇게 알고 있어요")); m.appendChild(document.createTextNode("“" + D.myth + "”"));
+    wrap.appendChild(m);
+  }
+  if(D.teaser) wrap.appendChild(h("p","", D.teaser));
+  var meta = h("div","meta");
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
+  wrap.appendChild(meta);
+  var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
+  wrap.appendChild(b);
+  screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
+}
+
+function goTo(id){
+  if(D.outcomes[id]) return showOutcome(id);
+  showQuestion(id);
+}
+
+function showQuestion(qid){
+  var q = D.questions[qid];
+  clearScreen();
+  var step = pathStack.length + 1;
+  setProgress(step);
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
+  screenEl.appendChild(h("div","q-text", q.text));
+  if(q.why) screenEl.appendChild(h("div","q-why", q.why));
+  var box = h("div","options");
+  q.options.forEach(function(o){
+    var b = h("button","opt-btn", o.label); b.type = "button";
+    b.onclick = function(){ pathStack.push({qid:qid, qtext:q.text, label:o.label}); goTo(o.next); };
+    box.appendChild(b);
+  });
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
+  back.onclick = function(){
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
+    var last = pathStack.pop(); showQuestion(last.qid);
+  };
+  screenEl.appendChild(back);
+}
+
+function copyText(text, btn){
+  function ok(){ var o = btn.textContent; btn.textContent = "복사했어요 ✓"; setTimeout(function(){ btn.textContent = o; }, 1800); }
+  function fallback(){
+    var t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try{ document.execCommand("copy"); ok(); }catch(e){ btn.textContent = "복사 실패 — 직접 선택해 주세요"; }
+    document.body.removeChild(t);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fallback); } else { fallback(); }
+}
+
+function block(label, bodyNode){
+  var b = h("div","block"); b.appendChild(h("div","block-label",label)); b.appendChild(bodyNode); return b;
+}
+
+function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
+function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
+  var x = cleanOne(s);
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
+}
+function fallbackShare(o){
+  var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
+  return [
+    "판단 이유: " + cleanOne(o.why),
+    "지금 할 일: " + acts.join(" / "),
+    "주의: " + cleanOne(o.caution)
+  ].join("\n");
+}
+function copySummaryText(o){
+  var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
+}
+
+function showOutcome(oid){
+  var o = D.outcomes[oid];
+  clearScreen(); setProgress(0, true);
+  var head = h("div");
+  var g = h("span","grade " + o.grade, "● " + GRADE[o.grade]);
+  head.appendChild(g);
+  if(o.tag) head.appendChild(h("span","outcome-tag", o.tag));
+  screenEl.appendChild(head);
+  var wrap = h("div","outcome");
+  wrap.appendChild(h("h2","", o.title));
+
+  /* 왜 이 결과인가 — 내가 고른 답 + 근거 1줄 */
+  var why = h("div");
+  var chips = h("div","chips");
+  pathStack.forEach(function(p){ chips.appendChild(h("div","chip","· " + p.label)); });
+  why.appendChild(chips);
+  why.appendChild(h("div","why-line", o.why));
+  wrap.appendChild(block("🔎 왜 이 결과인가요?", why));
+
+  if(o.share_summary || o.why || o.caution){
+    wrap.appendChild(block("🧾 한눈에 정리", h("div","share-summary", o.share_summary || fallbackShare(o))));
+  }
+
+  if(o.fact && D.myth){
+    var vs = h("div","vs");
+    var m = h("div","m"); m.appendChild(h("b","","통념")); m.appendChild(document.createTextNode(D.myth));
+    var f = h("div","f"); f.appendChild(h("b","","이 경우엔")); f.appendChild(document.createTextNode(o.fact));
+    vs.appendChild(m); vs.appendChild(f);
+    wrap.appendChild(block("💡 통념 vs 사실", vs));
+  }
+  if(o.checklist && o.checklist.length){
+    var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
+    wrap.appendChild(block("✅ 지금 해볼 것", ul));
+  }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
+  wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
+  var bd = document.createElement("details"); bd.className = "basis-details";
+  bd.appendChild(h("summary","","📖 법적 근거 보기"));
+  bd.appendChild(h("div","block-body", o.basis));
+  wrap.appendChild(bd);
+  wrap.appendChild(h("div","disclaimer", o.disclaimer || D.disclaimer));
+  screenEl.appendChild(wrap);
+
+  var actions = h("div","actions");
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
+  if(D.mother_url){
+    var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
+  }
+  var rs = h("button","ghost-btn","↺ 처음부터 다시"); rs.type = "button"; rs.onclick = showIntro;
+  actions.appendChild(rs);
+  screenEl.appendChild(actions);
+
+  var cta = h("div","cta-box");
+  cta.appendChild(document.createTextNode((o.cta || "지금 상황을 구체적으로 확인하고 싶다면") + " "));
+  var s = h("strong","", D.cta_lawyer);
+  cta.appendChild(s);
+  cta.appendChild(document.createTextNode("("));
+  var ml = h("a","", D.cta_email); ml.href = "mailto:" + D.cta_email; cta.appendChild(ml);
+  cta.appendChild(document.createTextNode(")에게 문의하세요."));
+  screenEl.appendChild(cta);
+}
+
+document.getElementById("footer").textContent = "제공 : " + D.cta_lawyer + " 법률사무소";
+showIntro();
+</script>
+</body>
+</html>
