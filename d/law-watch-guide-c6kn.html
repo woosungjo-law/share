@@ -161,9 +161,9 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 <td>월 1회 사전 확장</td>
 </tr>
 <tr>
-<td><strong>판례 변경은 아직 못 본다</strong></td>
+<td><strong>판례 변경은 일부만 본다</strong></td>
 <td>전원합의체·판례 변경 피드가 없다. 하급심은 아예 미커버</td>
-<td>재고 목록만 만들었다(<code>cases_seed.jsonl</code>: 사건번호 6,381개, 전원합의체 표시 336개, 상태는 전부 <code>미확인</code>). 상태 판정은 후속 단계. 중요한 판례는 웹·LBOX로 확인</td>
+<td>재고 6,381개 중 10건만 검증했고 변경 간선 37건을 쌓았다(주 6건씩 확장). 나머지는 <code>미확인</code>이다. 중요한 판례는 웹·LBOX로 확인</td>
 </tr>
 <tr>
 <td><strong>기계는 후보만</strong></td>
@@ -266,11 +266,17 @@ ul,ol{padding-left:22px}li{margin:3px 0}
 - <code>판례_우선검증목록.md</code>: 전원합의체·변경 언급·인용 수로 점수화한 Top 60
 - <code>시행예정_캘린더.md</code>: 상법(2027-01-01, 제542조의14 번호 이동), 부정경쟁방지법(2027-03-16), 개인정보 보호법(2027-03-09, 2027-07-01) 등
 - 사전 238 → 248개(건축법 시행령, 소방시설법, 사회보장기본법 등), 연결률 90.4%</p>
+<p><strong>2026-12-26 구조 업그레이드 (세 번째 라운드)</strong>
+- <strong>판례 층</strong>: 변경 판례 간선 37건(<code>overrules.tsv</code>)과 <code>낡은판례인용_후보.md</code>. 전원합의체 판결문의 <code>(변경)</code> 표기를 읽어 매주 6건씩 자동 확장. 검증 결과의 정본은 <code>case_verdicts.jsonl</code>
+- <strong>작성 게이트</strong>: 컬럼·자문·강의 final 직전에 조문 변동과 변경된 판례를 한 장으로 확인(<code>/법령현황 &lt;초안&gt;</code>이 인용 판례 현황까지 보여 줌). 정본 <code>_guides/wf_law_watch_gate.md</code>
+- <strong>문서 규격</strong>: 신규 문서는 <code>as_of</code>, <code>key_statutes</code>, <code>key_caselaw</code>를 채운다(<code>_templates/page_specs.md</code>). 선언 간선 7,481건, 사전에 없는 선언 항목 1,053개는 사전 확장 후보
+- <strong>한 곳 질의</strong>: <code>/법령현황 질의 law "상가임대차법" 10</code> · <code>case 2005다3649</code> · <code>doc &lt;문서경로&gt;</code> · <code>hot 20</code>
+- <strong>헌재 결정 감시</strong>: 위헌·헌법불합치·한정위헌 신규 결정 중 사전 법령 관련을 <code>헌재결정_감시.md</code>에 올림(주문은 확인 필요 표시)</p>
 <p><strong>남은 것</strong>
-1. 첫 정규 예약 실행(월요일 09:00) 확인
-2. 전원합의체·리딩판례 <strong>상태 판정</strong>(유효/변경/폐기/의문) — 재고 상위부터 MCP·웹으로 확인
-3. 사전 확장 월 1회(<code>unmapped.tsv</code> 상위)
-4. 문서에 <code>law_asof</code> 기준일 필드 도입 제안
+1. 첫 정규 예약 실행(월요일 09:00)에서 새 단계(판례 확장·헌재 감시)가 실제로 도는지 확인 — 수동 시험은 못 했다
+2. <code>낡은판례인용_후보.md</code>의 후보 문서 보완(<code>/법률검증보완</code>, 사용자 승인 대기)
+3. 사전 확장: <code>선언정합성_보고.md</code>의 사전 밖 선언 항목(CISG, AI 기본법, 노동위원회법 등) 중 실존 법령 편입
+4. 기존 문서 frontmatter 일괄 백필(<code>as_of</code>·<code>key_statutes</code>; 문서 수천 개를 건드리므로 승인 필요)
 5. 특별법 분야 확장(P6)</p>
-<div class="foot">법령 변동 원장 사용설명서 · 2026-12-24 · 내부 사용 문서</div>
+<div class="foot">법령 변동 원장 사용설명서 · 2026-12-26 · 내부 사용 문서</div>
 </main></body></html>
