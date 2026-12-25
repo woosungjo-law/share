@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>구멍지도</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f1ede6;
+      --sheet: #fffdf9;
+      --ink: #1f2428;
+      --muted: #5a5f66;
+      --rule: #d0c8ba;
+      --accent: #7a2b24;
+      --gap: #8f2d22;
+      --gap-bg: #f9e4df;
+      --part: #7a5200;
+      --part-bg: #fbefcf;
+      --ok: #075961;
+      --ok-bg: #e0f1ee;
+      --warn-bg: #fff1cf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font: 1rem / 1.65 "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    main { max-width: 78rem; padding: clamp(1rem, 4vw, 3.5rem); margin-inline: auto; }
+    h1, h2, h3, p, ol, ul { margin: 0; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.22; letter-spacing: -.045em; }
+    h2 { font-size: 1.12rem; }
+    h3 { font-size: 1rem; }
+    .masthead { display: grid; gap: .5rem; border-block-start: .3rem solid var(--accent); padding-block: 1.25rem 1.4rem; }
+    .series { font-size: .82rem; font-weight: 700; letter-spacing: .03em; color: var(--accent); }
+    .intro { color: var(--muted); }
+    .cast { display: grid; gap: .25rem; margin-block-start: .35rem; padding: .7rem .9rem; background: var(--sheet); border: 1px solid var(--rule); border-inline-start: .25rem solid var(--accent); font-size: .95rem; }
+    .cast b { color: var(--accent); }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: clamp(1rem, 2.4vw, 1.8rem); align-items: start; }
+    .questions, .map { background: var(--sheet); border: 1px solid var(--rule); padding: clamp(1rem, 2.4vw, 1.6rem); min-width: 0; }
+    .map { position: sticky; top: .75rem; max-height: calc(100vh - 1.5rem); overflow: auto; }
+    .howto { margin-block: .4rem 1rem; color: var(--muted); font-size: .94rem; }
+    fieldset.q { margin: 0 0 1rem; padding: .9rem 1rem 1rem; border: 1px solid var(--rule); min-width: 0; display: grid; gap: .5rem; }
+    fieldset.q:has(input[value="gap"]:checked) { border-color: var(--gap); background: #fdf6f4; }
+    fieldset.q:has(input[value="part"]:checked) { border-color: var(--part); background: #fffaf0; }
+    fieldset.q:has(input[value="ok"]:checked) { border-color: var(--ok); background: #f5fbfa; }
+    legend.q-head { padding: 0 .35rem; display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; font-weight: 700; }
+    .q-num { color: var(--accent); font-size: .85rem; letter-spacing: .04em; }
+    .badge { font-size: .76rem; font-weight: 700; color: var(--part); background: var(--part-bg); border: 1px solid #e3c986; padding: .05rem .45rem; }
+    .ask { font-weight: 700; line-height: 1.55; padding-inline-start: .75rem; border-inline-start: .22rem solid var(--accent); }
+    .line { font-size: .9rem; color: var(--muted); }
+    .line b { color: var(--ink); font-weight: 700; }
+    .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; margin-block-start: .25rem; }
+    .choice { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .5rem; border: 1px solid var(--rule); background: var(--sheet); padding: .5rem .6rem; min-block-size: 2.9rem; cursor: pointer; font-size: .92rem; line-height: 1.35; }
+    .choice input { margin: 0; width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
+    .choice:has(input[value="gap"]:checked) { background: var(--gap-bg); border-color: var(--gap); }
+    .choice:has(input[value="part"]:checked) { background: var(--part-bg); border-color: var(--part); }
+    .choice:has(input[value="ok"]:checked) { background: var(--ok-bg); border-color: var(--ok); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .stops { margin-block-start: 1.4rem; padding: 1rem 1.1rem; background: var(--warn-bg); border: 1px solid #e3c986; }
+    .stops h2 { margin-block-end: .3rem; }
+    .stop { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .55rem; align-items: start; padding-block: .3rem; cursor: pointer; font-size: .94rem; }
+    .stop input { margin-block-start: .3rem; width: 1.05rem; height: 1.05rem; accent-color: var(--accent); }
+    .map h2 { margin-block-end: .6rem; }
+    .map h3 { margin-block: 1rem .4rem; font-size: .98rem; }
+    .map ol, .map ul { padding-inline-start: 1.25rem; }
+    .map li { margin-block-end: .55rem; }
+    .fix { display: block; color: var(--muted); font-size: .9rem; }
+    .alert { margin-block-end: .8rem; padding: .7rem .85rem; background: var(--warn-bg); border: 1px solid #e3c986; border-inline-start: .3rem solid var(--part); font-weight: 700; font-size: .94rem; }
+    .alert ul { font-weight: 400; margin-block-start: .35rem; }
+    .top3 { background: var(--gap-bg); border: 1px solid var(--gap); padding: .7rem .85rem .35rem; }
+    .top3 h3 { margin-block-start: 0; color: var(--gap); }
+    .why { font-size: .84rem; color: var(--muted); margin-block-end: .5rem; }
+    .gap-title { color: var(--gap); }
+    .part-title { color: var(--part); }
+    .ok-title { color: var(--ok); }
+    details.ok-list summary { cursor: pointer; font-weight: 700; color: var(--ok); margin-block-start: 1rem; }
+    .empty { color: var(--muted); }
+    .pending { font-size: .88rem; color: var(--muted); margin-block-start: .9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: 1.1rem; padding-block-start: .9rem; border-block-start: 1px solid var(--rule); }
+    button { min-height: 2.75rem; border: 1px solid var(--accent); background: var(--sheet); color: var(--accent); padding: .35rem .8rem; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: var(--gap-bg); }
+    button:disabled { opacity: .65; cursor: wait; }
+    #status { min-height: 1.6em; margin-block-start: .5rem; color: var(--ok); font-size: .9rem; }
+    footer { margin-block-start: 1.6rem; display: grid; gap: .6rem; font-size: .86rem; color: var(--muted); }
+    footer a { color: var(--accent); }
+    .sources { padding-inline-start: 1.1rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 62rem) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .map { position: static; max-height: none; }
+    }
+    @media (max-width: 40rem) {
+      .choices { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media print {
+      body { background: #fff; }
+      .questions, .actions, #status { display: none !important; }
+      .workspace { display: block; }
+      .map { position: static; max-height: none; border: 0; padding: 0; }
+      details.ok-list { display: block; }
+      details.ok-list > *:not(summary) { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <p class="series" id="series"></p>
+      <h1 id="title"></h1>
+      <p class="intro" id="scenario"></p>
+      <div class="cast">
+        <p><b>우리 편</b> <span id="perspective"></span></p>
+        <p><b>질문하는 쪽</b> <span id="opponent"></span></p>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="questions" aria-labelledby="q-title">
+        <h2 id="q-title">상대 변호사가 먼저 물어 올 질문</h2>
+        <p class="howto">질문마다 <b>지금 이 자리에서 실제로 꺼낼 수 있는가</b>로만 답하세요. 있다고 믿는 것과 꺼낼 수 있는 것은 다릅니다. 찾아봐야 알 수 있는 것은 ‘일부만 있다’, 짚이는 곳이 없으면 ‘없다·모르겠다’를 고르세요.</p>
+        <form id="qs" autocomplete="off"></form>
+        <section class="stops" aria-labelledby="stops-title">
+          <h2 id="stops-title">혼자 정리하지 말아야 할 신호</h2>
+          <p class="line">해당하는 것을 체크하면 구멍지도 맨 위에 표시됩니다.</p>
+          <div id="stops"></div>
+        </section>
+        <noscript><p>질문에 답하려면 브라우저에서 JavaScript를 허용하세요.</p></noscript>
+      </section>
+
+      <aside class="map" aria-labelledby="m-title">
+        <h2 id="m-title">구멍지도</h2>
+        <div id="alert" class="alert" hidden></div>
+        <div id="map-body" aria-live="polite"></div>
+        <div class="actions">
+          <button type="button" id="copy">목록 복사</button>
+          <button type="button" id="print">인쇄</button>
+        </div>
+        <p id="status" role="status"></p>
+      </aside>
+    </div>
+
+    <footer>
+      <p><b>저장·전송 없음.</b> 고른 답과 체크는 이 화면의 메모리에만 있고 어디에도 저장하거나 보내지 않습니다. 새로고침하면 사라집니다.</p>
+      <p><b>이 화면이 하지 않는 일.</b> 법률 판단, 승패 예측, 점수·등급 매기기를 하지 않습니다. 빈 곳이 없다고 나와도 안전하다는 뜻이 아닙니다. 개별 사안은 계약과 사실관계를 확인해 전문가와 검토하세요.</p>
+      <div id="source-box" hidden>
+        <p><b>근거 3MUST 카드</b></p>
+        <ul class="sources" id="sources"></ul>
+      </div>
+      <p id="meta"></p>
+    </footer>
+  </main>
+
+  <script type="application/json" id="gm-data">{"id": "GM-017", "title": "전화로 공사를 시작했는데 계약서가 뒤늦게 왔습니다", "scenario": "계약서 없이 구두 지시로 공사를 시작했는데, 나중에 제시된 계약서의 단가·범위가 구두 지시와 다릅니다. 서면을 주지 못한 원사업자 쪽에서, 수급사업자 측 변호사가 우리 기록에서 먼저 겨눌 곳을 확인합니다.", "perspective": "우리 회사는 서면 없이 구두로 하도급을 지시한 원사업자 쪽입니다.", "opponent": "수급사업자 측 변호사 — 구두 지시·서면 발급·단가 변경 기록의 빈틈을 찾습니다.", "reviewed_at": "2026-12-25", "questions": [{"id": "Q01", "short": "구두 지시일과 착공일", "ask": "구두로 작업을 지시한 날과 실제 착공한 날을 각각 날짜로 적은 기록이 있습니까? 두 날짜가 다르다면 각각 무엇을 근거로 적었습니까?", "aim": "지시와 착공 시점이 문서로 특정되는지 확인하려 합니다.", "proof": "구두 지시일·실제 착공일과 각 날짜의 근거 자료(통화 기록·공사일지 등)", "fix": "구두 지시일과 착공일을 날짜로 적고, 각 날짜 옆에 근거가 되는 기록을 연결하세요.", "weight": 3, "decay": false, "basis": "서면 없는 하도급 카드 · Must Check 1, Must Do 1"}, {"id": "Q02", "short": "서면 존재와 서명 여부", "ask": "발주서·견적서·문자·메일 중 서면으로 남은 문서가 있습니까? 그 문서에 양쪽의 서명 또는 기명날인이 있는지 확인했습니까?", "aim": "서면이 전혀 없는지, 있다면 형식 요건을 갖췄는지 확인하려 합니다.", "proof": "발주서·견적서·문자·메일 원본과 서명·기명날인 확인 기록", "fix": "발주서·견적서·문자·메일을 모두 모아 서면 존재 여부와 서명·기명날인 유무를 표시하세요.", "weight": 3, "decay": false, "basis": "서면 없는 하도급 카드 · Must Check 2, Must Do 2"}, {"id": "Q03", "short": "추가·변경 지시 목록", "ask": "구두·메신저로 받은 추가·변경 지시가 몇 건인지, 각각 무엇을 지시했는지 목록으로 만들었습니까?", "aim": "진행 중에 바뀐 지시가 빠짐없이 정리되어 있는지 보려 합니다.", "proof": "추가·변경 지시 건별 일자·지시 내용·전달 수단을 적은 목록", "fix": "추가·변경 지시를 일자·내용·전달 수단별로 목록화하고 관련 메신저·메일을 붙이세요.", "weight": 3, "decay": false, "basis": "서면 없는 하도급 카드 · Must Check 3"}, {"id": "Q04", "short": "구두 합의 내용 복원", "ask": "구두로 합의한 단가·물량·범위·기성 지급 조건을 복원할 자료가 있습니까? 현장 담당자의 진술서를 확보했습니까?", "aim": "구두 합의 내용이 숫자와 범위까지 특정되는지 확인하려 합니다.", "proof": "통화 기록·메신저·공사일지·기성청구서·현장 사진과 현장 담당자 진술서, 단가·물량·범위·기성 지급 조건 정리표", "fix": "현장 담당자 진술서를 확보하고 단가·물량·범위·기성 지급 조건을 숫자로 특정해 표로 정리하세요.", "weight": 3, "decay": false, "basis": "서면 없는 하도급 카드 · Must Check 4, Must Do 3"}, {"id": "Q05", "short": "통지서 기재 사항 대조", "ask": "상대가 위탁내용 확인 통지서를 보내올 경우 그 통지서에 적힐 사항과 우리 회사 기록이 어떻게 다른지 대조한 표가 있습니까?", "aim": "상대 통지서에 적힐 내용과 우리 기록의 차이를 미리 확인하려 합니다.", "proof": "통지서에 적힐 사항과 우리 회사 계약·지시 기록을 항목별로 대조한 표", "fix": "상대가 통지서에 적을 수 있는 항목을 예상해 우리 기록과 항목별로 대조한 표를 만드세요.", "weight": 2, "decay": false, "basis": "서면 없는 하도급 카드 · Must Check 5"}, {"id": "Q06", "short": "통지서 도달일 기록", "ask": "상대가 보낸 통지서의 도달일(내용증명 수령일)을 기록하고 있습니까? 수령 확인과 반송 이력을 보관하고 있습니까?", "aim": "통지서가 언제 도달했는지 남아 있는지 확인하려 합니다.", "proof": "통지서 도달일(내용증명 수령일), 수령 확인, 반송 이력", "fix": "통지서 수령 즉시 도달일을 기록하고 수령 확인·봉투·반송 이력을 원본대로 보관하세요.", "weight": 3, "decay": true, "basis": "서면 없는 하도급 카드 · Must Check 6"}, {"id": "Q07", "short": "증거 자료 보존과 연표", "ask": "통화 기록·메신저·공사일지·기성청구서·현장 사진이 남아 있습니까? 지시·착공·공정 진행·계약서 제시 순서로 날짜를 적은 연표가 있습니까?", "aim": "남은 자료가 어느 시점의 무엇을 보여 주는지 정리되어 있는지 보려 합니다.", "proof": "통화 기록·메신저·공사일지·기성청구서·현장 사진 원본과 시점별 날짜 연표", "fix": "남아 있는 자료를 모두 모아 지시·착공·공정 진행·계약서 제시 순서로 날짜 연표에 붙이세요.", "weight": 3, "decay": false, "basis": "서면 없는 하도급 카드 · Must Check 7, Must Do 1"}, {"id": "Q08", "short": "계약서 제시 시점과 이견 기록", "ask": "뒤늦게 제시한 계약서의 단가·범위가 구두 지시와 어떻게 다른지 항목별로 표시했습니까? 서명 거부나 이견 제기 날짜와 경위가 기록되어 있습니까?", "aim": "나중에 제시된 계약서가 구두 지시와 어떻게 달라졌는지, 이견을 언제 왜 제기했는지 확인하려 합니다.", "proof": "구두 지시와 제시 계약서의 단가·범위 항목별 차이 표, 서명 거부·이견 제기 일자와 경위 기록", "fix": "뒤늦게 제시된 계약서의 단가·범위를 구두 지시와 항목별로 대조하고 이견 제기 일자·경위를 적으세요.", "weight": 3, "decay": false, "basis": "서면 없는 하도급 카드 · 적용 상황, Must Do 1"}, {"id": "Q09", "short": "인정·부인 항목과 회신 기록", "ask": "상대 통지에 대해 우리 회사의 인정 항목과 다툼 항목을 나눠 적은 문서가 있습니까? 아직 회신하지 않았다면 그 상태와 이유를 기록했습니까?", "aim": "상대 통지에 어떻게 답할지, 어느 항목이 다툼인지 구분되어 있는지 확인하려 합니다.", "proof": "상대 통지의 인정 항목·다툼 항목을 구분한 문서와 회신 여부·회신일·미회신 사유 기록", "fix": "상대 통지 항목을 인정·다툼으로 나눠 표로 만들고 회신 여부와 일자를 기록하세요.", "weight": 2, "decay": true, "basis": "서면 없는 하도급 카드 · Must Do 6, Must Do 8"}, {"id": "Q10", "short": "대금·별도 주장 검토 인계", "ask": "상대가 대금 청구나 그 외 별도 주장을 언급했다면, 청구 금액과 근거 자료를 정리해 전문가 검토에 넘긴 기록이 있습니까?", "aim": "대금 정리만으로 풀리지 않는 주장을 별도로 검토에 넘겼는지 보려 합니다.", "proof": "대금 청구 금액·근거 정리 자료와 전문가 검토 인계 기록", "fix": "청구 금액과 근거를 정리해 별도 검토가 필요한 주장과 함께 전문가 검토에 넘기세요.", "weight": 2, "decay": false, "basis": "서면 없는 하도급 카드 · Must Do 7, 뒤 검토 안내"}, {"id": "Q11", "short": "고위험 사례 검토 인계", "ask": "통지 기한을 이미 넘겼거나, 뒤늦게 제시된 계약서에 이미 서명했거나, 공사 범위 자체가 다투어지는 사례가 있습니까? 있다면 개별 검토에 넘긴 기록이 있습니까?", "aim": "서면 정리만으로 풀리지 않는 사례를 안고 있으면서 검토 인계 없이 진행하는지 보려 합니다.", "proof": "통지 기한 도과·계약서 서명·공사 범위 다툼 사례 목록과 개별 검토 인계 기록", "fix": "해당 사례를 목록으로 만들고 대금 청구 전에 전문가 개별 검토에 넘긴 기록을 남기세요.", "weight": 3, "decay": false, "basis": "서면 없는 하도급 카드 · Must Check 1·2, Must Do 뒤 검토 안내"}], "stops": ["구두 지시일과 착공일을 날짜로 특정하지 못했습니다.", "서면이 전혀 없고 남은 자료가 통화 기억뿐입니다.", "추가·변경 지시가 여러 건인데 목록이 없습니다.", "뒤늦게 제시된 계약서에 이미 서명했습니다.", "상대 통지를 받고 인정·부인 항목을 나눠 적지 못했습니다.", "공사 범위 자체를 두고 양쪽 기록이 다툽니다."], "sources": [{"title": "전화 한 통으로 공사를 시작했을 때 — 서면 없이 진행된 하도급에서 지금 할 수 있는 것", "path": "_PRODUCT_3MUST/10_콘텐츠/공정거래법/20261116_하도급_서면미발급_계약추정_3MUST.md", "url": "https://woosungjo-law.github.io/share/d/3must-ftc-subcontract-oral-order-implied-contract-932-6vcw.html"}]}</script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const gm = JSON.parse($("gm-data").textContent);
+    const STATE = { ok: "바로 꺼낼 수 있다", part: "일부만 있다", gap: "없다·모르겠다" };
+    const MARK = { ok: "●", part: "◐", gap: "○" };
+    const answers = new Map();
+    const stopsOn = new Set();
+    let version = 0;
+
+    document.title = gm.title + " | 구멍지도";
+    $("series").textContent = "구멍지도 · " + gm.id;
+    $("title").textContent = gm.title;
+    $("scenario").textContent = gm.scenario;
+    $("perspective").textContent = gm.perspective;
+    $("opponent").textContent = gm.opponent;
+    $("meta").textContent = "3MUST 구멍지도 " + gm.id + " · 검수 " + gm.reviewed_at;
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    gm.questions.forEach((q) => {
+      const fs = el("fieldset", "q");
+      fs.id = q.id;
+      const legend = el("legend", "q-head");
+      legend.append(el("span", "q-num", q.id), el("span", "", q.short));
+      if (q.decay) legend.append(el("span", "badge", "⏳ 시간이 지나면 못 구할 수 있음"));
+      fs.append(legend);
+      fs.append(el("p", "ask", "“" + q.ask + "”"));
+      const aim = el("p", "line");
+      aim.append(el("b", "", "노리는 것 "), document.createTextNode(q.aim));
+      const proof = el("p", "line");
+      proof.append(el("b", "", "답이 되는 자료 "), document.createTextNode(q.proof));
+      fs.append(aim, proof);
+      const group = el("div", "choices");
+      Object.keys(STATE).forEach((key) => {
+        const label = el("label", "choice");
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = q.id;
+        input.value = key;
+        label.append(input, el("span", "", MARK[key] + " " + STATE[key]));
+        group.append(label);
+      });
+      fs.append(group);
+      $("qs").append(fs);
+    });
+
+    gm.stops.forEach((text, index) => {
+      const label = el("label", "stop");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = String(index);
+      label.append(input, el("span", "", text));
+      $("stops").append(label);
+    });
+
+    if (gm.sources.length) {
+      $("source-box").hidden = false;
+      gm.sources.forEach((source) => {
+        const li = el("li");
+        if (source.url) {
+          const a = el("a", "", source.title);
+          a.href = source.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          li.append(a);
+        } else {
+          li.textContent = source.title + " (내부 검토본)";
+        }
+        $("sources").append(li);
+      });
+    }
+
+    function rank(list) {
+      return list.slice().sort((a, b) => {
+        if (a.decay !== b.decay) return a.decay ? -1 : 1;
+        const sa = answers.get(a.id) === "gap" ? 0 : 1;
+        const sb = answers.get(b.id) === "gap" ? 0 : 1;
+        if (sa !== sb) return sa - sb;
+        if (a.weight !== b.weight) return b.weight - a.weight;
+        return gm.questions.indexOf(a) - gm.questions.indexOf(b);
+      });
+    }
+
+    function group(state) {
+      return gm.questions.filter((q) => answers.get(q.id) === state);
+    }
+
+    function listOf(items, withFix) {
+      const ol = el("ol");
+      items.forEach((q) => {
+        const li = el("li");
+        li.append(el("b", "", q.id + " " + q.short + (q.decay ? " ⏳" : "")));
+        if (withFix) li.append(el("span", "fix", "→ " + q.fix));
+        ol.append(li);
+      });
+      return ol;
+    }
+
+    function activeStops() {
+      return gm.stops.filter((_, index) => stopsOn.has(index));
+    }
+
+    function render() {
+      version += 1;
+      const gaps = group("gap");
+      const parts = group("part");
+      const oks = group("ok");
+      const pending = gm.questions.filter((q) => !answers.has(q.id));
+      const alertBox = $("alert");
+      const stops = activeStops();
+      alertBox.hidden = stops.length === 0;
+      alertBox.replaceChildren();
+      if (stops.length) {
+        alertBox.append(document.createTextNode("먼저 법무·전문가 검토를 요청하세요. 아래 목록은 그 요청에 붙일 자료 점검용입니다."));
+        const ul = el("ul");
+        stops.forEach((text) => ul.append(el("li", "", text)));
+        alertBox.append(ul);
+      }
+
+      const body = $("map-body");
+      body.replaceChildren();
+      if (answers.size === 0) {
+        body.append(el("p", "empty", "질문에 답하면 구멍지도가 만들어집니다."));
+        $("status").textContent = "";
+        return;
+      }
+
+      const todo = rank(gaps.concat(parts)).slice(0, 3);
+      if (todo.length) {
+        const box = el("div", "top3");
+        box.append(el("h3", "", "이번 주 메울 3개"));
+        box.append(el("p", "why", "정렬 기준: ① 시간이 지나면 못 구하는 자료 ② 아예 없는 것 ③ 중요도 순"));
+        box.append(listOf(todo, true));
+        body.append(box);
+      }
+
+      if (gaps.length) {
+        body.append(el("h3", "gap-title", "○ 빈 곳 — 지금 꺼낼 수 없음"));
+        body.append(listOf(gaps, false));
+      }
+      if (parts.length) {
+        body.append(el("h3", "part-title", "◐ 불완전 — 일부만 있음"));
+        body.append(listOf(parts, false));
+      }
+      if (!gaps.length && !parts.length && pending.length === 0) {
+        body.append(el("p", "empty", "빈 곳이 없다고 답하셨습니다. 그래도 ‘꺼낼 수 있다’고 답한 자료가 실제 파일로 한 곳에 모여 있는지 한 번 더 열어 확인하세요."));
+      }
+      if (oks.length) {
+        const details = el("details", "ok-list");
+        details.append(el("summary", "", "● 바로 꺼낼 수 있는 것"));
+        details.append(listOf(oks, false));
+        body.append(details);
+      }
+      if (pending.length) {
+        body.append(el("p", "pending", "아직 답하지 않은 질문: " + pending.map((q) => q.id).join(", ")));
+      }
+      $("status").textContent = "";
+    }
+
+    function buildText() {
+      const lines = ["[구멍지도] " + gm.title, ""];
+      const stops = activeStops();
+      if (stops.length) {
+        lines.push("■ 먼저 법무·전문가 검토 요청 필요 신호");
+        stops.forEach((text) => lines.push("- " + text));
+        lines.push("");
+      }
+      const gaps = group("gap");
+      const parts = group("part");
+      const todo = rank(gaps.concat(parts)).slice(0, 3);
+      if (todo.length) {
+        lines.push("■ 이번 주 메울 3개");
+        todo.forEach((q, i) => lines.push((i + 1) + ") " + q.id + " " + q.short + (q.decay ? " [시간이 지나면 못 구할 수 있음]" : "") + " → " + q.fix));
+        lines.push("");
+      }
+      if (gaps.length) {
+        lines.push("■ 빈 곳");
+        gaps.forEach((q) => lines.push("- " + q.id + " " + q.short));
+        lines.push("");
+      }
+      if (parts.length) {
+        lines.push("■ 불완전");
+        parts.forEach((q) => lines.push("- " + q.id + " " + q.short));
+        lines.push("");
+      }
+      const oks = group("ok");
+      if (oks.length) {
+        lines.push("■ 바로 꺼낼 수 있는 것");
+        oks.forEach((q) => lines.push("- " + q.id + " " + q.short));
+        lines.push("");
+      }
+      lines.push("※ 자료 점검 보조용 목록입니다. 법률 판단이나 점수가 아닙니다.");
+      return lines.join("\n");
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.readOnly = true;
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.append(area);
+        const last = document.activeElement;
+        try {
+          area.select();
+          return document.execCommand("copy");
+        } catch {
+          return false;
+        } finally {
+          area.remove();
+          last?.focus();
+        }
+      }
+    }
+
+    $("qs").addEventListener("change", (event) => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.type === "radio") {
+        answers.set(input.name, input.value);
+        render();
+      }
+    });
+    $("stops").addEventListener("change", (event) => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.type === "checkbox") {
+        const index = Number(input.value);
+        if (input.checked) stopsOn.add(index); else stopsOn.delete(index);
+        render();
+      }
+    });
+    $("copy").addEventListener("click", async () => {
+      if (answers.size === 0 && stopsOn.size === 0) {
+        $("status").textContent = "먼저 질문에 답해 주세요.";
+        return;
+      }
+      const button = $("copy");
+      const current = version;
+      button.disabled = true;
+      const ok = await copyText(buildText());
+      button.disabled = false;
+      if (current !== version) return;
+      $("status").textContent = ok ? "목록을 복사했습니다." : "자동 복사를 사용할 수 없습니다. 화면의 목록을 직접 선택해 복사하세요.";
+    });
+    $("print").addEventListener("click", () => window.print());
+    window.addEventListener("beforeprint", () => {
+      document.querySelectorAll("details.ok-list").forEach((node) => { node.open = true; });
+    });
+    render();
+  </script>
+</body>
+</html>
