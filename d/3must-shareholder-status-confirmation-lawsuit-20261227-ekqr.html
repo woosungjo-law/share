@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko" data-design="M2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>회사가 '너는 주주가 아니다'라 할 때 — 주주 지위 확인의 소와 입증책임의 갈림길 · 3MUST</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme:light dark; --bg:#edf1f3; --paper:#fff; --ink:#202d3d; --muted:#596b80; --line:#cbd6e4; --accent:#245aa6; --wash:#e7eef8; font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; }
+@media(prefers-color-scheme:dark){:root{--bg:#111a20;--paper:#1a252d;--ink:#eff4f4;--muted:#bac7c8;--line:#394a52;--wash:#253541;}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
+main{width:calc(100% - 28px);max-width:850px;margin:24px auto;padding:clamp(22px,5vw,48px);background:var(--paper);border:1px solid var(--line);border-top:7px solid var(--accent)}
+.eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.situation{color:var(--muted);max-width:64ch;margin:14px 0 24px}
+.three{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+section{min-width:0;padding:17px 0;border-top:1px solid var(--line)}
+h2{font-size:.9rem;color:var(--accent);margin:0 0 7px;letter-spacing:.02em}
+p,li{max-width:68ch} section h3{margin:12px 0 4px;font-size:.82rem;font-weight:650;letter-spacing:.03em;color:var(--accent)} section h3:first-child{margin-top:0} section ul+ol,section ol+ul{margin-top:4px} section p{margin:0} section ul,section ol{margin:0;padding-left:1.25rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:10px 0 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.88rem;line-height:1.45}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th:last-child,td:last-child{border-right:0} tbody tr:last-child td{border-bottom:0}
+th{background:var(--wash);font-weight:700;color:var(--ink)}
+.pause{margin-top:20px;padding:13px 15px;background:var(--wash);border-left:3px solid var(--accent)}
+.pause strong{display:block;margin-bottom:4px}.sources{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.sources p{margin:4px 0}.disclaimer{font-size:.75rem;color:var(--muted);margin-top:18px}
+html[data-design="M1"]{--accent:#bd4d28;--wash:#f8e7df;--bg:#ece9e5;--line:#dfc7bb;--ink:#252b2c;--muted:#59615f}
+html[data-design="M1"] main{border-top-width:10px}.m1 .three{grid-template-columns:1fr 1fr;gap:12px}.m1 section{border:1px solid var(--line);padding:14px;background:color-mix(in srgb,var(--wash) 35%,var(--paper))}.m1 section:last-child{grid-column:1/-1}
+html[data-design="M2"]{--accent:#176b68;--wash:#e3efed;--bg:#e7eeee;--line:#c5d7d4;--ink:#162c31;--muted:#52696a}
+html[data-design="M2"] h1{font-family:Georgia,"Batang",serif;font-weight:600}.m2 .three{grid-template-columns:1fr 1fr;gap:22px}.m2 section:nth-child(2){background:var(--wash);padding:15px;border-top:0}.m2 section:last-child{grid-column:1/-1}
+html[data-design="M3"]{--accent:#126d57;--wash:#e4f1eb;--bg:#e9eeea;--line:#c5d7cc;--ink:#1d3028;--muted:#5b6e64}
+.m3 .three{position:relative;padding-left:20px}.m3 .three:before{content:"";position:absolute;top:18px;bottom:18px;left:4px;width:2px;background:var(--accent);opacity:.45}.m3 section{position:relative;padding-left:14px}.m3 section:before{content:"";position:absolute;left:-20px;top:20px;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
+html[data-design="M4"]{--accent:#714d83;--wash:#eee8f3;--bg:#ece8ef;--line:#d7ccdf;--ink:#292331;--muted:#686071}
+.m4 .situation{background:var(--wash);border-left:3px solid var(--accent);padding:12px 15px}.m4 .three{grid-template-columns:1fr 1fr;gap:12px}.m4 section{border:1px solid var(--line);padding:15px}.m4 section:last-child{grid-column:1/-1}
+/* M4-wide is reserved for cards whose text and table need equal full-width measure. */
+.m4-wide .three{grid-template-columns:1fr;gap:14px}.m4-wide section:last-child{grid-column:auto}
+html[data-design="M5"]{--accent:#245aa6;--wash:#e7eef8;--bg:#edf1f3;--line:#cbd6e4;--ink:#202d3d;--muted:#596b80}
+.m5 .situation{background:var(--wash);padding:10px 12px;border:1px solid var(--line)}.m5 section{display:grid;grid-template-columns:minmax(145px,.34fr) 1fr;gap:18px}.m5 h2{color:var(--ink)}
+@media(prefers-color-scheme:dark){
+ html[data-design="M1"]{--accent:#f29a72;--wash:#392d29;--bg:#131a1a;--paper:#202929;--line:#48524f;--ink:#edf1ed;--muted:#b9c5bf}
+ html[data-design="M2"]{--accent:#73c6be;--wash:#203936;--bg:#101a1b;--paper:#1b292b;--line:#405452;--ink:#eaf3f2;--muted:#afc6c3}
+ html[data-design="M3"]{--accent:#78d4a8;--wash:#20382f;--bg:#111a17;--paper:#1b2822;--line:#40564a;--ink:#eaf3ed;--muted:#b4c8bc}
+ html[data-design="M4"]{--accent:#d0a5e2;--wash:#342b3a;--bg:#19151d;--paper:#28212e;--line:#51445b;--ink:#f1eaf4;--muted:#c7b9ce}
+ html[data-design="M5"]{--accent:#8cb7ff;--wash:#24364d;--bg:#141a22;--paper:#202a37;--line:#3d4d62;--ink:#edf2fa;--muted:#b8c5d8}
+}
+@media(max-width:620px){main{width:calc(100% - 18px);max-width:850px;margin:9px auto;padding:22px 17px}.m1 .three,.m2 .three,.m4 .three{grid-template-columns:1fr}.m1 section:last-child,.m2 section:last-child,.m4 section:last-child{grid-column:auto}.m5 section{grid-template-columns:1fr;gap:5px}}
+@media print{@page{size:A4 portrait;margin:10mm}html{color-scheme:light}body{background:#fff}main{width:100%;max-width:none;margin:0;padding:10mm;border:0;border-top:4mm solid var(--accent);box-shadow:none}.sources,.disclaimer{font-size:8.5pt}a{color:inherit;text-decoration:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="m2">
+  <p class="eyebrow">3MUST · 회사법</p>
+  <h1>회사가 '너는 주주가 아니다'라 할 때 — 주주 지위 확인의 소와 입증책임의 갈림길</h1>
+  <p class="situation"><strong>적용 상황:</strong> 회사가 자기 소유를 주장하는 주식에 대해 명의신탁을 운운하며 주주 자격을 부인하고, 주주총회 통지·배당 등 권리 행사까지 차단할 때 — 주주 지위를 법적으로 확정받기 위한 절차와 입증 전략을 정해야 하는 상황.</p>
+  <div class="three">
+    <section><h2>Must Know · 알아야 할 것</h2><ul><li>주주 지위를 다투는 상황에서는 주주 지위 확인의 소(확인의 소)를 제기해 법원의 판단으로 주주권 존부를 확정받는다(원자료 제시 — 하급심 판례는 출처 표기).</li><li>입증책임은 주주명부 등재 여부를 기준으로 갈린다. 주주명부에 주주로 등재된 자는 적법한 주주로 추정되어 지위를 부인하는 회사 측이 명의신탁 등의 사실을 입증해야 하고, 명부가 이미 다른 사람 명의로 변경된 상태라면 자신이 실질 주주임을 주장하는 사람이 입증해야 한다(원자료가 제시한 명부 추정 법리 — 개별 판례 검증 전).</li><li>법원은 주식 인수대금 납부 여부만 보지 않고 취득 경위, 경영 관여, 배당 수령 등 주주권 행사 내용을 종합해 실질 주주를 판단한다(원자료 제시).</li><li>다툼이 있는 권리관계에 대하여는 임시의 지위를 정하기 위한 가처분을 할 수 있고, 이 경우 계속하는 권리관계에 끼칠 현저한 손해를 피하거나 급박한 위험을 막기 위하여, 또는 그 밖의 필요한 이유가 있을 경우에 한정된다(민사집행법 제300조 제2항 — MCP로 현행 본문 확인).</li><li>주주권 귀속에 다툼이 있는 때 주주명부상 명의인의 의결권 행사 금지 가처분은 피보전권리와 보전의 필요성이 소명되면 상대적으로 인용되는 반면, 등재되지 않은 실질 주주가 의결권 행사 허용을 구하는 가처분은 명의개서 청구가 부당하게 지연·거절된 극히 예외적인 사정이 없는 한 잘 인용되지 않는다(원자료 제시 — 하급심 판례 출처 표기). 명의개서 거절 예외의 상위 법리(전원합의체 판시)는 [[20261227_1357_명의개서 미완료 주주권 대응_3MUST|1357 카드]]에서 검증했다.</li></ul></section>
+    <section><h2>Must Check · 확인할 것</h2><ul><li>주주명부 등재 상태 — 자기 이름으로 등재돼 있는지, 언제·누구의 요청으로 다른 명의로 변경됐는지.</li><li>주식 인수대금 지급 근거(출금 내역, 입금자)와 취득 경위 자료(창업 동업계약서, 인수 합의 등).</li><li>그동안의 주주권 행사 기록(배당 수령, 주주총회 참석·의결, 경영 관여, 서신·의사 결정 참여).</li><li>회사 측의 자격 부인 의사(명의신탁 주장)와 통지 차단 상태를 서면(내용증명 등)으로 고정했는지.</li><li>임시주주총회 소집, 신주 발행, 합병 등 돌이킬 수 없는 의사결정 예정 시점 — 가처분의 보전의 필요성 소명 자료.</li></ul></section>
+    <section><h2>Must Do · 실행할 것</h2><ol><li>실질 주주임을 입증할 자료를 먼저 확보한다 — 대금 출처, 동업계약서, 권리 행사 내역, 관계자 사실확인서.</li><li>대표이사 앞으로 '주주 지위 확인 및 명의개서 이행 청구' 내용증명을 보내 회사 입장을 서면으로 고정한다.</li><li>회사를 상대로 주주 지위 확인의 소를 제기하고, 소송과 동시에 주주명부상 명의인의 의결권 행사 금지 가처분을 신청한다.</li><li>명의개서 청구가 부당하게 거절된 사정이 있으면 의결권 행사 허용 가처분도 검토하되, 극히 예외적인 사정 인정 가능성이 낮아 변호사 검토를 거친다.</li><li>승소 판결이 확정되면 판결문을 근거로 명의개서를 청구하고 배당·소집 청구·장부 열람 등 주주권을 행사한다.</li></ol></section>
+  </div>
+  <aside class="pause"><strong>잠깐 멈추고 검토할 때</strong><p>명의신탁 관계의 존부·해지 여부나 입증 책임 배치가 분쟁이 될 때. · 신주 발행·합병 등 임박한 돌이킬 수 없는 결의로 보전의 필요성이 급변할 때. · 회사가 명의신탁 해지 후 명의개서 절차를 자체 진행하며 등재 상태를 바꿀 조짐이 있을 때.</p></aside>
+  <div class="sources"><p><strong>원자료:</strong> 기존총서 주주의권리 10 '회사가 내 주주 자격을 부인할 때, 법적으로 대응하는 법'(법률칼럼).</p><p><strong>법률 검증:</strong> 한국법 MCP로 민사집행법 제300조(가처분의 목적) 현행 본문 확인(2026-12-27) — 제2항(다툼이 있는 권리관계의 임시의 지위 확정 목적, 현저한 손해·급박한 위험·필요한 요건)이 원자료 인용과 일치.</p><p><strong>미확인·제한:</strong> 원자료가 인용한 하급심 판례 9건(서울남부지방법원 2017가합111926, 수원지방법원 성남지원 2018카합50394·2020카합29, 서울고등법원 2022카합20003, 부산지방법원 2023카합10298, 대구지방법원 김천지원 2013카합12, 대전지방법원 천안지원 2022카합10132, 수원지방법원 안산지원 2021가합8160, 광주고등법원 2019나24062)은 법제처 DB 수록 범위 밖(하급심·비송)이라 개별 검증하지 못했다 — 카드 본문은 '원자료 제시'로만 표기하고 사건번호를 결론 근거로 삼지 않았다. 주주명부 추정 법리와 실질 주주 판단 요소도 같은 한계로 출처 표기다. 원자료의 사례 개인 사정(인명·회사명)은 일반화했다.</p><p><strong>기존 카드와의 구분:</strong> [[20261227_1357_명의개서 미완료 주주권 대응_3MUST]](명의개서 미완료 상태의 부당거절 예외·3단계 대응), [[20261227_1358_주주명부 열람등사 3단계 대응_3MUST]](주주명부 열람·등사 청구권), [[20261022_주주권행사_거절_확인소송_검토_3MUST]](명의개서 완료 후 권리행사 거절)와 구별하고, 이 카드는 회사 명의신탁 주장으로 주주 자격 자체가 부인되는 상황의 지위확인 소송·입증책임·가처분 전략을 다룬다.</p><p><strong>중복 점검:</strong> 상위 0.295(해외모조품 — '대응하는' 어휘 우연 중복) — 임계값 0.55 미만. 인접 카드군(1357·1358·20261022)과 의미 대조를 마치고 구분 기준을 위처럼 기록한다.</p><p><strong>변경 기록:</strong> 2026-12-27 최초 작성 — 원자료의 쟁점·결론·3단계 대응을 점검형 카드로 재구성하고 검증 가능한 조문만 MCP로 확인했으며 하급심 판례는 출처 표기로 제한했다.</p></div>
+  <p class="disclaimer">일반적인 실무 참고자료입니다. 개별 사안에서는 사실관계와 적용 기준을 확인하세요.</p>
+</main>
+</body>
+</html>
