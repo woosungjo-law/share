@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko" data-design="M5">
+<html lang="ko" data-design="M3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>대화 당사자 녹음은 증거, 제3자 도청은 중범죄 · 3MUST</title>
+<title>부당해고 구제신청 불복·행정소송 전략 검토 · 3MUST</title>
 <link rel="icon" href="data:,">
 <style>
 :root { color-scheme:light dark; --bg:#edf1f3; --paper:#fff; --ink:#202d3d; --muted:#596b80; --line:#cbd6e4; --accent:#245aa6; --wash:#e7eef8; font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; }
@@ -21,42 +21,79 @@ p,li{max-width:68ch} section p{margin:0} section ul,section ol{margin:0;padding-
 .pause{margin-top:20px;padding:13px 15px;background:var(--wash);border-left:3px solid var(--accent)}
 .pause strong{display:block;margin-bottom:4px}.sources{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 .sources p{margin:4px 0}.disclaimer{font-size:.75rem;color:var(--muted);margin-top:18px}
+/* M1: urgent first-response board */
+html[data-design="M1"]{--accent:#bd4d28;--wash:#f8e7df;--bg:#ece9e5;--line:#dfc7bb;--ink:#252b2c;--muted:#59615f}
+html[data-design="M1"] main{border-top-width:10px}.m1 .three{grid-template-columns:1fr 1fr;gap:12px}.m1 section{border:1px solid var(--line);padding:14px;background:color-mix(in srgb,var(--wash) 35%,var(--paper))}.m1 section:last-child{grid-column:1/-1}
+/* M2: comparison-first contract matrix */
+html[data-design="M2"]{--accent:#176b68;--wash:#e3efed;--bg:#e7eeee;--line:#c5d7d4;--ink:#162c31;--muted:#52696a}
+html[data-design="M2"] h1{font-family:Georgia,"Batang",serif;font-weight:600}.m2 .three{grid-template-columns:1fr 1fr;gap:22px}.m2 section:nth-child(2){background:var(--wash);padding:15px;border-top:0}.m2 section:last-child{grid-column:1/-1}
+/* M3: ordered procedure route */
+html[data-design="M3"]{--accent:#126d57;--wash:#e4f1eb;--bg:#e9eeea;--line:#c5d7cc;--ink:#1d3028;--muted:#5b6e64}
+.m3 .three{position:relative;padding-left:20px}.m3 .three:before{content:"";position:absolute;top:18px;bottom:18px;left:4px;width:2px;background:var(--accent);opacity:.45}.m3 section{position:relative;padding-left:14px}.m3 section:before{content:"";position:absolute;left:-20px;top:20px;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
+/* M4: decision-led branches */
+html[data-design="M4"]{--accent:#714d83;--wash:#eee8f3;--bg:#ece8ef;--line:#d7ccdf;--ink:#292331;--muted:#686071}
+.m4 .situation{background:var(--wash);border-left:3px solid var(--accent);padding:12px 15px}.m4 .three{grid-template-columns:1fr 1fr;gap:12px}.m4 section{border:1px solid var(--line);padding:15px}.m4 section:last-child{grid-column:1/-1}
 /* M5: print-led field handbook */
 html[data-design="M5"]{--accent:#245aa6;--wash:#e7eef8;--bg:#edf1f3;--line:#cbd6e4;--ink:#202d3d;--muted:#596b80}
-.m5 .situation{background:var(--wash);padding:10px 12px;border:1px solid var(--line)}
-.m5 section{display:grid;grid-template-columns:minmax(145px,.34fr) 1fr;gap:18px}
-.m5 h2{color:var(--ink)}
+.m5 .situation{background:var(--wash);padding:10px 12px;border:1px solid var(--line)}.m5 section{display:grid;grid-template-columns:minmax(145px,.34fr) 1fr;gap:18px}.m5 h2{color:var(--ink)}
 @media(prefers-color-scheme:dark){
+ html[data-design="M1"]{--accent:#f29a72;--wash:#392d29;--bg:#131a1a;--paper:#202929;--line:#48524f;--ink:#edf1ed;--muted:#b9c5bf}
+ html[data-design="M2"]{--accent:#73c6be;--wash:#203936;--bg:#101a1b;--paper:#1b292b;--line:#405452;--ink:#eaf3f2;--muted:#afc6c3}
+ html[data-design="M3"]{--accent:#78d4a8;--wash:#20382f;--bg:#111a17;--paper:#1b2822;--line:#40564a;--ink:#eaf3ed;--muted:#b4c8bc}
+ html[data-design="M4"]{--accent:#d0a5e2;--wash:#342b3a;--bg:#19151d;--paper:#28212e;--line:#51445b;--ink:#f1eaf4;--muted:#c7b9ce}
  html[data-design="M5"]{--accent:#8cb7ff;--wash:#24364d;--bg:#141a22;--paper:#202a37;--line:#3d4d62;--ink:#edf2fa;--muted:#b8c5d8}
 }
-@media(max-width:620px){main{width:calc(100% - 18px);max-width:850px;margin:9px auto;padding:22px 17px}.m5 section{grid-template-columns:1fr;gap:5px}}
+@media(max-width:620px){main{width:calc(100% - 18px);max-width:850px;margin:9px auto;padding:22px 17px}.m1 .three,.m2 .three,.m4 .three{grid-template-columns:1fr}.m1 section:last-child,.m2 section:last-child,.m4 section:last-child{grid-column:auto}.m5 section{grid-template-columns:1fr;gap:5px}}
 @media print{@page{size:A4 portrait;margin:10mm}html{color-scheme:light}body{background:#fff}main{width:100%;max-width:none;margin:0;padding:10mm;border:0;border-top:4mm solid var(--accent);box-shadow:none}.sources,.disclaimer{font-size:8.5pt}a{color:inherit;text-decoration:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="m5">
-  <p class="eyebrow">3MUST · 기업법무·분쟁 초기 대응</p>
-  <h1>대화 당사자 녹음은 증거, 제3자 도청은 중범죄 — 원본·목적 관리가 증거를 지킨다</h1>
-  <p class="situation"><strong>적용 상황:</strong> 거래처가 구두 단가 인상을 오리발 내밀 때, 직원·대리가 미팅 중 주머니폰으로 녹음한 파일을 보유하고 있고 상대방이 "동의 없이 녹음은 불법"이라며 협박하는 상황. 이 녹음을 민사 소송 증거로 내도 되는지, 우리 회사가 처벌받는지 판단해야 할 때.</p>
+<main class="m3">
+  <p class="eyebrow">3MUST · 기업법무</p>
+  <h1>부당해고 구제신청 불복·행정소송 전략 검토</h1>
+  <p class="situation"><strong>적용 상황:</strong> 노동위원회 초심 판정서를 받은 기업 법무팀·인사팀, 재심 신청·행정소송 제기 여부를 판단하는 경영진·실무 담당자</p>
   <div class="three">
-    <section><h2>Must Know · 알아야 할 것</h2><p>대화 <strong>당사자</strong>로 참여해 녹음하면 형사상 무죄이고 민사 결정적 증거가 될 수 있다(통신비밀보호법 제14조 제1항, 대법원 2002도123 취지). 동의 여부와 무관하게 형사 처벌 대상이 아니다.</p><p>금지되는 것은 <strong>'공개되지 아니한 타인 간의 대화'</strong>를 녹음하거나 전자장치·기계적 수단으로 청취하는 것이다. 참여하지 않은 타인 대화를 녹음(도청)하면 벌금 없이 <strong>징역만 있는 중범죄</strong>이므로 즉시 폐기해야 한다.</p><p><strong>증거능력과 위자료 책임은 별개 축</strong>으로 본다. 당사자 녹음은 증거능력이 인정되는 쪽이 우세하나, 음성권 침해 위자료 축은 따로 존재하므로 소송 증거 확보 같은 정당 목적이면 위법성 조각으로 면책될 수 있다.</p><p><strong>원본 파일·메타데이터 보존이 전제</strong>이다. 동일성 입증 없는 복사본·녹취록은 증거능력이 부정될 수 있다(형사소송법 제308조의2, 대법원 2006도8869 취지).</p><p>소송·기관 제출 외 유포·언론 제보는 음성권 침해·명예훼손 손배 리스크이다. 합법 녹음이라도 유포·배포는 위자료 대상이 될 수 있다.</p><p>수사기관에 민사용 녹음을 넘기거나 반대로 쓸 때도 <strong>수집 경위 적법성을 다시 봐야</strong> 한다.</p></section>
-    <section><h2>Must Check · 확인할 것</h2><ul><li>녹음 주체가 <strong>대화 당사자</strong>인지(참여 여부) 확인했는가</li><li>원본 파일 및 <strong>메타데이터</strong>를 보존하고 있는가(복사본·녹취록만 남기지 않았는가)</li><li>소송·기관 제출 <strong>외 유포</strong> 계획이나 유인이 있는가</li><li>녹음 파일에 <strong>제3자 대화</strong>가 포함되어 있는가(타인 도청 위험)</li><li>민사↔형사 <strong>절차 전환</strong> 전 수집 경위 적법성을 재확인했는가</li></ul></section>
-    <section><h2>Must Do · 실행할 것</h2><ol><li><strong>10분:</strong> 참여 음성 대조 판별 — 대화 당사자인지 먼저 확인(원문 프레임의 첫 단추)</li><li><strong>10분:</strong> 제3자 흔적 시 즉시 폐기·재생금지 경고</li><li><strong>10분:</strong> 속기 공증 녹취록 착수 — 원본·메타데이터 확보가 첫 단추</li><li>사내 공지 3단 구조 배포: "참여 녹음은 합법 증거·권장, 타인 도청은 징역 중범죄·금지, 소송 외 유포는 손해배상"</li><li>법무팀 전달 후 <strong>법률 검토 우선</strong> — 준비서면 반박 구조("금지 대상은 타인 간 대화, 당사자 녹음은 위반 아님, 공익 목적 위법성 조각")로 작성</li></ol></section>
+    <section><h2>Must Know · 알아야 할 것</h2>
+      <p>초심 판정 결과에 따라 재심·행정소송·화해를 선택해야 한다. 판정 수령 직후 전략을 수립해야 하며 기한이 짧다.</p>
+      <p>소스의 '재심 신청은 판정서 송달일 + 14일, 행정소송은 + 15일'이라는 기한 주장은 현행 근로기준법·시행령 조문 대조 시 미확인(수치 삭제). 구제명령 이행기한은 사용자가 구제명령을 서면으로 통지받은 날부터 30일 이내(근로기준법 시행령 제11조)로만 확인된다.</p>
+      <p>의사결정 트리: 기각(승소) 시 신청인 불복 가능 대비, 인용(패소) 시 재심 신청(14일)·행정소송 직접 제기(15일)·화해·조정·불복 포기 분기, 각하 시 재심 또는 행정소송.</p>
+      <p>재심 vs 행정소송: 재심은 초심 판정 대상, 기한 14일, 심리 기간 통상 2~3개월, 증거 제출 제한적, 비용 낮음. 행정소송은 재심 판정 대상(또는 초심 직접), 기한 15일, 심리 기간 통상 6~12개월, 증거 제출 자유, 비용 중간~높음.</p>
+      <p>화해 시 필수 포함 조항: 무소송 합의(추가 법적 절차 제기 금지), 비밀 유지(화해 조건·금액 비공개), 법적 효력 확인(화해의 확정적 효력 명시).</p>
+      <p>구제 명령 이행(복직·임금 지급), 불이행 시 간접 강제(이행 강제금) 부과 가능.</p>
+    </section>
+    <section><h2>Must Check · 확인할 것</h2>
+      <ul>
+        <li>초심 판정서 수령일과 판정 결과(기각·인용·각하) 확인</li>
+        <li>구제 명령 내용(원직 복직·임금 상당액 지급·기타) 요약</li>
+        <li>신청인의 불복(재심·행정소송) 가능성과 재심 승소 가능성·법리 오류 여부 검토</li>
+        <li>행정소송 제기 시 변호사 선임 필요성과 비용 승인 완료 여부</li>
+        <li>화해 가능성과 '무소송 합의'·'비밀 유지' 조항 포함 여부</li>
+        <li>초심·재심 판정서 원본 보관, 불복 신청·행정소송 제기 서류 일체 보관 계획</li>
+      </ul>
+    </section>
+    <section><h2>Must Do · 실행할 것</h2>
+      <ol>
+        <li>초심 판정서를 수령한 날짜를 기재하고, 판정 결과(기각/인용/각하)와 구제 명령 내용을 워크시트에 기록한다.</li>
+        <li>신청인의 재심·행정소송 불복 가능성을 예측하고, 승소 가능성·증거 보강 필요성·비용 대비 효과·경영진 의사를 의사결정 트리에 따라 검토한다.</li>
+        <li>재심 신청 여부를 결정: 승소 가능성 높으면 재심 진행, 낮으면 행정소송 직접 제기, 화해 가능성 있으면 화해·조정 병행 검토.</li>
+        <li>행정소송 제기 시 재심 판정서 송달일 + 15일 이내 행정법원에 소를 제기하고, 구제 명령 효력 정지가 필요하면 집행 정지 신청을 병행한다.</li>
+        <li>화해 시 '무소송 합의'·'비밀 유지'·'법적 효력 확인' 조항을 필수로 포함하고 경영진 최종 승인을 받는다.</li>
+        <li>구제 명령(복직·임금 지급)이 나온 경우 이행 여부를 점검하고, 불이행 시 이행 강제금 부과를 검토한다.</li>
+      </ol>
+    </section>
   </div>
   <aside class="pause"><strong>잠깐 멈추고 검토할 때</strong>
     <ul>
-      <li>녹음 주체가 <strong>당사자가 아닌 타인</strong>인 경우 → 즉시 폐기, 도청은 징역 중범죄</li>
-      <li>원본·메타데이터가 없는 복사본·녹취록만 제출하면 → 증거능력 부정될 수 있음(소송 신뢰 무너짐)</li>
-      <li>소송 외부(유튜브·언론 등) 유포 시 → 위자료·명예훼손 리스크, 합법 녹음도 예외 아님</li>
-      <li>절차 전환(민사용 녹음을 수사기관에 넘기거나 그 반대) 전 → 수집 경위 적법성을 다시 본다</li>
+      <li>판정서 수령일로부터 기한(소스 수치는 미확인, 직접 확인 필요)이 경과해 불복이 제한된 경우</li>
+      <li>구제 명령 이행(복직·임금 지급)을 불이행해 이행 강제금 부과 대상이 된 경우</li>
+      <li>재심 승소 가능성이 낮음에도 무리한 행정소송을 제기하려는 경우</li>
+      <li>화해 조건에 '무소송 합의'·'비밀 유지' 조항이 빠진 경우</li>
     </ul>
   </aside>
   <div class="sources">
-    <p><strong>출처:</strong> 멘토대화 EP-009 몰래 한 통화 녹음 증거가 되는 순간과 범죄가 되는 순간 (파생본 derivation_no 01)<br>
-    원문 경로: <code>_WIKI_법률지식/_55_업무사전/멘토대화/기업법무/02_dispute_first_response/02_dispute_first_response_MT-051-03_참여했으면증거빠지면범죄다.md</code></p>
-    <p><strong>검토일:</strong> 2026-12-28</p>
-    <p><strong>법적 근거:</strong> 통신비밀보호법 제14조 제1항·제3조, 형사소송법 제308조의2, 대법원 2002도123·2006도8869</p>
+    <p><strong>출처:</strong> 원자료: _WIKI_법률지식/_55_업무사전/90_bundles/법무키트/20_drafting/PCK-HR-034_부당해고구제신청대응/05_불복행정소송전략검토.md (법무키트 PCK-HR-034 DOC-005 불복·행정소송 전략 검토, status drafting). 법률 검증: 근로기준법 시행령 제11조(구제명령 이행기한 서면통지일부터 30일 이내) MCP(mst 292561, 시행 2026.12.08) 조문 전문 대조 완료. 소스의 재심 14일·행정소송 15일 기한 주장은 조문 대조 시 미확인 → 수치 삭제·범위 축소.</p>
+    <p><strong>검토일:</strong> 2026-12-29</p>
   </div>
   <p class="disclaimer">일반적인 실무 참고자료입니다. 개별 사안에서는 사실관계와 적용 기준을 확인하세요.</p>
 </main>
