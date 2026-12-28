@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko" data-design="M5">
+<html lang="ko" data-design="M3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>대화 당사자 녹음은 증거, 제3자 도청은 중범죄 · 3MUST</title>
+<title>위법 압수의 파급과 내부조사 기록 설계 · 3MUST</title>
 <link rel="icon" href="data:,">
 <style>
 :root { color-scheme:light dark; --bg:#edf1f3; --paper:#fff; --ink:#202d3d; --muted:#596b80; --line:#cbd6e4; --accent:#245aa6; --wash:#e7eef8; font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; }
@@ -21,43 +21,26 @@ p,li{max-width:68ch} section p{margin:0} section ul,section ol{margin:0;padding-
 .pause{margin-top:20px;padding:13px 15px;background:var(--wash);border-left:3px solid var(--accent)}
 .pause strong{display:block;margin-bottom:4px}.sources{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 .sources p{margin:4px 0}.disclaimer{font-size:.75rem;color:var(--muted);margin-top:18px}
-/* M5: print-led field handbook */
-html[data-design="M5"]{--accent:#245aa6;--wash:#e7eef8;--bg:#edf1f3;--line:#cbd6e4;--ink:#202d3d;--muted:#596b80}
-.m5 .situation{background:var(--wash);padding:10px 12px;border:1px solid var(--line)}
-.m5 section{display:grid;grid-template-columns:minmax(145px,.34fr) 1fr;gap:18px}
-.m5 h2{color:var(--ink)}
-@media(prefers-color-scheme:dark){
- html[data-design="M5"]{--accent:#8cb7ff;--wash:#24364d;--bg:#141a22;--paper:#202a37;--line:#3d4d62;--ink:#edf2fa;--muted:#b8c5d8}
-}
-@media(max-width:620px){main{width:calc(100% - 18px);max-width:850px;margin:9px auto;padding:22px 17px}.m5 section{grid-template-columns:1fr;gap:5px}}
+/* M3: ordered procedure route */
+html[data-design="M3"]{--accent:#126d57;--wash:#e4f1eb;--bg:#e9eeea;--line:#c5d7cc;--ink:#1d3028;--muted:#5b6e64}
+.m3 .three{position:relative;padding-left:20px}.m3 .three:before{content:"";position:absolute;top:18px;bottom:18px;left:4px;width:2px;background:var(--accent);opacity:.45}.m3 section{position:relative;padding-left:14px}.m3 section:before{content:"";position:absolute;left:-20px;top:20px;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
+@media(max-width:620px){main{width:calc(100% - 18px);max-width:850px;margin:9px auto;padding:22px 17px}.m3 .three{padding-left:12px}}
 @media print{@page{size:A4 portrait;margin:10mm}html{color-scheme:light}body{background:#fff}main{width:100%;max-width:none;margin:0;padding:10mm;border:0;border-top:4mm solid var(--accent);box-shadow:none}.sources,.disclaimer{font-size:8.5pt}a{color:inherit;text-decoration:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="m5">
-  <p class="eyebrow">3MUST · 기업법무·분쟁 초기 대응</p>
-  <h1>대화 당사자 녹음은 증거, 제3자 도청은 중범죄 — 원본·목적 관리가 증거를 지킨다</h1>
-  <p class="situation"><strong>적용 상황:</strong> 거래처가 구두 단가 인상을 오리발 내밀 때, 직원·대리가 미팅 중 주머니폰으로 녹음한 파일을 보유하고 있고 상대방이 "동의 없이 녹음은 불법"이라며 협박하는 상황. 이 녹음을 민사 소송 증거로 내도 되는지, 우리 회사가 처벌받는지 판단해야 할 때.</p>
+<main class="m3">
+  <p class="eyebrow">3MUST · 기업법무·내부조사·증거</p>
+  <h1>위법 압수의 파급과 내부조사 기록 설계</h1>
+  <p class="situation"><strong>적용 상황:</strong> 내부조사를 담당하는 법무 실무자가, 위법하게 압수된 변호인 통화의 파급과 내부조사 자료의 보호 설계를 검토할 때 참고한다.</p>
   <div class="three">
-    <section><h2>Must Know · 알아야 할 것</h2><p>대화 <strong>당사자</strong>로 참여해 녹음하면 형사상 무죄이고 민사 결정적 증거가 될 수 있다(통신비밀보호법 제14조 제1항, 대법원 2002도123 취지). 동의 여부와 무관하게 형사 처벌 대상이 아니다.</p><p>금지되는 것은 <strong>'공개되지 아니한 타인 간의 대화'</strong>를 녹음하거나 전자장치·기계적 수단으로 청취하는 것이다. 참여하지 않은 타인 대화를 녹음(도청)하면 벌금 없이 <strong>징역만 있는 중범죄</strong>이므로 즉시 폐기해야 한다.</p><p><strong>증거능력과 위자료 책임은 별개 축</strong>으로 본다. 당사자 녹음은 증거능력이 인정되는 쪽이 우세하나, 음성권 침해 위자료 축은 따로 존재하므로 소송 증거 확보 같은 정당 목적이면 위법성 조각으로 면책될 수 있다.</p><p><strong>원본 파일·메타데이터 보존이 전제</strong>이다. 동일성 입증 없는 복사본·녹취록은 증거능력이 부정될 수 있다(형사소송법 제308조의2, 대법원 2006도8869 취지).</p><p>소송·기관 제출 외 유포·언론 제보는 음성권 침해·명예훼손 손배 리스크이다. 합법 녹음이라도 유포·배포는 위자료 대상이 될 수 있다.</p><p>수사기관에 민사용 녹음을 넘기거나 반대로 쓸 때도 <strong>수집 경위 적법성을 다시 봐야</strong> 한다.</p></section>
-    <section><h2>Must Check · 확인할 것</h2><ul><li>녹음 주체가 <strong>대화 당사자</strong>인지(참여 여부) 확인했는가</li><li>원본 파일 및 <strong>메타데이터</strong>를 보존하고 있는가(복사본·녹취록만 남기지 않았는가)</li><li>소송·기관 제출 <strong>외 유포</strong> 계획이나 유인이 있는가</li><li>녹음 파일에 <strong>제3자 대화</strong>가 포함되어 있는가(타인 도청 위험)</li><li>민사↔형사 <strong>절차 전환</strong> 전 수집 경위 적법성을 재확인했는가</li></ul></section>
-    <section><h2>Must Do · 실행할 것</h2><ol><li><strong>10분:</strong> 참여 음성 대조 판별 — 대화 당사자인지 먼저 확인(원문 프레임의 첫 단추)</li><li><strong>10분:</strong> 제3자 흔적 시 즉시 폐기·재생금지 경고</li><li><strong>10분:</strong> 속기 공증 녹취록 착수 — 원본·메타데이터 확보가 첫 단추</li><li>사내 공지 3단 구조 배포: "참여 녹음은 합법 증거·권장, 타인 도청은 징역 중범죄·금지, 소송 외 유포는 손해배상"</li><li>법무팀 전달 후 <strong>법률 검토 우선</strong> — 준비서면 반박 구조("금지 대상은 타인 간 대화, 당사자 녹음은 위반 아님, 공익 목적 위법성 조각")로 작성</li></ol></section>
+    <section><h2>Must Know · 알아야 할 것</h2><p>위법하게 압수된 변호인 통화는 형소법 제308조의2에 따라 증거능력이 부정되고, 그 통화를 단서로 추가 수집한 2차(파생)증거도 배제 대상이다(열매의 독 있는 나무). 인과관계가 희석·단절되었다는 예외는 주장하는 측이 입증한다(대법원 2023도12127). 뒤늦은 영장이나 피고인의 증거동의로 위법성은 치유되지 않는다(대법원 2010도2094).</p></section>
+    <section><h2>Must Check · 확인할 것</h2><ul><li>위법 압수 통화와 그 단서로 수집된 모든 증거를 목록화해 배제 대상으로 삼고 있는가</li><li>내부조사 자료가 외부 변호사를 경유하는 구조로 흐르는가(회계사·컨설턴트에게 직접 공유하면 보호 요건이 희석된다)</li><li>자료가 누구를 거쳐 어디로 갔는지, 자료 경로 자체가 기록되어 있는가</li><li>압수수색 대응 매뉴얼에 법률자문 목적 자료와 일반 사업 자료 분리 기준이 미리 적혀 있는가</li></ul></section>
+    <section><h2>Must Do · 실행할 것</h2><ol><li>내부조사 자료 경로 기록부를 만들고 외부 변호사 경유 구조를 확립한다(담당: 법무).</li><li>압수수색 대응 매뉴얼에 법률자문 목적 자료와 일반 사업 자료 분리 기준을 작성한다(담당: 법무).</li><li>증거동의를 가볍게 하지 않도록 임원에게周知하고, 뒤늦은 영장·증거동의로 위법성이 치유되지 않음을 알린다(담당: 법무·경영진).</li></ol></section>
   </div>
-  <aside class="pause"><strong>잠깐 멈추고 검토할 때</strong>
-    <ul>
-      <li>녹음 주체가 <strong>당사자가 아닌 타인</strong>인 경우 → 즉시 폐기, 도청은 징역 중범죄</li>
-      <li>원본·메타데이터가 없는 복사본·녹취록만 제출하면 → 증거능력 부정될 수 있음(소송 신뢰 무너짐)</li>
-      <li>소송 외부(유튜브·언론 등) 유포 시 → 위자료·명예훼손 리스크, 합법 녹음도 예외 아님</li>
-      <li>절차 전환(민사용 녹음을 수사기관에 넘기거나 그 반대) 전 → 수집 경위 적법성을 다시 본다</li>
-    </ul>
-  </aside>
-  <div class="sources">
-    <p><strong>출처:</strong> 멘토대화 EP-009 몰래 한 통화 녹음 증거가 되는 순간과 범죄가 되는 순간 (파생본 derivation_no 01)<br>
-    원문 경로: <code>_WIKI_법률지식/_55_업무사전/멘토대화/기업법무/02_dispute_first_response/02_dispute_first_response_MT-051-03_참여했으면증거빠지면범죄다.md</code></p>
-    <p><strong>검토일:</strong> 2026-12-28</p>
-    <p><strong>법적 근거:</strong> 통신비밀보호법 제14조 제1항·제3조, 형사소송법 제308조의2, 대법원 2002도123·2006도8869</p>
-  </div>
+  <aside class="pause"><strong>잠깐 멈추고 검토할 때</strong>위법수집증거 배제 다툼이 수사·재판 단계에 접어들거나, 인과관계 단절 예외 주장이 제기될 때 변호사 검토를 받는다. 식별정보가 포함된 내부조사 자료가 있으면 일반화·분리 보관을 재검토한다.</aside>
+  <div class="sources"><p><strong>출처:</strong> 멘토대화 EP-003 비밀유지권·변호사와 통화 내용도 압수된다 (파생본 derivation_no 02) — _WIKI_법률지식/_55_업무사전/멘토대화/기업법무/03_legal_team_communication/03_legal_team_communication_MT-003-02_내부조사_기록을_어디까지_남기나.md</p><p><strong>검토일:</strong> 2026-12-28</p></div>
   <p class="disclaimer">일반적인 실무 참고자료입니다. 개별 사안에서는 사실관계와 적용 기준을 확인하세요.</p>
 </main>
 </body>
