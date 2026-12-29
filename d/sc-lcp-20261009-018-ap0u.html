@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>빚 갚으려고 고인 재산을 먼저 정리하면 어떻게 될까?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "빚 갚으려고 고인 재산을 먼저 정리하면 어떻게 될까?", "myth": "빚 갚으려고 상속재산을 정리하는 건 당연히 괜찮다", "teaser": "좋은 의도여도 무엇을 언제 처분했는지가 선택지를 정해요. 1분 안에 확인해 보세요.", "icon": "🏛️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "상속이 시작된 것을 안 날부터 3개월이 지났나요?", "why": "단순·한정·포기 선택은 안 날부터 3개월 안에 해요.", "options": [{"label": "아직 3개월이 지나지 않았다", "next": "Q2"}, {"label": "3개월이 지났다", "next": "D"}, {"label": "언제 알았는지 모르겠다", "next": "D"}]}, "Q2": {"text": "한정승인·포기를 하기 전에 고인의 재산을 처분·인출한 적이 있나요?", "why": "선택 전 처분이 법정단순승인으로 이어질 수 있어요.", "options": [{"label": "처분·인출한 적 없다", "next": "Q3"}, {"label": "처분·인출한 적이 있다", "next": "Q4"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q3": {"text": "상속재산·채무 목록과 한정승인·포기 신청 준비가 돼 있나요?", "why": "목록과 신청이 갖춰져야 선택이 진행돼요.", "options": [{"label": "목록·신청 준비가 돼 있다", "next": "A"}, {"label": "아직 정리되지 않았다", "next": "C"}]}, "Q4": {"text": "그 처분·인출은 어떤 성격이었나요?", "why": "매매·인출인지, 필요한 관리였는지를 나눠 봐야 해요.", "options": [{"label": "장례비·관리비 등 필요한 관리였고 영수증이 있다", "next": "E"}, {"label": "매매·인출·명의변경·채무변제였다", "next": "F"}, {"label": "성격을 가리기 어렵다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "선택 진행 가능", "title": "한정승인·포기 선택을 진행할 수 있는 상황이에요.", "why": "기한 안에 있고 처분도 없으며 목록·신청 준비까지 됐다고 답하셨어요.", "fact": "처분부터 하지 않은 것이 선택지를 지켜요.", "basis": "상속인은 상속개시를 안 날부터 3개월 안에 단순승인·한정승인·포기를 선택할 수 있습니다(민법 제1019조). 상속포기는 같은 기간 안에 가정법원에 신고하는 방식으로 진행됩니다(민법 제1041조). 처분 없이 목록까지 갖췄다면 선택이 가능한 상태입니다.", "caution": "기한을 넘기면 선택이 막힐 수 있으니 달력에 표시하세요.", "checklist": ["사망일·안 날·재산 목록·채무 목록·신청일을 한 장에 적으세요.", "등기부·통장·보험·계약서·영수증 원본을 보관하세요.", "기한이 임박했다면 서류를 들고 가정법원 절차와 상담을 바로 확인하세요."], "share_summary": "판단 이유: 기한 안에 있고 처분도 없으며 목록·신청 준비까지 됐다고 답하셨어요.\n지금 할 일: 사망일·안 날·재산 목록·채무 목록·신청일을 한 장에 적으세요. / 등기부·통장·보험·계약서·영수증 원본을 보관하세요. / 기한이 임박했다면 서류를 들고 가정법원 절차와 상담을 바로 확인하세요.\n주의: 기한을 넘기면 선택이 막힐 수 있으니 달력에 표시하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "mid", "tag": "목록·신청 정리 관건", "title": "지금은 목록과 신청 정리가 관건인 단계예요.", "why": "목록·신청 준비가 아직이라고 답하셨어요.", "fact": "무엇이 상속재산이고 빚이 얼마인지가 먼저 정해져야 해요.", "basis": "선택 전에는 상속재산을 조사할 수 있습니다(민법 제1019조 제2항). 상속재산과 내 재산을 계좌·등기·계약서로 구분하고, 이미 한 처분이 있다면 날짜·금액·상대방·사용처를 적어 두세요.", "caution": "목록 없이 가족끼리 돈을 나누거나 채권자에게 먼저 갚지 마세요.", "checklist": ["상속재산과 내 재산을 계좌·등기·계약서로 구분하세요.", "재산 목록·채무 목록을 만들고 이미 한 처분을 적으세요.", "가족끼리 말로만 합의하지 말고 계좌이체·영수증을 남기세요."], "share_summary": "판단 이유: 목록·신청 준비가 아직이라고 답하셨어요.\n지금 할 일: 상속재산과 내 재산을 계좌·등기·계약서로 구분하세요. / 재산 목록·채무 목록을 만들고 이미 한 처분을 적으세요. / 가족끼리 말로만 합의하지 말고 계좌이체·영수증을 남기세요.\n주의: 목록 없이 가족끼리 돈을 나누거나 채권자에게 먼저 갚지 마세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "기한·사실 확인 필요", "title": "기한과 이미 한 일을 먼저 가려야 해요.", "why": "기한·처분·성격 중 불분명한 부분이 있다고 답하셨어요.", "fact": "언제 알았고 무엇을 했는지에 따라 선택지가 달라져요.", "basis": "3개월 기간을 넘기면 선택이 막힐 수 있고(이해관계인·검사 청구에 따라 가정법원이 연장 가능), 처분의 성격에 따라 법정단순승인이 문제될 수 있습니다(민법 제1019조·제1026조). 안 날·한 일·기한을 먼저 확정하세요.", "caution": "불분명한 채로 재산을 더 처분하지 마세요.", "checklist": ["상속 사실을 안 날과 지금까지 한 처분을 날짜별로 적으세요.", "법원 서류는 봉투·송달일과 함께 보관하세요.", "기한이 가깝다면 가족회의보다 서류 준비를 먼저 하세요."], "share_summary": "판단 이유: 기한·처분·성격 중 불분명한 부분이 있다고 답하셨어요.\n지금 할 일: 상속 사실을 안 날과 지금까지 한 처분을 날짜별로 적으세요. / 법원 서류는 봉투·송달일과 함께 보관하세요. / 기한이 가깝다면 가족회의보다 서류 준비를 먼저 하세요.\n주의: 불분명한 채로 재산을 더 처분하지 마세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "보전·관리 다툼 여지", "title": "필요한 관리였다면 처분인지 보전인지 따져볼 여지가 있어요.", "why": "장례비·관리비 등 필요한 관리였고 영수증이 있다고 답하셨어요.", "fact": "모든 관리행위를 곧바로 단순승인이라고 단정할 필요는 없어요.", "basis": "재산을 처분했다는 사실만으로 언제나 같은 결론이 나는 것은 아니고, 매매·인출·명의변경·채무변제는 처분인지 보전·관리인지 구분해야 합니다. 장례비·관리비처럼 필요한 지출도 영수증을 보관하고 실제 행위·자금 흐름으로 판단합니다.", "caution": "필요한 지출도 숨기면 다툴 여지가 좁아지니 숨기지 마세요.", "checklist": ["지출 날짜·금액·사용처와 영수증을 모아 두세요.", "처분 전후 계좌 흐름을 통장 내역으로 정리하세요.", "계약서·계좌내역을 들고 상담할 때 함께 보여주세요."], "share_summary": "판단 이유: 장례비·관리비 등 필요한 관리였고 영수증이 있다고 답하셨어요.\n지금 할 일: 지출 날짜·금액·사용처와 영수증을 모아 두세요. / 처분 전후 계좌 흐름을 통장 내역으로 정리하세요. / 계약서·계좌내역을 들고 상담할 때 함께 보여주세요.\n주의: 필요한 지출도 숨기면 다툴 여지가 좁아지니 숨기지 마세요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "high", "tag": "법정단순승인 위험 높음", "title": "법정단순승인으로 볼 여지가 큰 상황이에요.", "why": "상속재산을 매매·인출·명의변경했다고 답하셨어요.", "fact": "빚을 갚으려는 의도였어도 처분했다는 사실이 남으면 선택지가 좁아져요.", "basis": "상속인이 상속재산에 대한 처분행위를 하면 단순승인을 한 것으로 봅니다(민법 제1026조 제1호). 채무가 많아 보여도 가족이 임의로 처분해 해결하려 하면 오히려 선택지가 좁아질 수 있어요. 이미 처리했다면 날짜·금액·상대방·사용처를 숨기지 말고 적어 상담하세요.", "caution": "이미 한 처분을 되돌릴 수는 없으니 추가 처분부터 멈추세요.", "checklist": ["처분 날짜·금액·상대방·사용처를 숨기지 말고 적으세요.", "받은 돈을 개인 생활비와 섞었다면 흐름을 분리해 정리하세요.", "서류를 들고 전문가 상담을 바로 받으세요."], "share_summary": "판단 이유: 상속재산을 매매·인출·명의변경했다고 답하셨어요.\n지금 할 일: 처분 날짜·금액·상대방·사용처를 숨기지 말고 적으세요. / 받은 돈을 개인 생활비와 섞었다면 흐름을 분리해 정리하세요. / 서류를 들고 전문가 상담을 바로 받으세요.\n주의: 이미 한 처분을 되돌릴 수는 없으니 추가 처분부터 멈추세요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "빚 갚으려고 고인 재산을 먼저 정리하면 어떻게 될까?", "myth": "빚 갚으려고 상속재산을 정리하는 건 당연히 괜찮다", "teaser": "좋은 의도여도 무엇을 언제 처분했는지가 선택지를 정해요. 1분 안에 확인해 보세요.", "icon": "🏛️", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 3, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "상속이 시작된 것을 안 날부터 3개월이 지났나요?", "why": "단순·한정·포기 선택은 안 날부터 3개월 안에 해요.", "options": [{"label": "아직 3개월이 지나지 않았다", "next": "Q2"}, {"label": "3개월이 지났다", "next": "D"}, {"label": "언제 알았는지 모르겠다", "next": "D"}]}, "Q2": {"text": "한정승인·포기를 하기 전에 고인의 재산을 처분·인출한 적이 있나요?", "why": "선택 전 처분이 법정단순승인으로 이어질 수 있어요.", "options": [{"label": "처분·인출한 적 없다", "next": "Q3"}, {"label": "처분·인출한 적이 있다", "next": "Q4"}, {"label": "잘 모르겠다", "next": "D"}]}, "Q3": {"text": "상속재산·채무 목록과 한정승인·포기 신청 준비가 돼 있나요?", "why": "목록과 신청이 갖춰져야 선택이 진행돼요.", "options": [{"label": "목록·신청 준비가 돼 있다", "next": "A"}, {"label": "아직 정리되지 않았다", "next": "C"}]}, "Q4": {"text": "그 처분·인출은 어떤 성격이었나요?", "why": "매매·인출인지, 필요한 관리였는지를 나눠 봐야 해요.", "options": [{"label": "장례비·관리비 등 필요한 관리였고 영수증이 있다", "next": "E"}, {"label": "매매·인출·명의변경·채무변제였다", "next": "F"}, {"label": "성격을 가리기 어렵다", "next": "D"}]}}, "outcomes": {"A": {"grade": "high", "tag": "선택 진행 가능", "title": "한정승인·포기 선택을 진행할 수 있는 상황이에요.", "why": "기한 안에 있고 처분도 없으며 목록·신청 준비까지 됐다고 답하셨어요.", "fact": "처분부터 하지 않은 것이 선택지를 지켜요.", "basis": "상속인은 상속개시를 안 날부터 3개월 안에 단순승인·한정승인·포기를 선택할 수 있습니다(민법 제1019조). 상속포기는 같은 기간 안에 가정법원에 신고하는 방식으로 진행됩니다(민법 제1041조). 처분 없이 목록까지 갖췄다면 선택이 가능한 상태입니다.", "caution": "기한을 넘기면 선택이 막힐 수 있으니 달력에 표시하세요.", "checklist": ["사망일·안 날·재산 목록·채무 목록·신청일을 한 장에 적으세요.", "등기부·통장·보험·계약서·영수증 원본을 보관하세요.", "기한이 임박했다면 서류를 들고 가정법원 절차와 상담을 바로 확인하세요."], "share_summary": "판단 이유: 기한 안에 있고 처분도 없으며 목록·신청 준비까지 됐다고 답하셨어요.\n지금 할 일: 사망일·안 날·재산 목록·채무 목록·신청일을 한 장에 적으세요. / 등기부·통장·보험·계약서·영수증 원본을 보관하세요. / 기한이 임박했다면 서류를 들고 가정법원 절차와 상담을 바로 확인하세요.\n주의: 기한을 넘기면 선택이 막힐 수 있으니 달력에 표시하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "mid", "tag": "목록·신청 정리 관건", "title": "지금은 목록과 신청 정리가 관건인 단계예요.", "why": "목록·신청 준비가 아직이라고 답하셨어요.", "fact": "무엇이 상속재산이고 빚이 얼마인지가 먼저 정해져야 해요.", "basis": "선택 전에는 상속재산을 조사할 수 있습니다(민법 제1019조 제2항). 상속재산과 내 재산을 계좌·등기·계약서로 구분하고, 이미 한 처분이 있다면 날짜·금액·상대방·사용처를 적어 두세요.", "caution": "목록 없이 가족끼리 돈을 나누거나 채권자에게 먼저 갚지 마세요.", "checklist": ["상속재산과 내 재산을 계좌·등기·계약서로 구분하세요.", "재산 목록·채무 목록을 만들고 이미 한 처분을 적으세요.", "가족끼리 말로만 합의하지 말고 계좌이체·영수증을 남기세요."], "share_summary": "판단 이유: 목록·신청 준비가 아직이라고 답하셨어요.\n지금 할 일: 상속재산과 내 재산을 계좌·등기·계약서로 구분하세요. / 재산 목록·채무 목록을 만들고 이미 한 처분을 적으세요. / 가족끼리 말로만 합의하지 말고 계좌이체·영수증을 남기세요.\n주의: 목록 없이 가족끼리 돈을 나누거나 채권자에게 먼저 갚지 마세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "기한·사실 확인 필요", "title": "기한과 이미 한 일을 먼저 가려야 해요.", "why": "기한·처분·성격 중 불분명한 부분이 있다고 답하셨어요.", "fact": "언제 알았고 무엇을 했는지에 따라 선택지가 달라져요.", "basis": "3개월 기간을 넘기면 선택이 막힐 수 있고(이해관계인·검사 청구에 따라 가정법원이 연장 가능), 처분의 성격에 따라 법정단순승인이 문제될 수 있습니다(민법 제1019조·제1026조). 안 날·한 일·기한을 먼저 확정하세요.", "caution": "불분명한 채로 재산을 더 처분하지 마세요.", "checklist": ["상속 사실을 안 날과 지금까지 한 처분을 날짜별로 적으세요.", "법원 서류는 봉투·송달일과 함께 보관하세요.", "기한이 가깝다면 가족회의보다 서류 준비를 먼저 하세요."], "share_summary": "판단 이유: 기한·처분·성격 중 불분명한 부분이 있다고 답하셨어요.\n지금 할 일: 상속 사실을 안 날과 지금까지 한 처분을 날짜별로 적으세요. / 법원 서류는 봉투·송달일과 함께 보관하세요. / 기한이 가깝다면 가족회의보다 서류 준비를 먼저 하세요.\n주의: 불분명한 채로 재산을 더 처분하지 마세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "보전·관리 다툼 여지", "title": "필요한 관리였다면 처분인지 보전인지 따져볼 여지가 있어요.", "why": "장례비·관리비 등 필요한 관리였고 영수증이 있다고 답하셨어요.", "fact": "모든 관리행위를 곧바로 단순승인이라고 단정할 필요는 없어요.", "basis": "재산을 처분했다는 사실만으로 언제나 같은 결론이 나는 것은 아니고, 매매·인출·명의변경·채무변제는 처분인지 보전·관리인지 구분해야 합니다. 장례비·관리비처럼 필요한 지출도 영수증을 보관하고 실제 행위·자금 흐름으로 판단합니다.", "caution": "필요한 지출도 숨기면 다툴 여지가 좁아지니 숨기지 마세요.", "checklist": ["지출 날짜·금액·사용처와 영수증을 모아 두세요.", "처분 전후 계좌 흐름을 통장 내역으로 정리하세요.", "계약서·계좌내역을 들고 상담할 때 함께 보여주세요."], "share_summary": "판단 이유: 장례비·관리비 등 필요한 관리였고 영수증이 있다고 답하셨어요.\n지금 할 일: 지출 날짜·금액·사용처와 영수증을 모아 두세요. / 처분 전후 계좌 흐름을 통장 내역으로 정리하세요. / 계약서·계좌내역을 들고 상담할 때 함께 보여주세요.\n주의: 필요한 지출도 숨기면 다툴 여지가 좁아지니 숨기지 마세요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "high", "tag": "법정단순승인 위험 높음", "title": "법정단순승인으로 볼 여지가 큰 상황이에요.", "why": "상속재산을 매매·인출·명의변경했다고 답하셨어요.", "fact": "빚을 갚으려는 의도였어도 처분했다는 사실이 남으면 선택지가 좁아져요.", "basis": "상속인이 상속재산에 대한 처분행위를 하면 단순승인을 한 것으로 봅니다(민법 제1026조 제1호). 채무가 많아 보여도 가족이 임의로 처분해 해결하려 하면 오히려 선택지가 좁아질 수 있어요. 이미 처리했다면 날짜·금액·상대방·사용처를 숨기지 말고 적어 상담하세요.", "caution": "이미 한 처분을 되돌릴 수는 없으니 추가 처분부터 멈추세요.", "checklist": ["처분 날짜·금액·상대방·사용처를 숨기지 말고 적으세요.", "받은 돈을 개인 생활비와 섞었다면 흐름을 분리해 정리하세요.", "서류를 들고 전문가 상담을 바로 받으세요."], "share_summary": "판단 이유: 상속재산을 매매·인출·명의변경했다고 답하셨어요.\n지금 할 일: 처분 날짜·금액·상대방·사용처를 숨기지 말고 적으세요. / 받은 돈을 개인 생활비와 섞었다면 흐름을 분리해 정리하세요. / 서류를 들고 전문가 상담을 바로 받으세요.\n주의: 이미 한 처분을 되돌릴 수는 없으니 추가 처분부터 멈추세요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "상속재산을 먼저 처분해도 무방하다.", "answer": false, "why": "선택 전에 처분하면 법정단순승인이 될 수 있어요."}, {"id": "C2", "statement": "상속개시를 안 날부터 3개월 안에 단순승인·한정승인·포기를 선택할 수 있다.", "answer": true, "why": "상속은 안 날부터 3개월 안에 선택해야 해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261009-018-ap0u.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
