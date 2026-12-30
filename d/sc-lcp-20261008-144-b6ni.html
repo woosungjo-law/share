@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>가게를 인수했는데 예전 영업정지가 따라온다면, 어떻게 해야 할까?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "가게를 인수했는데 예전 영업정지가 따라온다면, 어떻게 해야 할까?", "myth": "인수 전 행정처분은 전 주인의 일이라 새 주인에게 영향이 없다", "teaser": "위반 시점, 인수 시점, 인식 여부 세 가지로 나뉘어요. 1분이면 확인됩니다.", "icon": "🏪", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "통지서에 적힌 위반행위는 언제 일인가요?", "why": "인수 전 위반이면 승계 문제가, 인수 후 위반이면 직접 처분 문제가 시작돼요.", "options": [{"label": "인수 전, 전 주인이 운영할 때의 위반이다", "next": "Q2"}, {"label": "인수 후, 내가 운영한 뒤의 위반이다", "next": "E"}, {"label": "통지서를 아직 확인하지 않았다", "next": "C"}, {"label": "잘 모르겠다", "next": "C"}]}, "Q2": {"text": "인수 전에 그 위반 사실을 알았나요?", "why": "인수 시점을 기준으로 알았는지가 승계 예외의 갈림이에요.", "options": [{"label": "전혀 몰랐고, 실사 때 매도인도 말하지 않았다", "next": "Q3"}, {"label": "이미 들었거나 매도인이 미리 알려줬다", "next": "B"}, {"label": "잘 모르겠다", "next": "C"}]}, "Q3": {"text": "통지서에 적힌 의견제출·불복기한이 얼마 남지 않았나요?", "why": "기한을 넘기면 의견을 내고 불복할 기회가 줄어들어요.", "options": [{"label": "의견제출이나 불복기한이 임박했다", "next": "D"}, {"label": "여유가 있거나 아직 확인하지 않았다", "next": "Q4"}]}, "Q4": {"text": "인수 당시의 자료(실사 질문·매도인 답변·계약서)를 가지고 있나요?", "why": "몰랐음을 증명하려면 인수 당시 자료가 핵심이에요.", "options": [{"label": "실사 기록과 매도인 답변 서류를 가지고 있다", "next": "A"}, {"label": "자료가 없거나 흩어져 있다", "next": "B"}]}}, "outcomes": {"A": {"grade": "high", "tag": "승계 예외 검토 가능", "title": "인수 당시 몰랐음을 증명할 자료가 있어, 승계 예외를 검토할 만한 상황이에요.", "why": "인수 전 위반이고 실사 때 매도인도 알리지 않았으며, 인수 당시 자료를 가지고 있다고 답하셨어요.", "fact": "'전 주인의 일'로 넘기려면 인수 시점을 기준으로 몰랐음을 자료로 증명해야 해요.", "basis": "식품위생법 제78조는 종전 영업자에게 한 행정 제재처분의 효과가 처분기간이 끝난 날부터 1년간 양수인에게 승계된다고 정하면서, 양수인이 양수할 때 그 처분 또는 위반사실을 알지 못하였음을 증명하면 승계하지 않는다고 예외를 두고 있습니다. 실사 질문과 매도인의 서면 답변, 계약서의 진술·보장 조항이 그 증명의 재료가 됩니다. 다만 예외 인정 여부는 자료와 사실관계에 따라 달라 이 화면에서 단정할 수 없어요.", "caution": "예외 인정 여부는 자료와 사실관계에 따라 갈려 이 화면에서 단정할 수 없어요.", "checklist": ["처분서·사전통지에 적힌 위반일, 처분일, 대상 영업장, 기간을 사진·사본으로 남기세요.", "실사 질문과 매도인의 답변, 인수계약서의 진술·보장·통지 의무 조항을 찾아 모으세요.", "관할기관에 영업 가능 여부를 공식으로 묻고 답변과 접수번호를 보관하세요."], "share_summary": "판단 이유: 인수 전 위반이고 실사 때 매도인도 알리지 않았으며, 인수 당시 자료를 가지고 있다고 답하셨어요.\n지금 할 일: 처분서·사전통지에 적힌 위반일, 처분일, 대상 영업장, 기간을 사진·사본으로 남기세요. / 실사 질문과 매도인의 답변, 인수계약서의 진술·보장·통지 의무 조항을 찾아 모으세요. / 관할기관에 영업 가능 여부를 공식으로 묻고 답변과 접수번호를 보관하세요.\n주의: 예외 인정 여부는 자료와 사실관계에 따라 갈려 이 화면에서 단정할 수 없어요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "승계 가능성·기간 검토", "title": "인수 전 위반도 따라올 수 있어, 승계 가능성과 기간을 함께 살펴야 해요.", "why": "인수 전에 이미 알았거나, 인수 당시 자료가 없거나 흩어져 있다고 답하셨어요.", "fact": "인수 전 위반이어도, 처분기간이 끝난 날부터 1년간 그 효과가 양수인에게 이어질 수 있어요.", "basis": "식품위생법 제78조는 처분기간이 끝난 날부터 1년간 그 효과가 양수인에게 승계되고, 절차가 진행 중이면 양수인에 대해 절차를 계속할 수 있다고 정합니다(제78조 단서의 예외는 알지 못했음을 증명하는 경우). 별도로 행정기본법 제23조는 위반행위가 종료된 날부터 5년이 지나면 제재처분을 할 수 없도록 제척기간을 정하되, 위법성을 알고 있었거나 중대한 과실로 알지 못한 경우 등에는 예외를 두고, 다른 법률에 짧거나 긴 기간이 있으면 그 법률을 따르도록 합니다. 두 기간은 성격이 다르니 섞어 판단하지 말고, 처분서 날짜를 기준으로 따져 보세요.", "caution": "날짜 하나만 보고 처분이 무효라고 단정하지 말고, 기간 계산은 관할기관 확인과 함께 하세요.", "checklist": ["위반행위 종료일, 처분일, 처분기간 종료일을 달력에 표시하세요.", "매도인에게 사실관계와 자료·비용 부담을 서면으로 요청하고 사본을 보관하세요.", "영업을 임의로 계속하거나 문서를 없애지 마세요."], "share_summary": "판단 이유: 인수 전에 이미 알았거나, 인수 당시 자료가 없거나 흩어져 있다고 답하셨어요.\n지금 할 일: 위반행위 종료일, 처분일, 처분기간 종료일을 달력에 표시하세요. / 매도인에게 사실관계와 자료·비용 부담을 서면으로 요청하고 사본을 보관하세요. / 영업을 임의로 계속하거나 문서를 없애지 마세요.\n주의: 날짜 하나만 보고 처분이 무효라고 단정하지 말고, 기간 계산은 관할기관 확인과 함께 하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "통지서 확인 먼저", "title": "통지서부터 확인해야 갈림을 알 수 있어요.", "why": "통지서를 아직 확인하지 않았거나 상황이 분명하지 않다고 답하셨어요.", "fact": "위반 시점과 인수 시점이 나뉘어야, 승계인지 직접 처분인지 갈려요.", "basis": "처분서에 적힌 위반일, 처분일, 대상 영업장, 기간을 먼저 확인하고, 식품위생법 제75조의 처분 내용(영업정지·폐쇄 등)과 제78조의 승계 여부를 나누어 보세요. 인수계약서와 매도인의 설명, 관할기관에 한 질문과 답변도 함께 모읍니다.", "caution": "확인되지 않은 사실로 승계 여부를 단정하지 마세요.", "checklist": ["통지서·사전통지 전문을 사진으로 남기고 위반일과 인수일을 달력에 표시하세요.", "인수계약서의 진술·보장 조항과 책임 조항을 확인하세요.", "확인이 끝나면 이 진단을 처음부터 다시 해 보세요."], "share_summary": "판단 이유: 통지서를 아직 확인하지 않았거나 상황이 분명하지 않다고 답하셨어요.\n지금 할 일: 통지서·사전통지 전문을 사진으로 남기고 위반일과 인수일을 달력에 표시하세요. / 인수계약서의 진술·보장 조항과 책임 조항을 확인하세요. / 확인이 끝나면 이 진단을 처음부터 다시 해 보세요.\n주의: 확인되지 않은 사실로 승계 여부를 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "기한 관리 먼저", "title": "의견제출·불복기한 확인이 가장 급해요.", "why": "의견제출이나 불복기한이 임박했다고 답하셨어요.", "fact": "기한을 넘기면 의견을 내고 다툴 기회가 줄어들어요.", "basis": "처분서에 적힌 의견제출일, 영업정지 시작일, 불복기간을 달력에 표시하고, 식품위생법 제75조의 처분 내용과 기간을 확인한 뒤 관할기관에 현재 영업 가능 여부와 개선 방법을 공식으로 물으세요. 제78조 승계 문제와 행정기본법 제23조 기간 문제는 사실관계에 따라 달라질 수 있으니, 기한 안에 의견을 제출하면서 사실관계를 남기는 것이 우선입니다.", "caution": "기한을 넘기면 이후 다툼이 어려워질 수 있으니 확인 즉시 처리하세요.", "checklist": ["의견제출일, 영업정지 시작일, 불복기간을 달력에 표시하세요.", "관할기관에 영업 가능 여부·개선 방법을 서면으로 문의하고 접수번호를 메모하세요.", "매도인에게 통지 사실을 알린 날짜와 답변을 기록하세요."], "share_summary": "판단 이유: 의견제출이나 불복기한이 임박했다고 답하셨어요.\n지금 할 일: 의견제출일, 영업정지 시작일, 불복기간을 달력에 표시하세요. / 관할기관에 영업 가능 여부·개선 방법을 서면으로 문의하고 접수번호를 메모하세요. / 매도인에게 통지 사실을 알린 날짜와 답변을 기록하세요.\n주의: 기한을 넘기면 이후 다툼이 어려워질 수 있으니 확인 즉시 처리하세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "인수 후 위반 — 직접 대응", "title": "인수 후 위반이면 승계가 아니라 직접 대응 문제예요.", "why": "위반행위가 인수 후 내 영업에서 발생했다고 답하셨어요.", "fact": "전 주인의 처분 문제가 아니라, 지금 내 영업의 처분 내용과 기간을 확인하는 단계예요.", "basis": "인수 후 위반행위에 대해서는 식품위생법 제75조에 따라 영업허가·등록 취소, 개월 이내의 기간을 정한 영업 전부·일부 정지, 영업소 폐쇄가 문제될 수 있습니다. 통지서에 적힌 위반 내용이 무엇인지, 개선으로 대체할 수 있는지, 영업 전체가 대상인지 일부가 대상인지를 확인하고 관할기관에 개선 방법을 공식으로 물으세요.", "caution": "임의로 영업을 계속하면 처분이 더 무거워질 수 있어요.", "checklist": ["통지서에 적힌 위반 내용과 처분 범위(전부·일부)를 확인하세요.", "관할기관에 개선 방법과 영업 가능 여부를 서면으로 문의하세요.", "위반을 고치는 조치와 시기를 기록으로 남기세요."], "share_summary": "판단 이유: 위반행위가 인수 후 내 영업에서 발생했다고 답하셨어요.\n지금 할 일: 통지서에 적힌 위반 내용과 처분 범위(전부·일부)를 확인하세요. / 관할기관에 개선 방법과 영업 가능 여부를 서면으로 문의하세요. / 위반을 고치는 조치와 시기를 기록으로 남기세요.\n주의: 임의로 영업을 계속하면 처분이 더 무거워질 수 있어요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "가게를 인수했는데 예전 영업정지가 따라온다면, 어떻게 해야 할까?", "myth": "인수 전 행정처분은 전 주인의 일이라 새 주인에게 영향이 없다", "teaser": "위반 시점, 인수 시점, 인식 여부 세 가지로 나뉘어요. 1분이면 확인됩니다.", "icon": "🏪", "time": "약 1분", "start": "Q1", "nq_min": 1, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "통지서에 적힌 위반행위는 언제 일인가요?", "why": "인수 전 위반이면 승계 문제가, 인수 후 위반이면 직접 처분 문제가 시작돼요.", "options": [{"label": "인수 전, 전 주인이 운영할 때의 위반이다", "next": "Q2"}, {"label": "인수 후, 내가 운영한 뒤의 위반이다", "next": "E"}, {"label": "통지서를 아직 확인하지 않았다", "next": "C"}, {"label": "잘 모르겠다", "next": "C"}]}, "Q2": {"text": "인수 전에 그 위반 사실을 알았나요?", "why": "인수 시점을 기준으로 알았는지가 승계 예외의 갈림이에요.", "options": [{"label": "전혀 몰랐고, 실사 때 매도인도 말하지 않았다", "next": "Q3"}, {"label": "이미 들었거나 매도인이 미리 알려줬다", "next": "B"}, {"label": "잘 모르겠다", "next": "C"}]}, "Q3": {"text": "통지서에 적힌 의견제출·불복기한이 얼마 남지 않았나요?", "why": "기한을 넘기면 의견을 내고 불복할 기회가 줄어들어요.", "options": [{"label": "의견제출이나 불복기한이 임박했다", "next": "D"}, {"label": "여유가 있거나 아직 확인하지 않았다", "next": "Q4"}]}, "Q4": {"text": "인수 당시의 자료(실사 질문·매도인 답변·계약서)를 가지고 있나요?", "why": "몰랐음을 증명하려면 인수 당시 자료가 핵심이에요.", "options": [{"label": "실사 기록과 매도인 답변 서류를 가지고 있다", "next": "A"}, {"label": "자료가 없거나 흩어져 있다", "next": "B"}]}}, "outcomes": {"A": {"grade": "high", "tag": "승계 예외 검토 가능", "title": "인수 당시 몰랐음을 증명할 자료가 있어, 승계 예외를 검토할 만한 상황이에요.", "why": "인수 전 위반이고 실사 때 매도인도 알리지 않았으며, 인수 당시 자료를 가지고 있다고 답하셨어요.", "fact": "'전 주인의 일'로 넘기려면 인수 시점을 기준으로 몰랐음을 자료로 증명해야 해요.", "basis": "식품위생법 제78조는 종전 영업자에게 한 행정 제재처분의 효과가 처분기간이 끝난 날부터 1년간 양수인에게 승계된다고 정하면서, 양수인이 양수할 때 그 처분 또는 위반사실을 알지 못하였음을 증명하면 승계하지 않는다고 예외를 두고 있습니다. 실사 질문과 매도인의 서면 답변, 계약서의 진술·보장 조항이 그 증명의 재료가 됩니다. 다만 예외 인정 여부는 자료와 사실관계에 따라 달라 이 화면에서 단정할 수 없어요.", "caution": "예외 인정 여부는 자료와 사실관계에 따라 갈려 이 화면에서 단정할 수 없어요.", "checklist": ["처분서·사전통지에 적힌 위반일, 처분일, 대상 영업장, 기간을 사진·사본으로 남기세요.", "실사 질문과 매도인의 답변, 인수계약서의 진술·보장·통지 의무 조항을 찾아 모으세요.", "관할기관에 영업 가능 여부를 공식으로 묻고 답변과 접수번호를 보관하세요."], "share_summary": "판단 이유: 인수 전 위반이고 실사 때 매도인도 알리지 않았으며, 인수 당시 자료를 가지고 있다고 답하셨어요.\n지금 할 일: 처분서·사전통지에 적힌 위반일, 처분일, 대상 영업장, 기간을 사진·사본으로 남기세요. / 실사 질문과 매도인의 답변, 인수계약서의 진술·보장·통지 의무 조항을 찾아 모으세요. / 관할기관에 영업 가능 여부를 공식으로 묻고 답변과 접수번호를 보관하세요.\n주의: 예외 인정 여부는 자료와 사실관계에 따라 갈려 이 화면에서 단정할 수 없어요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "승계 가능성·기간 검토", "title": "인수 전 위반도 따라올 수 있어, 승계 가능성과 기간을 함께 살펴야 해요.", "why": "인수 전에 이미 알았거나, 인수 당시 자료가 없거나 흩어져 있다고 답하셨어요.", "fact": "인수 전 위반이어도, 처분기간이 끝난 날부터 1년간 그 효과가 양수인에게 이어질 수 있어요.", "basis": "식품위생법 제78조는 처분기간이 끝난 날부터 1년간 그 효과가 양수인에게 승계되고, 절차가 진행 중이면 양수인에 대해 절차를 계속할 수 있다고 정합니다(제78조 단서의 예외는 알지 못했음을 증명하는 경우). 별도로 행정기본법 제23조는 위반행위가 종료된 날부터 5년이 지나면 제재처분을 할 수 없도록 제척기간을 정하되, 위법성을 알고 있었거나 중대한 과실로 알지 못한 경우 등에는 예외를 두고, 다른 법률에 짧거나 긴 기간이 있으면 그 법률을 따르도록 합니다. 두 기간은 성격이 다르니 섞어 판단하지 말고, 처분서 날짜를 기준으로 따져 보세요.", "caution": "날짜 하나만 보고 처분이 무효라고 단정하지 말고, 기간 계산은 관할기관 확인과 함께 하세요.", "checklist": ["위반행위 종료일, 처분일, 처분기간 종료일을 달력에 표시하세요.", "매도인에게 사실관계와 자료·비용 부담을 서면으로 요청하고 사본을 보관하세요.", "영업을 임의로 계속하거나 문서를 없애지 마세요."], "share_summary": "판단 이유: 인수 전에 이미 알았거나, 인수 당시 자료가 없거나 흩어져 있다고 답하셨어요.\n지금 할 일: 위반행위 종료일, 처분일, 처분기간 종료일을 달력에 표시하세요. / 매도인에게 사실관계와 자료·비용 부담을 서면으로 요청하고 사본을 보관하세요. / 영업을 임의로 계속하거나 문서를 없애지 마세요.\n주의: 날짜 하나만 보고 처분이 무효라고 단정하지 말고, 기간 계산은 관할기관 확인과 함께 하세요.\n", "disclaimer": "", "cta": ""}, "C": {"grade": "check", "tag": "통지서 확인 먼저", "title": "통지서부터 확인해야 갈림을 알 수 있어요.", "why": "통지서를 아직 확인하지 않았거나 상황이 분명하지 않다고 답하셨어요.", "fact": "위반 시점과 인수 시점이 나뉘어야, 승계인지 직접 처분인지 갈려요.", "basis": "처분서에 적힌 위반일, 처분일, 대상 영업장, 기간을 먼저 확인하고, 식품위생법 제75조의 처분 내용(영업정지·폐쇄 등)과 제78조의 승계 여부를 나누어 보세요. 인수계약서와 매도인의 설명, 관할기관에 한 질문과 답변도 함께 모읍니다.", "caution": "확인되지 않은 사실로 승계 여부를 단정하지 마세요.", "checklist": ["통지서·사전통지 전문을 사진으로 남기고 위반일과 인수일을 달력에 표시하세요.", "인수계약서의 진술·보장 조항과 책임 조항을 확인하세요.", "확인이 끝나면 이 진단을 처음부터 다시 해 보세요."], "share_summary": "판단 이유: 통지서를 아직 확인하지 않았거나 상황이 분명하지 않다고 답하셨어요.\n지금 할 일: 통지서·사전통지 전문을 사진으로 남기고 위반일과 인수일을 달력에 표시하세요. / 인수계약서의 진술·보장 조항과 책임 조항을 확인하세요. / 확인이 끝나면 이 진단을 처음부터 다시 해 보세요.\n주의: 확인되지 않은 사실로 승계 여부를 단정하지 마세요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "기한 관리 먼저", "title": "의견제출·불복기한 확인이 가장 급해요.", "why": "의견제출이나 불복기한이 임박했다고 답하셨어요.", "fact": "기한을 넘기면 의견을 내고 다툴 기회가 줄어들어요.", "basis": "처분서에 적힌 의견제출일, 영업정지 시작일, 불복기간을 달력에 표시하고, 식품위생법 제75조의 처분 내용과 기간을 확인한 뒤 관할기관에 현재 영업 가능 여부와 개선 방법을 공식으로 물으세요. 제78조 승계 문제와 행정기본법 제23조 기간 문제는 사실관계에 따라 달라질 수 있으니, 기한 안에 의견을 제출하면서 사실관계를 남기는 것이 우선입니다.", "caution": "기한을 넘기면 이후 다툼이 어려워질 수 있으니 확인 즉시 처리하세요.", "checklist": ["의견제출일, 영업정지 시작일, 불복기간을 달력에 표시하세요.", "관할기관에 영업 가능 여부·개선 방법을 서면으로 문의하고 접수번호를 메모하세요.", "매도인에게 통지 사실을 알린 날짜와 답변을 기록하세요."], "share_summary": "판단 이유: 의견제출이나 불복기한이 임박했다고 답하셨어요.\n지금 할 일: 의견제출일, 영업정지 시작일, 불복기간을 달력에 표시하세요. / 관할기관에 영업 가능 여부·개선 방법을 서면으로 문의하고 접수번호를 메모하세요. / 매도인에게 통지 사실을 알린 날짜와 답변을 기록하세요.\n주의: 기한을 넘기면 이후 다툼이 어려워질 수 있으니 확인 즉시 처리하세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "인수 후 위반 — 직접 대응", "title": "인수 후 위반이면 승계가 아니라 직접 대응 문제예요.", "why": "위반행위가 인수 후 내 영업에서 발생했다고 답하셨어요.", "fact": "전 주인의 처분 문제가 아니라, 지금 내 영업의 처분 내용과 기간을 확인하는 단계예요.", "basis": "인수 후 위반행위에 대해서는 식품위생법 제75조에 따라 영업허가·등록 취소, 개월 이내의 기간을 정한 영업 전부·일부 정지, 영업소 폐쇄가 문제될 수 있습니다. 통지서에 적힌 위반 내용이 무엇인지, 개선으로 대체할 수 있는지, 영업 전체가 대상인지 일부가 대상인지를 확인하고 관할기관에 개선 방법을 공식으로 물으세요.", "caution": "임의로 영업을 계속하면 처분이 더 무거워질 수 있어요.", "checklist": ["통지서에 적힌 위반 내용과 처분 범위(전부·일부)를 확인하세요.", "관할기관에 개선 방법과 영업 가능 여부를 서면으로 문의하세요.", "위반을 고치는 조치와 시기를 기록으로 남기세요."], "share_summary": "판단 이유: 위반행위가 인수 후 내 영업에서 발생했다고 답하셨어요.\n지금 할 일: 통지서에 적힌 위반 내용과 처분 범위(전부·일부)를 확인하세요. / 관할기관에 개선 방법과 영업 가능 여부를 서면으로 문의하세요. / 위반을 고치는 조치와 시기를 기록으로 남기세요.\n주의: 임의로 영업을 계속하면 처분이 더 무거워질 수 있어요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "인수 전 행정처분은 전 주인의 일이라 새 주인에게 영향이 없다.", "answer": false, "why": "처분기간이 끝난 날부터 1년간 그 효과가 양수인에게 승계될 수 있어요."}, {"id": "C2", "statement": "처분기간이 끝난 날부터 1년간 그 효과가 양수인에게 승계된다.", "answer": true, "why": "식품위생법 제78조가 그 승계 기간을 정해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261008-144-b6ni.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
