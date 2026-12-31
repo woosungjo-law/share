@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko" data-design="M5">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>상계 통지는 증거가 남는 방식으로 한다 — 상계 요건과 소급효 · 3MUST</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme:light dark; --bg:#edf1f3; --paper:#fff; --ink:#202d3d; --muted:#596b80; --line:#cbd6e4; --accent:#245aa6; --wash:#e7eef8; font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif; }
+@media(prefers-color-scheme:dark){:root{--bg:#111a20;--paper:#1a252d;--ink:#eff4f4;--muted:#bac7c8;--line:#394a52;--wash:#253541;}}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}
+main{width:calc(100% - 28px);max-width:850px;margin:24px auto;padding:clamp(22px,5vw,48px);background:var(--paper);border:1px solid var(--line);border-top:7px solid var(--accent)}
+.eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.12;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.situation{color:var(--muted);max-width:64ch;margin:14px 0 24px}
+.three{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+section{min-width:0;padding:17px 0;border-top:1px solid var(--line)}
+h2{font-size:.9rem;color:var(--accent);margin:0 0 7px;letter-spacing:.02em}
+p,li{max-width:68ch} section h3{margin:12px 0 4px;font-size:.82rem;font-weight:650;letter-spacing:.03em;color:var(--accent)} section h3:first-child{margin-top:0} section ul+ol,section ol+ul{margin-top:4px} section p{margin:0} section ul,section ol{margin:0;padding-left:1.25rem}
+.table-wrap{max-width:100%;overflow-x:auto;margin:10px 0 0;border:1px solid var(--line);border-radius:8px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.88rem;line-height:1.45}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-right:1px solid var(--line);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th:last-child,td:last-child{border-right:0} tbody tr:last-child td{border-bottom:0}
+th{background:var(--wash);font-weight:700;color:var(--ink)}
+.pause{margin-top:20px;padding:13px 15px;background:var(--wash);border-left:3px solid var(--accent)}
+.pause strong{display:block;margin-bottom:4px}.sources{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.sources p{margin:4px 0}.disclaimer{font-size:.75rem;color:var(--muted);margin-top:18px}
+html[data-design="M1"]{--accent:#bd4d28;--wash:#f8e7df;--bg:#ece9e5;--line:#dfc7bb;--ink:#252b2c;--muted:#59615f}
+html[data-design="M1"] main{border-top-width:10px}.m1 .three{grid-template-columns:1fr 1fr;gap:12px}.m1 section{border:1px solid var(--line);padding:14px;background:color-mix(in srgb,var(--wash) 35%,var(--paper))}.m1 section:last-child{grid-column:1/-1}
+html[data-design="M2"]{--accent:#176b68;--wash:#e3efed;--bg:#e7eeee;--line:#c5d7d4;--ink:#162c31;--muted:#52696a}
+html[data-design="M2"] h1{font-family:Georgia,"Batang",serif;font-weight:600}.m2 .three{grid-template-columns:1fr 1fr;gap:22px}.m2 section:nth-child(2){background:var(--wash);padding:15px;border-top:0}.m2 section:last-child{grid-column:1/-1}
+html[data-design="M3"]{--accent:#126d57;--wash:#e4f1eb;--bg:#e9eeea;--line:#c5d7cc;--ink:#1d3028;--muted:#5b6e64}
+.m3 .three{position:relative;padding-left:20px}.m3 .three:before{content:"";position:absolute;top:18px;bottom:18px;left:4px;width:2px;background:var(--accent);opacity:.45}.m3 section{position:relative;padding-left:14px}.m3 section:before{content:"";position:absolute;left:-20px;top:20px;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
+html[data-design="M4"]{--accent:#714d83;--wash:#eee8f3;--bg:#ece8ef;--line:#d7ccdf;--ink:#292331;--muted:#686071}
+.m4 .situation{background:var(--wash);border-left:3px solid var(--accent);padding:12px 15px}.m4 .three{grid-template-columns:1fr 1fr;gap:12px}.m4 section{border:1px solid var(--line);padding:15px}.m4 section:last-child{grid-column:1/-1}
+/* M4-wide is reserved for cards whose text and table need equal full-width measure. */
+.m4-wide .three{grid-template-columns:1fr;gap:14px}.m4-wide section:last-child{grid-column:auto}
+html[data-design="M5"]{--accent:#245aa6;--wash:#e7eef8;--bg:#edf1f3;--line:#cbd6e4;--ink:#202d3d;--muted:#596b80}
+.m5 .situation{background:var(--wash);padding:10px 12px;border:1px solid var(--line)}.m5 section{display:grid;grid-template-columns:minmax(145px,.34fr) 1fr;gap:18px}.m5 h2{color:var(--ink)}
+@media(prefers-color-scheme:dark){
+ html[data-design="M1"]{--accent:#f29a72;--wash:#392d29;--bg:#131a1a;--paper:#202929;--line:#48524f;--ink:#edf1ed;--muted:#b9c5bf}
+ html[data-design="M2"]{--accent:#73c6be;--wash:#203936;--bg:#101a1b;--paper:#1b292b;--line:#405452;--ink:#eaf3f2;--muted:#afc6c3}
+ html[data-design="M3"]{--accent:#78d4a8;--wash:#20382f;--bg:#111a17;--paper:#1b2822;--line:#40564a;--ink:#eaf3ed;--muted:#b4c8bc}
+ html[data-design="M4"]{--accent:#d0a5e2;--wash:#342b3a;--bg:#19151d;--paper:#28212e;--line:#51445b;--ink:#f1eaf4;--muted:#c7b9ce}
+ html[data-design="M5"]{--accent:#8cb7ff;--wash:#24364d;--bg:#141a22;--paper:#202a37;--line:#3d4d62;--ink:#edf2fa;--muted:#b8c5d8}
+}
+@media(max-width:620px){main{width:calc(100% - 18px);max-width:850px;margin:9px auto;padding:22px 17px}.m1 .three,.m2 .three,.m4 .three{grid-template-columns:1fr}.m1 section:last-child,.m2 section:last-child,.m4 section:last-child{grid-column:auto}.m5 section{grid-template-columns:1fr;gap:5px}}
+@media print{@page{size:A4 portrait;margin:10mm}html{color-scheme:light}body{background:#fff}main{width:100%;max-width:none;margin:0;padding:10mm;border:0;border-top:4mm solid var(--accent);box-shadow:none}.sources,.disclaimer{font-size:8.5pt}a{color:inherit;text-decoration:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="m5">
+  <p class="eyebrow">3MUST · 기업법무</p>
+  <h1>상계 통지는 증거가 남는 방식으로 한다 — 상계 요건과 소급효</h1>
+  <p class="situation"><strong>적용 상황:</strong> 거래처에 물품대금 2억 원을 받을 채권이 있고, 같은 회사에 용역대금 5천만 원을 줄 채무가 있다. 담당 과장이 전화로 상계하겠다고 통지했으나 녹취·문자·메일 등 증거가 없고, 6개월 뒤 상대방이 용역대금을 미지급한다며 내용증명을 보내왔다. 구두 상계만으로 충분한지, 상계 통지를 어떻게 남겨야 이중 지급 리스크를 막을 수 있는지 확인이 필요하다.</p>
+  <div class="three">
+    <section><h2>Must Know · 알아야 할 것</h2><ul><li><strong>상계 의사표시는 구두로도 효력이 발생한다.</strong> 민법 제492조①는 상계 방식을 제한하지 않으므로 전화·대면 통지도 의사표시 자체는 유효하다. 문제는 효력이 아니라 입증이다.</li><li><strong>입증 책임은 상계를 주장하는 쪽이 진다.</strong> 의사표시의 존재·시기·내용을 입증해야 하므로 증거가 없으면 법원에서 상계를 주장할 수 없고, 최악의 경우 이중 지급(용역대금 재지급 + 물품대금 전액 수취)으로 이어질 수 있다.</li><li><strong>상계 성립 4요건:</strong> ① 적극채권(내가 상대방에게 가진 채권)과 수동채권(상대방이 내게 가진 채권)이 둘 다 존재할 것, ② 목적이 동종일 것(금전채권끼리), ③ 쌍방 채무의 변제기가 도래할 것, ④ 상계 의사표시에 조건이나 기한을 붙이지 않을 것(민법 제492조②, 제493조①).</li><li><strong>상계 의사표시는 상계적상일까지 소급해 효력이 발생한다.</strong> 민법 제493조②에 따라 양 채권이 처음으로 상계적상에 들어선 시점으로 소급하여 채권이 소멸한 것으로 정리되므로, 통지서에 상계적상일을 명시하면 소멸시효 중단과 지연이자 계산에서 유리하다.</li><li><strong>의사표시는 도달한 때에 효력이 생긴다.</strong> 민법 제111조①에 따라 상대방에게 도달한 때에 효력이 발생하므로(도달주의), 통지의 도달 시점을 입증할 수 있어야 한다.</li></ul></section>
+    <section><h2>Must Check · 확인할 것</h2><ul><li>상계하려는 채권과 상대방에게 가진 채무가 모두 존재하는가?</li><li>두 채권이 동종(금전채권)인가?</li><li>쌍방 채무의 변제기가 모두 도래했는가?</li><li>상계 의사표시에 조건이나 기한을 붙이지 않았는가?</li><li>구두 통지라도 녹취·문자·메일 등 입증 수단을 남겼는가?</li><li>5천만 원 이상은 내용증명 또는 읽음 확인 메일로 통지했는가? 1억 원 이상은 내용증명을 필수로 했는가?</li><li>통지서에 상계적상일과 소급효 근거를 명시했는가?</li></ul></section>
+    <section><h2>Must Do · 실행할 것</h2><ol><li>상계할 적극채권과 수동채권을 특정해 통지서를 작성한다.</li><li>5천만 원 이상 채권은 내용증명 또는 읽음 확인이 되는 메일로 통지하고, 1억 원 이상은 내용증명을 필수로 보낸다.</li><li>전화나 대면으로 상계를 논의한 뒤에도 반드시 확인 메일을 보내고, "오류가 있으면 3영업일 내 회신" 문구를 넣어 상대방 침묵도 증거로 삼을 수 있게 한다.</li><li>통지서에 다섯 가지를 적는다: 상계 의사표시, 적극채권의 특정, 수동채권의 특정, 상계적상일, 소급효 근거.</li><li>상계 완료 후 차액 채권만 별도 관리하고 증빙을 보존한다.</li><li>분기마다 채권·채무 대사표를 돌려 상계 가능 건을 미리 식별하는 루틴을 만든다.</li></ol></section>
+  </div>
+  <aside class="pause"><strong>잠깐 멈추고 검토할 때</strong><p>구두 통지만으로 충분한가? — 상계 주장자가 존재·시기·내용을 입증하므로 서면이 원칙이다. · 5천만 원 이하라도 입증 수단을 남길 것인가? — 금액과 무관하게 입증 증거가 없으면 다툼 시 무용지물이다. · 통지서에 상계적상일과 소급효를 명시했는가? — 소급효는 상계적상일까지 소급하므로 날짜 명시가 후속 다툼을 막는다.</p></aside>
+  <div class="sources"><p><strong>원자료:</strong> C:/obsidian/지식관리/_WIKI_법률지식/_55_업무사전/멘토대화/기업법무/143_채권회수_구제실무/143_채권회수_구제실무_MT-157-01_상계통지는증거가남는방식으로한다.md</p><p><strong>법률 검증:</strong> 민법 제492조①②·제493조①②·제111조① (MST 284415, 한국법 MCP 확인 완료) — 원문의 상계 요건·소급효·도달주의 주장과 일치 확인됨.</p><p><strong>citations_inherited:</strong> [] (판례 인용 없음)</p><p><strong>검토일:</strong> 2026-12-31</p><p><strong>미확인·제한:</strong> 판례 인용 없음(원문 citations_inherited 빈 리스트). 개별 사건은 변호사 검토 필요.</p><p><strong>중복 점검:</strong> check_duplicate_cards.py 상위 0건 — 기존 카드와 중복 아님.</p></div>
+  <p class="disclaimer">일반적인 실무 참고자료입니다. 개별 사안에서는 사실관계와 적용 기준을 확인하세요.</p>
+</main>
+</body>
+</html>
