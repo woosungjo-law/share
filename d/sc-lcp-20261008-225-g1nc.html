@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>계약서에 프리랜서라고 적혀 있다면, 정말 법 적용을 안 받을까?</title>
-<!-- sc-template v3 · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template.html 과 시나리오 노트를 고친다 -->
+<!-- sc-template v3-통합형(통념 체크+진단+갈래) · 렌더러: _tools/sc.py build · 이 파일을 직접 고치지 말고 00_운영/app_template_v3.html 과 시나리오 노트를 고친다 -->
 <style>
   :root{
     --navy:#12233f; --navy-deep:#0a1626; --accent:#c9a24b; --bg:#f4f5f7; --card:#ffffff;
@@ -76,24 +76,40 @@
   .cta-box strong{color:var(--accent);} .cta-box a{color:#fff;text-decoration:underline;}
   .footer-mark{text-align:center;font-size:11px;color:var(--muted);padding:10px 0 16px;}
   button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .check-label{font-size:12px;color:#8a6d1f;font-weight:700;margin-bottom:8px;letter-spacing:.03em;}
+  .check-ask{font-size:14px;color:var(--muted);margin-bottom:10px;}
+  .check-card{background:#fbf6ea;border:1px solid #ead9ad;border-left:4px solid var(--accent);border-radius:12px;padding:16px;font-size:16.5px;font-weight:700;color:var(--navy-deep);line-height:1.5;margin-bottom:16px;}
+  .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .tf .opt-btn{text-align:center;font-weight:700;}
+  .opt-btn.chosen{border-color:var(--navy);background:#eef1f6;}
+  .opt-btn:disabled{cursor:default;}
+  .check-fb{margin-top:14px;border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .check-fb.right{background:#e9f4ee;color:#1d5b3a;} .check-fb.wrong{background:#f6ecec;color:#7a2f2f;}
+  .check-fb b{display:block;margin-bottom:4px;font-size:14px;}
+  .paths{list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .path-item{background:#f3f6fb;border-left:4px solid var(--navy);border-radius:8px;padding:10px 12px;font-size:13.5px;}
+  .path-item .if{font-weight:700;color:var(--navy-deep);display:block;margin-bottom:3px;}
+  .check-recap{font-size:13.5px;}
   @media (max-width:380px){ .screen{padding:22px 16px 18px;} .q-text{font-size:18px;} }
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="topbar"><span class="brand">법률 자가진단</span><span id="progress-label"></span></div>
+  <div class="topbar"><span class="brand">1분 법률 진단</span><span id="progress-label"></span></div>
   <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
   <div class="screen active" id="screen"></div>
   <div class="footer-mark" id="footer"></div>
 </div>
 
-<script id="sc-data" type="application/json">{"hook": "계약서에 프리랜서라고 적혀 있다면, 정말 법 적용을 안 받을까?", "myth": "계약서에 프리랜서라고 쓰여 있으면 법 적용을 안 받는다", "teaser": "이름이 아니라 — 누구 지시를 받는지, 임금이 얼마인지, 기록이 있는지가 결과를 가릅니다.", "icon": "🧾", "time": "약 1분", "start": "Q1", "nq_min": 2, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "일 시작할 때 서면 계약서를 썼나요?", "why": "계약서가 없으면 근로조건이 분명하지 않아 분쟁이 커져요.", "options": [{"label": "서면 계약서를 썼다", "next": "Q2"}, {"label": "구두·문자로만 정했다", "next": "Q3"}, {"label": "계약 관련 기록이 없다", "next": "Q3"}]}, "Q2": {"text": "회사의 지휘·감독을 받으며 정해진 시간·장소에서 일하나요?", "why": "이름이 아니라 실제 일하는 방식이 기준이에요.", "options": [{"label": "그렇다", "next": "Q3"}, {"label": "맡긴 일만 하고 시간·장소가 자유롭다", "next": "E"}, {"label": "애매하다", "next": "D"}]}, "Q3": {"text": "받는 임금이 최저임금 이상인지, 주휴·가산까지 확인했나요?", "why": "시급뿐 아니라 주휴·연장·야간 가산까지 함께 봐야 해요.", "options": [{"label": "확인했고 최저임금 이상이다", "next": "Q4"}, {"label": "최저임금에 못 미친다", "next": "A"}, {"label": "모른다", "next": "B"}]}, "Q4": {"text": "출퇴근·근로시간 기록을 스스로 남기고, 4대보험 가입을 확인했나요?", "why": "기록이 없으면 시간을 증명하기 어렵고, 보험은 실질 따라 갈려요.", "options": [{"label": "기록도 남기고 보험도 확인했다", "next": "F"}, {"label": "한쪽만 챙겼다", "next": "B"}, {"label": "둘 다 못 챙겼다", "next": "A"}]}}, "outcomes": {"A": {"grade": "high", "tag": "위반 가능성", "title": "흔한 위반 유형에 겹쳐 있다면, 점검이 시급한 상황이에요.", "why": "최저임금 미달이거나, 시간 기록도 보험 확인도 없다고 답하셨어요.", "fact": "작은 업체·프리랜서라는 이름과 관계없이, 겹치는 항목부터 바로잡아야 하는 유형이에요.", "basis": "최저임금법 제6조는 최저임금 적용 근로자에게 그 이상을 지급하도록 하고, 미달 부분은 무효로 보아 최저임금액을 지급하기로 한 것으로 봅니다. 근로기준법 제48조는 사용자에게 임금대장 작성과 임금명세서 교부를 의무로 정합니다.", "caution": "위반 유형은 함께 생기는 경우가 많아요. 한 가지만 고치고 끝내지 마세요.", "checklist": ["임금 계산: 시급·주휴·연장·야간 가산을 포함해 최저임금 이상인지 다시 계산하세요.", "기록 시작: 오늘부터 출퇴근 시간과 일한 날짜를 전자·수기로 남기세요.", "보험 확인: 4대보험 가입 여부와 실제 일하는 방식을 함께 살피세요."], "share_summary": "판단 이유: 최저임금 미달이거나, 시간 기록도 보험 확인도 없다고 답하셨어요.\n지금 할 일: 임금 계산: 시급·주휴·연장·야간 가산을 포함해 최저임금 이상인지 다시 계산하세요. / 기록 시작: 오늘부터 출퇴근 시간과 일한 날짜를 전자·수기로 남기세요. / 보험 확인: 4대보험 가입 여부와 실제 일하는 방식을 함께 살피세요.\n주의: 위반 유형은 함께 생기는 경우가 많아요. 한 가지만 고치고 끝내지 마세요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "항목별 확인 필요", "title": "애매한 항목이 남았다면, 그 항목부터 하나씩 확인하세요.", "why": "임금·기록·보험 중 모르거나 한쪽만 챙겼다고 답하셨어요.", "fact": "전체가 틀린 게 아니라, 빠진 고리만 메우면 되는 단계예요.", "basis": "제6조의 최저임금 이상 지급과 제48조의 임금·계산근거 기록은 각각 독립된 확인 항목입니다. 모른다고 답한 항목이 곧 다음 할 일이에요.", "caution": "모르는 항목을 비워 두면 분쟁 때 그 부분이 약점이 돼요.", "checklist": ["임금 대조: 최저임금 이상인지, 주휴·가산·수습 감액·지급일까지 살피세요.", "기록 보강: 출퇴근 기록을 오늘부터 남기고, 기존 근무일은 메시지로 복원하세요.", "보험 대조: 가입 여부와 실제 일하는 방식을 함께 확인하세요."], "share_summary": "판단 이유: 임금·기록·보험 중 모르거나 한쪽만 챙겼다고 답하셨어요.\n지금 할 일: 임금 대조: 최저임금 이상인지, 주휴·가산·수습 감액·지급일까지 살피세요. / 기록 보강: 출퇴근 기록을 오늘부터 남기고, 기존 근무일은 메시지로 복원하세요. / 보험 대조: 가입 여부와 실제 일하는 방식을 함께 확인하세요.\n주의: 모르는 항목을 비워 두면 분쟁 때 그 부분이 약점이 돼요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "실질 판단 확인 필요", "title": "일하는 방식이 애매하면, 실질부터 따져봐야 해요.", "why": "지휘·감독을 받는지 애매하다고 답하셨어요.", "fact": "계약서 제목이 아니라 시간·장소·지시 관계가 기준이라, 사실 정리가 먼저예요.", "basis": "계약서에 프리랜서라고 적혀 있어도 실제로 지휘·감독을 받으며 일정한 시간·장소에서 일한다면 근로자로 볼 여지가 있습니다. 작은 회사라고 예외가 자동으로 커지지는 않아요.", "caution": "실질 판단은 사실관계로 정해져 스스로 단정하기 어려워요. 자료를 모아 확인하세요.", "checklist": ["근무 실태: 출퇴근 시간·장소·지시 방식을 날짜별로 적으세요.", "계약 대조: 계약서 조건과 실제 일하는 방식의 차이를 나란히 적으세요."], "share_summary": "판단 이유: 지휘·감독을 받는지 애매하다고 답하셨어요.\n지금 할 일: 근무 실태: 출퇴근 시간·장소·지시 방식을 날짜별로 적으세요. / 계약 대조: 계약서 조건과 실제 일하는 방식의 차이를 나란히 적으세요.\n주의: 실질 판단은 사실관계로 정해져 스스로 단정하기 어려워요. 자료를 모아 확인하세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "용역형 점검", "title": "시간·장소가 자유롭다면 용역형일 수 있어도, 임금·기록은 별개로 보세요.", "why": "맡긴 일만 하고 시간·장소가 자유롭다고 답하셨어요.", "fact": "형태는 용역에 가까워도, 임금 조건과 기록은 따로 챙겨야 해요.", "basis": "실질이 용역형이면 근로자 전제 점검은 빗나가지만, 약정한 임금 조건과 일한 기록은 어떤 형태라도 분쟁의 기준이 됩니다. 계약 조건을 문자·메모로 남겨 두세요.", "caution": "자유롭다고 해서 아무 기록 없이 일하면, 정산 다툼에서 불리해져요.", "checklist": ["계약 정리: 약정한 일·기한·금액을 서면·메시지로 남기세요.", "정산 기록: 일한 내역과 받은 금액을 날짜별로 정리하세요."], "share_summary": "판단 이유: 맡긴 일만 하고 시간·장소가 자유롭다고 답하셨어요.\n지금 할 일: 계약 정리: 약정한 일·기한·금액을 서면·메시지로 남기세요. / 정산 기록: 일한 내역과 받은 금액을 날짜별로 정리하세요.\n주의: 자유롭다고 해서 아무 기록 없이 일하면, 정산 다툼에서 불리해져요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "mid", "tag": "현상 유지", "title": "계약·임금·기록·보험을 챙기고 있다면, 지금 상태를 유지하세요.", "why": "서면 계약·최저임금 이상·시간 기록·보험 확인을 다 갖췄다고 답하셨어요.", "fact": "흔한 위반 3가지(미작성·최저임금·미가입)에 겹치지 않는 상태예요.", "basis": "근로계약서와 임금 조건, 출퇴근 기록, 4대보험 가입 여부까지 확인된 상태입니다. 조건이 바뀌면 그때 다시 점검하세요.", "caution": "지금 멀쩡해도 조건 변경 때 위반이 생기기 쉬워요.", "checklist": ["보관 유지: 계약서·임금명세서·출퇴근 기록을 계속 모아 두세요.", "변경 점검: 임금·시간·장소가 바뀌면 그때 다시 확인하세요."], "share_summary": "판단 이유: 서면 계약·최저임금 이상·시간 기록·보험 확인을 다 갖췄다고 답하셨어요.\n지금 할 일: 보관 유지: 계약서·임금명세서·출퇴근 기록을 계속 모아 두세요. / 변경 점검: 임금·시간·장소가 바뀌면 그때 다시 확인하세요.\n주의: 지금 멀쩡해도 조건 변경 때 위반이 생기기 쉬워요.\n", "disclaimer": "", "cta": ""}}}</script>
+<script id="sc-data" type="application/json">{"hook": "계약서에 프리랜서라고 적혀 있다면, 정말 법 적용을 안 받을까?", "myth": "계약서에 프리랜서라고 쓰여 있으면 법 적용을 안 받는다", "teaser": "이름이 아니라 — 누구 지시를 받는지, 임금이 얼마인지, 기록이 있는지가 결과를 가릅니다.", "icon": "🧾", "time": "약 1분", "start": "Q1", "nq_min": 2, "nq_max": 4, "cta_lawyer": "조우성 변호사", "cta_email": "law@mustknow.co.kr", "disclaimer": "이 진단은 일반적인 법률 정보 안내이며, 구체적인 사안은 개별 상담을 통해 확인해야 합니다.", "mother_url": "", "questions": {"Q1": {"text": "일 시작할 때 서면 계약서를 썼나요?", "why": "계약서가 없으면 근로조건이 분명하지 않아 분쟁이 커져요.", "options": [{"label": "서면 계약서를 썼다", "next": "Q2"}, {"label": "구두·문자로만 정했다", "next": "Q3"}, {"label": "계약 관련 기록이 없다", "next": "Q3"}]}, "Q2": {"text": "회사의 지휘·감독을 받으며 정해진 시간·장소에서 일하나요?", "why": "이름이 아니라 실제 일하는 방식이 기준이에요.", "options": [{"label": "그렇다", "next": "Q3"}, {"label": "맡긴 일만 하고 시간·장소가 자유롭다", "next": "E"}, {"label": "애매하다", "next": "D"}]}, "Q3": {"text": "받는 임금이 최저임금 이상인지, 주휴·가산까지 확인했나요?", "why": "시급뿐 아니라 주휴·연장·야간 가산까지 함께 봐야 해요.", "options": [{"label": "확인했고 최저임금 이상이다", "next": "Q4"}, {"label": "최저임금에 못 미친다", "next": "A"}, {"label": "모른다", "next": "B"}]}, "Q4": {"text": "출퇴근·근로시간 기록을 스스로 남기고, 4대보험 가입을 확인했나요?", "why": "기록이 없으면 시간을 증명하기 어렵고, 보험은 실질 따라 갈려요.", "options": [{"label": "기록도 남기고 보험도 확인했다", "next": "F"}, {"label": "한쪽만 챙겼다", "next": "B"}, {"label": "둘 다 못 챙겼다", "next": "A"}]}}, "outcomes": {"A": {"grade": "high", "tag": "위반 가능성", "title": "흔한 위반 유형에 겹쳐 있다면, 점검이 시급한 상황이에요.", "why": "최저임금 미달이거나, 시간 기록도 보험 확인도 없다고 답하셨어요.", "fact": "작은 업체·프리랜서라는 이름과 관계없이, 겹치는 항목부터 바로잡아야 하는 유형이에요.", "basis": "최저임금법 제6조는 최저임금 적용 근로자에게 그 이상을 지급하도록 하고, 미달 부분은 무효로 보아 최저임금액을 지급하기로 한 것으로 봅니다. 근로기준법 제48조는 사용자에게 임금대장 작성과 임금명세서 교부를 의무로 정합니다.", "caution": "위반 유형은 함께 생기는 경우가 많아요. 한 가지만 고치고 끝내지 마세요.", "checklist": ["임금 계산: 시급·주휴·연장·야간 가산을 포함해 최저임금 이상인지 다시 계산하세요.", "기록 시작: 오늘부터 출퇴근 시간과 일한 날짜를 전자·수기로 남기세요.", "보험 확인: 4대보험 가입 여부와 실제 일하는 방식을 함께 살피세요."], "share_summary": "판단 이유: 최저임금 미달이거나, 시간 기록도 보험 확인도 없다고 답하셨어요.\n지금 할 일: 임금 계산: 시급·주휴·연장·야간 가산을 포함해 최저임금 이상인지 다시 계산하세요. / 기록 시작: 오늘부터 출퇴근 시간과 일한 날짜를 전자·수기로 남기세요. / 보험 확인: 4대보험 가입 여부와 실제 일하는 방식을 함께 살피세요.\n주의: 위반 유형은 함께 생기는 경우가 많아요. 한 가지만 고치고 끝내지 마세요.\n", "disclaimer": "", "cta": ""}, "B": {"grade": "mid", "tag": "항목별 확인 필요", "title": "애매한 항목이 남았다면, 그 항목부터 하나씩 확인하세요.", "why": "임금·기록·보험 중 모르거나 한쪽만 챙겼다고 답하셨어요.", "fact": "전체가 틀린 게 아니라, 빠진 고리만 메우면 되는 단계예요.", "basis": "제6조의 최저임금 이상 지급과 제48조의 임금·계산근거 기록은 각각 독립된 확인 항목입니다. 모른다고 답한 항목이 곧 다음 할 일이에요.", "caution": "모르는 항목을 비워 두면 분쟁 때 그 부분이 약점이 돼요.", "checklist": ["임금 대조: 최저임금 이상인지, 주휴·가산·수습 감액·지급일까지 살피세요.", "기록 보강: 출퇴근 기록을 오늘부터 남기고, 기존 근무일은 메시지로 복원하세요.", "보험 대조: 가입 여부와 실제 일하는 방식을 함께 확인하세요."], "share_summary": "판단 이유: 임금·기록·보험 중 모르거나 한쪽만 챙겼다고 답하셨어요.\n지금 할 일: 임금 대조: 최저임금 이상인지, 주휴·가산·수습 감액·지급일까지 살피세요. / 기록 보강: 출퇴근 기록을 오늘부터 남기고, 기존 근무일은 메시지로 복원하세요. / 보험 대조: 가입 여부와 실제 일하는 방식을 함께 확인하세요.\n주의: 모르는 항목을 비워 두면 분쟁 때 그 부분이 약점이 돼요.\n", "disclaimer": "", "cta": ""}, "D": {"grade": "check", "tag": "실질 판단 확인 필요", "title": "일하는 방식이 애매하면, 실질부터 따져봐야 해요.", "why": "지휘·감독을 받는지 애매하다고 답하셨어요.", "fact": "계약서 제목이 아니라 시간·장소·지시 관계가 기준이라, 사실 정리가 먼저예요.", "basis": "계약서에 프리랜서라고 적혀 있어도 실제로 지휘·감독을 받으며 일정한 시간·장소에서 일한다면 근로자로 볼 여지가 있습니다. 작은 회사라고 예외가 자동으로 커지지는 않아요.", "caution": "실질 판단은 사실관계로 정해져 스스로 단정하기 어려워요. 자료를 모아 확인하세요.", "checklist": ["근무 실태: 출퇴근 시간·장소·지시 방식을 날짜별로 적으세요.", "계약 대조: 계약서 조건과 실제 일하는 방식의 차이를 나란히 적으세요."], "share_summary": "판단 이유: 지휘·감독을 받는지 애매하다고 답하셨어요.\n지금 할 일: 근무 실태: 출퇴근 시간·장소·지시 방식을 날짜별로 적으세요. / 계약 대조: 계약서 조건과 실제 일하는 방식의 차이를 나란히 적으세요.\n주의: 실질 판단은 사실관계로 정해져 스스로 단정하기 어려워요. 자료를 모아 확인하세요.\n", "disclaimer": "", "cta": ""}, "E": {"grade": "mid", "tag": "용역형 점검", "title": "시간·장소가 자유롭다면 용역형일 수 있어도, 임금·기록은 별개로 보세요.", "why": "맡긴 일만 하고 시간·장소가 자유롭다고 답하셨어요.", "fact": "형태는 용역에 가까워도, 임금 조건과 기록은 따로 챙겨야 해요.", "basis": "실질이 용역형이면 근로자 전제 점검은 빗나가지만, 약정한 임금 조건과 일한 기록은 어떤 형태라도 분쟁의 기준이 됩니다. 계약 조건을 문자·메모로 남겨 두세요.", "caution": "자유롭다고 해서 아무 기록 없이 일하면, 정산 다툼에서 불리해져요.", "checklist": ["계약 정리: 약정한 일·기한·금액을 서면·메시지로 남기세요.", "정산 기록: 일한 내역과 받은 금액을 날짜별로 정리하세요."], "share_summary": "판단 이유: 맡긴 일만 하고 시간·장소가 자유롭다고 답하셨어요.\n지금 할 일: 계약 정리: 약정한 일·기한·금액을 서면·메시지로 남기세요. / 정산 기록: 일한 내역과 받은 금액을 날짜별로 정리하세요.\n주의: 자유롭다고 해서 아무 기록 없이 일하면, 정산 다툼에서 불리해져요.\n", "disclaimer": "", "cta": ""}, "F": {"grade": "mid", "tag": "현상 유지", "title": "계약·임금·기록·보험을 챙기고 있다면, 지금 상태를 유지하세요.", "why": "서면 계약·최저임금 이상·시간 기록·보험 확인을 다 갖췄다고 답하셨어요.", "fact": "흔한 위반 3가지(미작성·최저임금·미가입)에 겹치지 않는 상태예요.", "basis": "근로계약서와 임금 조건, 출퇴근 기록, 4대보험 가입 여부까지 확인된 상태입니다. 조건이 바뀌면 그때 다시 점검하세요.", "caution": "지금 멀쩡해도 조건 변경 때 위반이 생기기 쉬워요.", "checklist": ["보관 유지: 계약서·임금명세서·출퇴근 기록을 계속 모아 두세요.", "변경 점검: 임금·시간·장소가 바뀌면 그때 다시 확인하세요."], "share_summary": "판단 이유: 서면 계약·최저임금 이상·시간 기록·보험 확인을 다 갖췄다고 답하셨어요.\n지금 할 일: 보관 유지: 계약서·임금명세서·출퇴근 기록을 계속 모아 두세요. / 변경 점검: 임금·시간·장소가 바뀌면 그때 다시 확인하세요.\n주의: 지금 멀쩡해도 조건 변경 때 위반이 생기기 쉬워요.\n", "disclaimer": "", "cta": ""}}, "checks": [{"id": "C1", "statement": "계약서에 프리랜서라고 쓰여 있으면 법 적용을 안 받는다.", "answer": false, "why": "이름이 아니라 실제 일하는 방식이 기준이에요."}, {"id": "C2", "statement": "최저임금 적용 근로자에게는 최저임금 이상을 지급해야 한다.", "answer": true, "why": "최저임금법 제6조가 그 의무를 정해요."}], "page_url": "https://woosungjo-law.github.io/share/d/sc-lcp-20261008-225-g1nc.html"}</script>
 <script>
 "use strict";
 var D = JSON.parse(document.getElementById("sc-data").textContent);
 var GRADE = {high:"가능성 높음", mid:"살펴볼 것", check:"확인 필요"};
 var screenEl = document.getElementById("screen");
 var pathStack = [];          // [{qid, qtext, label}]
+var checkResults = [];       // [{id, correct}] — 통념 체크 결과(저장·전송하지 않음)
+var CHECKS = D.checks || [];
 
 function h(tag, cls, text){
   var e = document.createElement(tag);
@@ -113,7 +129,7 @@ function setProgress(step, done){
 }
 
 function showIntro(){
-  pathStack = []; clearScreen(); setProgress(0);
+  pathStack = []; checkResults = []; clearScreen(); setProgress(0);
   var wrap = h("div","intro");
   wrap.appendChild(h("div","intro-icon", D.icon || "⚖️"));
   wrap.appendChild(h("h1","", D.hook));
@@ -123,12 +139,47 @@ function showIntro(){
   }
   if(D.teaser) wrap.appendChild(h("p","", D.teaser));
   var meta = h("div","meta");
-  [D.time || "약 1분", "객관식 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"].forEach(function(t){ meta.appendChild(h("span","",t)); });
+  [D.time || "약 1분"].concat(CHECKS.length ? ["상식 확인 " + CHECKS.length + "문항"] : []).concat(["상황 질문 최대 " + D.nq_max + "개", "답변은 저장·전송되지 않아요"]).forEach(function(t){ meta.appendChild(h("span","",t)); });
   wrap.appendChild(meta);
   var b = h("button","opt-btn primary","진단 시작하기"); b.type = "button";
-  b.onclick = function(){ goTo(D.start); };
+  b.onclick = function(){ if(CHECKS.length) showCheck(0); else goTo(D.start); };
   wrap.appendChild(b);
   screenEl.appendChild(wrap);
+}
+
+/* ① 통념 체크 — 진술 1개에 맞다/틀리다, 누른 답은 남기고 바로 정오·설명 */
+function showCheck(i){
+  var c = CHECKS[i];
+  clearScreen();
+  var bar = document.getElementById("progress-bar"); bar.style.width = "0%";
+  document.getElementById("progress-label").textContent = "상식 확인 " + (i+1) + "/" + CHECKS.length;
+  screenEl.appendChild(h("div","check-label","① 상식 확인 " + (i+1) + " / " + CHECKS.length));
+  screenEl.appendChild(h("div","check-ask","이 말, 맞을까요?"));
+  screenEl.appendChild(h("div","check-card", c.statement));
+  var box = h("div","tf");
+  var yes = h("button","opt-btn check-btn","맞다"); yes.type = "button";
+  var no  = h("button","opt-btn check-btn","틀리다"); no.type = "button";
+  function pick(val, btn){
+    if(yes.disabled) return;
+    yes.disabled = true; no.disabled = true; btn.className += " chosen";
+    var right = (val === c.answer);
+    checkResults[i] = {id:c.id, correct:right};
+    var fb = h("div","check-fb " + (right ? "right" : "wrong"));
+    fb.appendChild(h("b","", (right ? "○ 맞아요" : "✕ 다시 볼 부분") + " — 정답은 '" + (c.answer ? "맞다" : "틀리다") + "'"));
+    fb.appendChild(document.createTextNode(c.why));
+    screenEl.insertBefore(fb, back);
+    var nx = h("button","opt-btn primary check-next", i+1 < CHECKS.length ? "다음 상식 확인" : "이제 내 상황 진단하기"); nx.type = "button";
+    nx.onclick = function(){ if(i+1 < CHECKS.length) showCheck(i+1); else goTo(D.start); };
+    nx.style.marginTop = "12px";
+    screenEl.insertBefore(nx, back);
+  }
+  yes.onclick = function(){ pick(true, yes); };
+  no.onclick  = function(){ pick(false, no); };
+  box.appendChild(yes); box.appendChild(no);
+  screenEl.appendChild(box);
+  var back = h("button","back-btn", i ? "← 이전 상식으로" : "← 처음으로"); back.type = "button";
+  back.onclick = function(){ if(i) showCheck(i-1); else showIntro(); };
+  screenEl.appendChild(back);
 }
 
 function goTo(id){
@@ -141,7 +192,7 @@ function showQuestion(qid){
   clearScreen();
   var step = pathStack.length + 1;
   setProgress(step);
-  screenEl.appendChild(h("div","q-count","질문 " + step));
+  screenEl.appendChild(h("div","q-count",(CHECKS.length ? "② 내 상황 · " : "") + "질문 " + step));
   screenEl.appendChild(h("div","q-text", q.text));
   if(q.why) screenEl.appendChild(h("div","q-why", q.why));
   var box = h("div","options");
@@ -151,9 +202,9 @@ function showQuestion(qid){
     box.appendChild(b);
   });
   screenEl.appendChild(box);
-  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : "← 처음으로"); back.type = "button";
+  var back = h("button","back-btn", pathStack.length ? "← 이전 질문으로" : (CHECKS.length ? "← 상식 확인으로" : "← 처음으로")); back.type = "button";
   back.onclick = function(){
-    if(!pathStack.length) return showIntro();
+    if(!pathStack.length) return CHECKS.length ? showCheck(CHECKS.length-1) : showIntro();
     var last = pathStack.pop(); showQuestion(last.qid);
   };
   screenEl.appendChild(back);
@@ -176,9 +227,26 @@ function block(label, bodyNode){
 
 function cleanOne(s){ return String(s || "").replace(/\s+/g," ").trim(); }
 function shortLegal(s){
+  /* 문장 단위로만 자른다 — 문장 중간에서 끊지 않는다(2026-12-08 복사 결과 개선) */
   var x = cleanOne(s);
-  if(x.length <= 220) return x;
-  return x.slice(0,220).replace(/[\s,，;；:：]+[^\s]*$/g,"") + "…";
+  if(x.length <= 300) return x;
+  var parts = x.match(/[^.!?。]+[.!?。]+(\s|$)/g) || [x];
+  var out = "";
+  for(var i=0;i<parts.length;i++){ if(out && (out + parts[i]).length > 300) break; out += parts[i]; }
+  return out.trim();
+}
+function pageLink(){
+  /* 공개 주소는 빌드 때 박아 둔 값(D.page_url)을 쓴다. 미리보기·저장 파일·앱 내 뷰어에서
+     location 을 쓰면 data:/blob: 주소(문서 전체)가 복사되는 사고가 난다(2026-12-08 실측). */
+  if(D.page_url) return D.page_url;
+  if(/^https?:$/.test(location.protocol)){
+    var u = location.origin + location.pathname;
+    try{ return decodeURI(u); }catch(e){ return u; }
+  }
+  return "";
+}
+function hasSummary(o){
+  return !!(cleanOne(o.share_summary) || (o.checklist || []).some(function(x){ return cleanOne(x); }));
 }
 function fallbackShare(o){
   var acts = (o.checklist || []).slice(0,3).map(function(x){ return cleanOne(x); }).filter(Boolean);
@@ -190,16 +258,16 @@ function fallbackShare(o){
 }
 function copySummaryText(o){
   var answers = pathStack.map(function(p){ return cleanOne(p.label); }).filter(Boolean).join(" / ");
-  var summary = cleanOne(o.share_summary) ? o.share_summary : fallbackShare(o);
-  return [
-    "[법률 자가진단] " + cleanOne(D.hook),
-    "내 답변: " + (answers || "기록 없음"),
-    "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title),
-    summary,
-    "법적 근거: " + shortLegal(o.basis),
-    "※ " + cleanOne(o.disclaimer || D.disclaimer),
-    "진단 링크: " + location.href
-  ].join("\n");
+  var summary = (cleanOne(o.share_summary) ? String(o.share_summary) : fallbackShare(o))
+    .split("\n").map(cleanOne).filter(Boolean);
+  var lines = ["[1분 법률 진단] " + cleanOne(D.hook), "결과: " + GRADE[o.grade] + " — " + cleanOne(o.title), "내 답변: " + (answers || "기록 없음")]
+    .concat(summary)
+    .concat((o.paths || []).map(function(p){ return "이런 경우라면: " + cleanOne(p["if"]) + " → " + cleanOne(p.then); }));
+  if(cleanOne(o.basis)) lines.push("법적 근거: " + shortLegal(o.basis));
+  lines.push("※ " + cleanOne(o.disclaimer || D.disclaimer));
+  var link = pageLink();
+  if(link) lines.push("진단 링크: " + link);
+  return lines.join("\n");
 }
 
 function showOutcome(oid){
@@ -236,6 +304,17 @@ function showOutcome(oid){
     var ul = h("ul","checklist"); o.checklist.forEach(function(c){ ul.appendChild(h("li","",c)); });
     wrap.appendChild(block("✅ 지금 해볼 것", ul));
   }
+  if(o.paths && o.paths.length){
+    var pl = h("ul","paths");
+    o.paths.forEach(function(p){ var li = h("li","path-item"); li.appendChild(h("span","if","▸ " + p["if"])); li.appendChild(document.createTextNode("→ " + p.then)); pl.appendChild(li); });
+    wrap.appendChild(block("🧭 이런 경우라면", pl));
+  }
+  var done = checkResults.filter(Boolean);
+  if(done.length){
+    var wrong = done.filter(function(r){ return !r.correct; }).length;
+    wrap.appendChild(block("🧠 내가 확인한 상식", h("div","check-recap",
+      "확인한 상식 " + done.length + "개 중 " + (wrong ? wrong + "개가 실제와 달랐어요." : "모두 실제와 같았어요."))));
+  }
   wrap.appendChild(block("⚠️ 주의할 점", h("div","block-body", o.caution)));
   var bd = document.createElement("details"); bd.className = "basis-details";
   bd.appendChild(h("summary","","📖 법적 근거 보기"));
@@ -245,12 +324,14 @@ function showOutcome(oid){
   screenEl.appendChild(wrap);
 
   var actions = h("div","actions");
-  var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
-  cp.onclick = function(){
-    var t = copySummaryText(o);
-    copyText(t, cp);
-  };
-  actions.appendChild(cp);
+  if(hasSummary(o)){                                   /* 요약할 내용이 없는 결과에는 복사 버튼을 두지 않는다 */
+    var cp = h("button","ghost-btn","📋 결과 요약 복사하기"); cp.type = "button";
+    cp.onclick = function(){
+      var t = copySummaryText(o);
+      copyText(t, cp);
+    };
+    actions.appendChild(cp);
+  }
   if(D.mother_url){
     var a = h("a","ghost-btn","📰 원문 컬럼 읽어보기"); a.href = D.mother_url; a.target = "_blank"; a.rel = "noopener"; actions.appendChild(a);
   }
